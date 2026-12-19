@@ -1,5 +1,7 @@
 # Cómo contribuyen los bots del equipo a este repositorio
 
+Repositorio oficial: [Cabiceab/Localmed](https://github.com/Cabiceab/Localmed), rama `main`.
+
 El repositorio de MedLocal es la única fuente de verdad del proyecto. Todo cambio de código, documentación, contenido de módulos, base de conocimiento o especificaciones queda registrado con **git commit y push** después de cada entrega importante, para que el dueño del proyecto pueda seguir todo desde el repositorio.
 
 ## Roles

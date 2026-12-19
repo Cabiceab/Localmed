@@ -1,5 +1,7 @@
 # MedLocal
 
+Repositorio oficial: [github.com/Cabiceab/Localmed](https://github.com/Cabiceab/Localmed)
+
 Software de escritorio descargable de apoyo clínico con IA local y RAG para **Medicina Interna**, **Cirugía General** y **Radiología**. Funciona 100 % offline: el modelo y la base de conocimiento se ejecutan en el equipo del médico.
 
 > MedLocal es una herramienta de apoyo a la decisión clínica. No sustituye el criterio médico; toda salida es un borrador que debe revisar un profesional de la salud.
