@@ -63,23 +63,63 @@ def _looks_like_dicom(path: Path) -> bool:
         return False
 
 
+class DicomCodecError(RuntimeError):
+    """DICOM comprimido que no se puede decodificar con los códecs instalados."""
+
+
+def dicom_codecs() -> dict[str, bool]:
+    available = {"pylibjpeg": False, "openjpeg": False, "libjpeg": False, "rle": True}
+    try:
+        import pylibjpeg  # noqa: F401
+
+        available["pylibjpeg"] = True
+    except Exception:
+        pass
+    try:
+        import openjpeg  # noqa: F401
+
+        available["openjpeg"] = True
+    except Exception:
+        pass
+    try:
+        import libjpeg  # noqa: F401
+
+        available["libjpeg"] = True
+    except Exception:
+        pass
+    return available
+
+
 def _load_dicom(path: Path) -> tuple[np.ndarray, dict[str, Any], str]:
     import pydicom
-    from pydicom.pixel_data_handlers.util import apply_modality_lut, apply_voi_lut
+    from pydicom.pixel_data_handlers.util import apply_modality_lut
 
     ds = pydicom.dcmread(str(path), force=True)
-    pixels = ds.pixel_array
     try:
+        pixels = ds.pixel_array
+    except Exception as exc:
+        syntax = str(getattr(getattr(ds, "file_meta", None), "TransferSyntaxUID", "") or "desconocida")
+        codecs = dicom_codecs()
+        raise DicomCodecError(
+            f"No se pudo decodificar el DICOM (Transfer Syntax {syntax}). "
+            f"Códecs: pylibjpeg={codecs['pylibjpeg']}, JPEG2000/openjpeg={codecs['openjpeg']}, "
+            f"JPEG/libjpeg={codecs['libjpeg']}. {exc}"
+        ) from exc
+    try:
+        # Solo Modality LUT (rescale). La ventana/nivel la aplica el visor.
         pixels = apply_modality_lut(pixels, ds)
     except Exception:
         pass
-    try:
-        pixels = apply_voi_lut(pixels, ds, index=0)
-    except Exception:
-        pass
-    array = np.asarray(pixels, dtype=np.float32)
-    if array.ndim == 3:
-        array = array[0]
+    volume = np.asarray(pixels, dtype=np.float32)
+    frames = 1
+    if volume.ndim == 3 and volume.shape[-1] not in {3, 4}:
+        frames = int(volume.shape[0])
+        array = volume[0]
+    elif volume.ndim == 3:
+        array = volume[..., 0]
+    else:
+        array = volume
+    spacing = getattr(ds, "PixelSpacing", None) or getattr(ds, "ImagerPixelSpacing", None)
     meta = {
         "source_type": "dicom",
         "modality": str(getattr(ds, "Modality", "") or ""),
@@ -94,8 +134,21 @@ def _load_dicom(path: Path) -> tuple[np.ndarray, dict[str, Any], str]:
         "window_center": _first_number(getattr(ds, "WindowCenter", None)),
         "window_width": _first_number(getattr(ds, "WindowWidth", None)),
         "bits_stored": int(getattr(ds, "BitsStored", 0) or 0),
+        "bits_allocated": int(getattr(ds, "BitsAllocated", 0) or 0),
+        "series_uid": str(getattr(ds, "SeriesInstanceUID", "") or ""),
+        "series_number": str(getattr(ds, "SeriesNumber", "") or ""),
+        "instance_number": str(getattr(ds, "InstanceNumber", "") or ""),
+        "sop_instance_uid": str(getattr(ds, "SOPInstanceUID", "") or ""),
+        "rescale_slope": _first_number(getattr(ds, "RescaleSlope", None)),
+        "rescale_intercept": _first_number(getattr(ds, "RescaleIntercept", None)),
+        "pixel_spacing": [float(x) for x in spacing] if spacing is not None else None,
+        "num_frames": int(getattr(ds, "NumberOfFrames", frames) or frames),
+        "transfer_syntax": str(getattr(getattr(ds, "file_meta", None), "TransferSyntaxUID", "") or ""),
+        "modality_lut_applied": True,
+        "voi_lut_applied": False,
         "patient_id_present": bool(getattr(ds, "PatientID", None)),
         "patient_name_present": bool(str(getattr(ds, "PatientName", "") or "")),
+        "_frames": volume if frames > 1 else None,
     }
     return array, meta, "dicom"
 
@@ -159,11 +212,69 @@ def quality_check(array: np.ndarray, meta: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def to_preview_png(array: np.ndarray, dest: Path) -> Path:
+def pixel_stats(array: np.ndarray) -> dict[str, float]:
     finite = array[np.isfinite(array)]
-    vmin, vmax = float(finite.min()), float(finite.max())
-    scaled = (array - vmin) / ((vmax - vmin) or 1.0)
-    image = Image.fromarray(np.clip(scaled * 255, 0, 255).astype(np.uint8), mode="L")
+    if finite.size == 0:
+        return {"min": 0.0, "max": 1.0, "mean": 0.0}
+    return {"min": float(finite.min()), "max": float(finite.max()), "mean": float(finite.mean())}
+
+
+def save_pixels(array: np.ndarray, dest: Path) -> Path:
+    """Guarda los píxeles originales como float32 little-endian para windowing real."""
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    payload = np.asarray(array, dtype="<f4")
+    dest.write_bytes(payload.tobytes(order="C"))
+    return dest
+
+
+def load_pixels(path: Path, rows: int, cols: int) -> np.ndarray:
+    raw = np.frombuffer(path.read_bytes(), dtype="<f4")
+    expected = int(rows) * int(cols)
+    if raw.size < expected:
+        raise ValueError("El archivo de píxeles está incompleto")
+    return raw[:expected].reshape((int(rows), int(cols)))
+
+
+def apply_window(array: np.ndarray, center: float, width: float, invert: bool = False) -> np.ndarray:
+    width = max(float(width), 1.0)
+    low = float(center) - width / 2.0
+    scaled = (array.astype(np.float32) - low) / width
+    scaled = np.clip(scaled, 0.0, 1.0)
+    if invert:
+        scaled = 1.0 - scaled
+    return (scaled * 255.0).astype(np.uint8)
+
+
+def default_window(array: np.ndarray, meta: dict[str, Any]) -> tuple[float, float]:
+    if meta.get("window_center") is not None and meta.get("window_width"):
+        return float(meta["window_center"]), float(meta["window_width"])
+    finite = array[np.isfinite(array)]
+    if finite.size == 0:
+        return 128.0, 256.0
+    p2, p50, p98 = np.percentile(finite, [2, 50, 98])
+    width = max(float(p98 - p2), 1.0)
+    center = float(p50) if meta.get("source_type") == "dicom" else float((p2 + p98) / 2.0)
+    return center, width
+
+
+def render_window_png(array: np.ndarray, dest: Path, meta: dict[str, Any] | None = None,
+                      max_side: int = 1024) -> Path:
+    meta = meta or {}
+    center, width = default_window(array, meta)
+    invert = str(meta.get("photometric") or "").upper() == "MONOCHROME1"
+    image = Image.fromarray(apply_window(array, center, width, invert=invert), mode="L")
+    if max(image.size) > max_side:
+        image.thumbnail((max_side, max_side))
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    image.save(dest, format="PNG")
+    return dest
+
+
+def to_preview_png(array: np.ndarray, dest: Path, meta: dict[str, Any] | None = None) -> Path:
+    meta = meta or {}
+    center, width = default_window(array, meta)
+    invert = str(meta.get("photometric") or "").upper() == "MONOCHROME1"
+    image = Image.fromarray(apply_window(array, center, width, invert=invert), mode="L")
     dest.parent.mkdir(parents=True, exist_ok=True)
     image.save(dest, format="PNG")
     return dest

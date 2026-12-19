@@ -1,14 +1,18 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import secrets
+import uuid
 from pathlib import Path
 from typing import Any
 
+import numpy as np
+
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -23,14 +27,21 @@ from localmed.modules import discover_modules
 from localmed.orchestrator import Orchestrator, new_case_id, persist_case, validate_against
 from localmed.paths import data_dir, repo_root
 from localmed.radiology import (
+    DicomCodecError,
     deidentify_dicom,
+    dicom_codecs,
     load_image,
+    load_pixels,
     new_study_id,
+    pixel_stats,
     quality_check,
+    render_window_png,
+    save_pixels,
     save_upload,
     sha256_file,
     to_preview_png,
 )
+from localmed.vision_onnx import classify_chest, find_chest_onnx
 from localmed.rag import build_index, ensure_index
 
 
@@ -59,7 +70,9 @@ class SettingsState:
         self.modules = discover_modules()
         self.embedder = Embedder()
         self.llama = LlamaServer()
+        self.vision = LlamaServer()
         self.llama_started = False
+        self.vision_started = False
         if not self.mock:
             self.llama_started = self.llama.start()
             if not self.llama_started:
@@ -70,7 +83,25 @@ class SettingsState:
                 ensure_index(module_id, embedder=self.embedder)
             except Exception:
                 pass
-        self.orchestrator = Orchestrator(self.modules, self.llama, mock=self.mock)
+        self.orchestrator = Orchestrator(self.modules, self.llama, mock=self.mock, vision_runtime=None)
+
+    def ensure_vision(self) -> bool:
+        if self.vision_started and self.vision.base_url:
+            return True
+        if os.environ.get("LOCALMED_MOCK_LLM", "").lower() in {"1", "true", "yes"}:
+            return False
+        vlm, mmproj = find_vlm()
+        if not (vlm and mmproj):
+            self.vision.last_error = "No hay modelo de visión GGUF + mmproj en models/"
+            return False
+        self.vision_started = self.vision.start(
+            model_path=vlm,
+            mmproj=mmproj,
+            extra_args=["-c", os.environ.get("LOCALMED_VLM_CTX", "4096")],
+        )
+        if self.vision_started:
+            self.orchestrator.vision_runtime = self.vision
+        return self.vision_started
 
 
 STATE: SettingsState | None = None
@@ -118,6 +149,7 @@ def create_app() -> FastAPI:
     def _shutdown() -> None:
         state = get_state()
         state.llama.stop()
+        state.vision.stop()
 
     @app.get(f"{API_PREFIX}/health")
     def health() -> dict[str, Any]:
@@ -135,6 +167,9 @@ def create_app() -> FastAPI:
             "embedding_backend": state.embedder.backend,
             "vision_model": str(vlm) if vlm else None,
             "vision_mmproj": str(mmproj) if mmproj else None,
+            "vision_ready": bool(state.vision_started and state.vision.base_url),
+            "vision_available": bool(vlm and mmproj),
+            "vision_error": state.vision.last_error,
             "hardware": detect_hardware(),
             "modules_loaded": list(state.modules),
         }
@@ -149,6 +184,21 @@ def create_app() -> FastAPI:
     @app.get(f"{API_PREFIX}/license")
     def get_license() -> dict[str, Any]:
         return license_status(get_state().conn)
+
+    @app.post(f"{API_PREFIX}/license/trial")
+    def activate_trial() -> dict[str, Any]:
+        candidates = [
+            repo_root() / "tools" / "license-issuer" / "samples" / "trial.lic",
+            repo_root() / "licenses" / "trial.lic",
+            repo_root() / "trial.lic",
+        ]
+        path = next((item for item in candidates if item.is_file()), None)
+        if not path:
+            raise HTTPException(404, "No se encontró la licencia de prueba del prototipo")
+        try:
+            return activate_license(get_state().conn, path.read_bytes())
+        except (LicenseError, json.JSONDecodeError) as exc:
+            raise HTTPException(400, str(exc)) from exc
 
     @app.post(f"{API_PREFIX}/license/activate")
     async def activate(request: Request) -> dict[str, Any]:
@@ -323,7 +373,15 @@ def create_app() -> FastAPI:
     def radiology_health() -> dict[str, Any]:
         data = health()
         data["radiology"] = True
-        data["vision_available"] = bool(data.get("vision_model"))
+        onnx = find_chest_onnx()
+        data["vision_available"] = bool(onnx)
+        data["vision_model"] = str(onnx) if onnx else None
+        data["vision_supported_modalities"] = ["RX_TORAX"]
+        data["dicom_codecs"] = dicom_codecs()
+        data["dicom_codec_note"] = (
+            "JPEG 2000 usa pylibjpeg-openjpeg (MIT/BSD). pylibjpeg-libjpeg es GPLv3 y no se empaqueta; "
+            "si falta un códec, la carga informa el error sin cerrar la aplicación."
+        )
         return data
 
     @app.post(f"{API_PREFIX}/radiology/ingest")
@@ -348,10 +406,22 @@ def create_app() -> FastAPI:
                     working = deid_path
                 except Exception as exc:
                     deid_info = {"error": str(exc)}
-            array, meta, source_type = load_image(working if working.exists() else stored)
+            try:
+                array, meta, source_type = load_image(working if working.exists() else stored)
+            except DicomCodecError as exc:
+                images.append({"filename": stored.name, "error": str(exc), "status": 422})
+                continue
+            frames = meta.pop("_frames", None)
             quality = quality_check(array, meta)
             preview = stored.parent.parent / "preview" / (stored.stem + ".png")
-            to_preview_png(array, preview)
+            pixels_path = stored.parent.parent / "pixels" / (stored.stem + ".f32")
+            to_preview_png(array, preview, meta)
+            save_pixels(array, pixels_path)
+            if frames is not None:
+                for idx in range(int(frames.shape[0])):
+                    save_pixels(np.asarray(frames[idx], dtype=np.float32), stored.parent.parent / "pixels" / f"{stored.stem}.f{idx}.f32")
+            stats = pixel_stats(array)
+            meta = {**meta, "pixel_path": str(pixels_path), "pixel_min": stats["min"], "pixel_max": stats["max"], "num_frames": int(meta.get("num_frames") or 1)}
             image_id = stored.stem + "-" + sha256_file(stored)[:8]
             get_state().conn.execute(
                 """INSERT OR REPLACE INTO study_images
@@ -368,6 +438,11 @@ def create_app() -> FastAPI:
                     "metadata": meta,
                     "quality": quality,
                     "preview_url": f"{API_PREFIX}/radiology/preview/{study_id}/{preview.name}",
+                    "pixels_url": f"{API_PREFIX}/radiology/images/{image_id}/pixels?frame=0",
+                    "num_frames": meta.get("num_frames") or 1,
+                    "window_center": meta.get("window_center"),
+                    "window_width": meta.get("window_width"),
+                    "series_uid": meta.get("series_uid"),
                     "deidentification": deid_info,
                     "sha256": sha256_file(stored),
                 }
@@ -390,6 +465,75 @@ def create_app() -> FastAPI:
             raise HTTPException(404, "Vista previa no encontrada")
         return FileResponse(path)
 
+    @app.get(f"{API_PREFIX}/radiology/images/{{image_id}}/pixels")
+    def radiology_image_pixels(image_id: str, frame: int = 0) -> Response:
+        _require_module("radiologia")
+        row = get_state().conn.execute("SELECT * FROM study_images WHERE id = ?", (image_id,)).fetchone()
+        if not row:
+            raise HTTPException(404, "Imagen no encontrada")
+        meta = json.loads(row["metadata_json"] or "{}")
+        frames = int(meta.get("num_frames") or 1)
+        if frame < 0 or frame >= frames:
+            raise HTTPException(404, f"Frame {frame} fuera de rango (0..{frames - 1})")
+        pixel_path = Path(meta.get("pixel_path") or "")
+        if frame > 0:
+            alt = pixel_path.parent / f"{pixel_path.stem.split('.')[0]}.f{frame}.f32"
+            # stored as stem.f32 so parent / f"{stem_without}.fN.f32"
+            stem = Path(row["filename"]).stem
+            alt = data_dir() / "studies" / row["study_id"] / "pixels" / f"{stem}.f{frame}.f32"
+            pixel_path = alt if alt.is_file() else pixel_path
+        if not pixel_path.is_file():
+            raise HTTPException(404, "Píxeles originales no encontrados")
+        raw = pixel_path.read_bytes()
+        headers = {
+            "X-Rows": str(meta.get("rows") or 0),
+            "X-Cols": str(meta.get("columns") or 0),
+            "X-Dtype": "float32-le",
+            "X-Min": str(meta.get("pixel_min") or 0),
+            "X-Max": str(meta.get("pixel_max") or 0),
+            "X-Photometric": str(meta.get("photometric") or "MONOCHROME2"),
+            "X-Window-Center": str(meta.get("window_center") or ""),
+            "X-Window-Width": str(meta.get("window_width") or ""),
+            "X-Frames": str(frames),
+            "X-Frame": str(frame),
+            "X-Source-Type": row["source_type"],
+        }
+        return Response(content=raw, media_type="application/octet-stream", headers=headers)
+
+    @app.get(f"{API_PREFIX}/radiology/pixels/{{study_id}}/{{image_id}}")
+    def radiology_pixels(study_id: str, image_id: str) -> JSONResponse:
+        _require_module("radiologia")
+        row = get_state().conn.execute(
+            "SELECT * FROM study_images WHERE study_id = ? AND id = ?",
+            (study_id, image_id),
+        ).fetchone()
+        if not row:
+            raise HTTPException(404, "Imagen no encontrada")
+        meta = json.loads(row["metadata_json"] or "{}")
+        pixel_path = Path(meta.get("pixel_path") or "")
+        if not pixel_path.is_file():
+            raise HTTPException(404, "Píxeles originales no encontrados")
+        import base64
+
+        raw = pixel_path.read_bytes()
+        return JSONResponse(
+            {
+                "image_id": image_id,
+                "study_id": study_id,
+                "rows": int(meta.get("rows") or 0),
+                "columns": int(meta.get("columns") or 0),
+                "dtype": "float32-le",
+                "photometric": meta.get("photometric") or "MONOCHROME2",
+                "window_center": meta.get("window_center"),
+                "window_width": meta.get("window_width"),
+                "pixel_min": meta.get("pixel_min"),
+                "pixel_max": meta.get("pixel_max"),
+                "series_uid": meta.get("series_uid"),
+                "source_type": row["source_type"],
+                "pixels_b64": base64.b64encode(raw).decode("ascii"),
+            }
+        )
+
     @app.post(f"{API_PREFIX}/radiology/analyze")
     async def radiology_analyze(request: Request) -> dict[str, Any]:
         module = _require_module("radiologia")
@@ -408,8 +552,44 @@ def create_app() -> FastAPI:
             image_items.append({"image_id": row["id"], "format": fmt})
         payload = _normalize_radiology_input(payload, image_items)
         payload["image_quality"] = {"adequate": adequate if images else False, "notes": quality_notes or ["No hay imágenes cargadas"]}
-        vlm, _ = find_vlm()
-        payload["vision_available"] = bool(vlm) and not get_state().mock
+        onnx_findings = []
+        onnx_model = find_chest_onnx()
+        study_type_now = str(payload.get("study_type") or "")
+        if onnx_model and study_type_now in {"RX_TORAX", "rx_torax"} and images:
+            meta0 = json.loads(images[0]["metadata_json"] or "{}")
+            pixel_path = Path(meta0.get("pixel_path") or "")
+            if pixel_path.is_file():
+                array = load_pixels(pixel_path, int(meta0.get("rows") or 0), int(meta0.get("columns") or 0))
+                classified = classify_chest(array, meta0.get("photometric"))
+                if classified:
+                    onnx_findings = classified.get("findings") or []
+                    payload["onnx_findings"] = onnx_findings
+                    payload["vision_attribution"] = classified.get("attribution")
+        viewer_findings = payload.get("viewer_findings") or []
+        if onnx_findings and viewer_findings:
+            payload["vision_source"] = "hybrid_onnx_and_physician"
+        elif onnx_findings:
+            payload["vision_source"] = "onnx_chest"
+        elif viewer_findings:
+            payload["vision_source"] = "physician_viewer_only"
+        else:
+            payload["vision_source"] = "metadata_and_clinical_only"
+        vision_ready = bool(onnx_findings) or get_state().ensure_vision()
+        payload["vision_available"] = bool(onnx_findings) or vision_ready
+        vision_pngs = []
+        if vision_ready:
+            for row in images:
+                meta = json.loads(row["metadata_json"] or "{}")
+                pixel_path = Path(meta.get("pixel_path") or "")
+                if not pixel_path.is_file():
+                    continue
+                from localmed.radiology import load_pixels
+
+                array = load_pixels(pixel_path, int(meta.get("rows") or 0), int(meta.get("columns") or 0))
+                png = data_dir() / "studies" / study_id / "vlm" / (row["id"] + ".png")
+                render_window_png(array, png, meta)
+                vision_pngs.append(str(png))
+        payload["vision_pngs"] = vision_pngs
         if str(payload.get("study_type", "")).startswith("TC"):
             raise HTTPException(400, "La TC está preparada para una fase posterior y no forma parte del flujo MVP.")
         errors = validate_against(module.input_schema, payload)
@@ -430,8 +610,25 @@ def create_app() -> FastAPI:
              study_id, now, now),
         )
         get_state().conn.commit()
+        if output is not None:
+            output["vision_source"] = payload.get("vision_source")
+            if onnx_findings:
+                output["onnx_findings"] = onnx_findings
+                output["vision_attribution"] = payload.get("vision_attribution")
+            if payload.get("vision_source") == "metadata_and_clinical_only":
+                output["vision_notice"] = (
+                    "Modelo de visión local no instalado (o no aplicable a esta modalidad). "
+                    "Las sugerencias de IA se basan en metadatos técnicos, contexto clínico y los hallazgos que usted marque en el visor."
+                )
+            _save_report_version(study_id, 0, output.get("report_draft") or {}, "ai_draft", "ai_initial")
         persist_case(get_state().conn, study_id, "radiologia", payload, output, "draft")
-        audit(get_state().conn, "radiology.analyze", "study", study_id, {"vision": payload["vision_available"]})
+        audit(
+            get_state().conn,
+            "radiology.analyze",
+            "study",
+            study_id,
+            {"vision": payload["vision_available"], "vision_source": payload.get("vision_source"), "ai_draft": output},
+        )
         return output or {"study_id": study_id, "status": "error", "events": events}
 
     @app.post(f"{API_PREFIX}/radiology/report/draft")
@@ -441,6 +638,8 @@ def create_app() -> FastAPI:
         row = get_state().conn.execute("SELECT * FROM studies WHERE id = ?", (study_id,)).fetchone()
         if not row:
             raise HTTPException(404, "Estudio no encontrado")
+        if row["status"] in {"validated_by_physician", "exported"}:
+            raise HTTPException(409, "El informe firmado es inmutable; cree una enmienda")
         output = json.loads(row["output_json"] or "{}")
         if payload.get("report_draft"):
             output["report_draft"] = payload["report_draft"]
@@ -458,6 +657,8 @@ def create_app() -> FastAPI:
         row = get_state().conn.execute("SELECT * FROM studies WHERE id = ?", (study_id,)).fetchone()
         if not row:
             raise HTTPException(404, "Estudio no encontrado")
+        if row["status"] in {"validated_by_physician", "exported"}:
+            raise HTTPException(409, "El informe firmado es inmutable; cree una enmienda")
         output = json.loads(row["output_json"] or "{}")
         flags = output.get("red_flags") or output.get("urgent_flags") or []
         if flags and not body.urgent_flags_acknowledged:
@@ -473,8 +674,72 @@ def create_app() -> FastAPI:
             ("validated_by_physician", json.dumps(validated, ensure_ascii=False), utcnow(), study_id),
         )
         get_state().conn.commit()
-        audit(get_state().conn, "radiology.validate", "study", study_id, {"physician": body.physician_name, "flags": flags})
+        next_version = _next_report_version(study_id)
+        _save_report_version(
+            study_id,
+            max(next_version, 1),
+            validated.get("report_draft") or validated,
+            "validated_by_physician",
+            "physician_edit",
+            physician_name=body.physician_name,
+            acknowledged=body.urgent_flags_acknowledged,
+        )
+        audit(
+            get_state().conn,
+            "radiology.validate",
+            "study",
+            study_id,
+            {"physician": body.physician_name, "flags": flags, "original_ai_draft": output, "signed": validated},
+        )
         return validated
+
+    @app.post(f"{API_PREFIX}/radiology/report/{{study_id}}/amend")
+    async def radiology_amend(study_id: str, request: Request) -> dict[str, Any]:
+        payload = await request.json()
+        reason = (payload.get("amendment_reason") or "").strip()
+        if not reason:
+            raise HTTPException(400, "La enmienda requiere amendment_reason")
+        row = get_state().conn.execute("SELECT * FROM studies WHERE id = ?", (study_id,)).fetchone()
+        if not row:
+            raise HTTPException(404, "Estudio no encontrado")
+        if row["status"] not in {"validated_by_physician", "exported"}:
+            raise HTTPException(409, "Solo se enmienda un informe ya firmado")
+        output = json.loads(row["validated_json"] or row["output_json"] or "{}")
+        if payload.get("report_draft"):
+            output["report_draft"] = payload["report_draft"]
+        output["status"] = "amended_draft"
+        version = _next_report_version(study_id)
+        _save_report_version(study_id, version, output.get("report_draft") or {}, "amended_draft", "physician_amendment", amendment_reason=reason)
+        get_state().conn.execute(
+            "UPDATE studies SET status=?, output_json=?, updated_at=? WHERE id=?",
+            ("amended_draft", json.dumps(output, ensure_ascii=False), utcnow(), study_id),
+        )
+        get_state().conn.commit()
+        audit(get_state().conn, "radiology.amend", "study", study_id, {"version": version, "reason": reason})
+        return {"study_id": study_id, "status": "amended_draft", "version": version, "output": output}
+
+    @app.get(f"{API_PREFIX}/radiology/studies")
+    def radiology_studies() -> dict[str, Any]:
+        rows = get_state().conn.execute("SELECT id, status, created_at, updated_at FROM studies ORDER BY updated_at DESC LIMIT 100").fetchall()
+        return {"studies": [row_to_dict(row) for row in rows]}
+
+    @app.post(f"{API_PREFIX}/radiology/studies/{{study_id}}/annotations")
+    async def radiology_annotations(study_id: str, request: Request) -> dict[str, Any]:
+        payload = await request.json()
+        annotation_id = payload.get("id") or ("ANN-" + uuid.uuid4().hex[:10].upper())
+        get_state().conn.execute(
+            """INSERT OR REPLACE INTO study_annotations
+               (id, study_id, image_id, frame_index, kind, geometry_json, measurement_value, measurement_unit, label, created_by, created_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            (
+                annotation_id, study_id, payload.get("image_id") or "", int(payload.get("frame_index") or 0),
+                payload.get("kind") or "arrow", json.dumps(payload.get("geometry") or {}, ensure_ascii=False),
+                payload.get("measurement_value"), payload.get("measurement_unit"), payload.get("label"),
+                "local-physician", utcnow(),
+            ),
+        )
+        get_state().conn.commit()
+        return {"id": annotation_id, "study_id": study_id}
 
     @app.get(f"{API_PREFIX}/radiology/studies/{{study_id}}")
     def radiology_study(study_id: str) -> dict[str, Any]:
@@ -488,6 +753,11 @@ def create_app() -> FastAPI:
         images = get_state().conn.execute("SELECT * FROM study_images WHERE study_id = ?", (study_id,)).fetchall()
         data["images"] = [row_to_dict(img) for img in images]
         data["share_status"] = "validated_by_physician" if data.get("status") == "validated_by_physician" else "draft"
+        versions = get_state().conn.execute(
+            "SELECT version_number, status, source, created_at, validated_at FROM report_versions WHERE study_id = ? ORDER BY version_number",
+            (study_id,),
+        ).fetchall()
+        data["report_versions"] = [row_to_dict(item) for item in versions]
         return data
 
     @app.post(f"{API_PREFIX}/radiology/export/{{study_id}}")
@@ -606,15 +876,67 @@ def _normalize_cg_input(payload: dict[str, Any], case_id: str) -> dict[str, Any]
     # Infer a few exam flags from free text so deterministic rules can fire from the UI form.
     exam_text = (payload.get("physical_exam") or "").lower()
     exam = data["examen_fisico"]
-    if "tabla" in exam_text:
+    if "tabla" in exam_text and "sin abdomen en tabla" not in exam_text:
         exam["abdomen_en_tabla"] = True
-    if "defensa" in exam_text:
+    if "defensa" in exam_text and "sin defensa" not in exam_text:
         exam["defensa_involuntaria"] = True
-    if "rebote" in exam_text and "general" in exam_text:
+    if ("rebote general" in exam_text or "rebote generalizado" in exam_text) and "rebote localizado" not in exam_text:
         exam["rebote_generalizado"] = True
     if "desproporcion" in exam_text:
         exam["dolor_desproporcionado"] = True
+    blob = " ".join(
+        str(x) for x in [data.get("motivo_consulta"), data.get("enfermedad_actual"), exam.get("hallazgos_texto")] if x
+    ).lower()
+    if "ictericia" in blob:
+        exam["ictericia"] = True
+    if "confusion" in blob or "confusión" in blob or "desorient" in blob or "somnol" in blob:
+        exam["alteracion_conciencia"] = True
     return data
+
+
+def _next_report_version(study_id: str) -> int:
+    row = get_state().conn.execute(
+        "SELECT MAX(version_number) AS n FROM report_versions WHERE study_id = ?",
+        (study_id,),
+    ).fetchone()
+    current = row["n"] if row and row["n"] is not None else -1
+    return int(current) + 1
+
+
+def _save_report_version(
+    study_id: str,
+    version: int,
+    report: dict[str, Any],
+    status: str,
+    source: str,
+    physician_name: str | None = None,
+    acknowledged: bool = False,
+    amendment_reason: str | None = None,
+) -> None:
+    blob = json.dumps(report, ensure_ascii=False, sort_keys=True)
+    get_state().conn.execute(
+        """INSERT OR REPLACE INTO report_versions
+           (id, study_id, version_number, parent_version_id, status, source, report_json, amendment_reason,
+            urgent_flags_acknowledged, physician_name, physician_license, content_sha256, created_at, validated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        (
+            f"{study_id}-v{version}",
+            study_id,
+            version,
+            f"{study_id}-v{version - 1}" if version else None,
+            status,
+            source,
+            blob,
+            amendment_reason,
+            1 if acknowledged else 0,
+            physician_name,
+            None,
+            hashlib.sha256(blob.encode("utf-8")).hexdigest(),
+            utcnow(),
+            utcnow() if status == "validated_by_physician" else None,
+        ),
+    )
+    get_state().conn.commit()
 
 
 def _module(module_id: str):

@@ -62,6 +62,36 @@ CREATE TABLE IF NOT EXISTS settings (
   key TEXT PRIMARY KEY,
   value TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS study_annotations (
+  id TEXT PRIMARY KEY,
+  study_id TEXT NOT NULL,
+  image_id TEXT NOT NULL,
+  frame_index INTEGER NOT NULL DEFAULT 0,
+  kind TEXT NOT NULL,
+  geometry_json TEXT NOT NULL,
+  measurement_value REAL,
+  measurement_unit TEXT,
+  label TEXT,
+  created_by TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS report_versions (
+  id TEXT PRIMARY KEY,
+  study_id TEXT NOT NULL,
+  version_number INTEGER NOT NULL,
+  parent_version_id TEXT,
+  status TEXT NOT NULL,
+  source TEXT NOT NULL,
+  report_json TEXT NOT NULL,
+  amendment_reason TEXT,
+  urgent_flags_acknowledged INTEGER NOT NULL DEFAULT 0,
+  physician_name TEXT,
+  physician_license TEXT,
+  content_sha256 TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  validated_at TEXT,
+  UNIQUE (study_id, version_number)
+);
 """
 
 

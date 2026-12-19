@@ -180,6 +180,28 @@ def _chunks_from_jsonl(path: Path, module_id: str) -> list[dict[str, Any]]:
     return chunks
 
 
+def _chunks_from_radiology_jsonl(path: Path) -> list[dict[str, Any]]:
+    chunks = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        item = json.loads(line)
+        chunks.append(
+            {
+                "chunk_id": item["chunk_id"],
+                "doc_id": item.get("doc_id") or item["chunk_id"],
+                "module_id": "radiologia",
+                "title": item.get("title") or item.get("doc_id"),
+                "section": item.get("section") or item.get("section_path") or "",
+                "text": item.get("text") or "",
+                "source_path": str(path),
+                "metadata": item,
+                "token_estimate": item.get("token_estimate") or estimate_tokens(item.get("text") or ""),
+            }
+        )
+    return chunks
+
+
 def module_source_dir(module_id: str) -> Path:
     return sources_dir() / module_id
 
@@ -219,8 +241,11 @@ def build_index(module_id: str, embedder: Embedder | None = None) -> dict[str, A
     source = module_source_dir(module_id)
     chunks: list[dict[str, Any]] = []
     jsonl = source / "chunks.jsonl"
+    specialist_jsonl = bundled_indexes_dir() / module_id / f"{module_id}_chunks.jsonl"
     if jsonl.is_file():
         chunks.extend(_chunks_from_jsonl(jsonl, module_id))
+    elif module_id == "radiologia" and specialist_jsonl.is_file():
+        chunks.extend(_chunks_from_radiology_jsonl(specialist_jsonl))
     elif source.is_dir():
         for path in sorted(source.rglob("*.md")):
             if path.name.lower() in {"rag_schema.md", "readme.md", "catalogo-fuentes-y-licencias.md", "sources_catalog.md"}:
@@ -305,6 +330,9 @@ def build_index(module_id: str, embedder: Embedder | None = None) -> dict[str, A
 
 
 def _write_jsonl(module_id: str, chunks: list[dict[str, Any]]) -> None:
+    # No sobrescribir el JSONL del especialista de Radiología.
+    if module_id == "radiologia" and (bundled_indexes_dir() / "radiologia" / "radiologia_chunks.jsonl").is_file():
+        return
     path = indexes_dir() / module_id / f"{module_id}_chunks.jsonl"
     with path.open("w", encoding="utf-8") as handle:
         for chunk in chunks:

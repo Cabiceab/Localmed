@@ -72,6 +72,29 @@ export const api = {
   settings: () => request("/api/v1/settings"),
   sources: () => request("/api/v1/sources"),
   rebuild: () => request("/api/v1/rag/rebuild", { method: "POST" }),
+  trial: () => request("/api/v1/license/trial", { method: "POST" }),
+  pixels: async (studyId: string, imageId: string, frame = 0) => {
+    const res = await fetch(`${API}/api/v1/radiology/images/${imageId}/pixels?frame=${frame}`, {
+      headers: { "X-Localmed-Token": token },
+    });
+    if (!res.ok) throw new Error(await res.text());
+    const buffer = await res.arrayBuffer();
+    return {
+      rows: Number(res.headers.get("X-Rows") || 0),
+      columns: Number(res.headers.get("X-Cols") || 0),
+      photometric: res.headers.get("X-Photometric") || "MONOCHROME2",
+      window_center: res.headers.get("X-Window-Center") ? Number(res.headers.get("X-Window-Center")) : null,
+      window_width: res.headers.get("X-Window-Width") ? Number(res.headers.get("X-Window-Width")) : null,
+      pixel_min: Number(res.headers.get("X-Min") || 0),
+      pixel_max: Number(res.headers.get("X-Max") || 255),
+      frames: Number(res.headers.get("X-Frames") || 1),
+      source_type: res.headers.get("X-Source-Type") || "",
+      pixels: new Float32Array(buffer),
+      studyId,
+    };
+  },
+  amend: (studyId: string, reason: string, report_draft: unknown) =>
+    request(`/api/v1/radiology/report/${studyId}/amend`, { method: "POST", body: JSON.stringify({ amendment_reason: reason, report_draft }) }),
   ingest: (files: FileList, studyId?: string) => {
     const data = new FormData();
     Array.from(files).forEach((file) => data.append("files", file));

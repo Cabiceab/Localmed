@@ -68,6 +68,50 @@ jobs:
           name: localmed-windows-nsis
           path: src/desktop/src-tauri/target/release/bundle/nsis/*.exe
           if-no-files-found: error
+      - name: Silent install, launch and API smoke test
+        shell: powershell
+        run: |
+          $installer = Get-ChildItem "src/desktop/src-tauri/target/release/bundle/nsis/*.exe" | Select-Object -First 1
+          if (-not $installer) { throw "No NSIS installer" }
+          Write-Host "Installer: $($installer.FullName) size=$($installer.Length)"
+          Start-Process -FilePath $installer.FullName -ArgumentList "/S" -Wait
+          $exe = Get-ChildItem -Path "$env:LOCALAPPDATA","$env:ProgramFiles","${env:ProgramFiles(x86)}" -Filter "Localmed.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $exe) { throw "Localmed.exe not found after silent install" }
+          Write-Host "Installed: $($exe.FullName)"
+          $app = Start-Process -FilePath $exe.FullName -PassThru
+          $ok = $false
+          for ($i = 0; $i -lt 90; $i++) {
+            try {
+              $health = Invoke-RestMethod "http://127.0.0.1:8765/api/v1/health"
+              if ($health.status -eq "ok") { $ok = $true; break }
+            } catch { Start-Sleep -Seconds 1 }
+          }
+          if (-not $ok) { throw "Core did not answer on 127.0.0.1:8765" }
+          $session = Invoke-RestMethod "http://127.0.0.1:8765/api/v1/session"
+          $headers = @{ "X-Localmed-Token" = $session.token }
+          $licPath = Join-Path $PWD "tools/license-issuer/samples/trial.lic"
+          Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:8765/api/v1/license/activate" -Headers $headers -ContentType "application/json" -InFile $licPath
+          $modules = Invoke-RestMethod "http://127.0.0.1:8765/api/v1/modules" -Headers $headers
+          $ids = @($modules.modules | ForEach-Object { $_.id })
+          foreach ($need in @("medicina-interna","cirugia-general","radiologia")) {
+            if ($ids -notcontains $need) { throw "Missing module $need" }
+          }
+          if (-not ($modules.modules | Where-Object { $_.enabled }).Count) { throw "Modules not enabled after trial license" }
+          $log = Join-Path $env:LOCALAPPDATA "com.localmed.desktop\logs\core.log"
+          if (Test-Path $log) { Copy-Item $log "core-install.log" } else { "core.log not found at $log" | Out-File "core-install.log" }
+          Stop-Process -Id $app.Id -Force -ErrorAction SilentlyContinue
+          Start-Sleep -Seconds 3
+          $uninstaller = Get-ChildItem -Path $exe.DirectoryName -Filter "uninstall.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($uninstaller) { Start-Process -FilePath $uninstaller.FullName -ArgumentList "/S" -Wait }
+          Start-Sleep -Seconds 3
+          $leftover = Get-Process | Where-Object { $_.ProcessName -match "localmed|llama-server" }
+          if ($leftover) { $leftover | Format-Table | Out-String | Write-Host; throw "Processes remain after close/uninstall" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: localmed-windows-install-log
+          path: core-install.log
+          if-no-files-found: warn
 
   macos:
     runs-on: macos-latest

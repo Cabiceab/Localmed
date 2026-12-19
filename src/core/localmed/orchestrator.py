@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import uuid
+from pathlib import Path
 from typing import Any, Iterator
 
 from jsonschema import Draft202012Validator
@@ -225,9 +226,11 @@ def attach_citations(output: dict[str, Any], hits: list[dict[str, Any]]) -> dict
 
 
 class Orchestrator:
-    def __init__(self, modules: dict[str, ClinicalModule], llm_runtime: Any, mock: bool) -> None:
+    def __init__(self, modules: dict[str, ClinicalModule], llm_runtime: Any, mock: bool,
+                 vision_runtime: Any | None = None) -> None:
         self.modules = modules
         self.llm_runtime = llm_runtime
+        self.vision_runtime = vision_runtime
         self.mock = mock
         self.mock_llm = MockLLM()
 
@@ -249,8 +252,10 @@ class Orchestrator:
         output["status"] = "draft"
         output = merge_rules(output, rules, radiology=False)
         if module.id == "cirugia-general":
-            output = attach_cg_citations(output, hits)
+            if not output.get("citations"):
+                output = attach_cg_citations(output, hits)
             output = normalize_cg_output(output, case, rules, hits)
+            output.pop("_keep_citations", None)
         else:
             output = attach_citations(output, hits)
         schema_errors = validate_against(module.output_schema, output)
@@ -259,8 +264,10 @@ class Orchestrator:
             output = self.mock_llm.chat_json(module.id, case, hits, rules, schema_kind=kind)
             output = merge_rules(output, rules, radiology=False)
             if module.id == "cirugia-general":
-                output = attach_cg_citations(output, hits)
+                if not output.get("citations"):
+                    output = attach_cg_citations(output, hits)
                 output = normalize_cg_output(output, case, rules, hits)
+                output.pop("_keep_citations", None)
             else:
                 output = attach_citations(output, hits)
             output["notes"] = (output.get("notes") or "") + " Se aplicó reparación de esquema."
@@ -272,12 +279,31 @@ class Orchestrator:
         rules = evaluate_rules(module.rules, case)
         hits = search(module.id, case_query(module.id, case))
         yield {"event": "rag", "data": citations_from_hits(hits)}
+        vision_output = None
+        if case.get("vision_available") and getattr(self, "vision_runtime", None) and getattr(self.vision_runtime, "base_url", None):
+            vision_output = self._generate_vision(module, case, hits, rules)
+            if vision_output:
+                case = {**case, "_vision_output": vision_output, "vision_available": True}
+            else:
+                case = {**case, "vision_available": False}
         output = self._generate(module, case, hits, rules, radiology=True)
+        if vision_output:
+            from localmed.drafts import draft_radiology
+
+            merged = draft_radiology(case, hits, rules, vision_output=vision_output)
+            for key in ("suspicious_findings", "structured_description", "report_draft", "clinical_correlation"):
+                if vision_output.get(key):
+                    merged[key] = vision_output[key]
+            merged["model_metadata"] = {**(merged.get("model_metadata") or {}), **(vision_output.get("model_metadata") or {})}
+            merged["model_metadata"]["image_was_read"] = True
+            merged["vision_notice"] = None
+            output = merged
         output["ai_draft_banner"] = RADIOLOGY_DRAFT_BANNER
         output["status"] = "draft"
         output["module"] = "radiologia"
         if not case.get("vision_available"):
             output["vision_notice"] = VISION_REQUIRED_NOTICE
+            output.setdefault("model_metadata", {})["image_was_read"] = False
         output = merge_rules(output, rules, radiology=True)
         output = attach_radiology_citations(output, hits)
         schema_errors = validate_against(module.output_schema, output)
@@ -316,6 +342,42 @@ class Orchestrator:
             fallback["notes"] = "El modelo local no devolvió JSON válido; se entrega un borrador de respaldo para revisión."
             fallback["model_metadata"]["mode"] = "fallback"
             return fallback
+
+    def _generate_vision(self, module: ClinicalModule, case: dict[str, Any], hits: list[dict[str, Any]],
+                         rules: dict[str, Any]) -> dict[str, Any] | None:
+        from localmed.llm import LLMError, extract_json
+
+        image_paths = [Path(p) for p in (case.get("vision_pngs") or []) if p]
+        if not image_paths:
+            return None
+        context_blocks = []
+        for hit in hits:
+            context_blocks.append(f"[{hit['chunk_id']} | {hit['title']} § {hit['section']}]\n{hit['text'][:900]}")
+        prompt = (
+            f"{module.prompt('system')}\n\n"
+            "Lee las imágenes adjuntas. No inventes hallazgos que no veas. "
+            "Si la calidad no permite concluir, dilo. Devuelve solo JSON del esquema de Radiología.\n\n"
+            f"CASO:\n{json.dumps({k: v for k, v in case.items() if k not in {'vision_pngs', '_vision_output', 'image_paths'}}, ensure_ascii=False)}\n\n"
+            f"REGLAS:\n{json.dumps(rules, ensure_ascii=False)}\n\n"
+            f"FRAGMENTOS RAG:\n{chr(10).join(context_blocks) or 'Sin fragmentos.'}\n"
+        )
+        try:
+            raw = self.vision_runtime.chat_vision(prompt, image_paths, schema=module.output_schema)
+            parsed = extract_json(raw)
+            parsed.setdefault("model_metadata", {})
+            parsed["model_metadata"].update(
+                {
+                    "model_id": str(getattr(self.vision_runtime, "model_path", "vlm")),
+                    "vision_model_id": str(getattr(self.vision_runtime, "model_path", "vlm")),
+                    "module_version": module.manifest.get("version", "0.1.0"),
+                    "processed_offline": True,
+                    "mode": "vlm",
+                    "image_was_read": True,
+                }
+            )
+            return parsed
+        except (LLMError, json.JSONDecodeError, KeyError, TypeError, OSError):
+            return None
 
 
 def persist_case(conn, case_id: str, module_id: str, case_input: dict[str, Any], output: dict[str, Any] | None, status: str) -> None:

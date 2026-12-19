@@ -1,7 +1,7 @@
 {
   "catalog_version": "1.0.0",
   "last_updated": "2026-12-19",
-  "total_sources": 32,
+  "total_sources": 34,
   "sources": [
     {
       "source_id": "SRC-IDKD-CHEST-2025",
@@ -546,6 +546,42 @@
         "limitaciones de RX simple de abdomen"
       ],
       "usage_notes": "Solo referencia bibliográfica; síntesis original en español."
+    },
+    {
+      "source_id": "SRC-DICOM-PS33-2025",
+      "title": "DICOM PS3.3 — Information Object Definitions (VOI LUT, Modality LUT, Photometric Interpretation, PixelSpacing)",
+      "organization_or_authors": "NEMA / DICOM Standards Committee",
+      "year": 2025,
+      "url": "https://dicom.nema.org/medical/dicom/current/output/html/part03.html",
+      "license": "Estándar técnico público (NEMA/DICOM); síntesis técnica original en español sin copiar texto",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-19",
+      "topics_covered": [
+        "DICOM",
+        "VOI LUT",
+        "WindowCenter/WindowWidth",
+        "MONOCHROME1",
+        "RescaleSlope/Intercept",
+        "PixelSpacing"
+      ],
+      "usage_notes": "Referencia técnica para el visor DICOM local y reglas de visualización de RX/TC; contenido redactado en español como síntesis propia."
+    },
+    {
+      "source_id": "SRC-TXRV-COHEN-2022",
+      "title": "TorchXRayVision: A library of chest X-ray datasets and models (DenseNet121 NIH/All)",
+      "organization_or_authors": "Joseph Paul Cohen et al. (MIDL / mlmed)",
+      "year": 2022,
+      "url": "https://github.com/mlmed/torchxrayvision",
+      "license": "Apache-2.0 (código y pesos publicados en GitHub/Hugging Face; verificar licencias de datasets base en variante -all)",
+      "redistribution_in_software": "permitido_con_atribucion",
+      "access_date": "2026-12-19",
+      "topics_covered": [
+        "clasificador ONNX RX tórax",
+        "DenseNet121",
+        "NIH ChestX-ray14",
+        "inferencia local CPU"
+      ],
+      "usage_notes": "Referencia para el clasificador opcional de RX de tórax frontal en ONNX Runtime; preferir variante densenet121-res224-nih para menor riesgo jurídico en redistribución comercial."
     }
   ]
 }
