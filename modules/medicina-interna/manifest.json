@@ -1,0 +1,14 @@
+{
+  "id": "medicina-interna",
+  "name": "Medicina Interna",
+  "version": "0.1.0",
+  "description": "Apoyo a la consulta del adulto: diferenciales, banderas rojas y plan sugerido.",
+  "license_feature": "module.medicina-interna",
+  "input_schema": "schemas/input.schema.json",
+  "output_schema": "schemas/output.schema.json",
+  "modes": ["consulta", "diferenciales", "red_flags", "plan"],
+  "rag_index": "knowledge-base/indexes/medicina-interna/medicina-interna.sqlite",
+  "red_flag_rules": "rules/red_flags.yaml",
+  "requires_images": false,
+  "review_status": "borrador_pendiente_revision_medica"
+}

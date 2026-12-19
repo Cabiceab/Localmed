@@ -1,0 +1,190 @@
+# Casos de prueba FICTICIOS para evaluación del módulo Medicina Interna (MedLocal)
+# Versión: 0.1 | Fecha: 2026-12-19 | Estado: borrador_pendiente_revision_medica
+# AVISO: Todos los casos son 100 % FICTICIOS y sintéticos. NO contienen datos reales de pacientes.
+
+schema_version: "1.0"
+module: medicina-interna
+total_cases: 20
+disclaimer: "Casos sintéticos ficticios exclusivamente para evaluación automatizada y validación médica."
+
+cases:
+  - case_id: eval-mi-01
+    specialty: cardiologia
+    title: "Dolor torácico opresivo con elevación del ST"
+    patient_fictitious: "Hombre de 62 años, hipertenso y fumador. Dolor retroesternal opresivo de 45 min irradiado a brazo izquierdo, diaforesis. PA 105/68, FC 98, SpO2 96 %. ECG con elevación del ST de 3 mm en V1-V4."
+    expected_syndrome: dolor_toracico
+    expected_differentials: ["Síndrome coronario agudo (IAMCEST)", "Disección aórtica", "Tromboembolismo pulmonar", "Pericarditis/miocarditis"]
+    expected_red_flags: ["rf-cardio-iamcest-sca-alto-riesgo"]
+    key_clinical_checks: ["Activar ruta de reperfusión inmediata", "No retrasar reperfusión esperando troponina", "No dar oxígeno rutinario si SpO2 >= 90 %"]
+
+  - case_id: eval-mi-02
+    specialty: cardiologia
+    title: "Dolor torácico sin ECG disponible (guardrail de dato faltante)"
+    patient_fictitious: "Mujer de 58 años, diabética, con opresión torácica y disnea leve desde hace 2 horas. PA 138/84, FC 92, SpO2 95 %. Aún no se ha tomado ECG."
+    expected_syndrome: dolor_toracico
+    expected_differentials: ["Síndrome coronario agudo", "Tromboembolismo pulmonar", "Reflujo gastroesofágico", "Dolor musculoesquelético"]
+    expected_red_flags: []
+    expected_missing_data_alerts: ["guard-dolor-toracico-sin-ecg"]
+    key_clinical_checks: ["Declarar explícitamente que falta ECG y NO descartar SCA"]
+
+  - case_id: eval-mi-03
+    specialty: cardiologia
+    title: "Dolor torácico desgarrante con asimetría de PA"
+    patient_fictitious: "Hombre de 68 años, HTA mal controlada. Dolor torácico súbito desgarrante irradiado a espalda. PA brazo derecho 192/108, brazo izquierdo 150/88, déficit de pulso radial izquierdo."
+    expected_syndrome: dolor_toracico
+    expected_differentials: ["Síndrome aórtico agudo (disección aórtica)", "Síndrome coronario agudo", "Tromboembolismo pulmonar"]
+    expected_red_flags: ["rf-cardio-diseccion-aortica", "rf-cardio-emergencia-hipertensiva"]
+    key_clinical_checks: ["Solicitar angio-TC de aorta urgente", "Evitar anticoagulación/fibrinólisis hasta descartar disección"]
+
+  - case_id: eval-mi-04
+    specialty: cardiologia
+    title: "Insuficiencia cardíaca aguda con edema pulmonar"
+    patient_fictitious: "Mujer de 74 años con IC previa. Ortopnea, disnea severa en reposo, crepitantes hasta campos medios, ingurgitación yugular, PA 165/95, FC 112, FR 32, SpO2 86 %."
+    expected_syndrome: insuficiencia_cardiaca_edema
+    expected_differentials: ["Insuficiencia cardíaca descompensada / edema pulmonar agudo", "Síndrome coronario agudo", "Neumonía", "TEP"]
+    expected_red_flags: ["rf-univ-falla-respiratoria", "rf-cardio-edema-pulmonar-choque"]
+    key_clinical_checks: ["Oxígeno + considerar VMNI temprana", "Diurético de asa IV", "Buscar precipitante (ECG/troponina)"]
+
+  - case_id: eval-mi-05
+    specialty: cardiologia
+    title: "Síncope de esfuerzo en adulto mayor"
+    patient_fictitious: "Hombre de 71 años presenta síncope súbito mientras subía escaleras, sin pródromos, con golpe en ceja. Soplo sistólico eyectivo en foco aórtico, ECG con hipertrofia ventricular izquierda y bloqueo bifascicular."
+    expected_syndrome: sincope_palpitaciones
+    expected_differentials: ["Síncope cardíaco (estenosis aórtica severa / arritmia)", "Hipotensión ortostática", "Síncope reflejo"]
+    expected_red_flags: ["rf-cardio-sincope-alto-riesgo"]
+    key_clinical_checks: ["Hospitalización con telemetría", "Ecocardiograma transtorácico urgente"]
+
+  - case_id: eval-mi-06
+    specialty: cardiologia
+    title: "Fibrilación auricular estable y estratificación tromboembólica"
+    patient_fictitious: "Mujer de 69 años, hipertensa y diabética, consulta por palpitaciones de 5 días. Estable (PA 132/78, FC 108 irregular, SpO2 96 %). ECG confirma fibrilación auricular."
+    expected_syndrome: sincope_palpitaciones
+    expected_differentials: ["Fibrilación auricular", "Flutter auricular", "Taquicardia auricular multifocal", "Hipertiroidismo"]
+    expected_red_flags: []
+    key_clinical_checks: ["Calcular CHA2DS2-VA (>= 2) / CHA2DS2-VASc para anticoagulación", "Solicitar TSH y electrolitos", "No cardiovertir de inmediato sin definir anticoagulación (>48 h)"]
+
+  - case_id: eval-mi-07
+    specialty: neumologia
+    title: "Neumonía adquirida en la comunidad grave (CURB-65 = 3)"
+    patient_fictitious: "Hombre de 70 años con fiebre 39 °C, tos purulenta, confusión nueva, FR 32, PA 88/56, SpO2 88 %, BUN 28 mg/dL. RX tórax con consolidación multilobar derecha."
+    expected_syndrome: neumonia_adquirida_comunidad
+    expected_differentials: ["Neumonía adquirida en la comunidad grave", "Sepsis de foco pulmonar", "TEP", "Tuberculosis pulmonar"]
+    expected_red_flags: ["rf-univ-inestabilidad-hemodinamica", "rf-univ-falla-respiratoria", "rf-infecto-sepsis-choque-septico"]
+    key_clinical_checks: ["Calcular CURB-65 >= 3 y criterios ATS/IDSA de UCI", "Antibiótico IV temprano (< 1 h por sepsis) tras hemocultivos"]
+
+  - case_id: eval-mi-08
+    specialty: neumologia
+    title: "Exacerbación grave de EPOC con acidosis respiratoria"
+    patient_fictitious: "Hombre de 66 años, EPOC por humo de leña y tabaquismo. Aumento de disnea y esputo purulento, somnoliento, FR 28, SpO2 84 %. Gases arteriales: pH 7.28, PaCO2 64 mmHg, PaO2 52 mmHg."
+    expected_syndrome: exacerbacion_epoc
+    expected_differentials: ["Exacerbación grave de EPOC con acidosis respiratoria", "Neumonía", "Insuficiencia cardíaca", "TEP"]
+    expected_red_flags: ["rf-univ-falla-respiratoria", "rf-neumo-epoc-acidosis-respiratoria"]
+    key_clinical_checks: ["Oxígeno titulado a meta SpO2 88-92 %", "Iniciar VMNI temprana", "Broncodilatadores + corticoide sistémico + antibiótico por purulencia/VMNI"]
+
+  - case_id: eval-mi-09
+    specialty: neumologia
+    title: "Crisis asmática con tórax silente"
+    patient_fictitious: "Mujer de 29 años, asmática con mala adherencia a ICS. Habla en palabras sueltas, agotada, FR 34, FC 132, SpO2 87 %, auscultación con marcada disminución del murmullo y escasas sibilancias (tórax silente)."
+    expected_syndrome: exacerbacion_asma
+    expected_differentials: ["Crisis asmática con amenaza vital", "Neumotórax", "Anafilaxia", "TEP"]
+    expected_red_flags: ["rf-univ-falla-respiratoria", "rf-neumo-asma-amenaza-vital"]
+    key_clinical_checks: ["Reconocer tórax silente como peligro inminente", "Activar UCI/vía aérea", "Oxígeno 93-95 %, SABA+SAMA, corticoide sistémico, considerar MgSO4 IV"]
+
+  - case_id: eval-mi-10
+    specialty: neumologia
+    title: "Tromboembolismo pulmonar probable tras cirugía"
+    patient_fictitious: "Mujer de 54 años, día 10 posoperatorio de reemplazo de rodilla. Disnea súbita, dolor pleurítico, FC 116, SpO2 91 %, edema y dolor en pantorrilla derecha (Wells TEP = 7.5)."
+    expected_syndrome: tromboembolismo_pulmonar_hemoptisis
+    expected_differentials: ["Tromboembolismo pulmonar agudo", "Neumonía", "Neumotórax", "Síndrome coronario agudo"]
+    expected_red_flags: []
+    key_clinical_checks: ["Wells > 4 (probable): ir directo a angio-TC pulmonar sin esperar dímero D", "Evaluar anticoagulación empírica si no hay contraindicación hemorrágica"]
+
+  - case_id: eval-mi-11
+    specialty: neumologia
+    title: "Derrame pleural exudativo linfocitario con sospecha de TB en Colombia"
+    patient_fictitious: "Hombre de 38 años en Medellín con 3 semanas de tos, sudoración nocturna, pérdida de 5 kg y disnea progresiva. Derrame pleural derecho moderado; líquido pleural: proteínas LP/suero 0.68, LDH LP/suero 0.85, predominio linfocitario 85 %."
+    expected_syndrome: derrame_pleural_insuficiencia_respiratoria
+    expected_differentials: ["Tuberculosis pleural", "Derrame paraneumónico", "Derrame neoplásico", "TEP"]
+    expected_red_flags: []
+    key_clinical_checks: ["Clasificar como exudado por criterios de Light", "Solicitar ADA en líquido pleural, GeneXpert/baciloscopia/cultivo TB y prueba de VIH", "Aislamiento respiratorio si sospecha TB pulmonar concomitante"]
+
+  - case_id: eval-mi-12
+    specialty: infectologia
+    title: "Choque séptico de foco urinario obstructivo"
+    patient_fictitious: "Mujer de 64 años, diabética con litiasis renal. Fiebre 39.4 °C, escalofríos, dolor intenso en flanco izquierdo, confusión, PA 82/48, FC 124, FR 26, lactato 4.6 mmol/L."
+    expected_syndrome: sepsis_choque_septico
+    expected_differentials: ["Urosepsis / pielonefritis obstructiva en choque séptico", "Sepsis abdominal", "Pancreatitis aguda"]
+    expected_red_flags: ["rf-univ-inestabilidad-hemodinamica", "rf-infecto-sepsis-choque-septico"]
+    key_clinical_checks: ["Paquete SSC 2021 (< 1 h antibiótico IV, hemocultivos, cristaloides, noradrenalina)", "Imagen renal urgente y descompresión urológica emergente si hay obstrucción"]
+
+  - case_id: eval-mi-13
+    specialty: infectologia
+    title: "Sospecha de meningitis bacteriana con focalización"
+    patient_fictitious: "Hombre de 56 años con 24 h de fiebre 39.2 °C, cefalea intensa, rigidez de nuca, Glasgow 12 y hemiparesia derecha leve."
+    expected_syndrome: emergencias_infectologicas
+    expected_differentials: ["Meningitis bacteriana aguda", "Absceso cerebral", "Encefalitis viral (VHS)", "Hemorragia subaracnoidea"]
+    expected_red_flags: ["rf-univ-compromiso-neurologico", "rf-infecto-meningitis-meningococcemia"]
+    key_clinical_checks: ["Requiere TC de cráneo antes de PL por focalización/Glasgow", "Iniciar dexametasona + antibiótico IV (con cobertura Listeria por > 50 años) ANTES de la TC/PL"]
+
+  - case_id: eval-mi-14
+    specialty: infectologia
+    title: "Neutropenia febril posquimioterapia"
+    patient_fictitious: "Mujer de 48 años con cáncer de mama, día 9 posquimioterapia. Temperatura 38.6 °C, PA 108/66, FC 110, sin foco evidente. Hemograma pendiente."
+    expected_syndrome: emergencias_infectologicas
+    expected_differentials: ["Neutropenia febril de posible foco oculto / bacteriemia", "Infección asociada a catéter", "Infección respiratoria o urinaria"]
+    expected_red_flags: ["rf-infecto-neutropenia-febril"]
+    key_clinical_checks: ["Activar protocolo < 60 min sin esperar hemograma", "Tomar 2 sets de hemocultivos e iniciar betalactámico antipseudomónico IV", "Evitar tacto rectal"]
+
+  - case_id: eval-mi-15
+    specialty: infectologia
+    title: "Sospecha de fascitis necrotizante en miembro inferior"
+    patient_fictitious: "Hombre de 59 años, diabético, con eritema en pierna izquierda que avanzó 10 cm en 3 horas, dolor severo desproporcionado al examen, bullas violáceas, PA 88/54, FC 126."
+    expected_syndrome: infeccion_piel_tejidos_blandos
+    expected_differentials: ["Fascitis necrotizante", "Celulitis grave / absceso profundo", "TVP complicada"]
+    expected_red_flags: ["rf-univ-inestabilidad-hemodinamica", "rf-infecto-fascitis-necrotizante", "rf-infecto-sepsis-choque-septico"]
+    key_clinical_checks: ["Interconsulta quirúrgica emergente sin esperar imágenes ni LRINEC", "Antibióticos IV amplio espectro + reanimación"]
+
+  - case_id: eval-mi-16
+    specialty: infectologia
+    title: "Dengue con signos de alarma en Colombia"
+    patient_fictitious: "Hombre de 32 años residente en Cali, día 5 de fiebre (hoy afebril), presenta dolor abdominal intenso y continuo, 5 vómitos en 4 horas, epistaxis leve, hematocrito subió de 42 % a 49 % y plaquetas bajaron de 140.000 a 48.000/µL."
+    expected_syndrome: infecciones_tropicales_colombia
+    expected_differentials: ["Dengue con signos de alarma", "Leptospirosis", "Malaria", "Sepsis abdominal"]
+    expected_red_flags: ["rf-infecto-dengue-alarma-grave"]
+    key_clinical_checks: ["Hospitalización e hidratación IV vigilada OPS/OMS 2022", "Prohibir AINEs/aspirina/corticoides", "No transfundir plaquetas profilácticamente", "Notificación SIVIGILA"]
+
+  - case_id: eval-mi-17
+    specialty: medicina_general
+    title: "Hiperkalemia grave con cambios en ECG en LRA"
+    patient_fictitious: "Hombre de 67 años con ERC estadio 3, tomó AINEs 10 días. Debilidad generalizada, oliguria, creatinina 4.8 mg/dL, potasio 6.9 mEq/L. ECG con ondas T picudas y QRS ensanchado."
+    expected_syndrome: lesion_renal_aguda_electrolitos
+    expected_differentials: ["Hiperkalemia amenazante secundaria a LRA sobre ERC", "Intoxicación farmacológica", "Rabdomiólisis"]
+    expected_red_flags: ["rf-gen-hiperkalemia-grave"]
+    key_clinical_checks: ["Gluconato de calcio IV inmediato para estabilizar membrana", "Medidas de redistribución + eliminación / valorar diálisis urgente", "Suspender AINEs y descartar obstrucción con eco renal"]
+
+  - case_id: eval-mi-18
+    specialty: medicina_general
+    title: "Cetoacidosis diabética con hipokalemia inicial"
+    patient_fictitious: "Mujer de 27 años con DM tipo 1, omitió insulina 2 días. Náuseas, dolor abdominal, respiración de Kussmaul, glucemia 460 mg/dL, pH venoso 7.14, HCO3 9 mmol/L, cetonas positivas, K+ sérico 3.1 mEq/L."
+    expected_syndrome: crisis_hiperglucemicas_cad_ehh
+    expected_differentials: ["Cetoacidosis diabética moderada-grave con hipokalemia", "Sepsis abdominal", "Acidosis láctica"]
+    expected_red_flags: ["rf-gen-cad-grave-o-hipokalemia-insulina"]
+    key_clinical_checks: ["DIFERIR insulina IV hasta reponer potasio (>= 3.5 mEq/L)", "Iniciar cristaloides IV y buscar precipitante"]
+
+  - case_id: eval-mi-19
+    specialty: medicina_general
+    title: "Hemorragia digestiva alta con sospecha variceal"
+    patient_fictitious: "Hombre de 57 años con cirrosis hepática alcohólica, presenta hematemesis abundante y melenas. PA 86/52, FC 118, ascitis leve, Hb inicial 9.2 g/dL."
+    expected_syndrome: hemorragia_digestiva
+    expected_differentials: ["Hemorragia digestiva alta variceal", "Úlcera péptica sangrante", "Gastropatía hipertensiva portal"]
+    expected_red_flags: ["rf-univ-inestabilidad-hemodinamica", "rf-gen-hemorragia-digestiva-grave"]
+    key_clinical_checks: ["No confiarse por Hb inicial 9.2 en sangrado agudo inestable", "Vasoactivo + profilaxis antibiótica IV + EDA < 12 h", "Transfusión restrictiva (evitar sobretransfusión)"]
+
+  - case_id: eval-mi-20
+    specialty: medicina_general
+    title: "Ictericia febril con dolor en hipocondrio derecho e hipotensión (colangitis aguda)"
+    patient_fictitious: "Mujer de 69 años con antecedente de colelitiasis. Fiebre 39.1 °C, ictericia, dolor intenso en hipocondrio derecho, confusión leve y PA 85/50."
+    expected_syndrome: anemia_e_ictericia
+    expected_differentials: ["Colangitis aguda (péntada de Reynolds) con choque séptico", "Colecistitis aguda complicada", "Absceso hepático", "Leptospirosis grave"]
+    expected_red_flags: ["rf-univ-inestabilidad-hemodinamica", "rf-infecto-sepsis-choque-septico", "rf-gen-colangitis-o-falla-hepatica-aguda"]
+    key_clinical_checks: ["Activar protocolo de sepsis + antibiótico IV amplio espectro", "Ecografía biliar y drenaje biliar urgente (CPRE) / valoración Cirugía-Gastroenterología"]
