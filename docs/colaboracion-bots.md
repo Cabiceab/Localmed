@@ -12,7 +12,7 @@ El repositorio de MedLocal es la única fuente de verdad del proyecto. Todo camb
 | MedInterna Specialist | Prompts, esquemas, reglas de red flags, plantillas, fuentes y casos de prueba de Medicina Interna. | `modules/medicina-interna/`, `knowledge-base/sources/medicina-interna/` |
 | Cirugia General Specialist | Lo mismo para Cirugía General. | `modules/cirugia-general/`, `knowledge-base/sources/cirugia-general/` |
 | Radiologia Specialist | Especificación, prompts, plantillas de informe, reglas de banderas urgentes y casos de prueba de Radiología. | `modules/radiologia/`, `knowledge-base/sources/radiologia/`, `docs/` |
-| WebPage Builder | Página de presentación y descarga. | Fuera de este repositorio, salvo que se acuerde incluirla en `web/`. |
+| WebPage Builder | Página de presentación y descarga. | `web/` (landing estática para Vercel). |
 | Video Promo Creator | Guiones y material promocional. | Fuera de este repositorio, salvo que se acuerde incluirlos en `docs/promo/`. |
 
 ## Flujo de contribución
