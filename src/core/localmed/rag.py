@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import shutil
 import re
 import sqlite3
 from pathlib import Path
@@ -11,7 +12,7 @@ import numpy as np
 import yaml
 
 from localmed.embeddings import EMBED_DIM, Embedder
-from localmed.paths import indexes_dir, sources_dir
+from localmed.paths import bundled_indexes_dir, indexes_dir, sources_dir
 
 FRONT_MATTER = re.compile(r"^---\n(.*?)\n---\n(.*)$", re.DOTALL)
 HEADING = re.compile(r"^(#{1,3})\s+(.*)$")
@@ -186,7 +187,17 @@ def module_source_dir(module_id: str) -> Path:
 def index_path(module_id: str) -> Path:
     folder = indexes_dir() / module_id
     folder.mkdir(parents=True, exist_ok=True)
-    return folder / f"{module_id}.sqlite"
+    path = folder / f"{module_id}.sqlite"
+    bundled = bundled_indexes_dir() / module_id
+    if not path.is_file() and bundled.resolve() != folder.resolve():
+        # Reutiliza el índice preconstruido incluido en el instalador, si existe.
+        src = bundled / f"{module_id}.sqlite"
+        if src.is_file():
+            try:
+                shutil.copy2(src, path)
+            except OSError:
+                pass
+    return path
 
 
 def _connect_index(path: Path) -> sqlite3.Connection:

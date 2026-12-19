@@ -17,8 +17,13 @@ def repo_root() -> Path:
         return Path(env).expanduser().resolve()
     frozen = _frozen_root()
     if frozen:
-        # PyInstaller onedir: resources live next to the binary or one level up.
-        for candidate in (frozen, frozen.parent, frozen / "resources"):
+        # PyInstaller onedir: resources live next to the binary, in _internal
+        # (PyInstaller >= 6) or one level up.
+        meipass = getattr(sys, "_MEIPASS", None)
+        candidates = [frozen, frozen / "_internal", frozen.parent, frozen / "resources"]
+        if meipass:
+            candidates.insert(1, Path(meipass))
+        for candidate in candidates:
             if (candidate / "modules").is_dir():
                 return candidate
         return frozen
@@ -45,19 +50,45 @@ def sources_dir() -> Path:
 
 
 def indexes_dir() -> Path:
-    path = repo_root() / "knowledge-base" / "indexes"
+    env = os.environ.get("LOCALMED_INDEXES")
+    if env:
+        path = Path(env).expanduser().resolve()
+    elif os.environ.get("LOCALMED_DATA"):
+        # Con datos de usuario explícitos, los índices se escriben ahí para no
+        # depender de que la carpeta de instalación sea escribible.
+        path = data_dir() / "indexes"
+    else:
+        path = repo_root() / "knowledge-base" / "indexes"
     path.mkdir(parents=True, exist_ok=True)
     return path
+
+
+def bundled_indexes_dir() -> Path:
+    return repo_root() / "knowledge-base" / "indexes"
 
 
 def models_dir() -> Path:
     env = os.environ.get("LOCALMED_MODELS")
     if env:
         path = Path(env).expanduser().resolve()
+    elif os.environ.get("LOCALMED_DATA"):
+        path = data_dir() / "models"
     else:
         path = repo_root() / "models"
-    path.mkdir(parents=True, exist_ok=True)
+    try:
+        path.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        pass
     return path
+
+
+def model_search_dirs() -> list[Path]:
+    """Carpetas donde buscar modelos: la de escritura y la de recursos instalados."""
+    dirs: list[Path] = []
+    for candidate in (models_dir(), repo_root() / "models"):
+        if candidate not in dirs:
+            dirs.append(candidate)
+    return dirs
 
 
 def public_key_path() -> Path:
@@ -68,6 +99,9 @@ def public_key_path() -> Path:
         repo_root() / "src" / "core" / "localmed" / "keys" / "public.pem",
         Path(__file__).resolve().parent / "keys" / "public.pem",
         repo_root() / "keys" / "public.pem",
+        # PyInstaller: la clave se copia a _internal/keys (datas -> "keys").
+        *([Path(sys._MEIPASS) / "keys" / "public.pem"] if getattr(sys, "_MEIPASS", None) else []),
+        *([_frozen_root() / "_internal" / "keys" / "public.pem"] if _frozen_root() else []),
     ]
     for candidate in candidates:
         if candidate.is_file():

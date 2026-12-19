@@ -1,7 +1,7 @@
 # -*- mode: python ; coding: utf-8 -*-
 from pathlib import Path
 
-ROOT = Path(SPECPATH).resolve().parents[2]
+ROOT = Path(SPECPATH).resolve().parents[1]
 CORE = ROOT / "src" / "core"
 
 a = Analysis(
@@ -14,6 +14,23 @@ a = Analysis(
         (str(CORE / "localmed" / "keys" / "public.pem"), "keys"),
     ],
     hiddenimports=[
+        # uvicorn importa la app por nombre ("localmed.api:app"), así que hay que
+        # declarar explícitamente todos los módulos del núcleo.
+        "localmed",
+        "localmed.api",
+        "localmed.constants",
+        "localmed.db",
+        "localmed.embeddings",
+        "localmed.export",
+        "localmed.hardware",
+        "localmed.licensing",
+        "localmed.llm",
+        "localmed.modules",
+        "localmed.orchestrator",
+        "localmed.paths",
+        "localmed.radiology",
+        "localmed.rag",
+        "localmed.rules",
         "uvicorn.logging",
         "uvicorn.loops.auto",
         "uvicorn.protocols.http.auto",

@@ -1,9 +1,33 @@
-const API = "";
+// En desarrollo, Vite reenvía /api al núcleo (proxy en vite.config.ts). En la app
+// empaquetada la interfaz se sirve desde el protocolo de Tauri, así que se llama
+// directamente al núcleo local en 127.0.0.1:8765.
+const IN_TAURI = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
+const API = IN_TAURI ? "http://127.0.0.1:8765" : "";
 
 let token = "";
 
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
 export async function bootstrap(): Promise<void> {
-  const res = await fetch(`${API}/api/v1/session`);
+  // El núcleo (y el modelo) tardan unos segundos en arrancar después de abrir la
+  // app; se reintenta durante ~90 s antes de mostrar un error.
+  let res: Response | null = null;
+  const deadline = Date.now() + (IN_TAURI ? 90_000 : 5_000);
+  for (;;) {
+    try {
+      res = await fetch(`${API}/api/v1/session`);
+      break;
+    } catch (err) {
+      if (Date.now() > deadline) {
+        throw new Error(
+          IN_TAURI
+            ? "No se pudo conectar con el núcleo local (127.0.0.1:8765). Revise el registro en la carpeta de datos de Localmed (logs/core.log)."
+            : String(err)
+        );
+      }
+      await sleep(1000);
+    }
+  }
   if (!res.ok) throw new Error("No se pudo obtener la sesión local");
   token = (await res.json()).token;
 }
