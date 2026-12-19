@@ -1,0 +1,49 @@
+{
+  "id": "radiologia",
+  "name": "Radiología",
+  "description": "Apoyo a la lectura preliminar de RX, correlato clínico y borrador de informe.",
+  "version": "0.1.0",
+  "clinical_status": "borrador_pendiente_revision_radiologo",
+  "disclaimer": "Herramienta de apoyo a la interpretación preliminar, correlación clínica y redacción de borradores. No es un dispositivo médico diagnóstico autónomo.",
+  "license_feature": "module.radiologia",
+  "requires_images": true,
+  "supported_modalities_mvp": [
+    "RX_TORAX",
+    "RX_ABDOMEN_SIMPLE",
+    "RX_OSEA_BASICA"
+  ],
+  "prepared_modalities_future_phases": [
+    "TC_CRANEO_SIMPLE",
+    "TC_TORAX",
+    "TC_ABDOMEN_PELVIS"
+  ],
+  "modes": [
+    "analisis_preliminar",
+    "correlato_clinico",
+    "borrador_informe",
+    "verificacion_red_flags"
+  ],
+  "input_schema": "schemas/input.schema.json",
+  "output_schema": "schemas/output.schema.json",
+  "system_prompt": "prompts/system.md",
+  "red_flag_rules": "rules/red_flags.yaml",
+  "rag_index": "../../knowledge-base/indexes/radiologia/radiologia_rag.sqlite",
+  "rag_sources_catalog": "../../knowledge-base/sources/radiologia/sources_catalog.json",
+  "templates": {
+    "RX_TORAX": "templates/rx_torax.md",
+    "RX_ABDOMEN_SIMPLE": "templates/rx_abdomen_simple.md",
+    "RX_OSEA_BASICA": "templates/rx_osea_basica.md",
+    "TC_CRANEO_SIMPLE": "templates/tc_craneo_simple.md",
+    "TC_TORAX": "templates/tc_torax.md",
+    "TC_ABDOMEN_PELVIS": "templates/tc_abdomen_pelvis.md"
+  },
+  "eval_dataset": "eval/casos_prueba.jsonl",
+  "api_endpoints_mvp": [
+    "GET /api/v1/radiology/health",
+    "POST /api/v1/radiology/analyze",
+    "POST /api/v1/radiology/report/draft",
+    "PUT /api/v1/radiology/report/{study_id}/validate",
+    "GET /api/v1/radiology/studies/{study_id}",
+    "POST /api/v1/radiology/export/{study_id}"
+  ]
+}

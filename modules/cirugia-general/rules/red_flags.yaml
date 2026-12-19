@@ -1,0 +1,383 @@
+version: "1.0.0"
+module: "cirugia-general"
+policy:
+  missing_data_rule: "Si falta un dato crítico para descartar una bandera roja, el sistema NO debe tranquilizar al médico y debe indicar explícitamente qué dato falta y por qué es necesario."
+  escalation_rule: "Toda bandera roja disparada por regla determinista (source: rule) aparece primero en la salida y no puede ser suprimida por el modelo de lenguaje."
+
+rules:
+  # --- Banderas rojas compartidas con Medicina Interna ---
+  - id: RF_CG_HEMO_SHOCK
+    label: "Inestabilidad hemodinámica o choque"
+    severity: emergente
+    phase: ["preoperatoria", "intraoperatoria", "postoperatoria"]
+    syndromes: ["general", "aneurisma_aorta_roto", "ulcera_peptica_perforada", "infeccion_intraabdominal", "seguimiento_y_egreso"]
+    source_id: "eras_el_part1_2021"
+    triggers:
+      any:
+        - { field: "signos_vitales.tas_mmhg", op: "<", value: 90 }
+        - { field: "signos_vitales.tam_mmhg", op: "<", value: 65 }
+        - { field: "signos_vitales.fc_lpm", op: ">=", value: 120 }
+        - { field: "paraclinicos.lactato_mmol_l", op: ">=", value: 4.0 }
+        - { field: "examen_fisico.signos_choque", op: "==", value: true }
+    suggested_immediate_action: "Activar reanimación hemodinámica inmediata (accesos venosos de grueso calibre, cristaloides balanceados guiados por respuesta, monitorización estrecha, hemotipificación) y valoración quirúrgica/UCI emergente para control rápido de foco o sangrado."
+    rationale: "Hipotensión (TAS < 90 mmHg o TAM < 65 mmHg), taquicardia severa o lactato >= 4 mmol/L indican hipoperfusión tisular y alto riesgo de mortalidad perioperatoria."
+
+  - id: RF_CG_RESP_FAIL
+    label: "Insuficiencia respiratoria aguda o hipoxemia grave"
+    severity: emergente
+    phase: ["preoperatoria", "intraoperatoria", "postoperatoria"]
+    syndromes: ["general", "tromboprofilaxis_tep", "infeccion_intraabdominal", "seguimiento_y_egreso"]
+    source_id: "eras_el_part1_2021"
+    triggers:
+      any:
+        - { field: "signos_vitales.spo2_pct", op: "<", value: 90 }
+        - { field: "signos_vitales.fr_rpm", op: ">=", value: 28 }
+        - { field: "examen_fisico.dificultad_respiratoria_grave", op: "==", value: true }
+    suggested_immediate_action: "Administrar oxígeno suplementario inmediato, evaluar necesidad de soporte ventilatorio, solicitar gases arteriales y descartar TEP postoperatorio, sepsis grave, neumonía o broncoaspiración."
+    rationale: "SpO2 < 90 % o taquipnea >= 28 rpm indican compromiso respiratorio agudo que exige estabilización antes o durante el manejo quirúrgico."
+
+  - id: RF_CG_SEPSIS_ABDOMINAL
+    label: "Sospecha de sepsis o choque séptico de origen quirúrgico"
+    severity: emergente
+    phase: ["preoperatoria", "postoperatoria"]
+    syndromes: ["infeccion_intraabdominal", "colangitis_aguda", "ulcera_peptica_perforada", "diverticulitis_aguda", "fuga_anastomotica"]
+    source_id: "gais_iai_survival_2024"
+    triggers:
+      all:
+        - any:
+            - { field: "signos_vitales.temperatura_c", op: ">=", value: 38.3 }
+            - { field: "signos_vitales.temperatura_c", op: "<", value: 36.0 }
+            - { field: "paraclinicos.leucocitos_x10_3", op: ">", value: 12.0 }
+            - { field: "paraclinicos.leucocitos_x10_3", op: "<", value: 4.0 }
+        - any:
+            - { field: "signos_vitales.tas_mmhg", op: "<", value: 100 }
+            - { field: "signos_vitales.fr_rpm", op: ">=", value: 22 }
+            - { field: "examen_fisico.alteracion_conciencia", op: "==", value: true }
+            - { field: "paraclinicos.lactato_mmol_l", op: ">=", value: 2.0 }
+    suggested_immediate_action: "Activar protocolo de sepsis: hemocultivos, antibióticos intravenosos de amplio espectro dentro de la primera hora, reanimación guiada y control urgente del foco infeccioso."
+    rationale: "Según GAIS 2024 y WSES 2021, el reconocimiento precoz de sepsis y el control temprano del foco son los principales determinantes de supervivencia."
+
+  - id: RF_CG_ALTERED_MENTAL
+    label: "Alteración aguda del estado de conciencia"
+    severity: emergente
+    phase: ["preoperatoria", "postoperatoria"]
+    syndromes: ["general", "colangitis_aguda", "infeccion_intraabdominal", "aneurisma_aorta_roto"]
+    source_id: "cholangitis_tg18_ed_2024"
+    triggers:
+      any:
+        - { field: "examen_fisico.alteracion_conciencia", op: "==", value: true }
+        - { field: "signos_vitales.glasgow", op: "<", value: 15 }
+    suggested_immediate_action: "Asegurar vía aérea, medir glucemia capilar, evaluar perfusión y oxigenación, y descartar choque séptico, hemorragia, colangitis grado III o delirium por complicación postoperatoria."
+    rationale: "La alteración del estado mental es marcador de disfunción orgánica grave (péntada de Reynolds en colangitis, sepsis o hipoperfusión)."
+
+  # --- Banderas rojas quirúrgicas específicas ---
+  - id: RF_CG_PERITONITIS
+    label: "Peritonitis difusa / abdomen en tabla (posible perforación de víscera hueca)"
+    severity: emergente
+    phase: ["preoperatoria", "postoperatoria"]
+    syndromes: ["ulcera_peptica_perforada", "diverticulitis_aguda", "apendicitis_aguda", "infeccion_intraabdominal", "fuga_anastomotica"]
+    source_id: "wses_peptic_ulcer_2020"
+    triggers:
+      any:
+        - { field: "examen_fisico.abdomen_en_tabla", op: "==", value: true }
+        - { field: "examen_fisico.defensa_involuntaria", op: "==", value: true }
+        - { field: "examen_fisico.rebote_generalizado", op: "==", value: true }
+        - { field: "imagenes.neumoperitoneo", op: "==", value: true }
+    suggested_immediate_action: "Nada por vía oral, reanimación IV inmediata, antibióticos empíricos de amplio espectro, valoración urgente por cirugía general para laparotomía o laparoscopia de emergencia sin demorar por estudios innecesarios si hay inestabilidad."
+    rationale: "Los signos peritoneales difusos o neumoperitoneo indican perforación o contaminación peritoneal grave; cada hora de retraso incrementa la mortalidad."
+
+  - id: RF_CG_MESENTERIC_ISCHEMIA
+    label: "Dolor abdominal intenso desproporcionado al examen físico (sospecha de isquemia mesentérica aguda)"
+    severity: emergente
+    phase: ["preoperatoria"]
+    syndromes: ["isquemia_mesenterica"]
+    source_id: "wses_mesenteric_ischemia_2022"
+    triggers:
+      any:
+        - all:
+            - { field: "examen_fisico.dolor_desproporcionado", op: "==", value: true }
+            - { field: "examen_fisico.infeccion_tejidos_blandos", op: "!=", value: true }
+        - all:
+            - { field: "sintomas.dolor_intensidad_eva", op: ">=", value: 8 }
+            - { field: "antecedentes.fibrilacion_auricular", op: "==", value: true }
+            - { field: "examen_fisico.abdomen_en_tabla", op: "==", value: false }
+    suggested_immediate_action: "Solicitar angiotomografía computarizada (CTA) trifásica inmediata sin esperar normalización renal, iniciar reanimación IV, anticoagulación sistémica si no hay contraindicación, antibióticos de amplio espectro y valoración emergente por cirugía general/vascular."
+    rationale: "WSES 2022 señala el dolor desproporcionado (especialmente con FA o enfermedad vascular) como signo cardinal de isquemia mesentérica; un lactato inicial normal no la descarta."
+
+  - id: RF_CG_RUPTURED_AAA
+    label: "Sospecha de aneurisma de aorta abdominal (AAA) roto"
+    severity: emergente
+    phase: ["preoperatoria"]
+    syndromes: ["aneurisma_aorta_roto"]
+    source_id: "sbacv_aaa_2023"
+    triggers:
+      any:
+        - all:
+            - { field: "examen_fisico.masa_pulsatil", op: "==", value: true }
+            - any:
+                - { field: "signos_vitales.tas_mmhg", op: "<", value: 100 }
+                - { field: "sintomas.dolor_abdominal_o_lumbar_subito", op: "==", value: true }
+        - all:
+            - { field: "antecedentes.aaa_conocido", op: "==", value: true }
+            - { field: "sintomas.dolor_abdominal_o_lumbar_subito", op: "==", value: true }
+    suggested_immediate_action: "Activar cirugía vascular de emergencia, canalizar dos accesos venosos gruesos, tipificar/cruzar sangre, aplicar hipotensión permisiva (evitar sobrecarga de líquidos que rompa el taponamiento) y coordinar quirófano/EVAR inmediato."
+    rationale: "SBACV 2023 destaca la altísima letalidad del AAA roto y la necesidad de hipotensión permisiva y reparación urgente."
+
+  - id: RF_CG_CHOLANGITIS
+    label: "Sospecha de colangitis aguda (tríada de Charcot / péntada de Reynolds / TG18)"
+    severity: emergente
+    phase: ["preoperatoria"]
+    syndromes: ["colangitis_aguda", "colecistitis_aguda", "pancreatitis_aguda"]
+    source_id: "cholangitis_tg18_ed_2024"
+    triggers:
+      any:
+        - all:
+            - { field: "sintomas.dolor_hipocondrio_derecho", op: "==", value: true }
+            - { field: "examen_fisico.ictericia", op: "==", value: true }
+            - { field: "signos_vitales.temperatura_c", op: ">=", value: 38.0 }
+        - all:
+            - { field: "paraclinicos.bilirrubina_total_mg_dl", op: ">=", value: 2.0 }
+            - { field: "signos_vitales.temperatura_c", op: ">=", value: 38.0 }
+            - { field: "imagenes.dilatacion_via_biliar", op: "==", value: true }
+    suggested_immediate_action: "Iniciar reanimación, hemocultivos y antibióticos intravenosos con cobertura biliar de inmediato; estratificar severidad TG18 y gestionar drenaje biliar urgente (CPRE) especialmente si hay disfunción orgánica (Grado III)."
+    rationale: "La colangitis aguda puede evolucionar rápidamente a sepsis biliar letal si no se descomprime oportunamente la vía biliar."
+
+  - id: RF_CG_STRANGULATED_OBSTRUCTION
+    label: "Obstrucción intestinal con signos de estrangulación o isquemia"
+    severity: emergente
+    phase: ["preoperatoria"]
+    syndromes: ["obstruccion_intestinal", "emergencia_colorrectal"]
+    source_id: "wses_asbo_2018"
+    triggers:
+      all:
+        - { field: "sintomas.sospecha_obstruccion_intestinal", op: "==", value: true }
+        - any:
+            - { field: "signos_vitales.temperatura_c", op: ">=", value: 38.0 }
+            - { field: "signos_vitales.fc_lpm", op: ">=", value: 110 }
+            - { field: "paraclinicos.lactato_mmol_l", op: ">=", value: 2.0 }
+            - { field: "paraclinicos.leucocitos_x10_3", op: ">=", value: 15.0 }
+            - { field: "sintomas.dolor_continuo_progresivo", op: "==", value: true }
+            - { field: "imagenes.signos_isquemia_intestinal", op: "==", value: true }
+    suggested_immediate_action: "Contraindicado el manejo conservador prolongado: iniciar reanimación IV, descompresión con SNG, antibióticos empíricos y llevar a cirugía de emergencia."
+    rationale: "WSES Bologna 2018 indica intervención quirúrgica inmediata ante signos clínicos, bioquímicos o tomográficos de estrangulación/isquemia."
+
+  - id: RF_CG_STRANGULATED_HERNIA
+    label: "Hernia de pared abdominal con signos de estrangulación"
+    severity: emergente
+    phase: ["preoperatoria"]
+    syndromes: ["hernia_complicada"]
+    source_id: "wses_hernias_2017"
+    triggers:
+      all:
+        - { field: "examen_fisico.masa_herniaria_irreductible", op: "==", value: true }
+        - any:
+            - { field: "examen_fisico.cambios_cutaneos_hernia", op: "==", value: true }
+            - { field: "sintomas.dolor_continuo_progresivo", op: "==", value: true }
+            - { field: "paraclinicos.lactato_mmol_l", op: ">=", value: 2.0 }
+            - { field: "signos_vitales.fc_lpm", op: ">=", value: 105 }
+    suggested_immediate_action: "NO realizar intentos forzados de reducción manual (taxis); iniciar reanimación, antibióticos empíricos y programar reparación quirúrgica de emergencia (< 4–6 horas)."
+    rationale: "WSES 2017 advierte que el retraso > 4–6 h aumenta necrosis intestinal y mortalidad en hernias estranguladas."
+
+  - id: RF_CG_NECROTIZING_FASCIITIS
+    label: "Sospecha de infección necrotizante de tejidos blandos / fascitis necrotizante"
+    severity: emergente
+    phase: ["preoperatoria", "postoperatoria"]
+    syndromes: ["infeccion_tejidos_blandos", "infeccion_sitio_operatorio"]
+    source_id: "wses_ssti_2018"
+    triggers:
+      any:
+        - { field: "examen_fisico.crepitacion_subcutanea", op: "==", value: true }
+        - { field: "examen_fisico.ampollas_hemorragicas_o_necrosis_cutanea", op: "==", value: true }
+        - all:
+            - { field: "examen_fisico.dolor_desproporcionado", op: "==", value: true }
+            - { field: "examen_fisico.infeccion_tejidos_blandos", op: "==", value: true }
+    suggested_immediate_action: "Desbridamiento quirúrgico emergente radical sin retraso por imágenes ni por puntaje LRINEC bajo; iniciar antibióticos IV de amplio espectro con cobertura para SARM, gramnegativos, anaerobios y efecto antitoxina (clindamicina o linezolid)."
+    rationale: "WSES/SIS-E 2018 demuestra que retrasar el desbridamiento > 12–24 h eleva drásticamente la mortalidad."
+
+  - id: RF_CG_ECTOPIC_PREGNANCY
+    label: "Dolor en fosa iliaca derecha o pélvico con prueba de embarazo positiva (sospecha de embarazo ectópico)"
+    severity: emergente
+    phase: ["preoperatoria"]
+    syndromes: ["apendicitis_aguda", "general"]
+    source_id: "wses_appendicitis_2020"
+    triggers:
+      all:
+        - { field: "demografia.sexo", op: "==", value: "F" }
+        - { field: "paraclinicos.beta_hcg_positiva", op: "==", value: true }
+        - any:
+            - { field: "sintomas.dolor_fid_o_pelvico", op: "==", value: true }
+            - { field: "signos_vitales.tas_mmhg", op: "<", value: 100 }
+    suggested_immediate_action: "Interconsulta emergente a Ginecología y Obstetricia, ecografía pélvica/transvaginal urgente y estabilización hemodinámica para descartar embarazo ectópico roto antes de asumir apendicitis."
+    rationale: "WSES 2020 exige descartar patología ginecológica y embarazo ectópico en toda mujer en edad fértil con dolor en FID/pélvico."
+
+  - id: RF_CG_EMERGENCY_ANTICOAG
+    label: "Cirugía de emergencia en paciente bajo anticoagulación activa (DOAC/AVK)"
+    severity: emergente
+    phase: ["preoperatoria"]
+    syndromes: ["anticoagulacion_perioperatoria", "general"]
+    source_id: "peri_doac_gi_surg_2020"
+    triggers:
+      all:
+        - { field: "medicamentos.anticoagulante_activo", op: "==", value: true }
+        - { field: "urgencia_estimada", op: "==", value: "emergente" }
+    suggested_immediate_action: "Documentar fármaco exacto y hora de última dosis, solicitar pruebas de coagulación y depuración de creatinina, reservar hemoderivados y coordinar con Anestesia/Hematología el agente reversor específico según protocolo institucional."
+    rationale: "Los DOAC y AVK aumentan severamente el riesgo de hemorragia mayor en cirugía abdominal de emergencia."
+
+  - id: RF_CG_POSTOP_BLEEDING
+    label: "Sospecha de sangrado postoperatorio activo"
+    severity: emergente
+    phase: ["postoperatoria"]
+    syndromes: ["seguimiento_y_egreso", "anticoagulacion_perioperatoria"]
+    source_id: "eras_el_part3_2023"
+    triggers:
+      all:
+        - { field: "fase", op: "==", value: "postoperatoria" }
+        - any:
+            - { field: "paraclinicos.caida_hb_g_dl", op: ">=", value: 2.0 }
+            - { field: "postoperatorio.drenaje_hematico_abundante", op: "==", value: true }
+            - all:
+                - { field: "signos_vitales.fc_lpm", op: ">=", value: 110 }
+                - { field: "signos_vitales.tas_mmhg", op: "<", value: 95 }
+    suggested_immediate_action: "Reanimación inmediata, suspender anticoagulantes/tromboprofilaxis farmacológica, controlar hemoglobina/coagulación, reservar hemoderivados y valorar reoperación hemostática o angioembolización urgente."
+    rationale: "La caída de hemoglobina >= 2 g/dL, drenaje hemático abundante o inestabilidad temprana sugieren hemorragia postoperatoria activa."
+
+  - id: RF_CG_ANASTOMOTIC_LEAK
+    label: "Sospecha de fuga anastomótica o colección séptica postoperatoria"
+    severity: emergente
+    phase: ["postoperatoria"]
+    syndromes: ["fuga_anastomotica", "infeccion_intraabdominal"]
+    source_id: "anastomotic_leak_2026"
+    triggers:
+      all:
+        - { field: "fase", op: "==", value: "postoperatoria" }
+        - any:
+            - { field: "postoperatorio.drenaje_intestinal_o_fecaloide", op: "==", value: true }
+            - all:
+                - { field: "postoperatorio.dia_postoperatorio", op: ">=", value: 3 }
+                - any:
+                    - { field: "paraclinicos.pcr_mg_l", op: ">=", value: 150 }
+                    - all:
+                        - { field: "signos_vitales.fc_lpm", op: ">=", value: 105 }
+                        - { field: "signos_vitales.temperatura_c", op: ">=", value: 38.0 }
+    suggested_immediate_action: "Iniciar antibióticos IV de amplio espectro y reanimación; solicitar TC abdominopélvica con contraste urgente (si paciente estable) o reoperación inmediata si hay peritonitis difusa o inestabilidad."
+    rationale: "Entre los días 3 y 7 postoperatorios, la taquicardia, fiebre, PCR >= 150 mg/L o drenaje entérico/fecaloide son signos cardinales de fuga anastomótica."
+
+  - id: RF_CG_EVISCERATION_DEHISCENCE
+    label: "Dehiscencia fascial aguda o evisceración postoperatoria"
+    severity: emergente
+    phase: ["postoperatoria"]
+    syndromes: ["cierre_laparotomia_dehiscencia"]
+    source_id: "wses_eclapte_closure_2023"
+    triggers:
+      all:
+        - { field: "fase", op: "==", value: "postoperatoria" }
+        - any:
+            - { field: "postoperatorio.evisceracion", op: "==", value: true }
+            - { field: "postoperatorio.liquido_asalmonado_herida", op: "==", value: true }
+            - { field: "postoperatorio.brecha_fascial_palpable", op: "==", value: true }
+    suggested_immediate_action: "Cubrir vísceras/herida con compresas estériles humedecidas en solución salina tibia sin reintroducir asas en cama, suspender vía oral, iniciar antibióticos y preparar cierre quirúrgico de emergencia descartando foco séptico intraabdominal."
+    rationale: "WSES ECLAPTE 2023 clasifica la dehiscencia aguda y la evisceración como emergencias quirúrgicas con alto riesgo de sepsis y morbilidad."
+
+  - id: RF_CG_POSTOP_PE
+    label: "Disnea súbita o sospecha de tromboembolismo pulmonar (TEP) postoperatorio"
+    severity: emergente
+    phase: ["postoperatoria"]
+    syndromes: ["tromboprofilaxis_tep"]
+    source_id: "vte_prophylaxis_abd_2024"
+    triggers:
+      all:
+        - { field: "fase", op: "==", value: "postoperatoria" }
+        - any:
+            - { field: "sintomas.disnea_subita", op: "==", value: true }
+            - all:
+                - { field: "signos_vitales.spo2_pct", op: "<", value: 92 }
+                - { field: "signos_vitales.fc_lpm", op: ">=", value: 105 }
+    suggested_immediate_action: "Administrar oxígeno, monitorización continua, solicitar angiotomografía pulmonar urgente (o ecocardiografía a pie de cama si inestable) y coordinar con Medicina Interna/UCI el inicio de anticoagulación balanceando riesgo de sangrado quirúrgico."
+    rationale: "La cirugía abdominal mayor confiere alto riesgo de TEP; la disnea súbita e hipoxemia postoperatorias exigen descarte inmediato."
+
+  - id: RF_CG_INTRAOP_BLEEDING
+    label: "Sangrado intraoperatorio con inestabilidad hemodinámica"
+    severity: emergente
+    phase: ["intraoperatoria"]
+    syndromes: ["sangrado_intraoperatorio", "colecistitis_aguda", "lesion_via_biliar"]
+    source_id: "wses_cesena_laparoscopy_2023"
+    triggers:
+      all:
+        - { field: "fase", op: "==", value: "intraoperatoria" }
+        - { field: "intraoperatorio.sangrado_activo", op: "==", value: true }
+        - any:
+            - { field: "signos_vitales.tas_mmhg", op: "<", value: 90 }
+            - { field: "signos_vitales.tam_mmhg", op: "<", value: 65 }
+            - { field: "intraoperatorio.inestabilidad_hemodinamica", op: "==", value: true }
+    suggested_immediate_action: "Control hemostático inmediato, avisar a anestesia para reanimación y hemoderivados; si el abordaje es laparoscópico, considerar conversión a cirugía abierta (Cesena 2023: la laparotomía es obligatoria como abordaje inicial en choque hemorrágico) y control de daños si hay deterioro fisiológico grave (WSES úlcera sangrante 2020)."
+    rationale: "Cesena 2023: en choque hemorrágico por sangrado abdominal la laparotomía abierta como abordaje inicial sigue siendo obligatoria; el sangrado es una de las causas principales de conversión."
+
+missing_data_rules:
+  - id: MD_BETA_HCG
+    applies_when:
+      all:
+        - { field: "demografia.sexo", op: "==", value: "F" }
+        - { field: "demografia.edad", op: ">=", value: 15 }
+        - { field: "demografia.edad", op: "<=", value: 50 }
+        - { field: "fase", op: "==", value: "preoperatoria" }
+    required_field: "paraclinicos.beta_hcg_positiva"
+    source_id: "wses_appendicitis_2020"
+    message: "Falta prueba de embarazo (beta-hCG) en mujer en edad fértil con dolor abdominal agudo: no se puede descartar embarazo ectópico ni definir seguridad de tomografía/manejo conservador."
+
+  - id: MD_LACTATO
+    applies_when:
+      all:
+        - { field: "fase", op: "==", value: "preoperatoria" }
+        - any:
+            - { field: "examen_fisico.dolor_desproporcionado", op: "==", value: true }
+            - { field: "sintomas.sospecha_obstruccion_intestinal", op: "==", value: true }
+            - { field: "signos_vitales.fc_lpm", op: ">=", value: 105 }
+            - { field: "signos_vitales.tas_mmhg", op: "<", value: 100 }
+    required_field: "paraclinicos.lactato_mmol_l"
+    source_id: "wses_mesenteric_ischemia_2022"
+    message: "Falta lactato sérico en contexto de posible hipoperfusión, sepsis, estrangulación o isquemia mesentérica (recordando que un valor normal temprano no descarta isquemia mesentérica)."
+
+  - id: MD_ANTICOAGULANTES
+    applies_when:
+      any:
+        - { field: "fase", op: "==", value: "preoperatoria" }
+        - { field: "fase", op: "==", value: "intraoperatoria" }
+    required_field: "medicamentos.anticoagulante_activo"
+    source_id: "peri_doac_gi_surg_2020"
+    message: "No se documentó si el paciente usa anticoagulantes o antiagregantes: dato indispensable para estimar riesgo hemorrágico y necesidad de suspensión o reversión antes de cirugía."
+
+  - id: MD_ALERGIAS
+    applies_when:
+      any:
+        - { field: "fase", op: "==", value: "preoperatoria" }
+        - { field: "fase", op: "==", value: "intraoperatoria" }
+    required_field: "alergias"
+    source_id: "who_checklist_el_2019"
+    message: "No se documentaron alergias medicamentosas (requerido antes de profilaxis o terapia antibiótica y en la lista de verificación quirúrgica)."
+
+  - id: MD_PCR_POSTOP
+    applies_when:
+      all:
+        - { field: "fase", op: "==", value: "postoperatoria" }
+        - { field: "postoperatorio.dia_postoperatorio", op: ">=", value: 3 }
+        - { field: "postoperatorio.tuvo_anastomosis", op: "==", value: true }
+    required_field: "paraclinicos.pcr_mg_l"
+    source_id: "anastomotic_leak_2026"
+    message: "Falta proteína C reactiva (PCR) en día postoperatorio >= 3 tras cirugía con anastomosis: biomarcador útil para apoyar el descarte temprano de fuga anastomótica."
+
+  - id: MD_DIURESIS_CREATININA
+    applies_when:
+      all:
+        - { field: "fase", op: "==", value: "postoperatoria" }
+    required_field: "paraclinicos.creatinina_mg_dl"
+    source_id: "adqi_poqi_aki_2021"
+    message: "Falta creatinina sérica postoperatoria para vigilar criterios KDIGO de lesión renal aguda postoperatoria (PO-AKI)."
+
+  - id: MD_BETA_HCG_INCONSISTENTE
+    applies_when:
+      all:
+        - { field: "demografia.sexo", op: "==", value: "M" }
+        - { field: "paraclinicos.beta_hcg_positiva", op: "==", value: true }
+    required_field: "demografia.sexo_confirmado"
+    source_id: "wses_appendicitis_2020"
+    message: "Inconsistencia de datos: beta-hCG positiva registrada en paciente de sexo masculino. Verificar sexo, identidad del resultado y registro antes de interpretar el caso."

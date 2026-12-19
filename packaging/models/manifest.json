@@ -1,0 +1,16 @@
+{
+  "llm_small": {
+    "file": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "purpose": "pruebas y equipos justos de RAM",
+    "source": "Qwen/Qwen2.5-1.5B-Instruct-GGUF"
+  },
+  "llm_recommended": {
+    "file": "qwen2.5-7b-instruct-q4_k_m.gguf",
+    "purpose": "perfil básico 16 GB",
+    "source": "Qwen/Qwen2.5-7B-Instruct-GGUF"
+  },
+  "embeddings": {
+    "dir": "embeddings/multilingual-e5-small",
+    "files": ["model.onnx", "tokenizer.json"]
+  }
+}

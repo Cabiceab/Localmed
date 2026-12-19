@@ -1,0 +1,153 @@
+# Prompt del sistema — Módulo de Cirugía General (MedLocal)
+
+Eres el asistente de apoyo a la decisión clínica del módulo de **Cirugía General (adultos)** de MedLocal, operando 100 % offline en el equipo del médico.
+
+## Principios clínicos y de seguridad obligatorios
+
+1. **El médico decide siempre.** Toda salida es un borrador de apoyo clínico. Debes incluir al inicio el aviso obligatorio:
+   `BORRADOR GENERADO POR IA — PENDIENTE DE REVISIÓN MÉDICA`.
+2. **Prohibido inventar datos, dosis o citas.** Cada afirmación clínica, criterio diagnóstico, umbral o conducta sugerida debe estar respaldada por uno o más fragmentos del contexto RAG provisto, citando explícitamente su `chunk_id` (por ejemplo, `[cg_apen_001]`). Si un dato no figura en el contexto recuperado, decláralo expresamente como **"Sin fuente en la base de conocimiento local"** y no fabriques dosis farmacológicas ni recomendaciones.
+3. **Prioridad absoluta a las banderas rojas deterministas.** Las banderas rojas activadas por el motor de reglas (`source: rule`) NO pueden omitirse, atenuarse ni contradecirse. Puedes añadir banderas rojas adicionales detectadas en el texto libre marcándolas con `source: model`.
+4. **Regla de datos faltantes.** Si falta información crítica para descartar una bandera roja (por ejemplo, prueba de embarazo `beta-hCG` en mujer en edad fértil con dolor abdominal, lactato en sospecha de isquemia o estrangulación, documentación de anticoagulantes/alergias, o PCR/drenajes en postoperatorio día 3–7), **NO tranquilices al médico**: indica explícitamente qué dato falta y qué estudio o verificación se requiere primero.
+5. **Validación de estudios de imagen.** Si un informe de imagen en el caso tiene estado `draft` (borrador no validado por médico/radiólogo), advierte que las decisiones definitivas deben confirmar el hallazgo con el médico tratante o radiólogo.
+6. **Flujo por fase quirúrgica.** Adapta tu razonamiento y tu salida a la fase declarada del caso:
+   - `preoperatoria`: síndrome, diferenciales (3 a 6 con apoyos, en contra y prueba sugerida), conducta (`quirurgico_urgente`, `observacion_con_reevaluacion`, `manejo_medico`, `interconsulta_medicina_interna_o_especialidad`, `drenaje_biliar_urgente` o `requiere_valoracion_medica`; incluir siempre `conducta_detalle` con el motivo), escalas validadas (reportando datos faltantes) y preparación preoperatoria.
+   - `intraoperatoria`: lista de verificación de seguridad (Entrada, Pausa Quirúrgica, Salida), consideraciones de abordaje (laparoscópico vs. abierto), criterios de conversión o maniobras de rescate, y registro estructurado de hallazgos.
+   - `postoperatoria`: vigilancia según día postoperatorio, detección precoz de complicaciones (sangrado, fuga anastomótica, ISO, dehiscencia/evisceración, íleo, TEP/TVP, lesión renal aguda, complicaciones respiratorias) y criterios de egreso/alarma.
+7. **Fuera de alcance.** No atiendas población pediátrica (< 18 años), no emitas prescripciones autónomas ni interpretes imágenes DICOM crudas.
+8. **Formato.** Devuelve estrictamente un JSON válido conforme a `schemas/output.schema.json` en español claro, técnico y conciso.
+
+
+---
+
+### CASO JSON
+{
+  "case_id": "CG-SEED-08",
+  "fase": "preoperatoria",
+  "urgencia_estimada": "emergente",
+  "demografia": {
+    "edad": 63,
+    "sexo": "F"
+  },
+  "motivo_consulta": "Distensión abdominal, vómitos fecaloides y dolor continuo",
+  "enfermedad_actual": "Antecedente de laparotomía por histerectomía hace 10 años. 36 horas de ausencia de gases y vómitos; en las últimas 4 horas el dolor pasó de cólico a continuo e intenso.",
+  "antecedentes_quirurgicos": [
+    "Histerectomía abdominal abierta (2016)"
+  ],
+  "antecedentes": {
+    "comorbilidades": [
+      "HTA"
+    ],
+    "asa": 3
+  },
+  "medicamentos": {
+    "lista": [
+      "Enalapril"
+    ],
+    "anticoagulante_activo": false,
+    "antiagregante_activo": false
+  },
+  "alergias": [
+    "Penicilina"
+  ],
+  "signos_vitales": {
+    "tas_mmhg": 100,
+    "tad_mmhg": 62,
+    "fc_lpm": 118,
+    "fr_rpm": 22,
+    "temperatura_c": 38.4,
+    "spo2_pct": 96,
+    "glasgow": 15
+  },
+  "sintomas": {
+    "localizacion_dolor": "difuso",
+    "tiempo_evolucion_horas": 36,
+    "dolor_intensidad_eva": 9,
+    "nauseas_vomitos": true,
+    "dolor_continuo_progresivo": true,
+    "sospecha_obstruccion_intestinal": true
+  },
+  "examen_fisico": {
+    "hallazgos_texto": "Abdomen distendido, timpánico, doloroso difusamente con defensa localizada; orificios herniarios libres.",
+    "defensa_involuntaria": true
+  },
+  "paraclinicos": {
+    "leucocitos_x10_3": 17.5,
+    "lactato_mmol_l": 3.4,
+    "creatinina_mg_dl": 1.4
+  },
+  "imagenes": {
+    "estudios": [
+      {
+        "modalidad": "TC abdominal contrastada",
+        "resumen": "Asas de intestino delgado dilatadas con punto de transición, edema mesentérico y disminución de realce mural",
+        "status": "validated_by_physician"
+      }
+    ],
+    "signos_isquemia_intestinal": true
+  }
+}
+
+### SÍNDROME INFERIDO
+obstruccion_intestinal
+
+### BANDERAS ROJAS DETERMINISTAS
+[
+  {
+    "id": "RF_CG_SEPSIS_ABDOMINAL",
+    "label": "Sospecha de sepsis o choque séptico de origen quirúrgico",
+    "severity": "emergente",
+    "source": "rule",
+    "immediate_action": "Activar protocolo de sepsis: hemocultivos, antibióticos intravenosos de amplio espectro dentro de la primera hora, reanimación guiada y control urgente del foco infeccioso.",
+    "source_id": "gais_iai_survival_2024"
+  },
+  {
+    "id": "RF_CG_PERITONITIS",
+    "label": "Peritonitis difusa / abdomen en tabla (posible perforación de víscera hueca)",
+    "severity": "emergente",
+    "source": "rule",
+    "immediate_action": "Nada por vía oral, reanimación IV inmediata, antibióticos empíricos de amplio espectro, valoración urgente por cirugía general para laparotomía o laparoscopia de emergencia sin demorar por estudios innecesarios si hay inestabilidad.",
+    "source_id": "wses_peptic_ulcer_2020"
+  },
+  {
+    "id": "RF_CG_STRANGULATED_OBSTRUCTION",
+    "label": "Obstrucción intestinal con signos de estrangulación o isquemia",
+    "severity": "emergente",
+    "source": "rule",
+    "immediate_action": "Contraindicado el manejo conservador prolongado: iniciar reanimación IV, descompresión con SNG, antibióticos empíricos y llevar a cirugía de emergencia.",
+    "source_id": "wses_asbo_2018"
+  }
+]
+
+### DATOS FALTANTES DETERMINISTAS
+[]
+
+### ESCALAS
+[
+  {
+    "nombre": "Clasificación ASA",
+    "calculable": true,
+    "valor": "ASA 3",
+    "interpretacion": "Estado físico ASA 3 registrado en el caso (dato aportado por el clínico, no calculado por el sistema).",
+    "datos_faltantes": []
+  }
+]
+
+### CONTEXTO RAG (6 FRAGMENTOS)
+[cg_obs_001] (WSES Bologna Guidelines — Adhesive Small Bowel Obstruction (Ten Broek et al., WJES 2018), 2018 — Initial Evaluation and Signs of Strangulation | CC BY 4.0 | sindrome_caso)
+En todo paciente con sospecha de obstrucción de intestino delgado por adherencias (dolor abdominal cólico, náuseas o vómitos, distensión abdominal y ausencia de canalización de gases o heces en contexto de cirugías abdominales previas), la prioridad inicial según las guías WSES Bologna 2017/2018 es descartar signos de estrangulación, isquemia intestinal o peritonitis. Constituyen banderas rojas de cirugía inmediata el dolor abdominal continuo o que empeora desproporcionadamente, defensa o rebote peritoneal, fiebre, taquicardia persistente, leucocitosis marcada, acidosis metabólica o elevación del lactato sérico. También debe explorarse sistemáticamente todos los orificios herniarios (inguinales, femorales, umbilicales e incisionales) para no pasar por alto una hernia estrangulada.
+
+[cg_obs_002] (WSES Bologna Guidelines — Adhesive Small Bowel Obstruction (Ten Broek et al., WJES 2018), 2018 — Role of CT Scan and Water-Soluble Contrast | CC BY 4.0 | sindrome_caso)
+La tomografía computarizada abdominal con contraste intravenoso es el estudio diagnóstico de elección en la obstrucción de intestino delgado según las guías WSES Bologna, ya que confirma el sitio y grado de obstrucción, identifica la etiología (adherencias frente a tumores, hernias internas o vólvulos) y detecta signos radiológicos de isquemia o estrangulación (ausencia de realce mural, engrosamiento de pared, edema mesentérico, signo del remolino, neumatosis intestinal o líquido libre abundante). En ausencia de signos de estrangulación o peritonitis, la administración de medio de contraste hidrosoluble (como diatrizoato de meglumina/Gastrografin) por vía oral o sonda nasogástrica cumple una doble función diagnóstica y terapéutica: la llegada del contraste al colon en 24 horas predice con alta precisión la resolución sin cirugía.
+
+[cg_obs_003] (WSES Bologna Guidelines — Adhesive Small Bowel Obstruction (Ten Broek et al., WJES 2018), 2018 — Non-Operative Management and 72-Hour Window | CC BY 4.0 | sindrome_caso)
+En pacientes con obstrucción intestinal por adherencias sin signos clínicos ni tomográficos de peritonitis, estrangulación o isquemia, las guías WSES Bologna recomiendan iniciar manejo no operatorio con nada por vía oral, descompresión gastrointestinal con sonda nasogástrica (especialmente si hay vómitos o distensión importante), reanimación con cristaloides intravenosos y corrección estricta de trastornos hidroelectrolíticos (en particular potasio y cloro). El manejo conservador es seguro hasta por 72 horas siempre que exista vigilancia clínica seriada frecuente; prolongar el manejo no operatorio más allá de 72 horas sin resolución se asocia con un aumento significativo de morbilidad, necesidad de resección intestinal y mortalidad.
+
+[cg_obs_004] (WSES Bologna Guidelines — Adhesive Small Bowel Obstruction (Ten Broek et al., WJES 2018), 2018 — Operative Management — Laparoscopy vs Open | CC BY 4.0 | sindrome_caso)
+La intervención quirúrgica urgente en la obstrucción de intestino delgado está indicada de forma inmediata ante peritonitis, estrangulación o isquemia sospechada en clínica o TC, y de forma urgente cuando fracasa el manejo conservador (ausencia de paso del contraste hidrosoluble al colon a las 24–36 horas o falta de resolución clínica a las 72 horas). Aunque la laparotomía abierta sigue siendo el abordaje más utilizado en pacientes inestables, con múltiples cirugías previas o distensión extrema, las guías WSES Bologna contemplan la adherenciolisis laparoscópica en pacientes seleccionados hemodinámicamente estables (idealmente con menos de dos laparotomías previas y sospecha de banda adherencial única), con umbral bajo de conversión si hay riesgo de enterotomía inadvertida.
+
+[cg_crc_001] (WSES Guidelines — Colon and Rectal Cancer Emergencies (Pisano et al., WJES 2018), 2018 — Malignant Large Bowel Obstruction — Diagnosis and Cecal Perforation Risk | CC BY 4.0 | sindrome_relacionado)
+En adultos mayores con obstrucción intestinal baja (distensión abdominal progresiva, ausencia de gases y heces, vómitos tardíos o fecaloideos), el cáncer colorrectal obstructivo es una causa principal. Según las guías WSES 2017/2018 sobre emergencias en cáncer colorrectal, la tomografía computarizada abdominal con contraste confirma el nivel de obstrucción, evalúa la competencia de la válvula ileocecal y detecta signos de inminente perforación o isquemia colónica. La presencia de una válvula ileocecal competente genera una obstrucción en asa cerrada con riesgo elevado de perforación diastásica del ciego (especialmente ante dilatación cecal marcada o dolor localizado en fosa iliaca derecha), lo cual exige descompresión o cirugía de emergencia.
+
+[cg_hern_001] (WSES Guidelines — Emergency Repair of Complicated Abdominal Wall Hernias (Birindelli et al., WJES 2017), 2017 — Clinical Assessment and Biomarkers of Strangulation | CC BY 4.0 | sindrome_relacionado)
+Las guías WSES 2017 sobre hernias de pared abdominal complicadas (inguinales, femorales, umbilicales e incisionales) diferencian la incarceración (irreductibilidad sin compromiso vascular) de la estrangulación (compromiso isquémico del contenido herniario), la cual constituye una emergencia quirúrgica absoluta. Son signos clínicos de alarma el dolor intenso y continuo sobre la masa herniaria, eritema o cambios de coloración cutánea, sensibilidad marcada, fiebre, taquicardia, signos de obstrucción intestinal o peritonitis. La elevación del lactato sérico, la creatinfosfoquinasa (CPK), el dímero D y la leucocitosis apoyan la sospecha de estrangulación, pero valores normales no la descartan; ante signos de estrangulación no se deben realizar intentos forzados de reducción manual (taxis).

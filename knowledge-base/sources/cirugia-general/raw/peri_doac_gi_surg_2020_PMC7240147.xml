@@ -1,0 +1,704 @@
+<?xml version="1.0"  ?><!DOCTYPE pmc-articleset PUBLIC "-//NLM//DTD ARTICLE SET 2.0//EN" "https://dtd.nlm.nih.gov/ncbi/pmc/articleset/nlm-articleset-2.0.dtd"><pmc-articleset><article article-type="research-article" xml:lang="en" dtd-version="1.4"><front><journal-meta><journal-id journal-id-type="nlm-ta">Ann Gastroenterol Surg</journal-id><journal-id journal-id-type="iso-abbrev">Ann Gastroenterol Surg</journal-id><journal-id journal-id-type="pmc-domain-id">3404</journal-id><journal-id journal-id-type="pmc-domain">ags</journal-id><journal-id journal-id-type="nlm-id">101718062</journal-id><journal-id journal-id-type="publisher-id">AGS3</journal-id><journal-title-group><journal-title>Annals of Gastroenterological Surgery</journal-title></journal-title-group><issn pub-type="epub">2475-0328</issn><publisher><publisher-name>Wiley</publisher-name></publisher></journal-meta><article-meta><article-id pub-id-type="pmcid">PMC7240147</article-id><article-id pub-id-type="pmcid-ver">PMC7240147.1</article-id><article-id pub-id-type="pmcaid">7240147</article-id><article-id pub-id-type="pmcaiid">7240147</article-id><article-id pub-id-type="pmid">32490344</article-id><article-id pub-id-type="doi">10.1002/ags3.12328</article-id><article-id pub-id-type="publisher-id">AGS312328</article-id><article-version article-version-type="pmc-version">1</article-version><article-categories><subj-group subj-group-type="overline"><subject>Original Article</subject></subj-group><subj-group subj-group-type="heading"><subject>Original Articles</subject></subj-group></article-categories><title-group><article-title>Perioperative antithrombotic management of patients who receive direct oral anticoagulants during gastroenterological surgery</article-title><alt-title alt-title-type="left-running-head">FUJIKAWA et al.</alt-title></title-group><contrib-group><contrib id="ags312328-cr-0001" contrib-type="author" corresp="yes"><name name-style="western"><surname>Fujikawa</surname><given-names initials="T">Takahisa</given-names></name><contrib-id contrib-id-type="orcid" authenticated="false">https://orcid.org/0000-0002-4543-9282</contrib-id><xref ref-type="aff" rid="ags312328-aff-0001">
+<sup>1</sup>
+</xref><address><email>fujikawa-t@kokurakinen.or.jp</email></address></contrib><contrib id="ags312328-cr-0002" contrib-type="author"><name name-style="western"><surname>Takahashi</surname><given-names initials="R">Ryo</given-names></name><xref ref-type="aff" rid="ags312328-aff-0001">
+<sup>1</sup>
+</xref></contrib><contrib id="ags312328-cr-0003" contrib-type="author"><name name-style="western"><surname>Naito</surname><given-names initials="S">Shigetoshi</given-names></name><xref ref-type="aff" rid="ags312328-aff-0001">
+<sup>1</sup>
+</xref></contrib></contrib-group><aff id="ags312328-aff-0001">
+<label><sup>1</sup></label>
+<named-content content-type="organisation-division">Department of Surgery</named-content>
+<institution>Kokura Memorial Hospital</institution>
+<city>Kitakyushu</city>
+<country country="JP">Japan</country>
+</aff><author-notes><corresp id="correspondenceTo"><label>*</label><bold>Correspondence</bold><break/>
+Takahisa Fujikawa, Department of Surgery, Kokura Memorial Hospital, 3‐2‐1 Asano, Kokurakita‐Ku, Kitakyushu, Fukuoka 802‐8555, Japan.<break/>
+Email: <email>fujikawa-t@kokurakinen.or.jp</email><break/></corresp></author-notes><pub-date pub-type="epub"><day>01</day><month>4</month><year>2020</year></pub-date><pub-date pub-type="collection"><month>5</month><year>2020</year></pub-date><volume>4</volume><issue>3</issue><issue-id pub-id-type="pmc-issue-id">358112</issue-id><issue-id pub-id-type="doi">10.1002/ags3.v4.3</issue-id><fpage>301</fpage><lpage>309</lpage><history><date date-type="received"><day>16</day><month>12</month><year>2019</year></date><date date-type="rev-recd"><day>22</day><month>2</month><year>2020</year></date><date date-type="accepted"><day>01</day><month>3</month><year>2020</year></date></history><pub-history><event event-type="pmc-release"><date><day>01</day><month>04</month><year>2020</year></date></event><event event-type="pmc-live"><date><day>01</day><month>06</month><year>2020</year></date></event><event event-type="pmc-last-change"><date iso-8601-date="2024-07-28 17:25:29.723"><day>28</day><month>07</month><year>2024</year></date></event></pub-history><permissions><copyright-statement content-type="article-copyright">© 2020 The Authors. Annals of Gastroenterological Surgery published by John Wiley &amp; Sons Australia, Ltd on behalf of The Japanese Society of Gastroenterological Surgery</copyright-statement><license license-type="creativeCommonsBy"><ali:license_ref xmlns:ali="http://www.niso.org/schemas/ali/1.0/" specific-use="textmining" content-type="ccbylicense">https://creativecommons.org/licenses/by/4.0/</ali:license_ref><license-p>This is an open access article under the terms of the <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="http://creativecommons.org/licenses/by/4.0/">http://creativecommons.org/licenses/by/4.0/</ext-link> License, which permits use, distribution and reproduction in any medium, provided the original work is properly cited.</license-p></license></permissions><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" content-type="pmc-pdf" xlink:href="AGS3-4-301.pdf"/><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" content-type="pdf" xlink:href="file:AGS3-4-301.pdf"/><abstract id="ags312328-abs-0001"><title>Abstract</title><sec id="ags312328-sec-0001"><title>Aim</title><p>We investigated the effect of perioperative management of direct oral anticoagulants (DOACs) on bleeding and thromboembolic complications during gastroenterological (GE) surgery.</p></sec><sec id="ags312328-sec-0002"><title>Methods</title><p>A total of 334 patients receiving anticoagulants and undergoing elective GE surgery between 2012 and 2018 were enrolled. The patients were divided into three groups: patients receiving warfarin (WF, n = 231), patients receiving DOACs with heparin bridging (DOAC‐HB, n = 34), and patients receiving DOAC without heparin bridging (DOAC‐NHB, n = 69). Outcome variables were compared between the groups and the risk factors of postoperative bleeding were assessed using logistic multivariate analysis.</p></sec><sec id="ags312328-sec-0003"><title>Results</title><p>No significant differences were observed in background characteristics between the groups. There were similarities between the groups in surgical blood loss (<italic toggle="yes">P</italic> = .772) and rate of intraoperative transfusion (<italic toggle="yes">P</italic> = .952). Thromboembolic complications only occurred in two patients in the WF group (0.9%), and no thromboembolism occurred in the DOAC groups. The incidence of major postoperative bleeding was significantly higher in DOAC‐HB group than in the other groups (14.7% vs 4.8% vs 1.4%, <italic toggle="yes">P</italic> = .011). Multivariate analysis showed DOAC with heparin bridging to be the most significant risk factor of major postoperative bleeding (odds ratio = 11.60, <italic toggle="yes">P</italic> = .028).</p></sec><sec id="ags312328-sec-0004"><title>Conclusions</title><p>Elective GE surgery can be safely performed in patients receiving DOACs without heparin bridging. Perioperative heparin bridging during DOAC interruption is not recommended even for patients undergoing major GE surgery due to increased postoperative bleeding.</p></sec></abstract><abstract abstract-type="graphical" id="ags312328-abs-0002"><p>In a multivariate analysis of 334 anticoagulant‐received patients undergoing elective gastroenterological surgery, it is demonstrated that direct oral anticoagulant (DOAC) combined with heparin bridging was the most significant risk factor for postoperative bleeding complication. The importance of this finding is that perioperative bridging with heparin is not recommended during DOAC therapy interruption even when major gastroenterological surgery is performed.<boxed-text position="anchor" content-type="graphic" id="ags312328-blkfxd-0001" orientation="portrait"><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="anchor" id="nlm-graphic-1" orientation="portrait" xlink:href="AGS3-4-301-g004.jpg"/></boxed-text>
+</p></abstract><kwd-group><kwd id="ags312328-kwd-0001">anticoagulation therapy</kwd><kwd id="ags312328-kwd-0002">bleeding complication</kwd><kwd id="ags312328-kwd-0003">direct oral anticoagulant</kwd><kwd id="ags312328-kwd-0004">gastroenterological surgery</kwd><kwd id="ags312328-kwd-0005">thromboembolic complication</kwd></kwd-group><counts><fig-count count="3"/><table-count count="4"/><page-count count="9"/><word-count count="6066"/></counts><custom-meta-group><custom-meta><meta-name>pmc-status-qastatus</meta-name><meta-value>0</meta-value></custom-meta><custom-meta><meta-name>pmc-status-live</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-status-embargo</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-status-released</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-open-access</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-olf</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-manuscript</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-legally-suppressed</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-pdf</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-supplement</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-pdf-only</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-suppress-copyright</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-real-version</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-scanned-article</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-preprint</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-in-epmc</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-license-ref</meta-name><meta-value>CC BY</meta-value></custom-meta><custom-meta><meta-name>source-schema-version-number</meta-name><meta-value>2.0</meta-value></custom-meta><custom-meta><meta-name>cover-date</meta-name><meta-value>May 2020</meta-value></custom-meta><custom-meta><meta-name>details-of-publishers-convertor</meta-name><meta-value>Converter:WILEY_ML3GV2_TO_JATSPMC version:5.8.2 mode:remove_FC converted:21.05.2020</meta-value></custom-meta></custom-meta-group></article-meta><notes><p content-type="self-citation">
+<mixed-citation publication-type="journal" id="ags312328-cit-1001">
+<string-name name-style="western">
+<surname>Fujikawa</surname>
+<given-names>T</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Takahashi</surname>
+<given-names>R</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Naito</surname>
+<given-names>S</given-names>
+</string-name>. <article-title>Perioperative antithrombotic management of patients who receive direct oral anticoagulants during gastroenterological surgery</article-title>. <source xml:lang="en">Ann Gastroenterol Surg</source>. <year>2020</year>;<volume>4</volume>:<fpage>301</fpage>–<lpage>309</lpage>. <pub-id pub-id-type="doi">10.1002/ags3.12328</pub-id>
+<pub-id pub-id-type="pmcid">PMC7240147</pub-id><pub-id pub-id-type="pmid">32490344</pub-id></mixed-citation>
+</p></notes></front><body id="ags312328-body-0001"><sec id="ags312328-sec-0005"><label>1</label><title>INTRODUCTION</title><p>The number of patients who receive anticoagulation therapy (ACT) for the prevention of ischemic stroke or venous thromboembolism is increasing with the aging of the population. Since clinical trials showed non‐inferiority or superiority of direct oral anticoagulant (DOAC) therapy over vitamin K antagonist (warfarin) therapy in terms of safety and efficacy for patients with atrial fibrillation,<xref rid="ags312328-bib-0001" ref-type="ref">
+<sup>1</sup>
+</xref>, <xref rid="ags312328-bib-0002" ref-type="ref">
+<sup>2</sup>
+</xref>, <xref rid="ags312328-bib-0003" ref-type="ref">
+<sup>3</sup>
+</xref>, <xref rid="ags312328-bib-0004" ref-type="ref">
+<sup>4</sup>
+</xref>, <xref rid="ags312328-bib-0005" ref-type="ref">
+<sup>5</sup>
+</xref> the number of patients who receive DOAC therapy has been increasing. Recent reports also indicate that approximately 10%–15% of patients treated with DOACs have to interrupt their anticoagulant treatment before an invasive procedure every year.<xref rid="ags312328-bib-0006" ref-type="ref">
+<sup>6</sup>
+</xref>, <xref rid="ags312328-bib-0007" ref-type="ref">
+<sup>7</sup>
+</xref>
+</p><p>Direct oral anticoagulants, also known as non‐vitamin K antagonist oral anticoagulants (NOACs), include direct thrombin inhibitors, such as dabigatran, and factor Xa inhibitors, such as rivaroxaban, apixaban, and edoxaban. The potential advantages of DOACs over warfarin include rapid onset and offset of action, reduced effect of dietary vitamin K intake or drug interaction on their activity, and predictable anticoagulant effects with no need for routine monitoring.<xref rid="ags312328-bib-0005" ref-type="ref">
+<sup>5</sup>
+</xref>, <xref rid="ags312328-bib-0008" ref-type="ref">
+<sup>8</sup>
+</xref> Although updated guidelines on digestive endoscopic procedures indicate the optimal perioperative management for patients who receive DOAC treatment,<xref rid="ags312328-bib-0009" ref-type="ref">
+<sup>9</sup>
+</xref>, <xref rid="ags312328-bib-0010" ref-type="ref">
+<sup>10</sup>
+</xref> perioperative management during gastroenterological (GE) surgery, which is considered to carry a high risk of bleeding, is yet to be established as it remains a challenge. In this study, we reviewed 334 consecutive patients who received ACT and underwent elective GE surgery, and we investigated the effect of perioperative management with DOACs on bleeding and thromboembolic complications.</p></sec><sec sec-type="methods" id="ags312328-sec-0006"><label>2</label><title>METHODS</title><sec id="ags312328-sec-0007"><label>2.1</label><title>Patients</title><p>Our institutional review board approved this study (#19061903). We searched the prospectively collected surgery database of a single institution for relevant cases, and we included 334 consecutive patients who underwent GE surgery in this study and excluded patients who underwent emergency surgery (Figure <xref rid="ags312328-fig-0001" ref-type="fig">1</xref>). The cohort included 240 patients with malignant disease and 94 patients with benign disease, and, in terms of the mode of surgery, the cohort included 200 patients who underwent laparoscopic surgery and 134 patients who underwent open surgery. Based on the type of perioperative ACT, the patients were divided into three groups: patients who received warfarin therapy (WF group, n = 231), patients who received DOAC therapy with heparin bridging (DOAC‐HB group, n = 34), and patients who received DOAC therapy without heparin bridging (DOAC‐NHB group, n = 69). All procedures were performed by or under the guidance of one of the board‐certified attending surgeons in our institution. The choice of perioperative ACT was based on patient condition and risk of thromboembolism. The management of patients with high thromboembolic risk included interruption of oral ACT, bridging anticoagulation with unfractionated heparin, and early postoperative reinstitution of oral ACT. In case of warfarin‐received patients, warfarin was interrupted 5 days before the operation, heparin was started and continued until the day of surgery, warfarin and postoperative bridging with heparin were resumed on postoperative day (POD) 1–2 when hemostasis was secured, and discontinued bridging when the PT‐INR was within therapeutic range. In case of DOAC‐received patients with bridging heparin, DOAC was interrupted 1–3 days before the operation, heparin was started and continued until the day of surgery, DOACs and heparin bridging were resumed on POD 1–2, and heparin was discontinued on POD 4–5. If DOAC therapy was managed without bridging heparin, DOAC was stopped 0–1 days before the surgery and resumed 1–2 days after the surgery when hemostasis was secured.</p><fig fig-type="Figure" xml:lang="en" id="ags312328-fig-0001" orientation="portrait" position="float"><label>Figure 1</label><caption><p>Consort diagram of the study. Abbreviations: ACT, anticoagulation therapy; DOAC, direct oral anticoagulant; GE, gastroenterological; HB, heparin bridging; NHB, non‐heparin bridging; WF, warfarin</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="nlm-graphic-3" position="float" orientation="portrait" xlink:href="AGS3-4-301-g001.jpg"/></fig><p>If a patient received antiplatelet therapy such as aspirin or clopidogrel, the perioperative management was performed according to the previously described perioperative management protocol (the Kokura Protocol).<xref rid="ags312328-bib-0011" ref-type="ref">
+<sup>11</sup>
+</xref>, <xref rid="ags312328-bib-0012" ref-type="ref">
+<sup>12</sup>
+</xref> Generally, antiplatelet agents were discontinued one week before surgery, but in patients with high thromboembolic risks, preoperative aspirin monotherapy was continued until the day before surgery. Postoperatively, early reinstitution of antiplatelets was performed unless there were signs of bleeding. For prevention of venous thromboembolism, mechanical prophylaxis (intermittent pneumatic compression and/or graduated compression stockings) and enforcement of early postoperative walking were generally performed, although routine use of medical prophylaxis with heparin was not adopted, except in the case of high venous thromboembolic risk patients with previous venous thrombosis or immobilization.</p><p>To assess the predicted thromboembolic risk of patients in each group, we used the revised CHADS<sub>2</sub> scoring system,<xref rid="ags312328-bib-0013" ref-type="ref">
+<sup>13</sup>
+</xref>, <xref rid="ags312328-bib-0014" ref-type="ref">
+<sup>14</sup>
+</xref>, <xref rid="ags312328-bib-0015" ref-type="ref">
+<sup>15</sup>
+</xref> which is widely used for the prediction of ischemic stroke or transient ischemic attack (TIA) in patients with atrial fibrillation or atrial flutter. This scoring system is an assessment tool that evaluates congestive heart failure, hypertension, age, diabetes, and ischemic stroke, and it categorizes patients with a score of 2 or higher into the high‐risk group. It has been reported that the revised CHADS<sub>2</sub> scoring system also predicts ischemic stroke and death in patients without a history of atrial fibrillation or atrial flutter.<xref rid="ags312328-bib-0016" ref-type="ref">
+<sup>16</sup>
+</xref>, <xref rid="ags312328-bib-0017" ref-type="ref">
+<sup>17</sup>
+</xref> To assess the predicted bleeding risk of patients in each group, we used the HAS‐BLED score,<xref rid="ags312328-bib-0018" ref-type="ref">
+<sup>18</sup>
+</xref> which is widely used for the predicting bleeding risk in anticoagulated patients with atrial fibrillation.</p><p>The severity of patient symptoms and level of patient functioning in terms of ambulation were reported according to the Eastern Cooperative Oncology Group scale of performance status.<xref rid="ags312328-bib-0019" ref-type="ref">
+<sup>19</sup>
+</xref> Postoperative complications were assessed and categorized according to the Clavien‐Dindo classification (CDC) and CDC class 2 or higher was considered significant.<xref rid="ags312328-bib-0020" ref-type="ref">
+<sup>20</sup>
+</xref> Postoperative thromboembolic complication was defined as per earlier reports.<xref rid="ags312328-bib-0011" ref-type="ref">
+<sup>11</sup>
+</xref>, <xref rid="ags312328-bib-0012" ref-type="ref">
+<sup>12</sup>
+</xref> In brief, thromboembolism included cerebral infarction, myocardial infarction, mesenteric infarction, pulmonary thromboembolism, and acute arterial embolism. Postoperative bleeding complication was categorized by ISTH (International Society of Thrombosis and Haemostasis) definition,<xref rid="ags312328-bib-0021" ref-type="ref">
+<sup>21</sup>
+</xref> which included luminal bleeding (for example, gastrointestinal bleeding), abdominal bleeding, intracranial hemorrhage, and abdominal wall hematoma. Operative mortality was defined as death within 30 days after surgery.</p><p>The primary outcome included intraoperative blood loss and postoperative bleeding complications. The background characteristics, perioperative factors, and surgical outcomes of the included patients were compared between the groups, and the risk factors of postoperative bleeding complication were assessed using logistic multivariate analysis.</p></sec><sec id="ags312328-sec-0008"><label>2.2</label><title>Statistical analysis</title><p>Continuous values were expressed as mean (standard deviation) or median (interquartile range), while categorical variables were presented as absolute numbers and percentages. For univariate comparisons, Fisher's exact probability test was used to evaluate categorical variables, and continuous variables were analyzed using one‐way analysis of variance and Kruskal‐Wallis test for normally distributed data and non‐normally distributed data, respectively. Multivariate logistic regression analysis was performed to determine the risk factors of thromboembolic complications. All <italic toggle="yes">P</italic>‐values were two‐sided, and <italic toggle="yes">P</italic>‐values less than .05 were considered statistically significant. All statistical analyses were performed using EZR (Saitama Medical Centre, Jichi Medical University), which is a graphical user interface for R (The R Foundation for Statistical Computing, Vienna, Austria, version 2.13.0).<xref rid="ags312328-bib-0022" ref-type="ref">
+<sup>22</sup>
+</xref>
+</p></sec></sec><sec sec-type="results" id="ags312328-sec-0009"><label>3</label><title>RESULTS</title><sec id="ags312328-sec-0010"><label>3.1</label><title>Patient and operative characteristics</title><p>A total of 334 patients were enrolled in this study. Figure <xref rid="ags312328-fig-0002" ref-type="fig">2</xref> shows the types of anticoagulation agents administered to this cohort. Warfarin was the most commonly used agent and was administered to 231 of the 334 patients (69.2%), whereas DOAC was administered to 103 of the 334 patients (30.8%). Most patients in the WF group, a total of 226 out of 231 patients (97.8%), were perioperatively managed with heparin bridging. Of the 103 patients who received DOACs, 18, 29, 39, and 17 of them were administered dabigatran, rivaroxaban, apixaban, and edoxaban, respectively, and only 34 of the 103 patients (33.0%) received perioperative heparin bridging.</p><fig fig-type="Figure" xml:lang="en" id="ags312328-fig-0002" orientation="portrait" position="float"><label>Figure 2</label><caption><p>Types of anticoagulation agents administered to the cohort. Warfarin was the most commonly used agent and was administered to 67% of patients, whereas DOACs were administered to 33% of patients. A total of 226 of the 231 patients (97.8%) who were administered warfarin also received perioperative management with heparin bridging, but only 34 of the 103 patients (33.0%) who were administered DOACs also received perioperative management with heparin bridging. Abbreviation: DOAC, direct oral anticoagulant</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="nlm-graphic-5" position="float" orientation="portrait" xlink:href="AGS3-4-301-g002.jpg"/></fig><p>Table <xref rid="ags312328-tbl-0001" ref-type="table">1</xref> shows the background characteristics of each group. The median ages in the WF, DOAC‐HB, and DOAC‐NHB groups were 75 years, 75 years, and 74 years, respectively (<italic toggle="yes">P</italic> = .927). There were also similarities between the groups in poor performance status of patients (grades 2–4) (<italic toggle="yes">P</italic> = .318), hypertension (<italic toggle="yes">P</italic> = .265), diabetes mellitus (<italic toggle="yes">P</italic> = .167), vascular diseases (<italic toggle="yes">P</italic> = .492), history of congestive heart failure (<italic toggle="yes">P</italic> = .116), abnormal liver function (<italic toggle="yes">P</italic> = .931), and history of cerebral infarction or TIA (<italic toggle="yes">P</italic> = .435) except for abnormal liver function (10.0% vs 0.0% vs 1.4%, <italic toggle="yes">P</italic> &lt; .001). Concerning indication for ACT, non‐valvular atrial fibrillation or flutter is the most prevalent in the whole cohort, and there was a difference in the rates of non‐valvular (61.9% vs 79.4% vs 84.1%, <italic toggle="yes">P</italic> = .002) and valvular atrial fibrillation/flutter (10.8% vs 5.9% vs 0.0%, <italic toggle="yes">P</italic> = .030) between the groups. The rates of patients receiving antiplatelet therapy and those treated by preoperative continuation of aspirin were identical between the groups. There was also no difference between the groups in the occurrence of patients with high bleeding risks categorized by HAS‐BLED score (44.6% vs 38.2% vs 37.7%, <italic toggle="yes">P</italic> = .634). The percentages of patients in the high‐risk category according to the revised CHADS<sub>2</sub> scoring system in the WF, DOAC‐HB, and DOAC‐NHB groups were 57.6%, 61.8%, and 59.4%, respectively (<italic toggle="yes">P</italic> = .606).</p><table-wrap id="ags312328-tbl-0001" xml:lang="en" content-type="Table" orientation="portrait" position="float"><label>Table 1</label><caption><p>Background characteristics of patients in the current cohort</p></caption><table frame="hsides" rules="groups"><col style="border-right:solid 1px #000000" span="1"/><col style="border-right:solid 1px #000000" span="1"/><col style="border-right:solid 1px #000000" span="1"/><col style="border-right:solid 1px #000000" span="1"/><col style="border-right:solid 1px #000000" span="1"/><thead valign="top"><tr style="border-bottom:solid 1px #000000"><th align="left" valign="top" rowspan="1" colspan="1">Variables</th><th align="left" valign="top" rowspan="1" colspan="1">WF (n = 231)</th><th align="left" valign="top" rowspan="1" colspan="1">DOAC‐HB (n = 34)</th><th align="left" valign="top" rowspan="1" colspan="1">DOAC‐NHB (n = 69)</th><th align="left" valign="top" rowspan="1" colspan="1">
+<italic toggle="yes">P</italic> value</th></tr></thead><tbody><tr><td align="left" rowspan="1" colspan="1">Age, y, median (range)</td><td align="left" rowspan="1" colspan="1">75 [44‐94]</td><td align="left" rowspan="1" colspan="1">75 [51‐87]</td><td align="left" rowspan="1" colspan="1">74 [44‐88]</td><td align="char" char="." rowspan="1" colspan="1">.927</td></tr><tr><td align="left" colspan="5" rowspan="1">Gender, n (%)</td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">Female</td><td align="left" rowspan="1" colspan="1">71 (30.7)</td><td align="left" rowspan="1" colspan="1">9 (26.5)</td><td align="left" rowspan="1" colspan="1">23 (33.3)</td><td align="char" char="." rowspan="1" colspan="1">.777</td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">Male</td><td align="left" rowspan="1" colspan="1">160 (69.3)</td><td align="left" rowspan="1" colspan="1">25 (73.5)</td><td align="left" rowspan="1" colspan="1">46 (66.7)</td><td align="char" char="." rowspan="1" colspan="1"> </td></tr><tr><td align="left" rowspan="1" colspan="1">BMI, kg/m<sup>2</sup>, median (range)</td><td align="left" rowspan="1" colspan="1">22.90 [14.2‐32.4]</td><td align="left" rowspan="1" colspan="1">23.6 [18.3‐33.3]</td><td align="left" rowspan="1" colspan="1">23.8 [14.2‐36.7]</td><td align="char" char="." rowspan="1" colspan="1">.087</td></tr><tr><td align="left" colspan="5" rowspan="1">Performance status, n (%)</td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">0, 1</td><td align="left" rowspan="1" colspan="1">194 (84.0)</td><td align="left" rowspan="1" colspan="1">32 (94.1)</td><td align="left" rowspan="1" colspan="1">59 (85.5)</td><td align="char" char="." rowspan="1" colspan="1">.318</td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">2‐4</td><td align="left" rowspan="1" colspan="1">37 (16.0)</td><td align="left" rowspan="1" colspan="1">2 (5.9)</td><td align="left" rowspan="1" colspan="1">10 (14.5)</td><td align="char" char="." rowspan="1" colspan="1"> </td></tr><tr><td align="left" colspan="5" rowspan="1">Concurrent diseases, n (%)</td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">Hypertension</td><td align="left" rowspan="1" colspan="1">91 (39.6)</td><td align="left" rowspan="1" colspan="1">12 (35.3)</td><td align="left" rowspan="1" colspan="1">34 (49.3)</td><td align="char" char="." rowspan="1" colspan="1">.272</td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">Diabetes mellitus</td><td align="left" rowspan="1" colspan="1">51 (22.2)</td><td align="left" rowspan="1" colspan="1">6 (17.6)</td><td align="left" rowspan="1" colspan="1">22 (31.9)</td><td align="char" char="." rowspan="1" colspan="1">.170</td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">Hx of congestive heart failure</td><td align="left" rowspan="1" colspan="1">85 (36.8)</td><td align="left" rowspan="1" colspan="1">7 (20.6)</td><td align="left" rowspan="1" colspan="1">20 (29.0)</td><td align="char" char="." rowspan="1" colspan="1">.127</td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">Vascular diseases</td><td align="left" rowspan="1" colspan="1">62 (27.0)</td><td align="left" rowspan="1" colspan="1">6 (17.6)</td><td align="left" rowspan="1" colspan="1">19 (27.5)</td><td align="char" char="." rowspan="1" colspan="1">.492</td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">Hx of cerebral infarction/TIA</td><td align="left" rowspan="1" colspan="1">48 (20.8)</td><td align="left" rowspan="1" colspan="1">8 (23.5)</td><td align="left" rowspan="1" colspan="1">10 (14.5)</td><td align="char" char="." rowspan="1" colspan="1">.454</td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">Abnormal renal function</td><td align="left" rowspan="1" colspan="1">
+<bold>23 (10.0)</bold>
+</td><td align="left" rowspan="1" colspan="1">
+<bold>0 (0.0)</bold>
+</td><td align="left" rowspan="1" colspan="1">
+<bold>1 (1.4)</bold>
+</td><td align="char" char="." rowspan="1" colspan="1">
+<bold>&lt;.001</bold>
+</td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">Abnormal liver function</td><td align="left" rowspan="1" colspan="1">19 (8.2)</td><td align="left" rowspan="1" colspan="1">2 (5.9)</td><td align="left" rowspan="1" colspan="1">7 (10.1)</td><td align="char" char="." rowspan="1" colspan="1">.931</td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">Hx of bleeding</td><td align="left" rowspan="1" colspan="1">67 (29.0)</td><td align="left" rowspan="1" colspan="1">13 (38.2)</td><td align="left" rowspan="1" colspan="1">21 (30.4)</td><td align="char" char="." rowspan="1" colspan="1">.670</td></tr><tr><td align="left" colspan="5" rowspan="1">Indication for ACT, n (%)</td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">AF (non‐valvular)</td><td align="left" rowspan="1" colspan="1">
+<bold>143 (61.9)</bold>
+</td><td align="left" rowspan="1" colspan="1">
+<bold>27 (79.4)</bold>
+</td><td align="left" rowspan="1" colspan="1">
+<bold>57 (82.6)</bold>
+</td><td align="char" char="." rowspan="1" colspan="1">
+<bold>.002</bold>
+</td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">AF (valvular)</td><td align="left" rowspan="1" colspan="1">
+<bold>25 (10.8)</bold>
+</td><td align="left" rowspan="1" colspan="1">
+<bold>2 (5.9)</bold>
+</td><td align="left" rowspan="1" colspan="1">
+<bold>0 (0.0)</bold>
+</td><td align="char" char="." rowspan="1" colspan="1">
+<bold>.030</bold>
+</td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">s/p cardiac valve replacement</td><td align="left" rowspan="1" colspan="1">34 (14.7)</td><td align="left" rowspan="1" colspan="1">1 (2.9)</td><td align="left" rowspan="1" colspan="1">0 (0.0)</td><td align="char" char="." rowspan="1" colspan="1">.105</td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">Hx of thrombosis</td><td align="left" rowspan="1" colspan="1">23 (10.0)</td><td align="left" rowspan="1" colspan="1">3 (8.8)</td><td align="left" rowspan="1" colspan="1">5 (7.2)</td><td align="char" char="." rowspan="1" colspan="1">.906</td></tr><tr><td align="left" rowspan="1" colspan="1">Antiplatelet therapy, n (%)</td><td align="left" rowspan="1" colspan="1">107 (46.5)</td><td align="left" rowspan="1" colspan="1">11 (32.4)</td><td align="left" rowspan="1" colspan="1">23 (33.3)</td><td align="char" char="." rowspan="1" colspan="1">.070</td></tr><tr><td align="left" rowspan="1" colspan="1">Continued antiplatelet thearpy, n (%)</td><td align="left" rowspan="1" colspan="1">53 (22.9)</td><td align="left" rowspan="1" colspan="1">8 (23.5)</td><td align="left" rowspan="1" colspan="1">19 (27.5)</td><td align="char" char="." rowspan="1" colspan="1">.734</td></tr><tr><td align="left" colspan="5" rowspan="1">HAS‐BLED score, n (%)</td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">Score 0‐2</td><td align="left" rowspan="1" colspan="1">128 (55.4)</td><td align="left" rowspan="1" colspan="1">21 (61.8)</td><td align="left" rowspan="1" colspan="1">43 (62.3)</td><td align="char" char="." rowspan="1" colspan="1">.634</td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">Score 3 or higher</td><td align="left" rowspan="1" colspan="1">103 (44.6)</td><td align="left" rowspan="1" colspan="1">13 (38.2)</td><td align="left" rowspan="1" colspan="1">26 (37.7)</td><td align="char" char="." rowspan="1" colspan="1"> </td></tr><tr><td align="left" colspan="5" rowspan="1">CHADS<sub>2</sub> score, n (%)</td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">Score 0</td><td align="left" rowspan="1" colspan="1">21 (9.1)</td><td align="left" rowspan="1" colspan="1">5 (14.7)</td><td align="left" rowspan="1" colspan="1">7 (10.1)</td><td align="char" char="." rowspan="1" colspan="1">.606</td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">Score 1</td><td align="left" rowspan="1" colspan="1">77 (33.3)</td><td align="left" rowspan="1" colspan="1">8 (23.5)</td><td align="left" rowspan="1" colspan="1">21 (30.4)</td><td align="char" char="." rowspan="1" colspan="1"> </td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">Score 2 or higher</td><td align="left" rowspan="1" colspan="1">133 (57.6)</td><td align="left" rowspan="1" colspan="1">21 (61.8)</td><td align="left" rowspan="1" colspan="1">41 (59.4)</td><td align="char" char="." rowspan="1" colspan="1"> </td></tr></tbody></table><table-wrap-foot id="ags312328-ntgp-0001"><title>Note</title><fn id="ags312328-note-0001"><p>Bold value indicates statistically significant.</p></fn><fn id="ags312328-note-0002"><p>Abbreviations: ACT, anticoagulation therapy; AF, atrial fibrillation or flutter; BMI, body mass index; DOAC, direct oral anticoagulant; Hx, history; TIA, transient ischemic attack; WF, warfarin.</p></fn></table-wrap-foot><permissions><copyright-holder>John Wiley &amp; Sons, Ltd</copyright-holder></permissions></table-wrap><p>Table <xref rid="ags312328-tbl-0002" ref-type="table">2</xref> shows the factors associated with the operative procedures in the whole cohort. The cohort consisted of 94 patients with benign disease and 240 patients with malignant disease, and 191 esophagogastrointestinal resections and 113 hepatobiliary and pancreatic resections were performed. In terms of the mode of surgery, 200 patients underwent laparoscopic surgery, and 134 patients underwent open surgery. There were no statistically significant differences between the groups in the type of disease (<italic toggle="yes">P</italic> = .373) and type of surgery (<italic toggle="yes">P</italic> = .952), but laparoscopic surgery was less frequently performed in the WF group than in the DOAC‐HB group and the DOAC‐NHB group (54.5% vs 67.6% vs 73.9%, <italic toggle="yes">P</italic> = .009). Although there were similarities in surgical blood loss (<italic toggle="yes">P</italic> = .772) and rate of intraoperative red blood cell (RBC) transfusion (<italic toggle="yes">P</italic> = .919) between the groups, the duration of operation was shorter in the WF group than in the DOAC‐HB group and the DOAC‐NHB group (177 minutes vs 195 minutes vs 222 minutes, <italic toggle="yes">P</italic> = .035).</p><table-wrap id="ags312328-tbl-0002" xml:lang="en" content-type="Table" orientation="portrait" position="float"><label>Table 2</label><caption><p>Factors regarding operative procedures in the cohort</p></caption><table frame="hsides" rules="groups"><col style="border-right:solid 1px #000000" span="1"/><col style="border-right:solid 1px #000000" span="1"/><col style="border-right:solid 1px #000000" span="1"/><col style="border-right:solid 1px #000000" span="1"/><col style="border-right:solid 1px #000000" span="1"/><thead valign="top"><tr style="border-bottom:solid 1px #000000"><th align="left" valign="top" rowspan="1" colspan="1">Variables</th><th align="left" valign="top" rowspan="1" colspan="1">WF (n = 231)</th><th align="left" valign="top" rowspan="1" colspan="1">DOAC‐HB (n = 34)</th><th align="left" valign="top" rowspan="1" colspan="1">DOAC‐NHB (n = 69)</th><th align="left" valign="top" rowspan="1" colspan="1">
+<italic toggle="yes">P</italic> value</th></tr></thead><tbody><tr><td align="left" colspan="5" rowspan="1">Type of diseases, n (%)</td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">Benign diseases</td><td align="left" rowspan="1" colspan="1">70 (30.3)</td><td align="left" rowspan="1" colspan="1">7 (20.6)</td><td align="left" rowspan="1" colspan="1">17 (24.6)</td><td align="char" char="." rowspan="1" colspan="1">.373</td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">Malignant diseases</td><td align="left" rowspan="1" colspan="1">161 (69.7)</td><td align="left" rowspan="1" colspan="1">27 (79.4)</td><td align="left" rowspan="1" colspan="1">52 (75.4)</td><td align="char" char="." rowspan="1" colspan="1"> </td></tr><tr><td align="left" colspan="5" rowspan="1">Type of surgery, n (%)</td></tr><tr><td align="left" style="padding-left:10%" colspan="5" rowspan="1">GI surgery</td></tr><tr><td align="left" style="padding-left:15%" rowspan="1" colspan="1">Esophagogastric resection</td><td align="left" rowspan="1" colspan="1">42 (18.2)</td><td align="left" rowspan="1" colspan="1">6 (17.6)</td><td align="left" rowspan="1" colspan="1">16 (23.1)</td><td align="char" char="." rowspan="1" colspan="1">.952</td></tr><tr><td align="left" style="padding-left:15%" rowspan="1" colspan="1">Colorectal resection</td><td align="left" rowspan="1" colspan="1">87 (37.7)</td><td align="left" rowspan="1" colspan="1">15 (44.1)</td><td align="left" rowspan="1" colspan="1">25 (36.2)</td><td align="char" char="." rowspan="1" colspan="1"> </td></tr><tr><td align="left" style="padding-left:10%" colspan="5" rowspan="1">HBP surgery</td></tr><tr><td align="left" style="padding-left:15%" rowspan="1" colspan="1">Cholecystectomy</td><td align="left" rowspan="1" colspan="1">45 (19.5)</td><td align="left" rowspan="1" colspan="1">6 (17.6)</td><td align="left" rowspan="1" colspan="1">13 (18.8)</td><td align="char" char="." rowspan="1" colspan="1"> </td></tr><tr><td align="left" style="padding-left:15%" rowspan="1" colspan="1">Liver resection</td><td align="left" rowspan="1" colspan="1">24 (10.4)</td><td align="left" rowspan="1" colspan="1">3 (8.8)</td><td align="left" rowspan="1" colspan="1">7 (10.1)</td><td align="char" char="." rowspan="1" colspan="1"> </td></tr><tr><td align="left" style="padding-left:15%" rowspan="1" colspan="1">Panreatic resection</td><td align="left" rowspan="1" colspan="1">9 (3.9)</td><td align="left" rowspan="1" colspan="1">2 (5.9)</td><td align="left" rowspan="1" colspan="1">4 (5.8)</td><td align="char" char="." rowspan="1" colspan="1"> </td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">Others</td><td align="left" rowspan="1" colspan="1">24 (10.4)</td><td align="left" rowspan="1" colspan="1">2 (5.9)</td><td align="left" rowspan="1" colspan="1">4 (5.8)</td><td align="char" char="." rowspan="1" colspan="1"> </td></tr><tr><td align="left" colspan="5" rowspan="1">Mode of surgery, n (%)</td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">Open surgery</td><td align="left" rowspan="1" colspan="1">
+<bold>105 (45.5)</bold>
+</td><td align="left" rowspan="1" colspan="1">
+<bold>11 (32.4)</bold>
+</td><td align="left" rowspan="1" colspan="1">
+<bold>18 (26.1)</bold>
+</td><td align="char" char="." rowspan="1" colspan="1">
+<bold>.009</bold>
+</td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">Laparoscopic surgery</td><td align="left" rowspan="1" colspan="1">
+<bold>126 (54.5)</bold>
+</td><td align="left" rowspan="1" colspan="1">
+<bold>23 (67.6)</bold>
+</td><td align="left" rowspan="1" colspan="1">
+<bold>51 (73.9)</bold>
+</td><td align="char" char="." rowspan="1" colspan="1"> </td></tr><tr><td align="left" rowspan="1" colspan="1">Duration of operation, min, median (range)</td><td align="left" rowspan="1" colspan="1">
+<bold>177 [48‐657]</bold>
+</td><td align="left" rowspan="1" colspan="1">
+<bold>194.5 [68</bold>‐<bold>659]</bold>
+</td><td align="left" rowspan="1" colspan="1">
+<bold>222 [33</bold>‐<bold>645]</bold>
+</td><td align="char" char="." rowspan="1" colspan="1">
+<bold>.035</bold>
+</td></tr><tr><td align="left" rowspan="1" colspan="1">Surgical blood loss, mL, median (range)</td><td align="left" rowspan="1" colspan="1">35 [0‐3400]</td><td align="left" rowspan="1" colspan="1">35 [0‐2100]</td><td align="left" rowspan="1" colspan="1">35 [0‐1040]</td><td align="char" char="." rowspan="1" colspan="1">.772</td></tr><tr><td align="left" rowspan="1" colspan="1">Surgical blood loss ≥ 500 mL, n (%)</td><td align="left" rowspan="1" colspan="1">19 (8.2)</td><td align="left" rowspan="1" colspan="1">3 (8.8)</td><td align="left" rowspan="1" colspan="1">5 (7.2)</td><td align="char" char="." rowspan="1" colspan="1">.952</td></tr><tr><td align="left" rowspan="1" colspan="1">Intraoperative RBC transfusion, n (%)</td><td align="left" rowspan="1" colspan="1">18 (7.8)</td><td align="left" rowspan="1" colspan="1">2 (5.9)</td><td align="left" rowspan="1" colspan="1">5 (7.2)</td><td align="char" char="." rowspan="1" colspan="1">.919</td></tr></tbody></table><table-wrap-foot id="ags312328-ntgp-0002"><title>Note</title><fn id="ags312328-note-0003"><p>Bold value indicates statistically significant.</p></fn><fn id="ags312328-note-0004"><p>Abbreviations: DOAC, direct oral anticoagulant; RBC, red blood cell; WF, warfarin.</p></fn></table-wrap-foot><permissions><copyright-holder>John Wiley &amp; Sons, Ltd</copyright-holder></permissions></table-wrap></sec><sec id="ags312328-sec-0011"><label>3.2</label><title>Postoperative bleeding and thromboembolic complications</title><p>Table <xref rid="ags312328-tbl-0003" ref-type="table">3</xref> shows the factors associated with postoperative morbidity and mortality in the cohort. Postoperative complications occurred in 95 of the 334 patients (28.4%). The incidences of severe postoperative complications (CDC class 3 or higher) in the WF, DOAC‐HB, and DOAC‐NHB groups were 8.7%, 20.6%, and 5.8%, respectively (<italic toggle="yes">P</italic> = .071). Thromboembolic complications were observed in only two of the 231 patients (0.9%) in the WF group (cerebral infarction in one patient and pulmonary embolism in the other), but thromboembolism did not occur in any patient treated with a DOAC.</p><table-wrap id="ags312328-tbl-0003" xml:lang="en" content-type="Table" orientation="portrait" position="float"><label>Table 3</label><caption><p>Factors concerning postoperative morbidity and mortality in the cohort</p></caption><table frame="hsides" rules="groups"><col style="border-right:solid 1px #000000" span="1"/><col style="border-right:solid 1px #000000" span="1"/><col style="border-right:solid 1px #000000" span="1"/><col style="border-right:solid 1px #000000" span="1"/><col style="border-right:solid 1px #000000" span="1"/><thead valign="top"><tr style="border-bottom:solid 1px #000000"><th align="left" valign="top" rowspan="1" colspan="1">Variables</th><th align="left" valign="top" rowspan="1" colspan="1">WF (n = 231)</th><th align="left" valign="top" rowspan="1" colspan="1">DOAC‐HB (n = 34)</th><th align="left" valign="top" rowspan="1" colspan="1">DOAC‐NHB (n = 69)</th><th align="left" valign="top" rowspan="1" colspan="1">
+<italic toggle="yes">P</italic> value</th></tr></thead><tbody><tr><td align="left" colspan="5" rowspan="1">Postoperative complication, n (%)</td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">C‐D class 0</td><td align="left" rowspan="1" colspan="1">166 (71.9)</td><td align="left" rowspan="1" colspan="1">18 (52.9)</td><td align="left" rowspan="1" colspan="1">55 (79.7)</td><td align="char" char="." rowspan="4" colspan="1">.071</td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">C‐D class 1</td><td align="left" rowspan="1" colspan="1">13 (5.6)</td><td align="left" rowspan="1" colspan="1">3 (8.8)</td><td align="left" rowspan="1" colspan="1">6 (8.7)</td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">C‐D class 2</td><td align="left" rowspan="1" colspan="1">32 (13.9)</td><td align="left" rowspan="1" colspan="1">6 (17.6)</td><td align="left" rowspan="1" colspan="1">4 (5.8)</td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">C‐D class 3 or higher</td><td align="left" rowspan="1" colspan="1">20 (8.7)</td><td align="left" rowspan="1" colspan="1">7 (20.6)</td><td align="left" rowspan="1" colspan="1">4 (5.8)</td></tr><tr><td align="left" rowspan="1" colspan="1">Postop. bleeding complication, n (%)</td><td align="left" rowspan="1" colspan="1">
+<bold>11 (4.8)</bold>
+</td><td align="left" rowspan="1" colspan="1">
+<bold>5 (14.7)</bold>
+</td><td align="left" rowspan="1" colspan="1">
+<bold>1 (1.4)</bold>
+</td><td align="char" char="." rowspan="5" colspan="1">
+<bold>.011</bold>
+</td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">Luminal bleeding, n (%)</td><td align="left" rowspan="1" colspan="1">9 (3.9)</td><td align="left" rowspan="1" colspan="1">3 (8.8)</td><td align="left" rowspan="1" colspan="1">0 (0.0)</td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">Abdominal bleeding, n (%)</td><td align="left" rowspan="1" colspan="1">1 (0.4)</td><td align="left" rowspan="1" colspan="1">2 (5.9)</td><td align="left" rowspan="1" colspan="1">0 (0.0)</td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">Abdominal wall hematoma, n (%)</td><td align="left" rowspan="1" colspan="1">0 (0.0)</td><td align="left" rowspan="1" colspan="1">0 (0.0)</td><td align="left" rowspan="1" colspan="1">1 (1.4)</td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">Intracranial hemorrhage, n (%)</td><td align="left" rowspan="1" colspan="1">1 (0.4)</td><td align="left" rowspan="1" colspan="1">0 (0.0)</td><td align="left" rowspan="1" colspan="1">0 (0.0)</td></tr><tr><td align="left" rowspan="1" colspan="1">Postop. thrombotic complication, n (%)</td><td align="left" rowspan="1" colspan="1">2 (0.9)</td><td align="left" rowspan="1" colspan="1">0 (0.0)</td><td align="left" rowspan="1" colspan="1">0 (0.0)</td><td align="char" char="." rowspan="3" colspan="1">.637</td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">Cerebral infarction, n (%)</td><td align="left" rowspan="1" colspan="1">1 (0.4)</td><td align="left" rowspan="1" colspan="1">0 (0.0)</td><td align="left" rowspan="1" colspan="1">0 (0.0)</td></tr><tr><td align="left" style="padding-left:10%" rowspan="1" colspan="1">Pulmonary embolism, n (%)</td><td align="left" rowspan="1" colspan="1">1 (0.4)</td><td align="left" rowspan="1" colspan="1">0 (0.0)</td><td align="left" rowspan="1" colspan="1">0 (0.0)</td></tr><tr><td align="left" rowspan="1" colspan="1">Operative mortality, n (%)</td><td align="left" rowspan="1" colspan="1">3 (1.3)</td><td align="left" rowspan="1" colspan="1">0 (0.0)</td><td align="left" rowspan="1" colspan="1">1 (1.4)</td><td align="char" char="." rowspan="1" colspan="1">.791</td></tr><tr><td align="left" rowspan="1" colspan="1">Length of postop. stay, d, median (range)</td><td align="left" rowspan="1" colspan="1">
+<bold>14 [3‐121]</bold>
+</td><td align="left" rowspan="1" colspan="1">
+<bold>12.5 [3‐64]</bold>
+</td><td align="left" rowspan="1" colspan="1">
+<bold>11 [3‐147]</bold>
+</td><td align="char" char="." rowspan="1" colspan="1">
+<bold>.009</bold>
+</td></tr></tbody></table><table-wrap-foot id="ags312328-ntgp-0003"><title>Note</title><fn id="ags312328-note-0005"><p>Bold value indicates statistically significant.</p></fn><fn id="ags312328-note-0006"><p>Abbreviations: C‐D, Clavien‐Dindo; DOAC, direct oral anticoagulant; NA, not available; Postop., postoperative; WF, warfarin.</p></fn></table-wrap-foot><permissions><copyright-holder>John Wiley &amp; Sons, Ltd</copyright-holder></permissions></table-wrap><p>The incidence of major postoperative bleeding complication was significantly higher in the DOAC‐HB group than in the WF group and the DOAC‐NHB group (14.7% vs 4.8% vs 1.4%, <italic toggle="yes">P</italic> = .011, Figure <xref rid="ags312328-fig-0003" ref-type="fig">3</xref>). There was only a single case of postoperative bleeding (abdominal wall hematoma) in the DOAC‐NHB group, which occurred on POD 49 after pancreaticoduodenectomy and persistent postoperative pancreatic fistula, in a patient receiving both apixaban and aspirin, and required repeated hemostasis. Postoperative bleeding occurred in five patients in the DOAC‐HB group, which included three with gastrointestinal bleeding requiring endoscopic hemostasis (anastomotic bleeding in two and bleeding from gastric ulcer in one) and two with intra‐abdominal bleeding requiring relaparotomy. All five bleeding complications occurred after gastrointestinal cancer surgery with anastomosis, and four out of five cases occurred during heparin bridging period (POD 3‐5), except for the case of bleeding from gastric Dieulafoy ulcer, which occurred on POD 23 after persistent postoperative ileus. The mortality rates in the WF, DOAC‐HB, and DOAC‐NHB groups were 1.3%, 0.0%, and 1.4%, respectively (<italic toggle="yes">P</italic> = .791).</p><fig fig-type="Figure" xml:lang="en" id="ags312328-fig-0003" orientation="portrait" position="float"><label>Figure 3</label><caption><p>Incidence of postoperative bleeding and thromboembolic complications in each group. Thromboembolic complications only occurred in 2 of the 231 patients (0.9%) in the WF group, but thromboembolism did not occur in the patients treated with DOACs. The incidence of postoperative bleeding complication was significantly higher in the DOAC‐HB group than in the WF group and the DOAC‐NHB group (14.7% vs 4.8% vs 1.4%, <italic toggle="yes">P</italic> = .011). In the DOAC‐NHB group, only I case of postoperative bleeding (abdominal wall hematoma) was observed. Abbreviations: DOAC, direct oral anticoagulant; HB, heparin bridging; NHB, non‐heparin bridging; WF, warfarin</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="nlm-graphic-7" position="float" orientation="portrait" xlink:href="AGS3-4-301-g003.jpg"/></fig></sec><sec id="ags312328-sec-0012"><label>3.3</label><title>Risk factors affecting thromboembolic and bleeding complications</title><p>Univariate and multivariate analyses of postoperative bleeding complications in the cohort were conducted and are shown in Table <xref rid="ags312328-tbl-0004" ref-type="table">4</xref>. Univariate analysis revealed that only DOAC treatment with heparin bridging is associated with postoperative bleeding. Multivariate analysis also showed that DOAC treatment with heparin bridging is independently and significantly associated with postoperative bleeding (odds ratio = 11.60, <italic toggle="yes">P</italic> = .028).</p><table-wrap id="ags312328-tbl-0004" xml:lang="en" content-type="Table" orientation="portrait" position="float"><label>Table 4</label><caption><p>Univariate and multivariate analyses of postoperative bleeding complication in the whole cohort (n = 334)</p></caption><table frame="hsides" rules="groups"><col style="border-right:solid 1px #000000" span="1"/><col style="border-right:solid 1px #000000" span="1"/><col style="border-right:solid 1px #000000" span="1"/><col style="border-right:solid 1px #000000" span="1"/><col style="border-right:solid 1px #000000" span="1"/><thead valign="bottom"><tr style="border-bottom:solid 1px #000000"><th align="left" rowspan="2" valign="bottom" colspan="1">Variables</th><th align="left" style="border-bottom:solid 1px #000000" valign="bottom" rowspan="1" colspan="1">Univariate</th><th align="left" colspan="3" style="border-bottom:solid 1px #000000" valign="bottom" rowspan="1">Multivariate analyses</th></tr><tr style="border-bottom:solid 1px #000000"><th align="left" valign="bottom" rowspan="1" colspan="1">
+<italic toggle="yes">P</italic> value</th><th align="left" valign="bottom" rowspan="1" colspan="1">Odds ratio</th><th align="left" valign="bottom" rowspan="1" colspan="1">95% CI</th><th align="left" valign="bottom" rowspan="1" colspan="1">
+<italic toggle="yes">P</italic> value</th></tr></thead><tbody><tr><td align="left" rowspan="1" colspan="1">Age ≥ 75 y</td><td align="char" char="." rowspan="1" colspan="1">.451</td><td align="char" char="." rowspan="1" colspan="1">—</td><td align="left" rowspan="1" colspan="1">—</td><td align="char" char="." rowspan="1" colspan="1">—</td></tr><tr><td align="left" rowspan="1" colspan="1">Male gender</td><td align="char" char="." rowspan="1" colspan="1">.784</td><td align="char" char="." rowspan="1" colspan="1">—</td><td align="left" rowspan="1" colspan="1">—</td><td align="char" char="." rowspan="1" colspan="1">—</td></tr><tr><td align="left" rowspan="1" colspan="1">BMI ≥ 30 kg/m<sup>2</sup>
+</td><td align="char" char="." rowspan="1" colspan="1">1.000</td><td align="char" char="." rowspan="1" colspan="1">—</td><td align="left" rowspan="1" colspan="1">—</td><td align="char" char="." rowspan="1" colspan="1">—</td></tr><tr><td align="left" rowspan="1" colspan="1">Performance status 2‐4</td><td align="char" char="." rowspan="1" colspan="1">.712</td><td align="char" char="." rowspan="1" colspan="1">—</td><td align="left" rowspan="1" colspan="1">—</td><td align="char" char="." rowspan="1" colspan="1">—</td></tr><tr><td align="left" rowspan="1" colspan="1">Hypertension</td><td align="char" char="." rowspan="1" colspan="1">.450</td><td align="char" char="." rowspan="1" colspan="1">—</td><td align="left" rowspan="1" colspan="1">—</td><td align="char" char="." rowspan="1" colspan="1">—</td></tr><tr><td align="left" rowspan="1" colspan="1">Diabetes mellitus</td><td align="char" char="." rowspan="1" colspan="1">.771</td><td align="char" char="." rowspan="1" colspan="1">—</td><td align="left" rowspan="1" colspan="1">—</td><td align="char" char="." rowspan="1" colspan="1">—</td></tr><tr><td align="left" rowspan="1" colspan="1">Vascular diseases</td><td align="char" char="." rowspan="1" colspan="1">.771</td><td align="char" char="." rowspan="1" colspan="1">—</td><td align="left" rowspan="1" colspan="1">—</td><td align="char" char="." rowspan="1" colspan="1">—</td></tr><tr><td align="left" rowspan="1" colspan="1">History of CHF</td><td align="char" char="." rowspan="1" colspan="1">.280</td><td align="char" char="." rowspan="1" colspan="1">—</td><td align="left" rowspan="1" colspan="1">—</td><td align="char" char="." rowspan="1" colspan="1">—</td></tr><tr><td align="left" rowspan="1" colspan="1">History of cerebral infarction/TIA</td><td align="char" char="." rowspan="1" colspan="1">.747</td><td align="char" char="." rowspan="1" colspan="1">—</td><td align="left" rowspan="1" colspan="1">—</td><td align="char" char="." rowspan="1" colspan="1">—</td></tr><tr><td align="left" rowspan="1" colspan="1">Preoperative aspirin continuation</td><td align="char" char="." rowspan="1" colspan="1">.549</td><td align="char" char="." rowspan="1" colspan="1">1.460</td><td align="left" rowspan="1" colspan="1">0.49‐4.38</td><td align="char" char="." rowspan="1" colspan="1">.500</td></tr><tr><td align="left" rowspan="1" colspan="1">Warfarin therapy</td><td align="char" char="." rowspan="1" colspan="1">.611</td><td align="char" char="." rowspan="1" colspan="1">3.130</td><td align="left" rowspan="1" colspan="1">0.38‐25.0</td><td align="char" char="." rowspan="1" colspan="1">.290</td></tr><tr><td align="left" rowspan="1" colspan="1">DOAC with heparin bridging</td><td align="char" char="." rowspan="1" colspan="1">
+<bold>.011</bold>
+</td><td align="char" char="." rowspan="1" colspan="1">
+<bold>11.60</bold>
+</td><td align="left" rowspan="1" colspan="1">
+<bold>1.29</bold>‐<bold>104.0</bold>
+</td><td align="char" char="." rowspan="1" colspan="1">
+<bold>.028</bold>
+</td></tr><tr><td align="left" rowspan="1" colspan="1">HBP surgery</td><td align="char" char="." rowspan="1" colspan="1">.480</td><td align="char" char="." rowspan="1" colspan="1">—</td><td align="left" rowspan="1" colspan="1">—</td><td align="char" char="." rowspan="1" colspan="1">—</td></tr><tr><td align="left" rowspan="1" colspan="1">Laparoscopic surgery</td><td align="char" char="." rowspan="1" colspan="1">.199</td><td align="char" char="." rowspan="1" colspan="1">0.560</td><td align="left" rowspan="1" colspan="1">0.20‐1.54</td><td align="char" char="." rowspan="1" colspan="1">.260</td></tr></tbody></table><table-wrap-foot id="ags312328-ntgp-0004"><title>Note</title><fn id="ags312328-note-0007"><p>Bold value indicates statistically significant.</p></fn><fn id="ags312328-note-0008"><p>Abbreviations: APT, antiplatelet therapy; BMI, body mass index; CHF, congestive heart failure; CI, confidence interval; DOAC, direct oral anticoagulant; HBP, hepatobiliary and pancreas; TIA, transient ischemic attack.</p></fn></table-wrap-foot><permissions><copyright-holder>John Wiley &amp; Sons, Ltd</copyright-holder></permissions></table-wrap></sec></sec><sec sec-type="discussion" id="ags312328-sec-0013"><label>4</label><title>DISCUSSION</title><p>In this study, which reviewed 334 patients who received ACT and underwent elective GE surgery, it was found that the incidences of overall postoperative complication, major bleeding complication, and thromboembolism were 28.4%, 5.1%, and 0.6%, respectively. Thirty‐four patients (33.0%) treated with DOACs received perioperative heparin bridging. Surgical blood loss and rate of RBC transfusion were identical between the groups, and thromboembolism was observed only in the WF group (0.9% of patients in the WF group). The incidence of major postoperative bleeding was significantly higher in the DOAC‐HB group than in the other groups, and multivariate analysis showed that DOAC therapy with heparin bridging is the most significant risk factor of major postoperative bleeding (odds ratio = 11.60, <italic toggle="yes">P</italic> = .028). Therefore, perioperative bridging with heparin is not recommended during DOAC therapy interruption even for patients who undergo major GE surgery.</p><p>Currently, DOACs are increasingly prescribed for the prevention of arterial or venous thromboembolism. In 2011, dabigatran was approved and is indicated for the prevention of ischemic stroke and systemic embolism in patients with non‐valvular atrial fibrillation. Factor Xa inhibitors were then launched with the same indications. They are “easy‐to‐use” drugs with a wide range of safety. Compared to warfarin, DOACs have superior pharmacological properties such as better dose‐response, less difference in anticoagulant activity between individuals, no effect of vitamin K intake on anticoagulant activity, and few drug interactions.<xref rid="ags312328-bib-0005" ref-type="ref">
+<sup>5</sup>
+</xref>, <xref rid="ags312328-bib-0023" ref-type="ref">
+<sup>23</sup>
+</xref> Clinically, DOAC therapy also has many advantages including a 19% reduction in mortality and a 52% reduction in the incidence of intracranial hemorrhage compared to warfarin therapy.<xref rid="ags312328-bib-0005" ref-type="ref">
+<sup>5</sup>
+</xref>, <xref rid="ags312328-bib-0023" ref-type="ref">
+<sup>23</sup>
+</xref> There is strong evidence from large‐scale randomized controlled trials supporting the use of all four DOAC agents, and the results of a meta‐analysis on these four agents have been published in The Lancet.<xref rid="ags312328-bib-0005" ref-type="ref">
+<sup>5</sup>
+</xref> The efficacy of DOACs (in preventing thromboembolism) is significantly higher than that of warfarin, and the safety of DOACs (in preventing bleeding events) is similar to that of warfarin.</p><p>DOACs are fast‐acting agents that reach peak blood concentration 0.5–5 hours after administration. The half‐lives of DOACs are also short (approximately 12 hours), and their anticoagulant effect fades within 48 hours after their withdrawal.<xref rid="ags312328-bib-0009" ref-type="ref">
+<sup>9</sup>
+</xref> It has been reported that the anti‐factor Xa activity of factor Xa inhibitors fades within 48 hours of last intake in patients who receive them once a day (for example, rivaroxaban and edoxaban), and it fades within 36 hours in patients who receive them twice a day (for example, apixaban).<xref rid="ags312328-bib-0024" ref-type="ref">
+<sup>24</sup>
+</xref>, <xref rid="ags312328-bib-0025" ref-type="ref">
+<sup>25</sup>
+</xref> Therefore, careful assessment of the risks and benefits to patients is necessary when DOAC therapy is stopped for longer than 36–48 hours.</p><p>The recently updated guideline on GE endoscopy and antithrombotic therapy<xref rid="ags312328-bib-0009" ref-type="ref">
+<sup>9</sup>
+</xref> recommends discontinuation of DOAC therapy on the morning of the procedure and resumption of DOAC therapy on the morning after the procedure in patients at high risk of bleeding. However, there is no evidence or guideline yet on GE surgery for patients who are administered DOACs; therefore, the safety of surgical procedures, including open GE surgery and laparoscopic GE surgery, should be assessed. This study showed that perioperative management using DOACs without heparin bridging is safe and feasible even for patients who undergo GE surgery.</p><p>With regard to the perioperative management of patients who received DOAC therapy, heparin replacement after cessation of DOAC therapy was initially recommended in the guidelines for gastrointestinal endoscopy or non‐cardiac surgery.<xref rid="ags312328-bib-0026" ref-type="ref">
+<sup>26</sup>
+</xref>, <xref rid="ags312328-bib-0027" ref-type="ref">
+<sup>27</sup>
+</xref> However, the therapeutic effect of DOACs diminishes shortly after onset of action, and the major adverse effects of heparin replacement (including increased postoperative bleeding) were identified in the BRIDGE study or in other studies.<xref rid="ags312328-bib-0012" ref-type="ref">
+<sup>12</sup>
+</xref>, <xref rid="ags312328-bib-0028" ref-type="ref">
+<sup>28</sup>
+</xref> The most recently updated guidelines recommend DOAC withdrawal for only a short period (36–48 hours) during the surgery and procedure but did not recommend heparin bridging during DOAC cessation even for procedures associated with a high risk of bleeding.<xref rid="ags312328-bib-0009" ref-type="ref">
+<sup>9</sup>
+</xref>, <xref rid="ags312328-bib-0029" ref-type="ref">
+<sup>29</sup>
+</xref>, <xref rid="ags312328-bib-0030" ref-type="ref">
+<sup>30</sup>
+</xref>
+</p><p>Several reviews and large‐scale cohort studies<xref rid="ags312328-bib-0031" ref-type="ref">
+<sup>31</sup>
+</xref>, <xref rid="ags312328-bib-0032" ref-type="ref">
+<sup>32</sup>
+</xref> also suggest that perioperative management of patients using DOACs without heparin bridging is safe and feasible during non‐cardiac surgery. A recently published prospective multicenter cohort study (the PAUSE study) examined outcomes in 3007 adult patients with atrial fibrillation who received DOAC therapy and underwent an elective surgery or procedure.<xref rid="ags312328-bib-0032" ref-type="ref">
+<sup>32</sup>
+</xref> DOAC therapy was interrupted 1–2 days prior and resumed 1–2 days after the surgery or procedure. The rate of major bleeding 30 days after the surgery or procedure was 0.90%–1.85%, and the rate of arterial thromboembolism was 0.16%–0.60%. The study suggested that a standardized perioperative DOAC management strategy without heparin bridging can be safely used for patients with atrial fibrillation who undergo surgery. Although the patients in this study underwent a relatively small number of major digestive surgeries, the optimal DOAC therapy without heparin bridging is recommended even for patients who undergo surgeries with a high risk of bleeding such as GE surgery. Our study also showed that perioperative DOAC management without heparin bridging is safe and feasible even for patients who undergo GE surgery.</p><p>In this study, the rate of postoperative bleeding complication was significantly higher in the DOAC‐HB group than in the other groups, and luminal (gastrointestinal) bleeding was the most frequent type of bleeding. Heparin bridging may accelerate the incidence of luminal bleeding especially in patients who undergo GE surgery with gastrointestinal anastomosis. The correlation between DOAC therapy with heparin bridging and postoperative luminal bleeding should be further investigated.</p><p>This study has some limitations. First, it is a retrospective review from a single center, and this reduces the strength of the conclusion. This limitation will be mitigated in a later follow‐up study. Second, our institution is a high‐volume tertiary referral hospital for surgical patients who receive antithrombotic therapy; therefore, our findings may not be generalizable to lower‐volume centers. This limitation can be minimized by conducting prospective multi‐institutional studies.</p></sec><sec sec-type="conclusions" id="ags312328-sec-0014"><label>5</label><title>CONCLUSIONS</title><p>This study, in reviewing 334 patients who received ACT and underwent elective GE surgery, showed that DOAC therapy with heparin bridging is the most significant risk factor for postoperative bleeding complication. Perioperative bridging with heparin is not recommended during DOAC therapy interruption even for patients who undergo major GE surgery.</p></sec><sec sec-type="COI-statement" id="ags312328-sec-0016"><title>DISCLOSURES</title><p>Conflicts of Interest: All authors declare no conflicts of interest.</p><p>Ethical Approval: This work was approved by the ethics committee of Kokura Memorial Hospital (#19061903).</p><p>Author Contributions: TF: study conception and design. TF, RT and SN: acquisition of data. TF: analysis and interpretation of data; drafting of manuscript. TF and SN: critical revision.</p></sec></body><back><ack id="ags312328-sec-0015"><title>ACKNOWLEDGEMENTS</title><p>We would like to thank Editage (<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="http://www.editage.com">http://www.editage.com</ext-link>) for English language editing.</p></ack><ref-list content-type="cited-references" id="ags312328-bibl-0001"><title>REFERENCES</title><ref id="ags312328-bib-0001"><label>1</label><mixed-citation publication-type="journal" id="ags312328-cit-0001">
+<string-name name-style="western">
+<surname>Connolly</surname>
+<given-names>SJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Ezekowitz</surname>
+<given-names>MD</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Yusuf</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Eikelboom</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Oldgren</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Parekh</surname>
+<given-names>A</given-names>
+</string-name>, et al. <article-title>Dabigatran versus warfarin in patients with atrial fibrillation</article-title>. <source xml:lang="en">N Engl J Med</source>. <year>2009</year>;<volume>361</volume>(<issue>12</issue>):<fpage>1139</fpage>–<lpage>51</lpage>.<pub-id pub-id-type="pmid">19717844</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1056/NEJMoa0905561</pub-id></mixed-citation></ref><ref id="ags312328-bib-0002"><label>2</label><mixed-citation publication-type="journal" id="ags312328-cit-0002">
+<string-name name-style="western">
+<surname>Patel</surname>
+<given-names>MR</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Mahaffey</surname>
+<given-names>KW</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Garg</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Pan</surname>
+<given-names>G</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Singer</surname>
+<given-names>DE</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hacke</surname>
+<given-names>W</given-names>
+</string-name>, et al. <article-title>Rivaroxaban versus warfarin in nonvalvular atrial fibrillation</article-title>. <source xml:lang="en">N Engl J Med</source>. <year>2011</year>;<volume>365</volume>(<issue>10</issue>):<fpage>883</fpage>–<lpage>91</lpage>.<pub-id pub-id-type="pmid">21830957</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1056/NEJMoa1009638</pub-id></mixed-citation></ref><ref id="ags312328-bib-0003"><label>3</label><mixed-citation publication-type="journal" id="ags312328-cit-0003">
+<string-name name-style="western">
+<surname>Granger</surname>
+<given-names>CB</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Alexander</surname>
+<given-names>JH</given-names>
+</string-name>, <string-name name-style="western">
+<surname>McMurray</surname>
+<given-names>JJV</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lopes</surname>
+<given-names>RD</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hylek</surname>
+<given-names>EM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hanna</surname>
+<given-names>M</given-names>
+</string-name>, et al. <article-title>Apixaban versus warfarin in patients with atrial fibrillation</article-title>. <source xml:lang="en">N Engl J Med</source>. <year>2011</year>;<volume>365</volume>(<issue>11</issue>):<fpage>981</fpage>–<lpage>92</lpage>.<pub-id pub-id-type="pmid">21870978</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1056/NEJMoa1107039</pub-id></mixed-citation></ref><ref id="ags312328-bib-0004"><label>4</label><mixed-citation publication-type="journal" id="ags312328-cit-0004">
+<string-name name-style="western">
+<surname>Giugliano</surname>
+<given-names>RP</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Ruff</surname>
+<given-names>CT</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Braunwald</surname>
+<given-names>E</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Murphy</surname>
+<given-names>SA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Wiviott</surname>
+<given-names>SD</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Halperin</surname>
+<given-names>JL</given-names>
+</string-name>, et al. <article-title>Edoxaban versus warfarin in patients with atrial fibrillation</article-title>. <source xml:lang="en">N Engl J Med</source>. <year>2013</year>;<volume>369</volume>(<issue>22</issue>):<fpage>2093</fpage>–<lpage>104</lpage>.<pub-id pub-id-type="pmid">24251359</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1056/NEJMoa1310907</pub-id></mixed-citation></ref><ref id="ags312328-bib-0005"><label>5</label><mixed-citation publication-type="journal" id="ags312328-cit-0005">
+<string-name name-style="western">
+<surname>Ruff</surname>
+<given-names>CT</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Giugliano</surname>
+<given-names>RP</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Braunwald</surname>
+<given-names>E</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hoffman</surname>
+<given-names>EB</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Deenadayalu</surname>
+<given-names>N</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Ezekowitz</surname>
+<given-names>MD</given-names>
+</string-name>, et al. <article-title>Comparison of the efficacy and safety of new oral anticoagulants with warfarin in patients with atrial fibrillation: a meta‐analysis of randomised trials</article-title>. <source xml:lang="en">Lancet</source>. <year>2014</year>;<volume>383</volume>(<issue>9921</issue>):<fpage>955</fpage>–<lpage>62</lpage>.<pub-id pub-id-type="pmid">24315724</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/S0140-6736(13)62343-0</pub-id></mixed-citation></ref><ref id="ags312328-bib-0006"><label>6</label><mixed-citation publication-type="journal" id="ags312328-cit-0006">
+<string-name name-style="western">
+<surname>Healey</surname>
+<given-names>JS</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Eikelboom</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Douketis</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Wallentin</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Oldgren</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Yang</surname>
+<given-names>S</given-names>
+</string-name>, et al. <article-title>Periprocedural bleeding and thromboembolic events with dabigatran compared with warfarin</article-title>. <source xml:lang="en">Circulation</source>. <year>2012</year>;<volume>126</volume>(<issue>3</issue>):<fpage>343</fpage>–<lpage>8</lpage>.<pub-id pub-id-type="pmid">22700854</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1161/CIRCULATIONAHA.111.090464</pub-id></mixed-citation></ref><ref id="ags312328-bib-0007"><label>7</label><mixed-citation publication-type="journal" id="ags312328-cit-0007">
+<string-name name-style="western">
+<surname>Sherwood</surname>
+<given-names>MW</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Douketis</surname>
+<given-names>JD</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Patel</surname>
+<given-names>MR</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Piccini</surname>
+<given-names>JP</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hellkamp</surname>
+<given-names>AS</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lokhnygina</surname>
+<given-names>Y</given-names>
+</string-name>, et al. <article-title>Outcomes of temporary interruption of rivaroxaban compared with warfarin in patients with nonvalvular atrial fibrillation</article-title>. <source xml:lang="en">Circulation</source>. <year>2014</year>;<volume>129</volume>(<issue>18</issue>):<fpage>1850</fpage>–<lpage>9</lpage>.<pub-id pub-id-type="pmid">24552831</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1161/CIRCULATIONAHA.113.005754</pub-id><pub-id pub-id-type="pmcid">PMC4206548</pub-id></mixed-citation></ref><ref id="ags312328-bib-0008"><label>8</label><mixed-citation publication-type="journal" id="ags312328-cit-0008">
+<string-name name-style="western">
+<surname>Dubois</surname>
+<given-names>V</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Dincq</surname>
+<given-names>A‐S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Douxfils</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Ickx</surname>
+<given-names>B</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Samama</surname>
+<given-names>C‐M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Dogné</surname>
+<given-names>J‐M</given-names>
+</string-name>, et al. <article-title>Perioperative management of patients on direct oral anticoagulants</article-title>. <source xml:lang="en">Thromb J</source>. <year>2017</year>;<volume>15</volume>(<issue>1</issue>):<fpage>14</fpage>.<pub-id pub-id-type="pmid">28515674</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1186/s12959-017-0137-1</pub-id><pub-id pub-id-type="pmcid">PMC5433145</pub-id></mixed-citation></ref><ref id="ags312328-bib-0009"><label>9</label><mixed-citation publication-type="journal" id="ags312328-cit-0009">
+<string-name name-style="western">
+<surname>Kato</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Uedo</surname>
+<given-names>N</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hokimoto</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Ieko</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Higuchi</surname>
+<given-names>K</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Murakami</surname>
+<given-names>K</given-names>
+</string-name>, et al. <article-title>Guidelines for gastroenterological endoscopy in patients undergoing antithrombotic treatment: 2017 appendixon anticoagulants including direct oral anticoagulants</article-title>. <source xml:lang="en">Dig Endosc</source>. <year>2018</year>;<volume>30</volume>(<issue>4</issue>):<fpage>433</fpage>–<lpage>40</lpage>.<pub-id pub-id-type="pmid">29733468</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1111/den.13184</pub-id></mixed-citation></ref><ref id="ags312328-bib-0010"><label>10</label><mixed-citation publication-type="journal" id="ags312328-cit-0010">
+<string-name name-style="western">
+<surname>Acosta</surname>
+<given-names>RD</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Abraham</surname>
+<given-names>NS</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Chandrasekhara</surname>
+<given-names>V</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Chathadi</surname>
+<given-names>KV</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Early</surname>
+<given-names>DS</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Eloubeidi</surname>
+<given-names>MA</given-names>
+</string-name>, et al. <article-title>The management of antithrombotic agents for patients undergoing GI endoscopy</article-title>. <source xml:lang="en">Gastrointest Endosc</source>. <year>2016</year>;<volume>83</volume>(<issue>1</issue>):<fpage>3</fpage>–<lpage>16</lpage>.<pub-id pub-id-type="pmid">26621548</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.gie.2015.09.035</pub-id></mixed-citation></ref><ref id="ags312328-bib-0011"><label>11</label><mixed-citation publication-type="journal" id="ags312328-cit-0011">
+<string-name name-style="western">
+<surname>Fujikawa</surname>
+<given-names>T</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Tanaka</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Abe</surname>
+<given-names>T</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Yoshimoto</surname>
+<given-names>Y</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Tada</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Maekawa</surname>
+<given-names>H</given-names>
+</string-name>, et al. <article-title>Does antiplatelet therapy affect outcomes of patients receiving abdominal laparoscopic surgery? Lessons from more than 1,000 laparoscopic operations in a single tertiary referral hospital</article-title>. <source xml:lang="en">J Am Coll Surg</source>. <year>2013</year>;<volume>217</volume>(<issue>6</issue>):<fpage>1044</fpage>–<lpage>53</lpage>.<pub-id pub-id-type="pmid">24051069</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.jamcollsurg.2013.08.005</pub-id></mixed-citation></ref><ref id="ags312328-bib-0012"><label>12</label><mixed-citation publication-type="journal" id="ags312328-cit-0012">
+<string-name name-style="western">
+<surname>Fujikawa</surname>
+<given-names>T</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Tanaka</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Abe</surname>
+<given-names>T</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Yoshimoto</surname>
+<given-names>Y</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Tada</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Maekawa</surname>
+<given-names>H</given-names>
+</string-name>. <article-title>Effect of antiplatelet therapy on patients undergoing gastroenterological surgery: thromboembolic risks versus bleeding risks during its perioperative withdrawal</article-title>. <source xml:lang="en">World J Surg</source>. <year>2015</year>;<volume>39</volume>(<issue>1</issue>):<fpage>139</fpage>–<lpage>49</lpage>.<pub-id pub-id-type="pmid">25201469</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1007/s00268-014-2760-3</pub-id></mixed-citation></ref><ref id="ags312328-bib-0013"><label>13</label><mixed-citation publication-type="journal" id="ags312328-cit-0013">
+<string-name name-style="western">
+<surname>Gage</surname>
+<given-names>BF</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Waterman</surname>
+<given-names>AD</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Shannon</surname>
+<given-names>W</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Boechler</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Rich</surname>
+<given-names>MW</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Radford</surname>
+<given-names>MJ</given-names>
+</string-name>. <article-title>Validation of clinical classification schemes for predicting stroke: results from the National Registry of Atrial Fibrillation</article-title>. <source xml:lang="en">JAMA</source>. <year>2001</year>;<volume>285</volume>(<issue>22</issue>):<fpage>2864</fpage>–<lpage>70</lpage>.<pub-id pub-id-type="pmid">11401607</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1001/jama.285.22.2864</pub-id></mixed-citation></ref><ref id="ags312328-bib-0014"><label>14</label><mixed-citation publication-type="journal" id="ags312328-cit-0014">
+<string-name name-style="western">
+<surname>Rietbrock</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Heeley</surname>
+<given-names>E</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Plumb</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>van Staa</surname>
+<given-names>T</given-names>
+</string-name>. <article-title>Chronic atrial fibrillation: Incidence, prevalence, and prediction of stroke using the Congestive heart failure, Hypertension, Age %3e75, Diabetes mellitus, and prior Stroke or transient ischemic attack (CHADS2) risk stratification scheme</article-title>. <source xml:lang="en">Am Heart J</source>. <year>2008</year>;<volume>156</volume>(<issue>1</issue>):<fpage>57</fpage>–<lpage>64</lpage>.<pub-id pub-id-type="pmid">18585497</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.ahj.2008.03.010</pub-id></mixed-citation></ref><ref id="ags312328-bib-0015"><label>15</label><mixed-citation publication-type="journal" id="ags312328-cit-0015">
+<string-name name-style="western">
+<surname>Zhu</surname>
+<given-names>W‐G</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Xiong</surname>
+<given-names>Q‐M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hong</surname>
+<given-names>K</given-names>
+</string-name>. <article-title>Meta‐analysis of CHADS<sub>2</sub> versus CHA<sub>2</sub>DS<sub>2</sub>‐VASc for predicting stroke and thromboembolism in atrial fibrillation patients independent of anticoagulation</article-title>. <source xml:lang="en">Texas Hear Inst J</source>. <year>2015</year>;<volume>42</volume>(<issue>1</issue>):<fpage>6</fpage>–<lpage>15</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.14503/THIJ-14-4353</pub-id><pub-id pub-id-type="pmcid">PMC4378047</pub-id><pub-id pub-id-type="pmid">25873792</pub-id></mixed-citation></ref><ref id="ags312328-bib-0016"><label>16</label><mixed-citation publication-type="journal" id="ags312328-cit-0016">
+<string-name name-style="western">
+<surname>Mitchell</surname>
+<given-names>LB</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Southern</surname>
+<given-names>DA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Galbraith</surname>
+<given-names>D</given-names>
+</string-name>, et al. <article-title>Prediction of stroke or TIA in patients without atrial fibrillation using CHADS <sub>2</sub> and CHA <sub>2</sub> DS <sub>2</sub> ‐VASc scores</article-title>. <source xml:lang="en">Heart</source>. <year>2014</year>;<volume>100</volume>(<issue>19</issue>):<fpage>1524</fpage>–<lpage>30</lpage>.<pub-id pub-id-type="pmid">24860007</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1136/heartjnl-2013-305303</pub-id></mixed-citation></ref><ref id="ags312328-bib-0017"><label>17</label><mixed-citation publication-type="journal" id="ags312328-cit-0017">
+<string-name name-style="western">
+<surname>Ntaios</surname>
+<given-names>G</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lip</surname>
+<given-names>GYH</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Makaritsis</surname>
+<given-names>K</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Papavasileiou</surname>
+<given-names>V</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Vemmou</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Koroboki</surname>
+<given-names>E</given-names>
+</string-name>, et al. <article-title>CHADS2, CHA2DS2‐VASc, and long‐term stroke outcome in patients without atrial fibrillation</article-title>. <source xml:lang="en">Neurology</source>. <year>2013</year>;<volume>80</volume>(<issue>11</issue>):<fpage>1009</fpage>–<lpage>17</lpage>.<pub-id pub-id-type="pmid">23408865</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1212/WNL.0b013e318287281b</pub-id></mixed-citation></ref><ref id="ags312328-bib-0018"><label>18</label><mixed-citation publication-type="journal" id="ags312328-cit-0018">
+<string-name name-style="western">
+<surname>Lip</surname>
+<given-names>GYH</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Frison</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Halperin</surname>
+<given-names>JL</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lane</surname>
+<given-names>DA</given-names>
+</string-name>. <article-title>Comparative validation of a novel risk score for predicting bleeding risk in anticoagulated patients with atrial fibrillation: the HAS‐BLED (Hypertension, Abnormal Renal/Liver Function, Stroke, Bleeding History or Predisposition, Labile INR, Elderly, Drugs/Alcohol Concomitantly) score</article-title>. <source xml:lang="en">J Am Coll Cardiol</source>. <year>2011</year>;<volume>57</volume>:<fpage>173</fpage>–<lpage>80</lpage>.<pub-id pub-id-type="pmid">21111555</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.jacc.2010.09.024</pub-id></mixed-citation></ref><ref id="ags312328-bib-0019"><label>19</label><mixed-citation publication-type="journal" id="ags312328-cit-0019">
+<string-name name-style="western">
+<surname>Sorensen</surname>
+<given-names>JB</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Klee</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Palshof</surname>
+<given-names>T</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hansen</surname>
+<given-names>HH</given-names>
+</string-name>. <article-title>Performance status assessment in cancer patients. An inter‐observer variability study</article-title>. <source xml:lang="en">Br J Cancer</source>. <year>1993</year>;<volume>67</volume>(<issue>4</issue>):<fpage>773</fpage>–<lpage>5</lpage>.<pub-id pub-id-type="pmid">8471434</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/bjc.1993.140</pub-id><pub-id pub-id-type="pmcid">PMC1968363</pub-id></mixed-citation></ref><ref id="ags312328-bib-0020"><label>20</label><mixed-citation publication-type="journal" id="ags312328-cit-0020">
+<string-name name-style="western">
+<surname>Dindo</surname>
+<given-names>D</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Demartines</surname>
+<given-names>N</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Clavien</surname>
+<given-names>PA</given-names>
+</string-name>. <article-title>Classification of surgical complications: a new proposal with evaluation in a cohort of 6336 patients and results of a survey</article-title>. <source xml:lang="en">Ann Surg</source>. <year>2004</year>;<volume>240</volume>(<issue>2</issue>):<fpage>205</fpage>–<lpage>13</lpage>.<pub-id pub-id-type="pmid">15273542</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1097/01.sla.0000133083.54934.ae</pub-id><pub-id pub-id-type="pmcid">PMC1360123</pub-id></mixed-citation></ref><ref id="ags312328-bib-0021"><label>21</label><mixed-citation publication-type="journal" id="ags312328-cit-0021">
+<string-name name-style="western">
+<surname>Schulman</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Kearon</surname>
+<given-names>C</given-names>
+</string-name>, <collab collab-type="authors">Subcommittee on Control of Anticoagulation of the Scientific and Standardization Committee of the International Society on Thrombosis and Haemostasis</collab>
+. <article-title>Definition of major bleeding in clinical investigations of antihemostatic medicinal products in non‐surgical patients</article-title>. <source xml:lang="en">J Thromb Haemost</source>. <year>2005</year>;<volume>3</volume>(<issue>4</issue>):<fpage>692</fpage>–<lpage>4</lpage>.<pub-id pub-id-type="pmid">15842354</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1111/j.1538-7836.2005.01204.x</pub-id></mixed-citation></ref><ref id="ags312328-bib-0022"><label>22</label><mixed-citation publication-type="journal" id="ags312328-cit-0022">
+<string-name name-style="western">
+<surname>Kanda</surname>
+<given-names>Y</given-names>
+</string-name>. <article-title>Investigation of the freely available easy‐to‐use software ‘EZR’ for medical statistics</article-title>. <source xml:lang="en">Bone Marrow Transplant</source>. <year>2013</year>;<volume>48</volume>(<issue>3</issue>):<fpage>452</fpage>–<lpage>8</lpage>.<pub-id pub-id-type="pmid">23208313</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/bmt.2012.244</pub-id><pub-id pub-id-type="pmcid">PMC3590441</pub-id></mixed-citation></ref><ref id="ags312328-bib-0023"><label>23</label><mixed-citation publication-type="journal" id="ags312328-cit-0023">
+<string-name name-style="western">
+<surname>Desai</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Granger</surname>
+<given-names>CB</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Weitz</surname>
+<given-names>JI</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Aisenberg</surname>
+<given-names>J</given-names>
+</string-name>. <article-title>Novel oral anticoagulants in gastroenterology practice</article-title>. <source xml:lang="en">Gastrointest Endosc</source>. <year>2013</year>;<volume>78</volume>(<issue>2</issue>):<fpage>227</fpage>–<lpage>39</lpage>.<pub-id pub-id-type="pmid">23725876</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.gie.2013.04.179</pub-id></mixed-citation></ref><ref id="ags312328-bib-0024"><label>24</label><mixed-citation publication-type="journal" id="ags312328-cit-0024">
+<string-name name-style="western">
+<surname>Frost</surname>
+<given-names>C</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Wang</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Nepal</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Schuster</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Barrett</surname>
+<given-names>YC</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Mosqueda‐Garcia</surname>
+<given-names>R</given-names>
+</string-name>, et al. <article-title>Apixaban, an oral, direct factor Xa inhibitor: single dose safety, pharmacokinetics, pharmacodynamics and food effect in healthy subjects</article-title>. <source xml:lang="en">Br J Clin Pharmacol</source>. <year>2013</year>;<volume>75</volume>(<issue>2</issue>):<fpage>476</fpage>–<lpage>87</lpage>.<pub-id pub-id-type="pmid">22759198</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1111/j.1365-2125.2012.04369.x</pub-id><pub-id pub-id-type="pmcid">PMC3558798</pub-id></mixed-citation></ref><ref id="ags312328-bib-0025"><label>25</label><mixed-citation publication-type="journal" id="ags312328-cit-0025">
+<string-name name-style="western">
+<surname>Frost</surname>
+<given-names>C</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Song</surname>
+<given-names>Y</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Barrett</surname>
+<given-names>YC</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Wang</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Pursley</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Boyd</surname>
+<given-names>R</given-names>
+</string-name>, et al. <article-title>A randomized direct comparison of the pharmacokinetics and pharmacodynamics of apixaban and rivaroxaban</article-title>. <source xml:lang="en">Clin Pharmacol</source>. <year>2014</year>;<volume>6</volume>:<fpage>179</fpage>–<lpage>87</lpage>.<pub-id pub-id-type="pmid">25419161</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.2147/CPAA.S61131</pub-id><pub-id pub-id-type="pmcid">PMC4235474</pub-id></mixed-citation></ref><ref id="ags312328-bib-0026"><label>26</label><mixed-citation publication-type="journal" id="ags312328-cit-0026">
+<string-name name-style="western">
+<surname>Fujimoto</surname>
+<given-names>K</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Fujishiro</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Kato</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Higuchi</surname>
+<given-names>K</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Iwakiri</surname>
+<given-names>R</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Sakamoto</surname>
+<given-names>C</given-names>
+</string-name>, et al. <article-title>Guidelines for gastroenterological endoscopy in patients undergoing antithrombotic treatment</article-title>. <source xml:lang="en">Dig Endosc</source>. <year>2014</year>;<volume>26</volume>(<issue>1</issue>):<fpage>1</fpage>–<lpage>14</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1111/den.12183</pub-id><pub-id pub-id-type="pmid">24215155</pub-id></mixed-citation></ref><ref id="ags312328-bib-0027"><label>27</label><mixed-citation publication-type="journal" id="ags312328-cit-0027">
+<collab collab-type="authors">JCS Joint Working Group</collab>
+. <article-title>Guidelines for pharmacotherapy of atrial fibrillation (JCS 2013)</article-title>. <source xml:lang="en">Circ J</source>. <year>2014</year>;<volume>78</volume>(<issue>8</issue>):<fpage>1997</fpage>–<lpage>2021</lpage>.<pub-id pub-id-type="pmid">24965079</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1253/circj.cj-66-0092</pub-id></mixed-citation></ref><ref id="ags312328-bib-0028"><label>28</label><mixed-citation publication-type="journal" id="ags312328-cit-0028">
+<string-name name-style="western">
+<surname>Douketis</surname>
+<given-names>JD</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Spyropoulos</surname>
+<given-names>AC</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Kaatz</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Becker</surname>
+<given-names>RC</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Caprini</surname>
+<given-names>JA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Dunn</surname>
+<given-names>AS</given-names>
+</string-name>, et al. <article-title>Perioperative bridging anticoagulation in patients with atrial fibrillation</article-title>. <source xml:lang="en">N Engl J Med</source>. <year>2015</year>;<volume>373</volume>(<issue>9</issue>):<fpage>823</fpage>–<lpage>33</lpage>.<pub-id pub-id-type="pmid">26095867</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1056/NEJMoa1501035</pub-id><pub-id pub-id-type="pmcid">PMC4931686</pub-id></mixed-citation></ref><ref id="ags312328-bib-0029"><label>29</label><mixed-citation publication-type="journal" id="ags312328-cit-0029">
+<string-name name-style="western">
+<surname>Raval</surname>
+<given-names>AN</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Cigarroa</surname>
+<given-names>JE</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Chung</surname>
+<given-names>MK</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Diaz‐Sandoval</surname>
+<given-names>LJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Diercks</surname>
+<given-names>D</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Piccini</surname>
+<given-names>JP</given-names>
+</string-name>, et al. <article-title>Management of patients on non‐Vitamin K antagonist oral anticoagulants in the acute care and periprocedural setting: A Scientific Statement From the American Heart Association</article-title>. <source xml:lang="en">Circulation</source>. <year>2017</year>;<volume>135</volume>(<issue>10</issue>):<elocation-id>e647</elocation-id>.<pub-id pub-id-type="pmid">28167634</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1161/CIR.0000000000000477</pub-id><pub-id pub-id-type="pmcid">PMC5404934</pub-id></mixed-citation></ref><ref id="ags312328-bib-0030"><label>30</label><mixed-citation publication-type="journal" id="ags312328-cit-0030">
+<string-name name-style="western">
+<surname>Steffel</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Verhamme</surname>
+<given-names>P</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Potpara</surname>
+<given-names>TS</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Albaladejo</surname>
+<given-names>P</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Antz</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Desteghe</surname>
+<given-names>L</given-names>
+</string-name>, et al. <article-title>The 2018 European Heart Rhythm Association Practical Guide on the use of non‐vitamin K antagonist oral anticoagulants in patients with atrial fibrillation</article-title>. <source xml:lang="en">Eur Heart J</source>. <year>2018</year>;<volume>39</volume>(<issue>16</issue>):<fpage>1330</fpage>–<lpage>93</lpage>.<pub-id pub-id-type="pmid">29562325</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1093/eurheartj/ehy136</pub-id></mixed-citation></ref><ref id="ags312328-bib-0031"><label>31</label><mixed-citation publication-type="journal" id="ags312328-cit-0031">
+<string-name name-style="western">
+<surname>Verma</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Ha</surname>
+<given-names>ACT</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Rutka</surname>
+<given-names>JT</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Verma</surname>
+<given-names>S</given-names>
+</string-name>. <article-title>What surgeons should know about non‐vitamin K oral anticoagulants</article-title>. <source xml:lang="en">JAMA Surg</source>. <year>2018</year>;<volume>153</volume>(<issue>6</issue>):<fpage>577</fpage>.<pub-id pub-id-type="pmid">29710221</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1001/jamasurg.2018.0374</pub-id></mixed-citation></ref><ref id="ags312328-bib-0032"><label>32</label><mixed-citation publication-type="journal" id="ags312328-cit-0032">
+<string-name name-style="western">
+<surname>Douketis</surname>
+<given-names>JD</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Spyropoulos</surname>
+<given-names>AC</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Duncan</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Carrier</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Le Gal</surname>
+<given-names>G</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Tafur</surname>
+<given-names>AJ</given-names>
+</string-name>, et al. <article-title>Perioperative management of patients with atrial fibrillation receiving a direct oral anticoagulant</article-title>. <source xml:lang="en">JAMA Intern Med</source>. <year>2019</year>;<volume>179</volume>(<issue>11</issue>):<fpage>1469</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1001/jamainternmed.2019.2431</pub-id><pub-id pub-id-type="pmcid">PMC6686768</pub-id><pub-id pub-id-type="pmid">31380891</pub-id></mixed-citation></ref></ref-list></back></article></pmc-articleset>

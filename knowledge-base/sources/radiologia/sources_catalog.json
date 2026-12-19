@@ -1,0 +1,551 @@
+{
+  "catalog_version": "1.0.0",
+  "last_updated": "2026-12-19",
+  "total_sources": 32,
+  "sources": [
+    {
+      "source_id": "SRC-IDKD-CHEST-2025",
+      "title": "Challenging Chest Radiograph Interpretation (Diseases of the Chest, Heart and Vascular System 2025-2028)",
+      "organization_or_authors": "IDKD / Springer Open (NCBI Bookshelf, basado en Klein JS, Rosado-de-Christenson ML)",
+      "year": "2025",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK621651/",
+      "license": "Open Access (Springer Open / NCBI Bookshelf; confirmar cláusula CC BY 4.0 antes de redistribución textual)",
+      "redistribution_in_software": "por_revisar",
+      "access_date": "2026-12-19",
+      "topics_covered": [
+        "RX tórax lectura sistemática",
+        "calidad técnica",
+        "atelectasia",
+        "cáncer pulmonar inadvertido",
+        "mediastino",
+        "pleura"
+      ],
+      "usage_notes": "Consultado como referencia de los 9 compartimentos de lectura sistemática en RX de tórax; texto en KB es síntesis original en español."
+    },
+    {
+      "source_id": "SRC-ESR-SR-2023",
+      "title": "ESR paper on structured reporting in radiology—update 2023",
+      "organization_or_authors": "European Society of Radiology (ESR); Pinto dos Santos D, Kotter E, Mildenberger P, Martí-Bonmatí L",
+      "year": "2023",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10667169/",
+      "license": "CC BY 4.0 (Insights into Imaging, SpringerOpen)",
+      "redistribution_in_software": "permitido_con_atribucion",
+      "access_date": "2026-12-19",
+      "topics_covered": [
+        "informe estructurado",
+        "plantillas",
+        "interoperabilidad FHIR",
+        "estandarización terminológica"
+      ],
+      "usage_notes": "Artículo Open Access bajo CC BY 4.0; se resume en español con atribución a ESR (2023)."
+    },
+    {
+      "source_id": "SRC-ESR-GP-2011",
+      "title": "Good practice for radiological reporting. Guidelines from the European Society of Radiology (ESR)",
+      "organization_or_authors": "European Society of Radiology (ESR)",
+      "year": "2011",
+      "url": "https://link.springer.com/doi/10.1007/s13244-011-0066-7",
+      "license": "Open Access (Insights into Imaging, SpringerOpen)",
+      "redistribution_in_software": "permitido_con_atribucion",
+      "access_date": "2026-12-19",
+      "topics_covered": [
+        "estructura informe radiológico",
+        "elementos mínimos del informe",
+        "lenguaje claro",
+        "conclusión y recomendaciones"
+      ],
+      "usage_notes": "Referencia clásica de elementos del informe radiológico (indicación, técnica, hallazgos, conclusión, recomendación)."
+    },
+    {
+      "source_id": "SRC-FLEISCHNER-GLOSS-2024",
+      "title": "Fleischner Society: Glossary of Terms for Thoracic Imaging (4th edition)",
+      "organization_or_authors": "Bankier AA, MacMahon H, Colby T, et al. (Fleischner Society / Radiology)",
+      "year": "2024",
+      "url": "https://pubs.rsna.org/doi/10.1148/radiol.232558",
+      "license": "Copyright © RSNA 2024 (Free Access en línea, sin licencia abierta para redistribución comercial)",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-19",
+      "topics_covered": [
+        "glosario torácico",
+        "consolidación",
+        "vidrio esmerilado",
+        "nódulo pulmonar",
+        "patrones intersticiales"
+      ],
+      "usage_notes": "No se reproducen definiciones ni tablas literales; solo referencia terminológica estándar resumida en español."
+    },
+    {
+      "source_id": "SRC-FLEISCHNER-NOD-2017",
+      "title": "Guidelines for Management of Incidental Pulmonary Nodules Detected on CT Images: From the Fleischner Society 2017",
+      "organization_or_authors": "MacMahon H, Naidich DP, Goo JM, et al. (Fleischner Society / Radiology)",
+      "year": "2017",
+      "url": "https://pubs.rsna.org/doi/pdf/10.1148/radiol.2017161659",
+      "license": "Copyright © RSNA 2017 (Free Access, sin licencia de redistribución comercial)",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-19",
+      "topics_covered": [
+        "nódulo pulmonar incidental",
+        "seguimiento TC tórax",
+        "umbrales de tamaño 6 mm y 8 mm",
+        "nódulos subsólidos"
+      ],
+      "usage_notes": "Criterios resumidos conceptualmente en español sin reproducir tablas originales con derechos de autor."
+    },
+    {
+      "source_id": "SRC-ACR-COMM-2025",
+      "title": "ACR Practice Parameter for Communication of Diagnostic Imaging Findings (Revised 2025, Resolution 9)",
+      "organization_or_authors": "American College of Radiology (ACR)",
+      "year": "2025",
+      "url": "https://gravitas.acr.org/PPTS/GetDocumentView?docId=74",
+      "license": "Copyright © ACR 2025 (Acceso público en portal PPTS, no redistribuible)",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-19",
+      "topics_covered": [
+        "comunicación de hallazgos críticos",
+        "informes preliminares vs definitivos",
+        "componentes del informe",
+        "comunicación no rutinaria"
+      ],
+      "usage_notes": "Referencia de principios de comunicación de resultados críticos; no se copia texto del documento."
+    },
+    {
+      "source_id": "SRC-BTS-PLEURA-2023",
+      "title": "British Thoracic Society Guideline for pleural disease",
+      "organization_or_authors": "Roberts ME, Rahman NM, Maskell NA, et al. (British Thoracic Society / Thorax)",
+      "year": "2023",
+      "url": "https://thorax.bmj.com/content/78/Suppl_3",
+      "license": "Copyright © BMJ / BTS 2023 (Free Access, no redistribuible comercialmente)",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-19",
+      "topics_covered": [
+        "enfermedad pleural",
+        "neumotórax",
+        "derrame pleural",
+        "manejo guiado por imagen"
+      ],
+      "usage_notes": "Referencia clínica actualizada para neumotórax y derrame pleural; texto en KB es síntesis original."
+    },
+    {
+      "source_id": "SRC-MINSALUD-NAC-2021",
+      "title": "Guía de Práctica Clínica para el diagnóstico y tratamiento de la neumonía y bronquiolitis",
+      "organization_or_authors": "Ministerio de Salud y Protección Social de Colombia (Minsalud)",
+      "year": "2021",
+      "url": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/gpc-profesionales-neumonia-bronquilitis.pdf",
+      "license": "Publicación oficial estatal colombiana (verificar términos de redistribución en software comercial)",
+      "redistribution_in_software": "por_revisar",
+      "access_date": "2026-12-19",
+      "topics_covered": [
+        "neumonía Colombia",
+        "papel de la RX de tórax",
+        "pediatría respiratoria"
+      ],
+      "usage_notes": "Referencia normativa local colombiana sobre el rol de la radiografía de tórax en neumonía."
+    },
+    {
+      "source_id": "SRC-RSNA-RADREPORT",
+      "title": "RadReport Reporting Templates",
+      "organization_or_authors": "Radiological Society of North America (RSNA)",
+      "year": "2026",
+      "url": "https://www.rsna.org/practice-tools/data-tools-and-standards/radreport-reporting-templates",
+      "license": "RSNA Terms of Use (libre consulta; verificar redistribución comercial)",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-19",
+      "topics_covered": [
+        "plantillas de informe estructurado",
+        "RadLex",
+        "estandarización de secciones"
+      ],
+      "usage_notes": "Referencia de arquitectura de plantillas; las plantillas de MedLocal son redactadas originalmente en español."
+    },
+    {
+      "source_id": "SRC-RADIOPAEDIA",
+      "title": "Radiopaedia.org — Términos de uso y licencia",
+      "organization_or_authors": "Radiopaedia.org",
+      "year": "2026",
+      "url": "https://radiopaedia.org/terms",
+      "license": "CC BY-NC-SA 3.0 (imágenes/casos) y Copyright Radiopaedia (texto); uso comercial prohibido sin licencia",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-19",
+      "topics_covered": [
+        "política de licenciamiento",
+        "referencia externa"
+      ],
+      "usage_notes": "Incluida explícitamente para documentar que NO se copia ni redistribuye contenido de Radiopaedia dentro de MedLocal."
+    },
+    {
+      "source_id": "SRC-SP-LUNG-2026",
+      "title": "Lung Imaging",
+      "organization_or_authors": "Balasubramanya R, Gulati A (StatPearls / NCBI Bookshelf)",
+      "year": "2026",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK558976/",
+      "license": "CC BY-NC-ND 4.0 (StatPearls Publishing LLC — prohíbe uso comercial y derivados del texto)",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-19",
+      "topics_covered": [
+        "RX tórax ABCDEF",
+        "posición tubo endotraqueal",
+        "sonda nasogástrica",
+        "angioTC pulmonar TEP",
+        "signo del polo mint"
+      ],
+      "usage_notes": "Solo referencia bibliográfica; los documentos KB son síntesis originales de criterios médicos estándar."
+    },
+    {
+      "source_id": "SRC-SP-PTX-2025",
+      "title": "Acute Pneumothorax Evaluation and Treatment / Pneumothorax",
+      "organization_or_authors": "StatPearls / NCBI Bookshelf (NBK538316, NBK441885)",
+      "year": "2025",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK538316/",
+      "license": "CC BY-NC-ND 4.0 (StatPearls Publishing LLC)",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-19",
+      "topics_covered": [
+        "neumotórax",
+        "neumotórax a tensión",
+        "neumotórax oculto",
+        "RX tórax vs TC"
+      ],
+      "usage_notes": "Solo referencia bibliográfica; síntesis original en español."
+    },
+    {
+      "source_id": "SRC-SP-PLEFF-2024",
+      "title": "Pleural Effusion / Parapneumonic Pleural Effusions and Empyema Thoracis",
+      "organization_or_authors": "StatPearls / NCBI Bookshelf (NBK448189, NBK534297)",
+      "year": "2024",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK448189/",
+      "license": "CC BY-NC-ND 4.0 (StatPearls Publishing LLC)",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-19",
+      "topics_covered": [
+        "derrame pleural",
+        "empiema",
+        "derrame loculado",
+        "correlato RX y TC"
+      ],
+      "usage_notes": "Solo referencia bibliográfica; síntesis original en español."
+    },
+    {
+      "source_id": "SRC-SP-PE-2023",
+      "title": "Thromboembolic Event",
+      "organization_or_authors": "StatPearls / NCBI Bookshelf (NBK549877)",
+      "year": "2023",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK549877/",
+      "license": "CC BY-NC-ND 4.0 (StatPearls Publishing LLC)",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-19",
+      "topics_covered": [
+        "tromboembolismo pulmonar TEP",
+        "signos indirectos en RX tórax",
+        "joroba de Hampton",
+        "signo de Westermark",
+        "CTPA",
+        "dímero D"
+      ],
+      "usage_notes": "Solo referencia bibliográfica; síntesis original en español."
+    },
+    {
+      "source_id": "SRC-SP-CONTUS-2024",
+      "title": "Pulmonary Contusion",
+      "organization_or_authors": "StatPearls / NCBI Bookshelf (NBK558914)",
+      "year": "2024",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK558914/",
+      "license": "CC BY-NC-ND 4.0 (StatPearls Publishing LLC)",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-19",
+      "topics_covered": [
+        "contusión pulmonar",
+        "trauma torácico",
+        "evolución temporal 6-48 horas",
+        "diferencial con neumonía"
+      ],
+      "usage_notes": "Solo referencia bibliográfica; síntesis original en español."
+    },
+    {
+      "source_id": "SRC-SP-RIGLER-2022",
+      "title": "Rigler Sign",
+      "organization_or_authors": "StatPearls / NCBI Bookshelf (NBK539847)",
+      "year": "2022",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK539847/",
+      "license": "CC BY-NC-ND 4.0 (StatPearls Publishing LLC)",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-19",
+      "topics_covered": [
+        "signo de Rigler",
+        "neumoperitoneo en decúbito supino",
+        "pseudo-Rigler",
+        "rendimiento por proyección"
+      ],
+      "usage_notes": "Solo referencia bibliográfica; síntesis original en español."
+    },
+    {
+      "source_id": "SRC-SP-SBO-2025",
+      "title": "Small Bowel Obstruction",
+      "organization_or_authors": "StatPearls / NCBI Bookshelf (NBK448079)",
+      "year": "2025",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK448079/",
+      "license": "CC BY-NC-ND 4.0 (StatPearls Publishing LLC)",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-19",
+      "topics_covered": [
+        "obstrucción intestino delgado",
+        "niveles hidroaéreos",
+        "dilatación asas",
+        "TC abdomen punto de transición"
+      ],
+      "usage_notes": "Solo referencia bibliográfica; síntesis original en español."
+    },
+    {
+      "source_id": "SRC-SP-ILEUS-2023",
+      "title": "Ileus",
+      "organization_or_authors": "StatPearls / NCBI Bookshelf (NBK558937)",
+      "year": "2023",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK558937/",
+      "license": "CC BY-NC-ND 4.0 (StatPearls Publishing LLC)",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-19",
+      "topics_covered": [
+        "íleo paralítico",
+        "diferencial con obstrucción mecánica",
+        "gas distal en colon y recto"
+      ],
+      "usage_notes": "Solo referencia bibliográfica; síntesis original en español."
+    },
+    {
+      "source_id": "SRC-SP-VOLV-2023",
+      "title": "Sigmoid Volvulus",
+      "organization_or_authors": "StatPearls / NCBI Bookshelf (NBK441925)",
+      "year": "2023",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK441925/",
+      "license": "CC BY-NC-ND 4.0 (StatPearls Publishing LLC)",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-19",
+      "topics_covered": [
+        "vólvulo sigmoideo",
+        "signo del grano de café",
+        "obstrucción en asa cerrada",
+        "signo del remolino en TC"
+      ],
+      "usage_notes": "Solo referencia bibliográfica; síntesis original en español."
+    },
+    {
+      "source_id": "SRC-SP-PNEUMAT-2023",
+      "title": "Pneumatosis Intestinalis",
+      "organization_or_authors": "StatPearls / NCBI Bookshelf (NBK564381)",
+      "year": "2023",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK564381/",
+      "license": "CC BY-NC-ND 4.0 (StatPearls Publishing LLC)",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-19",
+      "topics_covered": [
+        "neumatosis intestinal",
+        "gas venoso portal",
+        "isquemia intestinal",
+        "TC vs RX abdomen"
+      ],
+      "usage_notes": "Solo referencia bibliográfica; síntesis original en español."
+    },
+    {
+      "source_id": "SRC-SP-CHIL-2023",
+      "title": "Chilaiditi Syndrome",
+      "organization_or_authors": "StatPearls / NCBI Bookshelf (NBK554565)",
+      "year": "2023",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK554565/",
+      "license": "CC BY-NC-ND 4.0 (StatPearls Publishing LLC)",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-19",
+      "topics_covered": [
+        "signo de Chilaiditi",
+        "pseudoneumoperitoneo",
+        "diagnóstico diferencial de aire subdiafragmático"
+      ],
+      "usage_notes": "Solo referencia bibliográfica; síntesis original en español."
+    },
+    {
+      "source_id": "SRC-SP-SALTER-2023",
+      "title": "Salter-Harris Fracture / Pediatric Torus Buckle Fracture",
+      "organization_or_authors": "StatPearls / NCBI Bookshelf (NBK430688, NBK560634)",
+      "year": "2023",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK430688/",
+      "license": "CC BY-NC-ND 4.0 (StatPearls Publishing LLC)",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-19",
+      "topics_covered": [
+        "clasificación Salter-Harris",
+        "fracturas fisarias pediátricas",
+        "fractura en rodete o torus",
+        "fractura en tallo verde",
+        "deformación plástica"
+      ],
+      "usage_notes": "Solo referencia bibliográfica; síntesis original en español."
+    },
+    {
+      "source_id": "SRC-SP-VERT-2023",
+      "title": "Vertebral Fracture",
+      "organization_or_authors": "StatPearls / NCBI Bookshelf (NBK547673)",
+      "year": "2023",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK547673/",
+      "license": "CC BY-NC-ND 4.0 (StatPearls Publishing LLC)",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-19",
+      "topics_covered": [
+        "fractura vertebral",
+        "escala semicuantitativa de Genant",
+        "columna en RX y TC"
+      ],
+      "usage_notes": "Solo referencia bibliográfica; síntesis original en español."
+    },
+    {
+      "source_id": "SRC-SP-ICH-2026",
+      "title": "Intracranial Hemorrhage Overview / Epidural, Subdural & Subarachnoid Hematoma",
+      "organization_or_authors": "StatPearls / NCBI Bookshelf (NBK470242, NBK518982, NBK532970, NBK441958)",
+      "year": "2026",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK518982/",
+      "license": "CC BY-NC-ND 4.0 (StatPearls Publishing LLC)",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-19",
+      "topics_covered": [
+        "TC cráneo simple",
+        "hematoma epidural",
+        "hematoma subdural",
+        "hemorragia subaracnoidea",
+        "fórmula ABC/2",
+        "signo del remolino (swirl sign)",
+        "escala de Fisher"
+      ],
+      "usage_notes": "Solo referencia bibliográfica; síntesis original en español."
+    },
+    {
+      "source_id": "SRC-IDKD-STROKE-2020",
+      "title": "Stroke and Stroke Mimics: Diagnosis and Treatment (Diseases of the Brain, Head and Neck, Spine 2020–2023)",
+      "organization_or_authors": "IDKD / Springer Open (NCBI Bookshelf, NBK554340)",
+      "year": "2020",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK554340/",
+      "license": "Open Access (Springer Open / NCBI Bookshelf; confirmar cláusula CC BY 4.0 antes de redistribución textual)",
+      "redistribution_in_software": "por_revisar",
+      "access_date": "2026-12-19",
+      "topics_covered": [
+        "ACV isquémico agudo",
+        "escala ASPECTS 10 regiones",
+        "signos tempranos en TC simple de cráneo"
+      ],
+      "usage_notes": "Referencia de regiones y puntuación ASPECTS; texto en KB es síntesis original en español."
+    },
+    {
+      "source_id": "SRC-SP-APPEND-2026",
+      "title": "Appendix Imaging",
+      "organization_or_authors": "StatPearls / NCBI Bookshelf (NBK549903)",
+      "year": "2026",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK549903/",
+      "license": "CC BY-NC-ND 4.0 (StatPearls Publishing LLC)",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-19",
+      "topics_covered": [
+        "apendicitis aguda en TC",
+        "diámetro apendicular",
+        "engrosamiento mural",
+        "estriación de la grasa periapendicular"
+      ],
+      "usage_notes": "Solo referencia bibliográfica; síntesis original en español."
+    },
+    {
+      "source_id": "SRC-SP-DIVERT-2023",
+      "title": "Diverticulosis (incluye clasificación de Hinchey en TC)",
+      "organization_or_authors": "StatPearls / NCBI Bookshelf (NBK430771)",
+      "year": "2023",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK430771/",
+      "license": "CC BY-NC-ND 4.0 (StatPearls Publishing LLC)",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-19",
+      "topics_covered": [
+        "diverticulitis aguda",
+        "clasificación de Hinchey",
+        "TC abdomen con contraste"
+      ],
+      "usage_notes": "Solo referencia bibliográfica; síntesis original en español."
+    },
+    {
+      "source_id": "SRC-SP-AMI-2023",
+      "title": "Acute Mesenteric Ischemia / Mesenteric Artery Ischemia",
+      "organization_or_authors": "StatPearls / NCBI Bookshelf (NBK431068, NBK513354)",
+      "year": "2023",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK431068/",
+      "license": "CC BY-NC-ND 4.0 (StatPearls Publishing LLC)",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-19",
+      "topics_covered": [
+        "isquemia mesentérica aguda",
+        "angioTC mesentérica",
+        "arteria mesentérica superior",
+        "correlato clínico dolor desproporcionado"
+      ],
+      "usage_notes": "Solo referencia bibliográfica; síntesis original en español."
+    },
+    {
+      "source_id": "SRC-SP-ABDOMEN-2025",
+      "title": "Acute Abdomen",
+      "organization_or_authors": "StatPearls / NCBI Bookshelf (NBK459328)",
+      "year": "2025",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK459328/",
+      "license": "CC BY-NC-ND 4.0 (StatPearls Publishing LLC)",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-19",
+      "topics_covered": [
+        "abdomen agudo",
+        "selección de modalidad RX vs ecografía vs TC",
+        "aneurisma aorta abdominal",
+        "disección aórtica"
+      ],
+      "usage_notes": "Solo referencia bibliográfica; síntesis original en español."
+    },
+    {
+      "source_id": "SRC-SP-PANCR-2025",
+      "title": "Acute Pancreatitis",
+      "organization_or_authors": "StatPearls / NCBI Bookshelf (NBK482468)",
+      "year": "2025",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+      "license": "CC BY-NC-ND 4.0 (StatPearls Publishing LLC)",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-19",
+      "topics_covered": [
+        "pancreatitis aguda en TC",
+        "clasificación de Atlanta revisada",
+        "colecciones y necrosis pancreática"
+      ],
+      "usage_notes": "Solo referencia bibliográfica; síntesis original en español."
+    },
+    {
+      "source_id": "SRC-SP-CHOLEC-2025",
+      "title": "Acute Cholecystitis / Gallbladder Imaging",
+      "organization_or_authors": "StatPearls / NCBI Bookshelf (NBK459171, NBK470366)",
+      "year": "2025",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK459171/",
+      "license": "CC BY-NC-ND 4.0 (StatPearls Publishing LLC)",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-19",
+      "topics_covered": [
+        "colecistitis aguda",
+        "hallazgos en TC y ecografía",
+        "líquido pericolecístico",
+        "engrosamiento parietal"
+      ],
+      "usage_notes": "Solo referencia bibliográfica; síntesis original en español."
+    },
+    {
+      "source_id": "SRC-SP-UROLITH-2024",
+      "title": "Urolithiasis / Renal Calculi, Nephrolithiasis",
+      "organization_or_authors": "StatPearls / NCBI Bookshelf (NBK559101, NBK442014)",
+      "year": "2024",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK559101/",
+      "license": "CC BY-NC-ND 4.0 (StatPearls Publishing LLC)",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-19",
+      "topics_covered": [
+        "urolitiasis",
+        "uroTAC simple sin contraste",
+        "hidronefrosis",
+        "limitaciones de RX simple de abdomen"
+      ],
+      "usage_notes": "Solo referencia bibliográfica; síntesis original en español."
+    }
+  ]
+}

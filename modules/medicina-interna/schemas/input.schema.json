@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Entrada Medicina Interna",
+  "type": "object",
+  "required": ["age", "sex", "chief_complaint"],
+  "properties": {
+    "age": {"type": "number", "minimum": 0, "maximum": 120},
+    "sex": {"type": "string"},
+    "chief_complaint": {"type": "string", "minLength": 2},
+    "history_present_illness": {"type": "string"},
+    "past_history": {"type": "string"},
+    "medications": {"type": "string"},
+    "allergies": {"type": "string"},
+    "physical_exam": {"type": "string"},
+    "labs": {"type": "string"},
+    "ecg": {"type": "string"},
+    "notes": {"type": "string"},
+    "radiology_study_id": {"type": "string"},
+    "vitals": {
+      "type": "object",
+      "properties": {
+        "bp_sys": {"type": ["number", "null"]},
+        "bp_dia": {"type": ["number", "null"]},
+        "hr": {"type": ["number", "null"]},
+        "rr": {"type": ["number", "null"]},
+        "spo2": {"type": ["number", "null"]},
+        "temp": {"type": ["number", "null"]},
+        "glucose": {"type": ["number", "null"]},
+        "gcs": {"type": ["number", "null"]}
+      }
+    }
+  }
+}

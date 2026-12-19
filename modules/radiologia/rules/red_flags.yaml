@@ -1,0 +1,248 @@
+# Reglas deterministas de Banderas Rojas (Hallazgos Críticos) — Módulo de Radiología (MedLocal)
+# Versión: 1.0.0 | Fecha: 2026-12-19 | Estado: pendiente_revision_radiologo
+# Estas reglas operan de forma determinista en el núcleo de MedLocal además de la evaluación del LLM.
+
+version: "1.0.0"
+review_status: "pendiente_revision_radiologo"
+policy:
+  require_physician_acknowledgment: true
+  critical_action_note: "Los hallazgos de severidad 'critica' requieren alerta visual destacada y comunicación verbal directa inmediata al médico tratante."
+
+rules:
+  # --- RX DE TÓRAX (MVP) ---
+  - rule_id: "RF-RXT-001"
+    label: "Neumotórax a tensión o neumotórax significativo"
+    modality: "RX"
+    body_region: "torax"
+    clinical_phase: "mvp"
+    severity: "critica"
+    requires_immediate_communication: true
+    trigger_keywords:
+      - "neumotorax a tension"
+      - "neumotórax a tensión"
+      - "desviacion contralateral del mediastino"
+      - "desviación contralateral"
+      - "signo del surco profundo"
+      - "linea pleural visceral"
+      - "neumotorax bilateral"
+    recommended_action: "Comunicación inmediata al equipo tratante para valoración clínica y eventual descompresión torácica urgente."
+    rag_doc_ref: "rad-rx-torax-02"
+
+  - rule_id: "RF-RXT-002"
+    label: "Mala posición crítica de tubo endotraqueal (TET)"
+    modality: "RX"
+    body_region: "torax"
+    clinical_phase: "mvp"
+    severity: "critica"
+    requires_immediate_communication: true
+    trigger_keywords:
+      - "intubacion selectiva"
+      - "intubación selectiva"
+      - "bronquio fuente derecho"
+      - "intubacion esofagica"
+      - "intubación esofágica"
+      - "tet en carina"
+      - "tubo endotraqueal alto"
+    recommended_action: "Notificar de inmediato para reposicionamiento del tubo endotraqueal y control posterior."
+    rag_doc_ref: "rad-rx-torax-03"
+
+  - rule_id: "RF-RXT-003"
+    label: "Mala posición crítica de sonda nasogástrica (trayecto bronquial/pulmonar)"
+    modality: "RX"
+    body_region: "torax"
+    clinical_phase: "mvp"
+    severity: "critica"
+    requires_immediate_communication: true
+    trigger_keywords:
+      - "sonda nasogastrica en bronquio"
+      - "sng en via aerea"
+      - "sng en vía aérea"
+      - "trayecto traqueobronquial"
+      - "sonda en campo pulmonar"
+    recommended_action: "Suspender cualquier administración por la sonda y comunicar de inmediato para retiro seguro y vigilancia de neumotórax."
+    rag_doc_ref: "rad-rx-torax-03"
+
+  - rule_id: "RF-RXT-004"
+    label: "Mala posición o complicación de catéter venoso central / tubo a tórax"
+    modality: "RX"
+    body_region: "torax"
+    clinical_phase: "mvp"
+    severity: "critica"
+    requires_immediate_communication: true
+    trigger_keywords:
+      - "cvc arterial"
+      - "cateter en aorta"
+      - "orificio centinela fuera de pleura"
+      - "tubo a torax en pared"
+      - "neumotorax post cvc"
+    recommended_action: "Notificar de inmediato al equipo tratante antes de utilizar el dispositivo."
+    rag_doc_ref: "rad-rx-torax-03"
+
+  - rule_id: "RF-RXT-005"
+    label: "Ensanchamiento mediastinal sospechoso de lesión o disección aórtica"
+    modality: "RX"
+    body_region: "torax"
+    clinical_phase: "mvp"
+    severity: "critica"
+    requires_immediate_communication: true
+    trigger_keywords:
+      - "ensanchamiento mediastinal"
+      - "sospecha diseccion aortica"
+      - "lesion aortica traumatica"
+      - "borramiento del boton aortico"
+    recommended_action: "Correlato clínico inmediato (evaluar limitación por proyección AP) y considerar angioTC de tórax urgente."
+    rag_doc_ref: "rad-rx-torax-02"
+
+  - rule_id: "RF-RXT-006"
+    label: "Derrame pleural masivo con desviación mediastinal o sospecha de TB cavitada / masa"
+    modality: "RX"
+    body_region: "torax"
+    clinical_phase: "mvp"
+    severity: "alta"
+    requires_immediate_communication: false
+    trigger_keywords:
+      - "derrame pleural masivo"
+      - "hemitorax opaco"
+      - "hemitórax opaco"
+      - "cavitacion apical"
+      - "cavitación apical"
+      - "masa pulmonar mayor de 3 cm"
+    recommended_action: "Atención clínica preferente; considerar aislamiento respiratorio si sospecha de TB cavitada o ampliación diagnóstica según contexto."
+    rag_doc_ref: "rad-rx-torax-02"
+
+  # --- RX DE ABDOMEN SIMPLE (MVP) ---
+  - rule_id: "RF-RXA-001"
+    label: "Neumoperitoneo (aire libre intraperitoneal)"
+    modality: "RX"
+    body_region: "abdomen"
+    clinical_phase: "mvp"
+    severity: "critica"
+    requires_immediate_communication: true
+    trigger_keywords:
+      - "neumoperitoneo"
+      - "aire libre subdiafragmatico"
+      - "aire libre subdiafragmático"
+      - "signo de rigler"
+      - "signo del ligamento falciforme"
+      - "perforacion de viscera hueca"
+    recommended_action: "Comunicación inmediata a urgencias y Cirugía General (descartar antecedente quirúrgico reciente o signo de Chilaiditi)."
+    rag_doc_ref: "rad-rx-abdomen-01"
+
+  - rule_id: "RF-RXA-002"
+    label: "Vólvulo colónico o dilatación severa con riesgo de perforación / asa cerrada"
+    modality: "RX"
+    body_region: "abdomen"
+    clinical_phase: "mvp"
+    severity: "critica"
+    requires_immediate_communication: true
+    trigger_keywords:
+      - "volvulo sigmoideo"
+      - "vólvulo sigmoideo"
+      - "volvulo cecal"
+      - "signo del grano de cafe"
+      - "signo del grano de café"
+      - "ciego mayor de 9 cm"
+      - "intestino delgado mayor de 6 cm"
+    recommended_action: "Valoración urgente por Cirugía General y considerar TC de abdomen con contraste si condición clínica lo permite."
+    rag_doc_ref: "rad-rx-abdomen-01"
+
+  - rule_id: "RF-RXA-003"
+    label: "Neumatosis intestinal o gas en sistema venoso portal"
+    modality: "RX"
+    body_region: "abdomen"
+    clinical_phase: "mvp"
+    severity: "critica"
+    requires_immediate_communication: true
+    trigger_keywords:
+      - "neumatosis intestinal"
+      - "gas venoso portal"
+      - "gas portal"
+      - "isquemia intestinal"
+    recommended_action: "Comunicación inmediata por sospecha de isquemia o necrosis intestinal; valorar angioTC y cirugía urgente."
+    rag_doc_ref: "rad-rx-abdomen-02"
+
+  - rule_id: "RF-RXA-004"
+    label: "Cuerpo extraño de alto riesgo (pila de botón o múltiples imanes)"
+    modality: "RX"
+    body_region: "abdomen"
+    clinical_phase: "mvp"
+    severity: "critica"
+    requires_immediate_communication: true
+    trigger_keywords:
+      - "pila de boton"
+      - "pila de botón"
+      - "multiples imanes"
+      - "múltiples imanes"
+      - "halo doble"
+    recommended_action: "Comunicación inmediata para valoración endoscópica o quirúrgica urgente por riesgo de necrosis o perforación."
+    rag_doc_ref: "rad-rx-abdomen-02"
+
+  # --- RX ÓSEA BÁSICA (MVP) ---
+  - rule_id: "RF-RXO-001"
+    label: "Fractura abierta, luxación articular mayor o fractura vertebral inestable"
+    modality: "RX"
+    body_region: "musculoesqueletico"
+    clinical_phase: "mvp"
+    severity: "critica"
+    requires_immediate_communication: true
+    trigger_keywords:
+      - "gas en tejidos blandos"
+      - "fractura abierta"
+      - "luxacion de cadera"
+      - "luxación de cadera"
+      - "luxacion de rodilla"
+      - "luxacion cervical"
+      - "retropulsion de muro posterior"
+    recommended_action: "Comunicación inmediata a urgencias/ortopedia o neurocirugía; verificar estado neurovascular."
+    rag_doc_ref: "rad-rx-osea-01"
+
+  # --- TC COMUNES (FASE POSTERIOR POST-MVP) ---
+  - rule_id: "RF-TCC-001"
+    label: "Hemorragia intracraneal aguda, efecto de masa o herniación en TC de cráneo"
+    modality: "TC"
+    body_region: "craneo"
+    clinical_phase: "fase_posterior_post_mvp"
+    severity: "critica"
+    requires_immediate_communication: true
+    trigger_keywords:
+      - "hematoma epidural"
+      - "hematoma subdural agudo"
+      - "hemorragia subaracnoidea"
+      - "hemorragia intraparenquimatosa"
+      - "desviacion de linea media"
+      - "herniacion"
+      - "swirl sign"
+    recommended_action: "Comunicación inmediata a urgencias y Neurocirugía."
+    rag_doc_ref: "rad-tc-craneo-01"
+
+  - rule_id: "RF-TCT-001"
+    label: "TEP masivo / en silla de montar o sobrecarga ventricular derecha en angioTC"
+    modality: "TC"
+    body_region: "torax"
+    clinical_phase: "fase_posterior_post_mvp"
+    severity: "critica"
+    requires_immediate_communication: true
+    trigger_keywords:
+      - "embolo en silla de montar"
+      - "émbolo en silla de montar"
+      - "sobrecarga ventricular derecha"
+      - "relacion vd/vi mayor"
+      - "diseccion aortica"
+    recommended_action: "Comunicación inmediata al equipo tratante para estratificación de riesgo y manejo urgente."
+    rag_doc_ref: "rad-tc-torax-01"
+
+  - rule_id: "RF-TCA-001"
+    label: "Isquemia mesentérica aguda, ruptura de AAA o extravasación activa en TC/angioTC"
+    modality: "TC"
+    body_region: "abdomen_pelvis"
+    clinical_phase: "fase_posterior_post_mvp"
+    severity: "critica"
+    requires_immediate_communication: true
+    trigger_keywords:
+      - "trombosis arteria mesenterica superior"
+      - "isquemia mesenterica aguda"
+      - "ruptura aneurisma aorta"
+      - "extravasacion activa de contraste"
+      - "perforacion visceral"
+    recommended_action: "Comunicación inmediata a Cirugía General / Cirugía Vascular."
+    rag_doc_ref: "rad-tc-abdomen-01"

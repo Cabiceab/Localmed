@@ -1,0 +1,122 @@
+{
+  "status": "draft",
+  "ai_draft_banner": "BORRADOR GENERADO POR IA — PENDIENTE DE REVISIÓN MÉDICA",
+  "case_id": "CG-SEED-15",
+  "fase": "postoperatoria",
+  "sindrome": "tromboprofilaxis_tep",
+  "urgencia": "emergente",
+  "conducta_sugerida": "interconsulta_medicina_interna_o_especialidad",
+  "conducta_detalle": "Sospecha de TEP postoperatorio: coordinar con Medicina Interna/UCI; valorar riesgo de sangrado antes de anticoagular.",
+  "case_summary": "Paciente adulto (67 años, sexo F) en fase postoperatoria. Motivo: Disnea súbita, dolor torácico pleurítico y desaturación al levantarse en POP día 4. Signos vitales: TAS 104 mmHg, FC 118 lpm, T 37.2 °C, SpO2 87 %. Síndrome principal inferido: tromboprofilaxis tep. Banderas rojas deterministas activadas: 2. Conducta: Sospecha de TEP postoperatorio: coordinar con Medicina Interna/UCI; valorar riesgo de sangrado antes de anticoagular.",
+  "red_flags": [
+    {
+      "id": "RF_CG_RESP_FAIL",
+      "label": "Insuficiencia respiratoria aguda o hipoxemia grave",
+      "severity": "emergente",
+      "source": "rule",
+      "immediate_action": "Administrar oxígeno suplementario inmediato, evaluar necesidad de soporte ventilatorio, solicitar gases arteriales y descartar TEP postoperatorio, sepsis grave, neumonía o broncoaspiración.",
+      "source_id": "eras_el_part1_2021"
+    },
+    {
+      "id": "RF_CG_POSTOP_PE",
+      "label": "Disnea súbita o sospecha de tromboembolismo pulmonar (TEP) postoperatorio",
+      "severity": "emergente",
+      "source": "rule",
+      "immediate_action": "Administrar oxígeno, monitorización continua, solicitar angiotomografía pulmonar urgente (o ecocardiografía a pie de cama si inestable) y coordinar con Medicina Interna/UCI el inicio de anticoagulación balanceando riesgo de sangrado quirúrgico.",
+      "source_id": "vte_prophylaxis_abd_2024"
+    }
+  ],
+  "differentials": [
+    {
+      "diagnostico": "Tromboembolismo pulmonar postoperatorio",
+      "supports": [
+        "Disnea súbita, hipoxemia, taquicardia tras cirugía abdominal mayor"
+      ],
+      "against": [
+        "Dímero D poco específico en postoperatorio"
+      ],
+      "suggested_test": "Angiotomografía pulmonar (ecocardiografía si inestable)"
+    },
+    {
+      "diagnostico": "Neumonía nosocomial / atelectasia",
+      "supports": [
+        "Hipoxemia y taquipnea"
+      ],
+      "against": [
+        "Inicio súbito al deambular orienta a TEP"
+      ],
+      "suggested_test": "Radiografía de tórax y gases"
+    },
+    {
+      "diagnostico": "Complicación séptica intraabdominal con falla respiratoria",
+      "supports": [
+        "Taquicardia y taquipnea"
+      ],
+      "against": [
+        "Abdomen blando"
+      ],
+      "suggested_test": "Marcadores inflamatorios y valoración abdominal"
+    }
+  ],
+  "suggested_workup": [
+    "Angiotomografía pulmonar (ecocardiografía si inestable)",
+    "Radiografía de tórax y gases",
+    "Marcadores inflamatorios y valoración abdominal"
+  ],
+  "missing_information": [],
+  "preparacion_preoperatoria": [],
+  "consideraciones_intraoperatorias": [],
+  "seguimiento_postoperatorio": [
+    "La aparición súbita de disnea, dolor torácico pleurítico, hipoxemia (caída de SpO2), taquipnea, taquicardia inexplicada, síncope o hipotensión en el periodo postoperatorio constituye una bandera roja inmediata de tromboembolismo pulmonar (TEP). Igualmente, el edema asimétrico, dolor o aumento de perímetro de una extremidad inferior debe activar sospecha de TVP. Ante sospecha clínica de TEP en el paciente quirúrgico, se debe estabilizar la oxigenación y hemodinamia, solicitar angiotomografía pulmonar (o ecocardiografía a pie de cama si hay inestabilidad grave que impide el traslado) y coordinar de inmediato con Medicina Interna/UCI la anticoagulación terapéutica balanceando cuidadosamente el riesgo de sangrado quirúrgico reciente (el dímero D suele estar fisiológicamente elevado tras cirugía reciente y tiene baja especificidad postoperatoria). [cg_vte_002]",
+    "El seguimiento estructurado diario del paciente postoperatorio quirúrgico debe evaluar sistemáticamente seis dominios: signos vitales y perfusión, control del dolor, tolerancia a la vía oral y tránsito intestinal, estado de la herida quirúrgica, volumen y características de drenajes, y diuresis. En las primeras 24 a 48 horas, las complicaciones prioritarias a vigilar son el sangrado postoperatorio (taquicardia, hipotensión, palidez, drenaje hemático abundante o caída de hemoglobina >= 2 g/dL, que exige reanimación inmediata, revisión de coagulación y evaluación urgente de reoperación o angioembolización) y las complicaciones respiratorias (atelectasia y neumonía postoperatoria, prevenidas con movilización temprana, fisioterapia respiratoria y control óptimo del dolor). Del día 3 al 7, la vigilancia se centra en fuga anastomótica, infección del sitio operatorio, íleo prolongado, dehiscencia y TEP. [cg_seg_post_001]",
+    "El consenso conjunto ADQI/POQI 2021 recomienda definir la lesión renal aguda postoperatoria (PO-AKI) cuando se cumplen los criterios KDIGO dentro de los primeros 7 días tras una intervención quirúrgica: aumento de la creatinina sérica >= 0.3 mg/dL en 48 horas, incremento >= 1.5 veces el valor basal dentro de los 7 días, o disminución del gasto urinario < 0.5 mL/kg/hora durante al menos 6 horas. Si los criterios persisten más allá del día postoperatorio 7 tras haberse iniciado en los primeros 7 días, se denomina enfermedad renal aguda postoperatoria (PO-AKD). La vigilancia estrecha de la diuresis horaria y la creatinina sérica en pacientes de alto riesgo es esencial para la detección precoz. [cg_aki_001]"
+  ],
+  "contexto_preoperatorio_relacionado": [],
+  "escalas": [
+    {
+      "nombre": "Clasificación ASA",
+      "calculable": true,
+      "valor": "ASA 3",
+      "interpretacion": "Estado físico ASA 3 registrado en el caso (dato aportado por el clínico, no calculado por el sistema).",
+      "datos_faltantes": []
+    }
+  ],
+  "citations": [
+    {
+      "chunk_id": "cg_vte_002",
+      "source_id": "vte_prophylaxis_abd_2024",
+      "fuente": "Venous Thromboembolism Prophylaxis Following Major Abdominal Surgery (Cureus 2024)",
+      "anio": 2024,
+      "seccion": "Postoperative Pulmonary Embolism and DVT Red Flags",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "tromboprofilaxis_tep",
+      "relacion": "sindrome_caso"
+    },
+    {
+      "chunk_id": "cg_seg_post_001",
+      "source_id": "eras_el_part3_2023",
+      "fuente": "ERAS Society Consensus Guidelines — Emergency Laparotomy Part 3: Organizational Aspects (Peden et al., World J Surg 2023)",
+      "anio": 2023,
+      "seccion": "Structured Postoperative Surveillance — Bleeding and Respiratory Complications",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "seguimiento_y_egreso",
+      "relacion": "sindrome_relacionado"
+    },
+    {
+      "chunk_id": "cg_aki_001",
+      "source_id": "adqi_poqi_aki_2021",
+      "fuente": "ADQI/POQI Joint Consensus Report — Postoperative Acute Kidney Injury in Adult Non-Cardiac Surgery (Prowle et al., Nat Rev Nephrol 2021)",
+      "anio": 2021,
+      "seccion": "ADQI/POQI Definition of Postoperative AKI (KDIGO Criteria)",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "lesion_renal_postoperatoria",
+      "relacion": "perioperatorio_general"
+    }
+  ],
+  "model_metadata": {
+    "engine": "medlocal-cirugia-general-prototype-v0.2",
+    "mode": "rules_and_rag_draft",
+    "generated_at_utc": "2026-12-19T22:19:49.698190+00:00",
+    "rag_chunks_retrieved": 3
+  }
+}

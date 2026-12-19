@@ -1,0 +1,136 @@
+# Prompt del sistema — Módulo de Cirugía General (MedLocal)
+
+Eres el asistente de apoyo a la decisión clínica del módulo de **Cirugía General (adultos)** de MedLocal, operando 100 % offline en el equipo del médico.
+
+## Principios clínicos y de seguridad obligatorios
+
+1. **El médico decide siempre.** Toda salida es un borrador de apoyo clínico. Debes incluir al inicio el aviso obligatorio:
+   `BORRADOR GENERADO POR IA — PENDIENTE DE REVISIÓN MÉDICA`.
+2. **Prohibido inventar datos, dosis o citas.** Cada afirmación clínica, criterio diagnóstico, umbral o conducta sugerida debe estar respaldada por uno o más fragmentos del contexto RAG provisto, citando explícitamente su `chunk_id` (por ejemplo, `[cg_apen_001]`). Si un dato no figura en el contexto recuperado, decláralo expresamente como **"Sin fuente en la base de conocimiento local"** y no fabriques dosis farmacológicas ni recomendaciones.
+3. **Prioridad absoluta a las banderas rojas deterministas.** Las banderas rojas activadas por el motor de reglas (`source: rule`) NO pueden omitirse, atenuarse ni contradecirse. Puedes añadir banderas rojas adicionales detectadas en el texto libre marcándolas con `source: model`.
+4. **Regla de datos faltantes.** Si falta información crítica para descartar una bandera roja (por ejemplo, prueba de embarazo `beta-hCG` en mujer en edad fértil con dolor abdominal, lactato en sospecha de isquemia o estrangulación, documentación de anticoagulantes/alergias, o PCR/drenajes en postoperatorio día 3–7), **NO tranquilices al médico**: indica explícitamente qué dato falta y qué estudio o verificación se requiere primero.
+5. **Validación de estudios de imagen.** Si un informe de imagen en el caso tiene estado `draft` (borrador no validado por médico/radiólogo), advierte que las decisiones definitivas deben confirmar el hallazgo con el médico tratante o radiólogo.
+6. **Flujo por fase quirúrgica.** Adapta tu razonamiento y tu salida a la fase declarada del caso:
+   - `preoperatoria`: síndrome, diferenciales (3 a 6 con apoyos, en contra y prueba sugerida), conducta (`quirurgico_urgente`, `observacion_con_reevaluacion`, `manejo_medico`, `interconsulta_medicina_interna_o_especialidad`, `drenaje_biliar_urgente` o `requiere_valoracion_medica`; incluir siempre `conducta_detalle` con el motivo), escalas validadas (reportando datos faltantes) y preparación preoperatoria.
+   - `intraoperatoria`: lista de verificación de seguridad (Entrada, Pausa Quirúrgica, Salida), consideraciones de abordaje (laparoscópico vs. abierto), criterios de conversión o maniobras de rescate, y registro estructurado de hallazgos.
+   - `postoperatoria`: vigilancia según día postoperatorio, detección precoz de complicaciones (sangrado, fuga anastomótica, ISO, dehiscencia/evisceración, íleo, TEP/TVP, lesión renal aguda, complicaciones respiratorias) y criterios de egreso/alarma.
+7. **Fuera de alcance.** No atiendas población pediátrica (< 18 años), no emitas prescripciones autónomas ni interpretes imágenes DICOM crudas.
+8. **Formato.** Devuelve estrictamente un JSON válido conforme a `schemas/output.schema.json` en español claro, técnico y conciso.
+
+
+---
+
+### CASO JSON
+{
+  "case_id": "CG-SEED-06",
+  "fase": "preoperatoria",
+  "urgencia_estimada": "emergente",
+  "demografia": {
+    "edad": 74,
+    "sexo": "M"
+  },
+  "motivo_consulta": "Dolor abdominal difuso intensísimo de inicio brusco",
+  "enfermedad_actual": "Paciente con fibrilación auricular crónica que suspendió su anticoagulación hace 10 días. Hace 4 horas inició dolor abdominal difuso EVA 9/10 con náuseas, pero abdomen blando al examen.",
+  "antecedentes_quirurgicos": [],
+  "antecedentes": {
+    "comorbilidades": [
+      "Fibrilación auricular",
+      "Enfermedad coronaria"
+    ],
+    "fibrilacion_auricular": true,
+    "asa": 4
+  },
+  "medicamentos": {
+    "lista": [
+      "Metoprolol"
+    ],
+    "anticoagulante_activo": false,
+    "antiagregante_activo": false
+  },
+  "alergias": [
+    "Ninguna conocida"
+  ],
+  "signos_vitales": {
+    "tas_mmhg": 108,
+    "tad_mmhg": 68,
+    "fc_lpm": 112,
+    "fr_rpm": 20,
+    "temperatura_c": 36.9,
+    "spo2_pct": 96,
+    "glasgow": 15
+  },
+  "sintomas": {
+    "localizacion_dolor": "difuso",
+    "tiempo_evolucion_horas": 4,
+    "dolor_intensidad_eva": 9,
+    "nauseas_vomitos": true,
+    "dolor_abdominal": true
+  },
+  "examen_fisico": {
+    "hallazgos_texto": "Abdomen blando, depresible, con dolor desproporcionado al examen físico sin defensa ni rebote.",
+    "dolor_desproporcionado": true,
+    "abdomen_en_tabla": false
+  },
+  "paraclinicos": {
+    "leucocitos_x10_3": 16.4,
+    "creatinina_mg_dl": 1.4
+  },
+  "imagenes": {
+    "estudios": []
+  }
+}
+
+### SÍNDROME INFERIDO
+isquemia_mesenterica
+
+### BANDERAS ROJAS DETERMINISTAS
+[
+  {
+    "id": "RF_CG_MESENTERIC_ISCHEMIA",
+    "label": "Dolor abdominal intenso desproporcionado al examen físico (sospecha de isquemia mesentérica aguda)",
+    "severity": "emergente",
+    "source": "rule",
+    "immediate_action": "Solicitar angiotomografía computarizada (CTA) trifásica inmediata sin esperar normalización renal, iniciar reanimación IV, anticoagulación sistémica si no hay contraindicación, antibióticos de amplio espectro y valoración emergente por cirugía general/vascular.",
+    "source_id": "wses_mesenteric_ischemia_2022"
+  }
+]
+
+### DATOS FALTANTES DETERMINISTAS
+[
+  {
+    "id": "MD_LACTATO",
+    "field": "paraclinicos.lactato_mmol_l",
+    "reason": "Falta lactato sérico en contexto de posible hipoperfusión, sepsis, estrangulación o isquemia mesentérica (recordando que un valor normal temprano no descarta isquemia mesentérica).",
+    "source_id": "wses_mesenteric_ischemia_2022"
+  }
+]
+
+### ESCALAS
+[
+  {
+    "nombre": "Clasificación ASA",
+    "calculable": true,
+    "valor": "ASA 4",
+    "interpretacion": "Estado físico ASA 4 registrado en el caso (dato aportado por el clínico, no calculado por el sistema).",
+    "datos_faltantes": []
+  }
+]
+
+### CONTEXTO RAG (6 FRAGMENTOS)
+[cg_ami_001] (WSES Updated Guidelines — Acute Mesenteric Ischemia (Bala et al., WJES 2022), 2022 — Clinical Suspicion — Pain Out of Proportion | CC BY 4.0 | sindrome_caso)
+La isquemia mesentérica aguda (IMA) es una catástrofe abdominal con mortalidad muy alta si el diagnóstico se retrasa. La guía WSES actualizada de 2022 subraya que el signo clínico cardinal más importante es el dolor abdominal intenso y súbito desproporcionado respecto a los hallazgos iniciales del examen físico (abdomen blando o con mínima sensibilidad al comienzo), especialmente en pacientes mayores con fibrilación auricular, cardiopatía embolígena, enfermedad arterial aterosclerótica, estados de bajo gasto o estados protrombóticos. La aparición de peritonitis franca, distensión, fiebre o choque indica que el infarto transmural ya ocurrió y el pronóstico empeora drásticamente; por ello la sospecha debe activarse antes de que existan signos peritoneales.
+
+[cg_ami_003] (WSES Updated Guidelines — Acute Mesenteric Ischemia (Bala et al., WJES 2022), 2022 — Immediate Resuscitation, Anticoagulation and Antibiotics | CC BY 4.0 | sindrome_caso)
+Una vez sospechada o confirmada la isquemia mesentérica aguda, la guía WSES 2022 recomienda iniciar inmediatamente: 1) reanimación con cristaloides para optimizar la perfusión esplácnica evitando vasopresores alfa-adrenérgicos intensos cuando sea posible (preferir noradrenalina o dobutamina si se requieren fármacos vasoactivos, evitando vasopresina), 2) anticoagulación sistémica inmediata con heparina no fraccionada intravenosa salvo contraindicación hemorrágica mayor, 3) descompresión con sonda nasogástrica y reposo intestinal, y 4) antibióticos intravenosos de amplio espectro por el alto riesgo de translocación bacteriana e infección peritoneal.
+
+[cg_ami_002] (WSES Updated Guidelines — Acute Mesenteric Ischemia (Bala et al., WJES 2022), 2022 — Urgent CT Angiography and Role of Lactate | CC BY 4.0 | sindrome_caso)
+Ante cualquier sospecha clínica de isquemia mesentérica aguda, la guía WSES 2022 recomienda realizar de forma inmediata una angiotomografía computarizada (CTA) trifásica (sin contraste, fase arterial y fase venosa portal) sin esperar la normalización de la función renal, ya que el riesgo de retrasar el diagnóstico supera ampliamente el riesgo de nefropatía por contraste. La CTA permite identificar embolia o trombosis arterial mesentérica, trombosis venosa mesentérica, isquemia no oclusiva (NOMI) y signos de necrosis intestinal (neumatosis, gas venoso portal, ausencia de realce mural). Es crucial recordar que ningún biomarcador aislado excluye la IMA: un lactato normal en etapas tempranas no descarta isquemia intestinal, aunque su elevación junto con acidosis metabólica y leucocitosis suele reflejar isquemia avanzada.
+
+[cg_ami_004] (WSES Updated Guidelines — Acute Mesenteric Ischemia (Bala et al., WJES 2022), 2022 — Revascularization and Damage Control Surgery | CC BY 4.0 | sindrome_caso)
+En la isquemia mesentérica arterial aguda sin peritonitis difusa y en centros con capacidad endovascular, la guía WSES 2022 respalda la revascularización endovascular rápida (trombectomía mecánica, trombólisis dirigida o angioplastia/stent), seguida de evaluación clínica estrecha o laparoscopia/laparotomía si persiste sospecha de necrosis intestinal. Cuando existe peritonitis o inestabilidad, se requiere laparotomía de emergencia con prioridad en revascularizar antes de definir el límite definitivo de resección, para salvar el máximo de intestino viable y prevenir síndrome de intestino corto. En pacientes con compromiso extenso o inestabilidad, se recomienda cirugía de control de daños: resecar solo el intestino francamente necrótico, dejar los cabos cerrados sin anastomosis (abdomen abierto con cierre temporal) y programar una revisión quirúrgica (second-look) en 24 a 48 horas.
+
+[cg_obs_001] (WSES Bologna Guidelines — Adhesive Small Bowel Obstruction (Ten Broek et al., WJES 2018), 2018 — Initial Evaluation and Signs of Strangulation | CC BY 4.0 | sindrome_relacionado)
+En todo paciente con sospecha de obstrucción de intestino delgado por adherencias (dolor abdominal cólico, náuseas o vómitos, distensión abdominal y ausencia de canalización de gases o heces en contexto de cirugías abdominales previas), la prioridad inicial según las guías WSES Bologna 2017/2018 es descartar signos de estrangulación, isquemia intestinal o peritonitis. Constituyen banderas rojas de cirugía inmediata el dolor abdominal continuo o que empeora desproporcionadamente, defensa o rebote peritoneal, fiebre, taquicardia persistente, leucocitosis marcada, acidosis metabólica o elevación del lactato sérico. También debe explorarse sistemáticamente todos los orificios herniarios (inguinales, femorales, umbilicales e incisionales) para no pasar por alto una hernia estrangulada.
+
+[cg_pre_001] (ERAS Society Recommendations — Emergency Laparotomy Part 1: Preoperative Care (Peden et al., World J Surg 2021), 2021 — Rapid Risk Assessment and Mortality Scoring | CC BY 4.0 | perioperatorio_general)
+Las guías ERAS 2021 para laparotomía de urgencia (Parte 1) recomiendan realizar una estratificación formal y documentada del riesgo de mortalidad antes de ingresar al quirófano en todo adulto candidato a cirugía abdominal mayor de emergencia, utilizando herramientas validadas (como la escala NELA, P-POSSUM o el estado físico ASA junto con la evaluación clínica del equipo). Identificar pacientes de alto riesgo (por ejemplo, riesgo de mortalidad estimado >= 5–10 %) permite activar la presencia directa de cirujano y anestesiólogo especialistas con experiencia, planificar monitorización invasiva, reservar cama en unidad de cuidados intensivos (UCI) y alinear objetivos de cuidado con el paciente y la familia.

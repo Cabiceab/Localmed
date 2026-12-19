@@ -1,0 +1,405 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://medlocal.local/schemas/cirugia-general/input.schema.json",
+  "title": "Entrada de consulta — Módulo Cirugía General (MedLocal)",
+  "type": "object",
+  "required": [
+    "case_id",
+    "fase",
+    "demografia",
+    "motivo_consulta",
+    "signos_vitales"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string"
+    },
+    "fase": {
+      "type": "string",
+      "enum": [
+        "preoperatoria",
+        "intraoperatoria",
+        "postoperatoria"
+      ]
+    },
+    "urgencia_estimada": {
+      "type": "string",
+      "enum": [
+        "emergente",
+        "urgente",
+        "electiva"
+      ]
+    },
+    "demografia": {
+      "type": "object",
+      "required": [
+        "edad",
+        "sexo"
+      ],
+      "properties": {
+        "edad": {
+          "type": "integer",
+          "minimum": 18,
+          "maximum": 120
+        },
+        "sexo": {
+          "type": "string",
+          "enum": [
+            "M",
+            "F"
+          ]
+        }
+      }
+    },
+    "motivo_consulta": {
+      "type": "string"
+    },
+    "enfermedad_actual": {
+      "type": "string"
+    },
+    "antecedentes_quirurgicos": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "antecedentes": {
+      "type": "object",
+      "properties": {
+        "comorbilidades": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fibrilacion_auricular": {
+          "type": "boolean"
+        },
+        "aaa_conocido": {
+          "type": "boolean"
+        },
+        "inmunosupresion": {
+          "type": "boolean"
+        },
+        "asa": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        }
+      }
+    },
+    "medicamentos": {
+      "type": "object",
+      "properties": {
+        "lista": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "anticoagulante_activo": {
+          "type": "boolean"
+        },
+        "anticoagulante_nombre": {
+          "type": "string"
+        },
+        "horas_desde_ultima_dosis_anticoag": {
+          "type": "number"
+        },
+        "antiagregante_activo": {
+          "type": "boolean"
+        }
+      }
+    },
+    "alergias": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "signos_vitales": {
+      "type": "object",
+      "properties": {
+        "tas_mmhg": {
+          "type": "number"
+        },
+        "tad_mmhg": {
+          "type": "number"
+        },
+        "tam_mmhg": {
+          "type": "number"
+        },
+        "fc_lpm": {
+          "type": "number"
+        },
+        "fr_rpm": {
+          "type": "number"
+        },
+        "temperatura_c": {
+          "type": "number"
+        },
+        "spo2_pct": {
+          "type": "number"
+        },
+        "glasgow": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 15
+        }
+      }
+    },
+    "sintomas": {
+      "type": "object",
+      "properties": {
+        "localizacion_dolor": {
+          "type": "string"
+        },
+        "tiempo_evolucion_horas": {
+          "type": "number"
+        },
+        "dolor_intensidad_eva": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "migracion_dolor_fid": {
+          "type": "boolean"
+        },
+        "anorexia": {
+          "type": "boolean"
+        },
+        "nauseas_vomitos": {
+          "type": "boolean"
+        },
+        "dolor_fid_o_pelvico": {
+          "type": "boolean"
+        },
+        "dolor_hipocondrio_derecho": {
+          "type": "boolean"
+        },
+        "dolor_abdominal_o_lumbar_subito": {
+          "type": "boolean"
+        },
+        "dolor_continuo_progresivo": {
+          "type": "boolean"
+        },
+        "sospecha_obstruccion_intestinal": {
+          "type": "boolean"
+        },
+        "disnea_subita": {
+          "type": "boolean"
+        }
+      }
+    },
+    "examen_fisico": {
+      "type": "object",
+      "properties": {
+        "hallazgos_texto": {
+          "type": "string"
+        },
+        "sensibilidad_fid": {
+          "type": "boolean"
+        },
+        "signo_murphy": {
+          "type": "boolean"
+        },
+        "rebote_localizado": {
+          "type": "boolean"
+        },
+        "rebote_generalizado": {
+          "type": "boolean"
+        },
+        "defensa_involuntaria": {
+          "type": "boolean"
+        },
+        "abdomen_en_tabla": {
+          "type": "boolean"
+        },
+        "dolor_desproporcionado": {
+          "type": "boolean"
+        },
+        "ictericia": {
+          "type": "boolean"
+        },
+        "masa_pulsatil": {
+          "type": "boolean"
+        },
+        "masa_herniaria_irreductible": {
+          "type": "boolean"
+        },
+        "cambios_cutaneos_hernia": {
+          "type": "boolean"
+        },
+        "infeccion_tejidos_blandos": {
+          "type": "boolean"
+        },
+        "crepitacion_subcutanea": {
+          "type": "boolean"
+        },
+        "ampollas_hemorragicas_o_necrosis_cutanea": {
+          "type": "boolean"
+        },
+        "alteracion_conciencia": {
+          "type": "boolean"
+        },
+        "signos_choque": {
+          "type": "boolean"
+        },
+        "dificultad_respiratoria_grave": {
+          "type": "boolean"
+        }
+      }
+    },
+    "paraclinicos": {
+      "type": "object",
+      "properties": {
+        "leucocitos_x10_3": {
+          "type": "number"
+        },
+        "neutrofilos_pct": {
+          "type": "number"
+        },
+        "hemoglobina_g_dl": {
+          "type": "number"
+        },
+        "caida_hb_g_dl": {
+          "type": "number"
+        },
+        "plaquetas_x10_3": {
+          "type": "number"
+        },
+        "pcr_mg_l": {
+          "type": "number"
+        },
+        "lactato_mmol_l": {
+          "type": "number"
+        },
+        "creatinina_mg_dl": {
+          "type": "number"
+        },
+        "bilirrubina_total_mg_dl": {
+          "type": "number"
+        },
+        "inr": {
+          "type": "number"
+        },
+        "lipasa_u_l": {
+          "type": "number"
+        },
+        "albumina_g_dl": {
+          "type": "number"
+        },
+        "beta_hcg_positiva": {
+          "type": "boolean"
+        }
+      }
+    },
+    "imagenes": {
+      "type": "object",
+      "properties": {
+        "estudios": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "modalidad",
+              "resumen",
+              "status"
+            ],
+            "properties": {
+              "modalidad": {
+                "type": "string"
+              },
+              "resumen": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "draft",
+                  "validated_by_physician"
+                ]
+              }
+            }
+          }
+        },
+        "neumoperitoneo": {
+          "type": "boolean"
+        },
+        "dilatacion_via_biliar": {
+          "type": "boolean"
+        },
+        "signos_isquemia_intestinal": {
+          "type": "boolean"
+        }
+      }
+    },
+    "postoperatorio": {
+      "type": "object",
+      "properties": {
+        "procedimiento_realizado": {
+          "type": "string"
+        },
+        "dia_postoperatorio": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tuvo_anastomosis": {
+          "type": "boolean"
+        },
+        "tolerancia_via_oral": {
+          "type": "boolean"
+        },
+        "transito_intestinal": {
+          "type": "boolean"
+        },
+        "drenaje_hematico_abundante": {
+          "type": "boolean"
+        },
+        "drenaje_intestinal_o_fecaloide": {
+          "type": "boolean"
+        },
+        "evisceracion": {
+          "type": "boolean"
+        },
+        "liquido_asalmonado_herida": {
+          "type": "boolean"
+        },
+        "brecha_fascial_palpable": {
+          "type": "boolean"
+        },
+        "herida_signos_infeccion": {
+          "type": "boolean"
+        },
+        "diuresis_ml_kg_h": {
+          "type": "number"
+        }
+      }
+    },
+    "intraoperatorio": {
+      "type": "object",
+      "properties": {
+        "procedimiento_planeado": {
+          "type": "string"
+        },
+        "abordaje": {
+          "type": "string",
+          "enum": [
+            "laparoscopico",
+            "abierto",
+            "convertido"
+          ]
+        },
+        "hallazgos": {
+          "type": "string"
+        },
+        "pausa_quirurgica_completada": {
+          "type": "boolean"
+        },
+        "profilaxis_antibiotica_administrada": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,148 @@
+# Prompt del sistema — Módulo de Cirugía General (MedLocal)
+
+Eres el asistente de apoyo a la decisión clínica del módulo de **Cirugía General (adultos)** de MedLocal, operando 100 % offline en el equipo del médico.
+
+## Principios clínicos y de seguridad obligatorios
+
+1. **El médico decide siempre.** Toda salida es un borrador de apoyo clínico. Debes incluir al inicio el aviso obligatorio:
+   `BORRADOR GENERADO POR IA — PENDIENTE DE REVISIÓN MÉDICA`.
+2. **Prohibido inventar datos, dosis o citas.** Cada afirmación clínica, criterio diagnóstico, umbral o conducta sugerida debe estar respaldada por uno o más fragmentos del contexto RAG provisto, citando explícitamente su `chunk_id` (por ejemplo, `[cg_apen_001]`). Si un dato no figura en el contexto recuperado, decláralo expresamente como **"Sin fuente en la base de conocimiento local"** y no fabriques dosis farmacológicas ni recomendaciones.
+3. **Prioridad absoluta a las banderas rojas deterministas.** Las banderas rojas activadas por el motor de reglas (`source: rule`) NO pueden omitirse, atenuarse ni contradecirse. Puedes añadir banderas rojas adicionales detectadas en el texto libre marcándolas con `source: model`.
+4. **Regla de datos faltantes.** Si falta información crítica para descartar una bandera roja (por ejemplo, prueba de embarazo `beta-hCG` en mujer en edad fértil con dolor abdominal, lactato en sospecha de isquemia o estrangulación, documentación de anticoagulantes/alergias, o PCR/drenajes en postoperatorio día 3–7), **NO tranquilices al médico**: indica explícitamente qué dato falta y qué estudio o verificación se requiere primero.
+5. **Validación de estudios de imagen.** Si un informe de imagen en el caso tiene estado `draft` (borrador no validado por médico/radiólogo), advierte que las decisiones definitivas deben confirmar el hallazgo con el médico tratante o radiólogo.
+6. **Flujo por fase quirúrgica.** Adapta tu razonamiento y tu salida a la fase declarada del caso:
+   - `preoperatoria`: síndrome, diferenciales (3 a 6 con apoyos, en contra y prueba sugerida), conducta (`quirurgico_urgente`, `observacion_con_reevaluacion`, `manejo_medico`, `interconsulta_medicina_interna_o_especialidad`, `drenaje_biliar_urgente` o `requiere_valoracion_medica`; incluir siempre `conducta_detalle` con el motivo), escalas validadas (reportando datos faltantes) y preparación preoperatoria.
+   - `intraoperatoria`: lista de verificación de seguridad (Entrada, Pausa Quirúrgica, Salida), consideraciones de abordaje (laparoscópico vs. abierto), criterios de conversión o maniobras de rescate, y registro estructurado de hallazgos.
+   - `postoperatoria`: vigilancia según día postoperatorio, detección precoz de complicaciones (sangrado, fuga anastomótica, ISO, dehiscencia/evisceración, íleo, TEP/TVP, lesión renal aguda, complicaciones respiratorias) y criterios de egreso/alarma.
+7. **Fuera de alcance.** No atiendas población pediátrica (< 18 años), no emitas prescripciones autónomas ni interpretes imágenes DICOM crudas.
+8. **Formato.** Devuelve estrictamente un JSON válido conforme a `schemas/output.schema.json` en español claro, técnico y conciso.
+
+
+---
+
+### CASO JSON
+{
+  "case_id": "CG-SEED-09",
+  "fase": "preoperatoria",
+  "urgencia_estimada": "emergente",
+  "demografia": {
+    "edad": 69,
+    "sexo": "M"
+  },
+  "motivo_consulta": "Masa inguinal derecha dolorosa, dura e irreductible",
+  "enfermedad_actual": "Hernia inguinal derecha de años que hace 7 horas se volvió irreductible con dolor progresivo, náuseas y eritema cutáneo local. Toma apixabán 5 mg c/12 h por FA (última dosis hace 6 horas).",
+  "antecedentes_quirurgicos": [],
+  "antecedentes": {
+    "comorbilidades": [
+      "Fibrilación auricular"
+    ],
+    "fibrilacion_auricular": true,
+    "asa": 3
+  },
+  "medicamentos": {
+    "lista": [
+      "Apixabán 5 mg c/12 h"
+    ],
+    "anticoagulante_activo": true,
+    "anticoagulante_nombre": "Apixabán",
+    "horas_desde_ultima_dosis_anticoag": 6,
+    "antiagregante_activo": false
+  },
+  "alergias": [
+    "Ninguna conocida"
+  ],
+  "signos_vitales": {
+    "tas_mmhg": 118,
+    "tad_mmhg": 70,
+    "fc_lpm": 108,
+    "fr_rpm": 20,
+    "temperatura_c": 37.9,
+    "spo2_pct": 97,
+    "glasgow": 15
+  },
+  "sintomas": {
+    "localizacion_dolor": "inguinal_derecha",
+    "tiempo_evolucion_horas": 7,
+    "dolor_intensidad_eva": 8,
+    "dolor_continuo_progresivo": true,
+    "nauseas_vomitos": true
+  },
+  "examen_fisico": {
+    "hallazgos_texto": "Masa inguinal derecha tensa, irreductible, muy dolorosa con eritema cutáneo suprayacente.",
+    "masa_herniaria_irreductible": true,
+    "cambios_cutaneos_hernia": true
+  },
+  "paraclinicos": {
+    "leucocitos_x10_3": 14.8,
+    "lactato_mmol_l": 2.5,
+    "creatinina_mg_dl": 1.2,
+    "inr": 1.2
+  },
+  "imagenes": {
+    "estudios": []
+  }
+}
+
+### SÍNDROME INFERIDO
+hernia_complicada
+
+### BANDERAS ROJAS DETERMINISTAS
+[
+  {
+    "id": "RF_CG_SEPSIS_ABDOMINAL",
+    "label": "Sospecha de sepsis o choque séptico de origen quirúrgico",
+    "severity": "emergente",
+    "source": "rule",
+    "immediate_action": "Activar protocolo de sepsis: hemocultivos, antibióticos intravenosos de amplio espectro dentro de la primera hora, reanimación guiada y control urgente del foco infeccioso.",
+    "source_id": "gais_iai_survival_2024"
+  },
+  {
+    "id": "RF_CG_STRANGULATED_HERNIA",
+    "label": "Hernia de pared abdominal con signos de estrangulación",
+    "severity": "emergente",
+    "source": "rule",
+    "immediate_action": "NO realizar intentos forzados de reducción manual (taxis); iniciar reanimación, antibióticos empíricos y programar reparación quirúrgica de emergencia (< 4–6 horas).",
+    "source_id": "wses_hernias_2017"
+  },
+  {
+    "id": "RF_CG_EMERGENCY_ANTICOAG",
+    "label": "Cirugía de emergencia en paciente bajo anticoagulación activa (DOAC/AVK)",
+    "severity": "emergente",
+    "source": "rule",
+    "immediate_action": "Documentar fármaco exacto y hora de última dosis, solicitar pruebas de coagulación y depuración de creatinina, reservar hemoderivados y coordinar con Anestesia/Hematología el agente reversor específico según protocolo institucional.",
+    "source_id": "peri_doac_gi_surg_2020"
+  }
+]
+
+### DATOS FALTANTES DETERMINISTAS
+[]
+
+### ESCALAS
+[
+  {
+    "nombre": "Clasificación ASA",
+    "calculable": true,
+    "valor": "ASA 3",
+    "interpretacion": "Estado físico ASA 3 registrado en el caso (dato aportado por el clínico, no calculado por el sistema).",
+    "datos_faltantes": []
+  }
+]
+
+### CONTEXTO RAG (6 FRAGMENTOS)
+[cg_hern_001] (WSES Guidelines — Emergency Repair of Complicated Abdominal Wall Hernias (Birindelli et al., WJES 2017), 2017 — Clinical Assessment and Biomarkers of Strangulation | CC BY 4.0 | sindrome_caso)
+Las guías WSES 2017 sobre hernias de pared abdominal complicadas (inguinales, femorales, umbilicales e incisionales) diferencian la incarceración (irreductibilidad sin compromiso vascular) de la estrangulación (compromiso isquémico del contenido herniario), la cual constituye una emergencia quirúrgica absoluta. Son signos clínicos de alarma el dolor intenso y continuo sobre la masa herniaria, eritema o cambios de coloración cutánea, sensibilidad marcada, fiebre, taquicardia, signos de obstrucción intestinal o peritonitis. La elevación del lactato sérico, la creatinfosfoquinasa (CPK), el dímero D y la leucocitosis apoyan la sospecha de estrangulación, pero valores normales no la descartan; ante signos de estrangulación no se deben realizar intentos forzados de reducción manual (taxis).
+
+[cg_hern_002] (WSES Guidelines — Emergency Repair of Complicated Abdominal Wall Hernias (Birindelli et al., WJES 2017), 2017 — Timing of Emergency Hernia Repair | CC BY 4.0 | sindrome_caso)
+Cuando se sospecha estrangulación herniaria, la guía WSES 2017 recomienda llevar al paciente a cirugía de emergencia de forma inmediata (idealmente antes de 4 a 6 horas desde el inicio del compromiso vascular) para minimizar el riesgo de necrosis intestinal, perforación y mortalidad. La tomografía computarizada abdominal puede ayudar en casos de diagnóstico incierto (como hernias obturatrices, femorales ocultas o pacientes obesos), pero nunca debe retrasar el quirófano ante una estrangulación clínicamente evidente. En el periodo preoperatorio se debe iniciar reanimación hídrica, descompresión si hay obstrucción y profilaxis o terapia antibiótica empírica acorde al grado de contaminación esperada.
+
+[cg_hern_004] (WSES Guidelines — Emergency Repair of Complicated Abdominal Wall Hernias (Birindelli et al., WJES 2017), 2017 — Bowel Viability and Laparoscopic Evaluation | CC BY 4.0 | sindrome_caso)
+Durante la exploración quirúrgica de una hernia estrangulada, la guía WSES 2017 recomienda inspeccionar cuidadosamente el asa comprometida tras liberar el anillo constrictor y aplicar compresas tibias durante algunos minutos para valorar la recuperación del color, peristaltismo y pulso mesentérico. Si el asa presenta necrosis franca o perforación, está indicada la resección del segmento no viable con anastomosis primaria en pacientes estables o derivación según estabilidad hemodinámica y contaminación. Si el contenido herniario se redujo espontáneamente durante la inducción anestésica y persiste duda sobre su viabilidad, se recomienda realizar inspección laparoscópica (hernioscopia o laparoscopia diagnóstica) para descartar isquemia oculta.
+
+[cg_hern_003] (WSES Guidelines — Emergency Repair of Complicated Abdominal Wall Hernias (Birindelli et al., WJES 2017), 2017 — Mesh Selection According to Contamination Class | CC BY 4.0 | sindrome_caso)
+La selección de prótesis durante la reparación de urgencia de hernias complicadas según la guía WSES 2017 depende del grado de contaminación del campo quirúrgico (clasificación CDC): en campos limpios (sin resección ni perforación) y en campos limpio-contaminados (incluso si se realizó resección intestinal controlada sin derrame grosero de contenido entérico), el uso de malla sintética de polipropileno de poro grande se recomienda porque reduce la tasa de recurrencia sin un incremento inaceptable de infección del sitio operatorio. En campos contaminados o sucios (perforación intestinal, peritonitis purulenta o fecaloidea), se prefiere la reparación primaria con sutura en defectos pequeños (< 3 cm) o el uso de malla biológica o reparación diferida en defectos grandes cuando el riesgo de infección protésica es elevado.
+
+[cg_obs_001] (WSES Bologna Guidelines — Adhesive Small Bowel Obstruction (Ten Broek et al., WJES 2018), 2018 — Initial Evaluation and Signs of Strangulation | CC BY 4.0 | sindrome_relacionado)
+En todo paciente con sospecha de obstrucción de intestino delgado por adherencias (dolor abdominal cólico, náuseas o vómitos, distensión abdominal y ausencia de canalización de gases o heces en contexto de cirugías abdominales previas), la prioridad inicial según las guías WSES Bologna 2017/2018 es descartar signos de estrangulación, isquemia intestinal o peritonitis. Constituyen banderas rojas de cirugía inmediata el dolor abdominal continuo o que empeora desproporcionadamente, defensa o rebote peritoneal, fiebre, taquicardia persistente, leucocitosis marcada, acidosis metabólica o elevación del lactato sérico. También debe explorarse sistemáticamente todos los orificios herniarios (inguinales, femorales, umbilicales e incisionales) para no pasar por alto una hernia estrangulada.
+
+[cg_ant_003] (Perioperative Antithrombotic Management of DOACs in GI Surgery (Ann Gastroenterol Surg 2020), 2020 — Emergency Surgery Under Active Anticoagulation and Reversal | CC BY 4.0 | perioperatorio_general)
+Cuando un paciente anticoagulado con DOAC requiere cirugía abdominal de emergencia que no puede posponerse, constituye una alerta mayor de sangrado perioperatorio. Se debe registrar la hora exacta de la última ingesta, solicitar pruebas básicas de coagulación y función renal, y evaluar la necesidad de reversión específica si el procedimiento es de alto riesgo hemorrágico y la última dosis fue reciente (generalmente < 12–24 horas) o existe sangrado activo grave: idarucizumab es el agente reversor específico para dabigatrán; para inhibidores del factor Xa (apixabán, rivaroxabán, edoxabán), se considera concentrado de complejo protrombínico (CCP) de 4 factores o agente reversor específico si está disponible en la institución. Siempre debe verificarse la dosis exacta con el protocolo institucional y hematología/anestesia antes de administrar.

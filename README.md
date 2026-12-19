@@ -1,43 +1,55 @@
-# MedLocal
+# Localmed (MedLocal)
 
 Repositorio oficial: [github.com/Cabiceab/Localmed](https://github.com/Cabiceab/Localmed)
 
-Software de escritorio descargable de apoyo clínico con IA local y RAG para **Medicina Interna**, **Cirugía General** y **Radiología**. Funciona 100 % offline: el modelo y la base de conocimiento se ejecutan en el equipo del médico.
+Prototipo de escritorio **100 % offline** de apoyo a la decisión clínica para **Medicina Interna**, **Cirugía General** y **Radiología**. Toda salida es un borrador de IA que el médico debe revisar.
 
-> MedLocal es una herramienta de apoyo a la decisión clínica. No sustituye el criterio médico; toda salida es un borrador que debe revisar un profesional de la salud.
+> Localmed es una herramienta de apoyo a la decisión clínica. No sustituye el criterio médico.
 
-## Estado
+## Qué incluye
 
-Fase 0 (base técnica) en curso. Este repositorio contiene la estructura inicial, la documentación de arquitectura y las carpetas de los módulos por especialidad.
+- UI en español: licencia, selector de módulos, formularios, análisis, citas RAG, casos recientes, exportación y ajustes.
+- Núcleo Python FastAPI con módulos cargados por manifiesto.
+- RAG local: troceo por secciones, FTS5 y embeddings (`multilingual-e5-small` ONNX si está en `models/`; si no, FTS5 + vector hash).
+- LLM local vía `llama-server` + GGUF, con modo mock para pruebas.
+- Radiología: DICOM y PNG/JPG, calidad, desidentificación, vista previa, informe editable y firma.
+- Licencias Ed25519 offline y emisor en `tools/license-issuer`.
+- CI para instalador Windows NSIS.
+- Bases de especialistas: Medicina Interna lote 1, Radiología lote 1 y Cirugía General 0.2.0-prototipo.
 
 ## Estructura
 
 ```text
-medlocal/
-├── src/                      # Código de la aplicación (interfaz Tauri + núcleo Python)
-├── modules/
-│   ├── medicina-interna/     # Prompts, esquemas, reglas de red flags, plantillas y casos de prueba
-│   ├── cirugia-general/
-│   └── radiologia/
-├── knowledge-base/
-│   ├── sources/              # Fuentes clínicas aprobadas para el RAG, por módulo
-│   └── indexes/              # Índices RAG preconstruidos (se generan; no se editan a mano)
-├── docs/                     # Arquitectura, especificaciones y guías de colaboración
-├── packaging/                # Instaladores (Windows primero)
-├── tools/                    # Utilidades (emisión de licencias, construcción de índices)
-└── README.md
+src/                 # Tauri + React y núcleo Python
+modules/             # medicina-interna, cirugia-general, radiologia
+knowledge-base/      # sources e indexes
+docs/                # arquitectura, radiología y colaboración
+packaging/           # instaladores
+tools/               # licencias, modelos, llama-server
 ```
+
+## Arranque rápido
+
+```bash
+python -m pip install -e "./src/core[dev]"
+python tools/fetch_llama_server.py
+python tools/fetch_models.py --llm small
+python tools/run_dev.py
+# otra terminal
+cd src/desktop && npm install && npm run dev
+```
+
+Abra http://localhost:1420, active `tools/license-issuer/samples/trial.lic` y cree un caso.
+
+Sin modelo: `python tools/run_dev.py --mock-llm`.
 
 ## Documentación
 
 - [Arquitectura técnica del MVP](docs/arquitectura-mvp.md)
 - [Especificación del módulo de Radiología](docs/modulo-radiologia-mvp.md)
 - [Cómo contribuyen los bots del equipo](docs/colaboracion-bots.md)
+- [Instalación y modelos](docs/INSTALACION.md)
 
-## Decisiones técnicas principales
+## Aviso clínico
 
-- Interfaz: Tauri 2 + React + TypeScript.
-- Núcleo: Python + FastAPI.
-- Motor de IA: llama.cpp (`llama-server`) incluido en el instalador.
-- RAG y datos: SQLite + `sqlite-vec`, cifrado en reposo.
-- Plataforma inicial: Windows 10/11 de 64 bits.
+Los textos de la base de conocimiento son borradores pendientes de revisión médica. Las fuentes CC BY de Cirugía General requieren atribución; el catálogo de Radiología indica qué material es solo referencia.

@@ -1,0 +1,27 @@
+# Revisión Clínica Pendiente, Conflictos y Brechas — Módulo Cirugía General
+
+**Fecha:** 19 de diciembre de 2026  
+**Estado:** Prototipo comercializable v0.2.0-prototipo (101 fragmentos, 26 fuentes CC BY 4.0, 18 casos semilla ficticios, 18 reglas de banderas rojas, 7 reglas de datos faltantes) — Requiere validación formal por cirujano general certificado antes de uso clínico real.
+
+---
+
+## 1. Puntos que requieren revisión médica directa antes de producción
+1. **Dosis y esquemas antibióticos locales:** Por seguridad clínica y variabilidad de perfiles de resistencia antimicrobiana hospitalaria, los fragmentos RAG describen clases y principios terapéuticos (p. ej., cobertura para Enterobacterales y anaerobios, redosificación intraoperatoria, duración corta de 4 días tras control de foco), pero **no prescriben dosis cerradas**. Un cirujano y un infectólogo deben revisar y cargar el protocolo antibiótico institucional (dosis, ajuste renal y alternativas en alergia a betalactámicos) como anexo local.
+2. **Umbrales de banderas rojas en `rules/red_flags.yaml`:** Validar en consenso con Medicina Interna los puntos de corte exactos de taquicardia (`>= 120 lpm` para choque, `>= 105–110 lpm` en obstrucción/fuga/TEP), PCR postoperatoria (`>= 150 mg/L` en días 3–5 para sospecha de fuga anastomótica) y caída de hemoglobina (`>= 2.0 g/dL` para sangrado postoperatorio).
+3. **Anticoagulación de emergencia y reversión:** Verificar con Hematología y Anestesiología la disponibilidad local de agentes reversores específicos (idarucizumab, andexanet alfa vs. concentrado de complejo protrombínico de 4 factores) y el protocolo de antiagregantes duales (DAPT) en cirugía de emergencia.
+4. **Criterios de colecistostomía vs. colecistectomía en paciente anciano/frágil:** Confirmar la alineación entre WSES 2020 (más favorable a colecistectomía temprana incluso en riesgo moderado) y la práctica institucional cuando se utilizan criterios TG18.
+
+## 2. Diferencias o matices entre fuentes abiertas verificadas
+- **Apendicitis aguda no complicada (NOM vs. cirugía):** WSES Jerusalem 2020 y GAIS 2024 coinciden en que la apendicectomía laparoscópica es el estándar y que el manejo no operatorio con antibióticos solo puede ofrecerse en adultos seleccionados sin apendicolito; la evidencia reciente destaca tasas de recurrencia relevantes que deben discutirse con el paciente.
+- **Duración de antibióticos postoperatorios:** WSES 2020 (apendicitis complicada) menciona 3–5 días, mientras que WSES 2020 (colecistitis/diverticulitis complicada) y GAIS 2024 enfatizan un curso corto de 4 días tras control adecuado del foco. El sistema presenta ambos rangos fielmente según cada guía y recalca investigar foco residual si persiste sepsis.
+- **Diverticulitis perforada (Hartmann vs. anastomosis primaria):** WSES 2020 recomienda anastomosis primaria (con o sin derivación) en pacientes estables sin comorbilidad grave y Hartmann en pacientes inestables o críticamente enfermos; la decisión final depende del criterio intraoperatorio del cirujano.
+
+## 3. Brechas de fuentes abiertas (temas con cobertura parcial o fuentes excluidas por licencia)
+1. **ERAS Emergency Laparotomy Parte 2 (cuidados intra y postoperatorios, 2023):** Excluida por licencia exclusiva del editor (*Société Internationale de Chirurgie / Springer Nature*). Su contenido postoperatorio se cubrió parcialmente con **ERAS Parte 3 (2023)**, **WSES ECLAPTE (2023)**, **WSES SSI (2020)**, **Anastomotic Leak Review (2026)**, **Postoperative Ileus Review (2026)**, **ADQI/POQI AKI (2021)** y **VTE Prophylaxis (2024)**, todos CC BY 4.0.
+2. **Complicaciones pulmonares postoperatorias (atelectasia y neumonía):** La revisión sistemática más reciente hallada (BMJ 2026, `PMC13063132`) tenía licencia `CC BY-NC` (no comercial) y fue excluida. Se cubrieron principios generales de vigilancia respiratoria en `cg_seg_post_001`, pero conviene incorporar en la siguiente iteración una guía abierta `CC BY 4.0` dedicada a prevención y manejo de neumonía/atelectasia postoperatoria.
+3. **Lista de verificación oficial de la OMS y Guías OMS de ISO:** Excluidas por licencia `CC BY-NC-SA 3.0 IGO` pendiente de autorización comercial; se emplearon fuentes `CC BY 4.0` (`who_checklist_el_2019` y `wses_ssi_intraop_2020`).
+4. **Guías de Práctica Clínica del Ministerio de Salud de Colombia:** Pendiente verificar licencia explícita de redistribución y vigencia para integrar normativa nacional colombiana.
+5. **Antiagregantes (AAS, clopidogrel, ticagrelor) y warfarina en cirugía de emergencia:** La fuente CC BY 4.0 incluida (`peri_doac_gi_surg_2020`) se enfoca en DOAC; se recomienda añadir en la fase 2 una guía CC BY 4.0 dedicada a antiagregantes y antagonistas de vitamina K.
+
+6. **Sangrado postoperatorio (brecha de contenido):** ninguna de las fuentes CC BY 4.0 incluidas cubre de forma específica el manejo del sangrado postoperatorio abdominal. El caso CG-SEED-12 se apoya en fragmentos relacionados de seguimiento postoperatorio (cg_seg_post_001) y de lesión renal (cg_aki_001), y en la regla RF_CG_POSTOP_BLEEDING, por lo que solo recupera 2 citas. Se recomienda incorporar una fuente abierta CC BY 4.0 dedicada a hemorragia postoperatoria (reconocimiento, reanimación, reoperación vs. angioembolización) y validar con cirugía la conducta sugerida.
+7. **Conductas nuevas:** revisar que drenaje_biliar_urgente (colangitis) y requiere_valoracion_medica (síndrome no clasificado), y sus textos conducta_detalle, sean adecuados clínicamente.

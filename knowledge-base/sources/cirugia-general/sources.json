@@ -1,0 +1,821 @@
+{
+  "module": "cirugia-general",
+  "generated_date": "2026-12-19",
+  "license_policy": "Solo fuentes con licencia abierta verificada en el XML oficial que permita redistribución, obras derivadas y uso comercial (CC BY 4.0).",
+  "total_verified_sources": 26,
+  "sources": [
+    {
+      "source_id": "adqi_poqi_aki_2021",
+      "title": "Postoperative acute kidney injury in adult non-cardiac surgery: joint consensus report of the Acute Disease Quality Initiative and PeriOperative Quality Initiative",
+      "authors": [
+        "Prowle John R.",
+        "Forni Lui G.",
+        "Bell Max",
+        "Chew Michelle S."
+      ],
+      "organization_or_journal": "Nature Reviews. Nephrology",
+      "year": 2021,
+      "pmcid": "PMC8367817",
+      "doi": "10.1038/s41581-021-00418-2",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8367817/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "access_date": "2026-12-19",
+      "redistributable": true,
+      "raw_file": "raw/adqi_poqi_aki_2021_PMC8367817.xml",
+      "topics_covered": [
+        "lesion_renal_aguda_postoperatoria",
+        "criterios_kdigo",
+        "nefroproteccion_perioperatoria"
+      ],
+      "phases_covered": [
+        "preoperatoria",
+        "postoperatoria"
+      ],
+      "body_words_original": 7683
+    },
+    {
+      "source_id": "anastomotic_leak_2026",
+      "title": "Prevention, Recognition, and Management of Anastomotic Leakage and Pelvic Sepsis After Rectal Cancer Surgery: A Structured Narrative Review",
+      "authors": [
+        "Morohara Koji",
+        "Hanai Tsunekazu",
+        "Oshima Kenji",
+        "Kitagawa Yui"
+      ],
+      "organization_or_journal": "Journal of Clinical Medicine",
+      "year": 2026,
+      "pmcid": "PMC13514166",
+      "doi": "10.3390/jcm15166427",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13514166/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "access_date": "2026-12-19",
+      "redistributable": true,
+      "raw_file": "raw/anastomotic_leak_2026_PMC13514166.xml",
+      "topics_covered": [
+        "fuga_anastomotica",
+        "sepsis_pelvica",
+        "pcr_procalcitonina",
+        "manejo_reoperacion_endoscopico"
+      ],
+      "phases_covered": [
+        "postoperatoria"
+      ],
+      "body_words_original": 4523
+    },
+    {
+      "source_id": "cholangitis_tg18_ed_2024",
+      "title": "Clinical Utility of the Tokyo Guidelines 2018 for Acute Cholangitis in the Emergency Department and Comparison with Novel Markers (Neutrophil-to-Lymphocyte and Blood Nitrogen Urea-to-Albumin Ratios)",
+      "authors": [
+        "Jung Hyun-Min",
+        "Paik Jinhui",
+        "Lee Minsik",
+        "Kim Yong Won"
+      ],
+      "organization_or_journal": "Journal of Clinical Medicine",
+      "year": 2024,
+      "pmcid": "PMC11051285",
+      "doi": "10.3390/jcm13082306",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11051285/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "access_date": "2026-12-19",
+      "redistributable": true,
+      "raw_file": "raw/cholangitis_tg18_ed_2024_PMC11051285.xml",
+      "topics_covered": [
+        "colangitis_aguda",
+        "criterios_tokyo_2018",
+        "sepsis_biliar",
+        "drenaje_biliar"
+      ],
+      "phases_covered": [
+        "preoperatoria"
+      ],
+      "body_words_original": 2634
+    },
+    {
+      "source_id": "eras_el_part1_2021",
+      "title": "Guidelines for Perioperative Care for Emergency Laparotomy Enhanced Recovery After Surgery (ERAS) Society Recommendations: Part 1—Preoperative: Diagnosis, Rapid Assessment and Optimization",
+      "authors": [
+        "Peden Carol J.",
+        "Aggarwal Geeta",
+        "Aitken Robert J.",
+        "Anderson Iain D."
+      ],
+      "organization_or_journal": "World Journal of Surgery",
+      "year": 2021,
+      "pmcid": "PMC8026421",
+      "doi": "10.1007/s00268-021-05994-9",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8026421/",
+      "license": "CC BY 4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "access_date": "2026-12-19",
+      "redistributable": true,
+      "raw_file": "raw/eras_el_part1_2021_PMC8026421.xml",
+      "topics_covered": [
+        "laparotomia_urgencia_preoperatoria",
+        "estratificacion_riesgo",
+        "reanimacion_rapida",
+        "sepsis",
+        "sonda_nasogastrica",
+        "ayuno"
+      ],
+      "phases_covered": [
+        "preoperatoria"
+      ],
+      "body_words_original": 7699
+    },
+    {
+      "source_id": "eras_el_part3_2023",
+      "title": "Enhanced Recovery After Surgery (ERAS®) Society Consensus Guidelines for Emergency Laparotomy Part 3: Organizational Aspects and General Considerations for Management of the Emergency Laparotomy Patient",
+      "authors": [
+        "Peden Carol J.",
+        "Aggarwal Geeta",
+        "Aitken Robert J.",
+        "Anderson Iain D."
+      ],
+      "organization_or_journal": "World Journal of Surgery",
+      "year": 2023,
+      "pmcid": "PMC10241556",
+      "doi": "10.1007/s00268-023-07039-9",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10241556/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "access_date": "2026-12-19",
+      "redistributable": true,
+      "raw_file": "raw/eras_el_part3_2023_PMC10241556.xml",
+      "topics_covered": [
+        "laparotomia_urgencia_organizacion",
+        "cuidados_criticos",
+        "fragilidad",
+        "egreso_y_seguimiento"
+      ],
+      "phases_covered": [
+        "preoperatoria",
+        "postoperatoria"
+      ],
+      "body_words_original": 6951
+    },
+    {
+      "source_id": "gais_iai_survival_2024",
+      "title": "Intra-abdominal infections survival guide: a position statement by the Global Alliance For Infections In Surgery",
+      "authors": [
+        "Sartelli Massimo",
+        "Barie Philip",
+        "Agnoletti Vanni",
+        "Al-Hasan Majdi N."
+      ],
+      "organization_or_journal": "World Journal of Emergency Surgery : WJES",
+      "year": 2024,
+      "pmcid": "PMC11161965",
+      "doi": "10.1186/s13017-024-00552-9",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11161965/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "access_date": "2026-12-19",
+      "redistributable": true,
+      "raw_file": "raw/gais_iai_survival_2024_PMC11161965.xml",
+      "topics_covered": [
+        "infeccion_intraabdominal",
+        "control_de_foco",
+        "duracion_antibioticos",
+        "choque_septico_abdominal"
+      ],
+      "phases_covered": [
+        "preoperatoria",
+        "intraoperatoria",
+        "postoperatoria"
+      ],
+      "body_words_original": 10021
+    },
+    {
+      "source_id": "peri_doac_gi_surg_2020",
+      "title": "Perioperative antithrombotic management of patients who receive direct oral anticoagulants during gastroenterological surgery",
+      "authors": [
+        "Fujikawa Takahisa",
+        "Takahashi Ryo",
+        "Naito Shigetoshi"
+      ],
+      "organization_or_journal": "Annals of Gastroenterological Surgery",
+      "year": 2020,
+      "pmcid": "PMC7240147",
+      "doi": "10.1002/ags3.12328",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7240147/",
+      "license": "CC BY 4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "access_date": "2026-12-19",
+      "redistributable": true,
+      "raw_file": "raw/peri_doac_gi_surg_2020_PMC7240147.xml",
+      "topics_covered": [
+        "anticoagulacion_perioperatoria",
+        "doac_cirugia_gastrointestinal",
+        "suspension_reversion",
+        "reinicio_postoperatorio"
+      ],
+      "phases_covered": [
+        "preoperatoria",
+        "postoperatoria"
+      ],
+      "body_words_original": 3750
+    },
+    {
+      "source_id": "postop_ileus_2026",
+      "title": "Perioperative Interventions for Prevention of Prolonged Postoperative Ileus and Gastrointestinal Recovery After Colorectal Surgery: A Systematic Review of Randomized Controlled Trials",
+      "authors": [
+        "Hleșcu Cristian-Ștefan",
+        "Creangă-Murariu Ioana",
+        "Antohi Andreea Laura",
+        "Hleșcu Andreea-Alexandra"
+      ],
+      "organization_or_journal": "Journal of Clinical Medicine",
+      "year": 2026,
+      "pmcid": "PMC13764300",
+      "doi": "10.3390/jcm15218532",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13764300/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "access_date": "2026-12-19",
+      "redistributable": true,
+      "raw_file": "raw/postop_ileus_2026_PMC13764300.xml",
+      "topics_covered": [
+        "ileo_postoperatorio",
+        "recuperacion_gastrointestinal",
+        "prevencion_multimodal",
+        "analgesia_ahorradora_opioides"
+      ],
+      "phases_covered": [
+        "postoperatoria"
+      ],
+      "body_words_original": 9032
+    },
+    {
+      "source_id": "sbacv_aaa_2023",
+      "title": "Brazilian Society for Angiology and Vascular Surgery guidelines on abdominal aortic aneurysm",
+      "authors": [
+        "Mulatti Grace Carvajal",
+        "Joviliano Edwaldo Edner",
+        "Pereira Adamastor Humberto",
+        "Fioranelli Alexandre"
+      ],
+      "organization_or_journal": "Jornal Vascular Brasileiro",
+      "year": 2023,
+      "pmcid": "PMC10648059",
+      "doi": "10.1590/1677-5449.202300402",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10648059/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "access_date": "2026-12-19",
+      "redistributable": true,
+      "raw_file": "raw/sbacv_aaa_2023_PMC10648059.xml",
+      "topics_covered": [
+        "aneurisma_aorta_abdominal_roto",
+        "hipotension_permisiva",
+        "evar_vs_cirugia_abierta",
+        "diagnostico_diferencial_abdomen_agudo"
+      ],
+      "phases_covered": [
+        "preoperatoria",
+        "intraoperatoria"
+      ],
+      "body_words_original": 16877
+    },
+    {
+      "source_id": "vte_prophylaxis_abd_2024",
+      "title": "Venous Thromboembolism (VTE) Prophylaxis on Discharge Following Major Cancer Surgery in the Abdomen: Improving Compliance With National Guidelines",
+      "authors": [
+        "Iqbal Hassan"
+      ],
+      "organization_or_journal": "Cureus",
+      "year": 2024,
+      "pmcid": "PMC11624486",
+      "doi": "10.7759/cureus.73186",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11624486/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "access_date": "2026-12-19",
+      "redistributable": true,
+      "raw_file": "raw/vte_prophylaxis_abd_2024_PMC11624486.xml",
+      "topics_covered": [
+        "tromboprofilaxis_quirurgica",
+        "tvp_tep_postoperatorio",
+        "profilaxis_extendida_hbpm"
+      ],
+      "phases_covered": [
+        "preoperatoria",
+        "postoperatoria"
+      ],
+      "body_words_original": 2024
+    },
+    {
+      "source_id": "who_checklist_el_2019",
+      "title": "Adherence to the WHO surgical safety checklist: an observational study in a Swiss academic center",
+      "authors": [
+        "Schwendimann René",
+        "Blatter Catherine",
+        "Lüthy Marc",
+        "Mohr Giulia"
+      ],
+      "organization_or_journal": "Patient Safety in Surgery",
+      "year": 2019,
+      "pmcid": "PMC6419440",
+      "doi": "10.1186/s13037-019-0194-4",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6419440/",
+      "license": "CC BY 4.0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "access_date": "2026-12-19",
+      "redistributable": true,
+      "raw_file": "raw/who_checklist_el_2019_PMC6419440.xml",
+      "topics_covered": [
+        "lista_verificacion_seguridad_quirurgica",
+        "pausa_quirurgica",
+        "seguridad_intraoperatoria"
+      ],
+      "phases_covered": [
+        "intraoperatoria"
+      ],
+      "body_words_original": 2113
+    },
+    {
+      "source_id": "wses_appendicitis_2020",
+      "title": "Diagnosis and treatment of acute appendicitis: 2020 update of the WSES Jerusalem guidelines",
+      "authors": [
+        "Di Saverio Salomone",
+        "Podda Mauro",
+        "De Simone Belinda",
+        "Ceresoli Marco"
+      ],
+      "organization_or_journal": "World Journal of Emergency Surgery : WJES",
+      "year": 2020,
+      "pmcid": "PMC7386163",
+      "doi": "10.1186/s13017-020-00306-3",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7386163/",
+      "license": "CC BY 4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "access_date": "2026-12-19",
+      "redistributable": true,
+      "raw_file": "raw/wses_appendicitis_2020_PMC7386163.xml",
+      "topics_covered": [
+        "apendicitis_aguda",
+        "escalas_alvarado_air",
+        "manejo_no_operatorio",
+        "apendicectomia_laparoscopica",
+        "antibioticoterapia"
+      ],
+      "phases_covered": [
+        "preoperatoria",
+        "intraoperatoria",
+        "postoperatoria"
+      ],
+      "body_words_original": 24514
+    },
+    {
+      "source_id": "wses_asbo_2018",
+      "title": "Bologna guidelines for diagnosis and management of adhesive small bowel obstruction (ASBO): 2017 update of the evidence-based guidelines from the world society of emergency surgery ASBO working group",
+      "authors": [
+        "ten Broek Richard P. G.",
+        "Krielen Pepijn",
+        "Di Saverio Salomone",
+        "Coccolini Federico"
+      ],
+      "organization_or_journal": "World Journal of Emergency Surgery : WJES",
+      "year": 2018,
+      "pmcid": "PMC6006983",
+      "doi": "10.1186/s13017-018-0185-2",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6006983/",
+      "license": "CC BY 4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "access_date": "2026-12-19",
+      "redistributable": true,
+      "raw_file": "raw/wses_asbo_2018_PMC6006983.xml",
+      "topics_covered": [
+        "obstruccion_intestinal_adherencias",
+        "signos_estrangulacion",
+        "contraste_hidrosoluble",
+        "manejo_conservador_vs_quirurgico"
+      ],
+      "phases_covered": [
+        "preoperatoria",
+        "intraoperatoria",
+        "postoperatoria"
+      ],
+      "body_words_original": 5577
+    },
+    {
+      "source_id": "wses_bdi_cholecystectomy_2021",
+      "title": "2020 WSES guidelines for the detection and management of bile duct injury during cholecystectomy",
+      "authors": [
+        "de’Angelis Nicola",
+        "Catena Fausto",
+        "Memeo Riccardo",
+        "Coccolini Federico"
+      ],
+      "organization_or_journal": "World Journal of Emergency Surgery : WJES",
+      "year": 2021,
+      "pmcid": "PMC8190978",
+      "doi": "10.1186/s13017-021-00369-w",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8190978/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "access_date": "2026-12-19",
+      "redistributable": true,
+      "raw_file": "raw/wses_bdi_cholecystectomy_2021_PMC8190978.xml",
+      "topics_covered": [
+        "lesion_via_biliar",
+        "vision_critica_seguridad",
+        "colecistectomia_dificil",
+        "reparacion_biliar"
+      ],
+      "phases_covered": [
+        "intraoperatoria",
+        "postoperatoria"
+      ],
+      "body_words_original": 13234
+    },
+    {
+      "source_id": "wses_cesena_laparoscopy_2023",
+      "title": "Cesena guidelines: WSES consensus statement on laparoscopic-first approach to general surgery emergencies and abdominal trauma",
+      "authors": [
+        "Sermonesi Giacomo",
+        "Tian Brian W. C. A.",
+        "Vallicelli Carlo",
+        "Abu‑Zidan Fikri M."
+      ],
+      "organization_or_journal": "World Journal of Emergency Surgery : WJES",
+      "year": 2023,
+      "pmcid": "PMC10704840",
+      "doi": "10.1186/s13017-023-00520-9",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10704840/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "access_date": "2026-12-19",
+      "redistributable": true,
+      "raw_file": "raw/wses_cesena_laparoscopy_2023_PMC10704840.xml",
+      "topics_covered": [
+        "abordaje_laparoscopico_urgencia",
+        "trauma_abdominal",
+        "seleccion_paciente_estable"
+      ],
+      "phases_covered": [
+        "preoperatoria",
+        "intraoperatoria"
+      ],
+      "body_words_original": 13714
+    },
+    {
+      "source_id": "wses_cholecystitis_2020",
+      "title": "2020 World Society of Emergency Surgery updated guidelines for the diagnosis and treatment of acute calculus cholecystitis",
+      "authors": [
+        "Pisano Michele",
+        "Allievi Niccolò",
+        "Gurusamy Kurinchi",
+        "Borzellino Giuseppe"
+      ],
+      "organization_or_journal": "World Journal of Emergency Surgery : WJES",
+      "year": 2020,
+      "pmcid": "PMC7643471",
+      "doi": "10.1186/s13017-020-00336-x",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7643471/",
+      "license": "CC BY 4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "access_date": "2026-12-19",
+      "redistributable": true,
+      "raw_file": "raw/wses_cholecystitis_2020_PMC7643471.xml",
+      "topics_covered": [
+        "colecistitis_aguda",
+        "colelitiasis",
+        "coledocolitiasis",
+        "colecistectomia_temprana",
+        "colecistostomia"
+      ],
+      "phases_covered": [
+        "preoperatoria",
+        "intraoperatoria",
+        "postoperatoria"
+      ],
+      "body_words_original": 14388
+    },
+    {
+      "source_id": "wses_crc_emergencies_2018",
+      "title": "2017 WSES guidelines on colon and rectal cancer emergencies: obstruction and perforation",
+      "authors": [
+        "Pisano Michele",
+        "Zorcolo Luigi",
+        "Merli Cecilia",
+        "Cimbanassi Stefania"
+      ],
+      "organization_or_journal": "World Journal of Emergency Surgery : WJES",
+      "year": 2018,
+      "pmcid": "PMC6090779",
+      "doi": "10.1186/s13017-018-0192-3",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6090779/",
+      "license": "CC BY 4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "access_date": "2026-12-19",
+      "redistributable": true,
+      "raw_file": "raw/wses_crc_emergencies_2018_PMC6090779.xml",
+      "topics_covered": [
+        "obstruccion_colon_maligna",
+        "perforacion_colorrectal",
+        "stent_colonico",
+        "cirugia_urgencia_colorrectal"
+      ],
+      "phases_covered": [
+        "preoperatoria",
+        "intraoperatoria"
+      ],
+      "body_words_original": 11600
+    },
+    {
+      "source_id": "wses_diverticulitis_2020",
+      "title": "2020 update of the WSES guidelines for the management of acute colonic diverticulitis in the emergency setting",
+      "authors": [
+        "Sartelli Massimo",
+        "Weber Dieter G.",
+        "Kluger Yoram",
+        "Ansaloni Luca"
+      ],
+      "organization_or_journal": "World Journal of Emergency Surgery : WJES",
+      "year": 2020,
+      "pmcid": "PMC7206757",
+      "doi": "10.1186/s13017-020-00313-4",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7206757/",
+      "license": "CC BY 4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "access_date": "2026-12-19",
+      "redistributable": true,
+      "raw_file": "raw/wses_diverticulitis_2020_PMC7206757.xml",
+      "topics_covered": [
+        "diverticulitis_aguda",
+        "clasificacion_wses",
+        "absceso_pericolico",
+        "peritonitis_diverticular"
+      ],
+      "phases_covered": [
+        "preoperatoria",
+        "intraoperatoria",
+        "postoperatoria"
+      ],
+      "body_words_original": 10223
+    },
+    {
+      "source_id": "wses_eclapte_closure_2023",
+      "title": "ECLAPTE: Effective Closure of LAParoTomy in Emergency—2023 World Society of Emergency Surgery guidelines for the closure of laparotomy in emergency settings",
+      "authors": [
+        "Frassini Simone",
+        "Cobianchi Lorenzo",
+        "Fugazzola Paola",
+        "Biffl Walter L."
+      ],
+      "organization_or_journal": "World Journal of Emergency Surgery : WJES",
+      "year": 2023,
+      "pmcid": "PMC10373269",
+      "doi": "10.1186/s13017-023-00511-w",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10373269/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "access_date": "2026-12-19",
+      "redistributable": true,
+      "raw_file": "raw/wses_eclapte_closure_2023_PMC10373269.xml",
+      "topics_covered": [
+        "cierre_laparotomia_urgencia",
+        "tecnica_small_bites",
+        "dehiscencia_fascial",
+        "evisceracion",
+        "abdomen_abierto"
+      ],
+      "phases_covered": [
+        "intraoperatoria",
+        "postoperatoria"
+      ],
+      "body_words_original": 8687
+    },
+    {
+      "source_id": "wses_hernias_2017",
+      "title": "2017 update of the WSES guidelines for emergency repair of complicated abdominal wall hernias",
+      "authors": [
+        "Birindelli Arianna",
+        "Sartelli Massimo",
+        "Di Saverio Salomone",
+        "Coccolini Federico"
+      ],
+      "organization_or_journal": "World Journal of Emergency Surgery : WJES",
+      "year": 2017,
+      "pmcid": "PMC5545868",
+      "doi": "10.1186/s13017-017-0149-y",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5545868/",
+      "license": "CC BY 4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "access_date": "2026-12-19",
+      "redistributable": true,
+      "raw_file": "raw/wses_hernias_2017_PMC5545868.xml",
+      "topics_covered": [
+        "hernia_pared_abdominal_complicada",
+        "incarceracion",
+        "estrangulacion",
+        "uso_malla_urgencia"
+      ],
+      "phases_covered": [
+        "preoperatoria",
+        "intraoperatoria"
+      ],
+      "body_words_original": 7208
+    },
+    {
+      "source_id": "wses_iai_pathways_2021",
+      "title": "WSES/GAIS/SIS-E/WSIS/AAST global clinical pathways for patients with intra-abdominal infections",
+      "authors": [
+        "Sartelli Massimo",
+        "Coccolini Federico",
+        "Kluger Yoram",
+        "Agastra Ervis"
+      ],
+      "organization_or_journal": "World Journal of Emergency Surgery : WJES",
+      "year": 2021,
+      "pmcid": "PMC8467193",
+      "doi": "10.1186/s13017-021-00387-8",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8467193/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "access_date": "2026-12-19",
+      "redistributable": true,
+      "raw_file": "raw/wses_iai_pathways_2021_PMC8467193.xml",
+      "topics_covered": [
+        "infeccion_intraabdominal",
+        "sepsis_abdominal",
+        "control_de_foco",
+        "antibioticoterapia_empirica",
+        "relaparotomia"
+      ],
+      "phases_covered": [
+        "preoperatoria",
+        "intraoperatoria",
+        "postoperatoria"
+      ],
+      "body_words_original": 23024
+    },
+    {
+      "source_id": "wses_mesenteric_ischemia_2022",
+      "title": "Acute mesenteric ischemia: updated guidelines of the World Society of Emergency Surgery",
+      "authors": [
+        "Bala Miklosh",
+        "Catena Fausto",
+        "Kashuk Jeffry",
+        "De Simone Belinda"
+      ],
+      "organization_or_journal": "World Journal of Emergency Surgery : WJES",
+      "year": 2022,
+      "pmcid": "PMC9580452",
+      "doi": "10.1186/s13017-022-00443-x",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9580452/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "access_date": "2026-12-19",
+      "redistributable": true,
+      "raw_file": "raw/wses_mesenteric_ischemia_2022_PMC9580452.xml",
+      "topics_covered": [
+        "isquemia_mesenterica_aguda",
+        "angiotomografia",
+        "revascularizacion",
+        "cirugia_control_danos",
+        "second_look"
+      ],
+      "phases_covered": [
+        "preoperatoria",
+        "intraoperatoria",
+        "postoperatoria"
+      ],
+      "body_words_original": 7137
+    },
+    {
+      "source_id": "wses_pancreatitis_2019",
+      "title": "2019 WSES guidelines for the management of severe acute pancreatitis",
+      "authors": [
+        "Leppäniemi Ari",
+        "Tolonen Matti",
+        "Tarasconi Antonio",
+        "Segovia-Lohse Helmut"
+      ],
+      "organization_or_journal": "World Journal of Emergency Surgery : WJES",
+      "year": 2019,
+      "pmcid": "PMC6567462",
+      "doi": "10.1186/s13017-019-0247-0",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6567462/",
+      "license": "CC BY 4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "access_date": "2026-12-19",
+      "redistributable": true,
+      "raw_file": "raw/wses_pancreatitis_2019_PMC6567462.xml",
+      "topics_covered": [
+        "pancreatitis_aguda_grave",
+        "pancreatitis_biliar",
+        "necrosis_infectada",
+        "abordaje_step_up",
+        "cpre_urgente"
+      ],
+      "phases_covered": [
+        "preoperatoria",
+        "intraoperatoria",
+        "postoperatoria"
+      ],
+      "body_words_original": 9828
+    },
+    {
+      "source_id": "wses_peptic_ulcer_2020",
+      "title": "Perforated and bleeding peptic ulcer: WSES guidelines",
+      "authors": [
+        "Tarasconi Antonio",
+        "Coccolini Federico",
+        "Biffl Walter L.",
+        "Tomasoni Matteo"
+      ],
+      "organization_or_journal": "World Journal of Emergency Surgery : WJES",
+      "year": 2020,
+      "pmcid": "PMC6947898",
+      "doi": "10.1186/s13017-019-0283-9",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6947898/",
+      "license": "CC BY 4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "access_date": "2026-12-19",
+      "redistributable": true,
+      "raw_file": "raw/wses_peptic_ulcer_2020_PMC6947898.xml",
+      "topics_covered": [
+        "ulcera_peptica_perforada",
+        "peritonitis",
+        "escala_boey",
+        "hemorragia_digestiva_ulcerosa"
+      ],
+      "phases_covered": [
+        "preoperatoria",
+        "intraoperatoria",
+        "postoperatoria"
+      ],
+      "body_words_original": 13408
+    },
+    {
+      "source_id": "wses_ssi_intraop_2020",
+      "title": "Intraoperative surgical site infection control and prevention: a position paper and future addendum to WSES intra-abdominal infections guidelines",
+      "authors": [
+        "De Simone Belinda",
+        "Sartelli Massimo",
+        "Coccolini Federico",
+        "Ball Chad G."
+      ],
+      "organization_or_journal": "World Journal of Emergency Surgery : WJES",
+      "year": 2020,
+      "pmcid": "PMC7158095",
+      "doi": "10.1186/s13017-020-0288-4",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7158095/",
+      "license": "CC BY 4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "access_date": "2026-12-19",
+      "redistributable": true,
+      "raw_file": "raw/wses_ssi_intraop_2020_PMC7158095.xml",
+      "topics_covered": [
+        "infeccion_sitio_operatorio",
+        "profilaxis_antibiotica",
+        "antisepsia_piel",
+        "normotermia",
+        "protectores_herida"
+      ],
+      "phases_covered": [
+        "preoperatoria",
+        "intraoperatoria",
+        "postoperatoria"
+      ],
+      "body_words_original": 13561
+    },
+    {
+      "source_id": "wses_ssti_2018",
+      "title": "2018 WSES/SIS-E consensus conference: recommendations for the management of skin and soft-tissue infections",
+      "authors": [
+        "Sartelli Massimo",
+        "Guirao Xavier",
+        "Hardcastle Timothy C.",
+        "Kluger Yoram"
+      ],
+      "organization_or_journal": "World Journal of Emergency Surgery : WJES",
+      "year": 2018,
+      "pmcid": "PMC6295010",
+      "doi": "10.1186/s13017-018-0219-9",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6295010/",
+      "license": "CC BY 4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "access_date": "2026-12-19",
+      "redistributable": true,
+      "raw_file": "raw/wses_ssti_2018_PMC6295010.xml",
+      "topics_covered": [
+        "infeccion_tejidos_blandos",
+        "fascitis_necrotizante",
+        "escala_lrinec",
+        "desbridamiento_urgente"
+      ],
+      "phases_covered": [
+        "preoperatoria",
+        "intraoperatoria",
+        "postoperatoria"
+      ],
+      "body_words_original": 13786
+    }
+  ]
+}
