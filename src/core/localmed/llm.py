@@ -12,7 +12,7 @@ from typing import Any, Iterator
 
 import httpx
 
-from localmed.paths import models_dir, repo_root
+from localmed.paths import model_search_dirs, repo_root
 
 
 class LLMError(Exception):
@@ -26,16 +26,19 @@ def find_llama_server() -> Path | None:
     candidates = [
         repo_root() / "vendor" / "llama" / "llama-server",
         repo_root() / "vendor" / "llama" / "llama-server.exe",
+        # Instalación de escritorio: llama.cpp va como recurso junto a la app.
+        repo_root() / "llama" / "llama-server",
+        repo_root() / "llama" / "llama-server.exe",
         repo_root() / "src" / "desktop" / "src-tauri" / "binaries" / "llama-server",
     ]
     which = shutil.which("llama-server")
     if which:
         candidates.append(Path(which))
-    vendor = repo_root() / "vendor" / "llama"
-    if vendor.is_dir():
-        for path in vendor.rglob("llama-server*"):
-            if path.is_file() and os.access(path, os.X_OK):
-                candidates.append(path)
+    for vendor in (repo_root() / "vendor" / "llama", repo_root() / "llama"):
+        if vendor.is_dir():
+            for path in sorted(vendor.rglob("llama-server*")):
+                if path.is_file() and (os.name == "nt" or os.access(path, os.X_OK)):
+                    candidates.append(path)
     for candidate in candidates:
         if candidate.is_file():
             return candidate
@@ -46,16 +49,20 @@ def find_gguf_model() -> Path | None:
     env = os.environ.get("LOCALMED_MODEL_PATH")
     if env and Path(env).is_file():
         return Path(env)
-    models = models_dir()
-    ggufs = sorted(models.glob("*.gguf")) + sorted(models.rglob("*.gguf"))
+    ggufs: list[Path] = []
+    for models in model_search_dirs():
+        if models.is_dir():
+            ggufs.extend(sorted(models.glob("*.gguf")) + sorted(models.rglob("*.gguf")))
     # Prefer text models over mmproj
     text = [p for p in ggufs if "mmproj" not in p.name.lower() and "embed" not in p.name.lower()]
     return text[0] if text else None
 
 
 def find_vlm() -> tuple[Path | None, Path | None]:
-    models = models_dir()
-    ggufs = list(models.rglob("*.gguf"))
+    ggufs: list[Path] = []
+    for models in model_search_dirs():
+        if models.is_dir():
+            ggufs.extend(models.rglob("*.gguf"))
     mmproj = next((p for p in ggufs if "mmproj" in p.name.lower()), None)
     vlm = next((p for p in ggufs if any(tag in p.name.lower() for tag in ("vl", "vision", "llava", "qwen2-vl", "qwen2.5-vl"))), None)
     return vlm, mmproj

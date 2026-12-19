@@ -44,3 +44,6 @@ src/desktop/src-tauri/gen/
 # OS
 .DS_Store
 Thumbs.db
+
+# Recursos generados para el instalador de escritorio
+src/desktop/src-tauri/resources/

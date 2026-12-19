@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
-from localmed.paths import models_dir
+from localmed.paths import model_search_dirs, models_dir
 
 EMBED_DIM = 384
 
@@ -22,6 +22,11 @@ class Embedder:
 
     def _try_onnx(self) -> None:
         model_dir = self._model_dir()
+        for base in model_search_dirs():
+            candidate = base / "embeddings" / "multilingual-e5-small"
+            if (candidate / "model.onnx").is_file() and (candidate / "tokenizer.json").is_file():
+                model_dir = candidate
+                break
         onnx_path = model_dir / "model.onnx"
         tok_path = model_dir / "tokenizer.json"
         if not onnx_path.is_file() or not tok_path.is_file():

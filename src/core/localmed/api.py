@@ -97,7 +97,13 @@ def create_app() -> FastAPI:
     async def auth_middleware(request: Request, call_next):
         path = request.url.path
         public = {f"{API_PREFIX}/health", f"{API_PREFIX}/session"}
-        if path.startswith("/api/") and path not in public and "/radiology/preview/" not in path:
+        is_preflight = request.method == "OPTIONS"
+        if (
+            path.startswith("/api/")
+            and not is_preflight
+            and path not in public
+            and "/radiology/preview/" not in path
+        ):
             state = get_state()
             token = request.headers.get("X-Localmed-Token") or request.headers.get("Authorization", "").removeprefix("Bearer ").strip()
             if token != state.token:
