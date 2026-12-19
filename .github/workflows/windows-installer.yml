@@ -101,12 +101,24 @@ jobs:
           if (Test-Path $log) { Copy-Item $log "core-install.log" } else { "core.log not found at $log" | Out-File "core-install.log" }
           # Cierre del árbol: la app, el núcleo PyInstaller y llama-server.
           taskkill /PID $app.Id /T /F | Out-Host
-          Start-Sleep -Seconds 3
+          $deadline = (Get-Date).AddSeconds(20)
+          do {
+            $leftover = @(Get-Process | Where-Object { $_.ProcessName -match "^(localmed|localmed-core|llama-server)$" })
+            if ($leftover.Count -eq 0) { break }
+            Start-Sleep -Seconds 1
+          } while ((Get-Date) -lt $deadline)
+          if ($leftover.Count -gt 0) {
+            $leftover | ForEach-Object {
+              $info = Get-CimInstance Win32_Process -Filter "ProcessId=$($_.Id)"
+              Write-Host "leftover pid=$($_.Id) parent=$($info.ParentProcessId) cmd=$($info.CommandLine)"
+            }
+            throw "Processes remain after closing the app"
+          }
           $uninstaller = Get-ChildItem -Path $exe.DirectoryName -Filter "uninstall.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
           if ($uninstaller) { Start-Process -FilePath $uninstaller.FullName -ArgumentList "/S" -Wait }
           Start-Sleep -Seconds 5
-          $leftover = Get-Process | Where-Object { $_.ProcessName -match "^(localmed|localmed-core|llama-server)$" }
-          if ($leftover) { $leftover | Format-Table | Out-String | Write-Host; throw "Processes remain after close/uninstall" }
+          $leftover = @(Get-Process | Where-Object { $_.ProcessName -match "^(localmed|localmed-core|llama-server)$" })
+          if ($leftover.Count -gt 0) { $leftover | Format-Table | Out-String | Write-Host; throw "Processes remain after uninstall" }
           Write-Host "Silent install, API smoke test and cleanup passed"
       - uses: actions/upload-artifact@v4
         if: always()
