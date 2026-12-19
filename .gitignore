@@ -1,28 +1,46 @@
-# Modelos y pesos (demasiado grandes para git)
+# Modelos y pesos
 *.gguf
 *.onnx
 *.safetensors
 models/
+vendor/
 
-# Datos clínicos locales, licencias y secretos
+# Datos clínicos locales y secretos
+data/
 *.db
-*.sqlite
-*.lic
 .env
-*.pem
+.env.*
+tools/license-issuer/keys/
+**/private.pem
 *.key
+*.lic.bak
+
+# Índices RAG generados (el índice preconstruido de Radiología sí se versiona)
+knowledge-base/indexes/**/*.sqlite
+knowledge-base/indexes/**/*.jsonl
+!knowledge-base/indexes/radiologia/
+!knowledge-base/indexes/radiologia/**
+!knowledge-base/indexes/radiologia/**/*.sqlite
+!knowledge-base/indexes/radiologia/**/*.jsonl
+modules/cirugia-general/prototype/*.sqlite
 
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
 .venv/
 venv/
+*.egg-info/
+dist/
+build/
 
 # Node / Tauri
 node_modules/
-target/
-apps/**/src-tauri/binaries/
+src/desktop/dist/
+src/desktop/src-tauri/target/
+src/desktop/src-tauri/binaries/
+src/desktop/src-tauri/gen/
 
-# Sistema
+# OS
 .DS_Store
 Thumbs.db

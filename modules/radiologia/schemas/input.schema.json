@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://medlocal.local/schemas/radiologia/input.schema.json",
+  "title": "RadiologiaCaseInput",
+  "description": "Contrato de entrada para el módulo de Radiología de MedLocal (100 % offline).",
+  "type": "object",
+  "required": ["study_id", "study_type", "body_region", "clinical_context", "images"],
+  "properties": {
+    "study_id": {
+      "type": "string",
+      "description": "Identificador interno pseudonimizado del estudio (sin nombre ni documento del paciente)."
+    },
+    "study_type": {
+      "type": "string",
+      "enum": [
+        "RX_TORAX",
+        "RX_ABDOMEN_SIMPLE",
+        "RX_OSEA_BASICA",
+        "TC_CRANEO_SIMPLE",
+        "TC_TORAX",
+        "TC_ABDOMEN_PELVIS"
+      ]
+    },
+    "body_region": {
+      "type": "string",
+      "enum": ["torax", "abdomen", "musculoesqueletico", "craneo", "abdomen_pelvis"]
+    },
+    "projections": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Proyecciones adquiridas (p. ej., PA, AP_portatil, lateral, supino, bipedestacion, oblicua, axial_sin_contraste)."
+    },
+    "laterality": {
+      "type": "string",
+      "enum": ["derecha", "izquierda", "bilateral", "no_aplica"],
+      "default": "no_aplica"
+    },
+    "acquired_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Fecha y hora local de adquisición del estudio."
+    },
+    "images": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["image_id", "format"],
+        "properties": {
+          "image_id": { "type": "string" },
+          "format": { "type": "string", "enum": ["DICOM", "PNG", "JPG", "JPEG"] },
+          "projection": { "type": "string" },
+          "sha256": { "type": "string" }
+        }
+      }
+    },
+    "clinical_context": {
+      "type": "object",
+      "required": ["age_years", "sex", "clinical_suspicion"],
+      "properties": {
+        "age_years": { "type": "number", "minimum": 0, "maximum": 120 },
+        "sex": { "type": "string", "enum": ["M", "F", "otro", "no_especificado"] },
+        "chief_complaint": { "type": "string" },
+        "clinical_suspicion": { "type": "string" },
+        "symptoms_duration": { "type": "string" },
+        "relevant_history": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "vitals_and_labs": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "prior_report_text": { "type": "string" }
+      }
+    },
+    "vision_findings": {
+      "type": "array",
+      "description": "Hallazgos preliminares opcionales emitidos por el clasificador ONNX local o descripción preliminar del médico.",
+      "items": {
+        "type": "object",
+        "required": ["label"],
+        "properties": {
+          "label": { "type": "string" },
+          "location": { "type": "string" },
+          "confidence_band": { "type": "string", "enum": ["alta", "moderada", "baja"] },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

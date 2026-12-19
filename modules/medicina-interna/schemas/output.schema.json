@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Salida Medicina Interna",
+  "type": "object",
+  "required": ["module", "status", "ai_draft_banner", "case_summary", "differentials", "red_flags", "suggested_workup", "missing_information", "citations"],
+  "properties": {
+    "module": {"type": "string"},
+    "status": {"type": "string"},
+    "ai_draft_banner": {"type": "string"},
+    "case_summary": {"type": "string"},
+    "differentials": {"type": "array"},
+    "red_flags": {"type": "array"},
+    "suggested_workup": {"type": "array"},
+    "suggested_questions": {"type": "array"},
+    "missing_information": {"type": "array"},
+    "citations": {"type": "array"},
+    "notes": {"type": "string"},
+    "model_metadata": {"type": "object"}
+  }
+}

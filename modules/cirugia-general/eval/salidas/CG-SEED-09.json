@@ -1,0 +1,164 @@
+{
+  "status": "draft",
+  "ai_draft_banner": "BORRADOR GENERADO POR IA — PENDIENTE DE REVISIÓN MÉDICA",
+  "case_id": "CG-SEED-09",
+  "fase": "preoperatoria",
+  "sindrome": "hernia_complicada",
+  "urgencia": "emergente",
+  "conducta_sugerida": "quirurgico_urgente",
+  "conducta_detalle": "Bandera roja emergente: valoración quirúrgica inmediata.",
+  "case_summary": "Paciente adulto (69 años, sexo M) en fase preoperatoria. Motivo: Masa inguinal derecha dolorosa, dura e irreductible. Signos vitales: TAS 118 mmHg, FC 108 lpm, T 37.9 °C, SpO2 97 %. Síndrome principal inferido: hernia complicada. Banderas rojas deterministas activadas: 3. Conducta: Bandera roja emergente: valoración quirúrgica inmediata.",
+  "red_flags": [
+    {
+      "id": "RF_CG_SEPSIS_ABDOMINAL",
+      "label": "Sospecha de sepsis o choque séptico de origen quirúrgico",
+      "severity": "emergente",
+      "source": "rule",
+      "immediate_action": "Activar protocolo de sepsis: hemocultivos, antibióticos intravenosos de amplio espectro dentro de la primera hora, reanimación guiada y control urgente del foco infeccioso.",
+      "source_id": "gais_iai_survival_2024"
+    },
+    {
+      "id": "RF_CG_STRANGULATED_HERNIA",
+      "label": "Hernia de pared abdominal con signos de estrangulación",
+      "severity": "emergente",
+      "source": "rule",
+      "immediate_action": "NO realizar intentos forzados de reducción manual (taxis); iniciar reanimación, antibióticos empíricos y programar reparación quirúrgica de emergencia (< 4–6 horas).",
+      "source_id": "wses_hernias_2017"
+    },
+    {
+      "id": "RF_CG_EMERGENCY_ANTICOAG",
+      "label": "Cirugía de emergencia en paciente bajo anticoagulación activa (DOAC/AVK)",
+      "severity": "emergente",
+      "source": "rule",
+      "immediate_action": "Documentar fármaco exacto y hora de última dosis, solicitar pruebas de coagulación y depuración de creatinina, reservar hemoderivados y coordinar con Anestesia/Hematología el agente reversor específico según protocolo institucional.",
+      "source_id": "peri_doac_gi_surg_2020"
+    }
+  ],
+  "differentials": [
+    {
+      "diagnostico": "Hernia de pared abdominal estrangulada",
+      "supports": [
+        "Masa herniaria irreductible, dolor continuo, cambios cutáneos"
+      ],
+      "against": [
+        "No intentar reducción manual forzada ante signos de estrangulación"
+      ],
+      "suggested_test": "Valoración quirúrgica inmediata; TC solo si diagnóstico incierto"
+    },
+    {
+      "diagnostico": "Hernia incarcerada sin estrangulación",
+      "supports": [
+        "Irreductibilidad sin signos inflamatorios"
+      ],
+      "against": [
+        "Dolor continuo, taquicardia o eritema indican estrangulación"
+      ],
+      "suggested_test": "Lactato, hemograma y valoración quirúrgica urgente"
+    },
+    {
+      "diagnostico": "Adenitis o absceso inguinal / femoral",
+      "supports": [
+        "Masa dolorosa y eritema local"
+      ],
+      "against": [
+        "Antecedente de hernia y síntomas obstructivos"
+      ],
+      "suggested_test": "Ecografía de tejidos blandos"
+    }
+  ],
+  "suggested_workup": [
+    "Valoración quirúrgica inmediata; TC solo si diagnóstico incierto",
+    "Lactato, hemograma y valoración quirúrgica urgente",
+    "Ecografía de tejidos blandos"
+  ],
+  "missing_information": [],
+  "preparacion_preoperatoria": [
+    "Las guías WSES 2017 sobre hernias de pared abdominal complicadas (inguinales, femorales, umbilicales e incisionales) diferencian la incarceración (irreductibilidad sin compromiso vascular) de la estrangulación (compromiso isquémico del contenido herniario), la cual constituye una emergencia quirúrgica absoluta. Son signos clínicos de alarma el dolor intenso y continuo sobre la masa herniaria, eritema o cambios de coloración cutánea, sensibilidad marcada, fiebre, taquicardia, signos de obstrucción intestinal o peritonitis. La elevación del lactato sérico, la creatinfosfoquinasa (CPK), el dímero D y la leucocitosis apoyan la sospecha de estrangulación, pero valores normales no la descartan; ante signos de estrangulación no se deben realizar intentos forzados de reducción manual (taxis). [cg_hern_001]",
+    "Cuando se sospecha estrangulación herniaria, la guía WSES 2017 recomienda llevar al paciente a cirugía de emergencia de forma inmediata (idealmente antes de 4 a 6 horas desde el inicio del compromiso vascular) para minimizar el riesgo de necrosis intestinal, perforación y mortalidad. La tomografía computarizada abdominal puede ayudar en casos de diagnóstico incierto (como hernias obturatrices, femorales ocultas o pacientes obesos), pero nunca debe retrasar el quirófano ante una estrangulación clínicamente evidente. En el periodo preoperatorio se debe iniciar reanimación hídrica, descompresión si hay obstrucción y profilaxis o terapia antibiótica empírica acorde al grado de contaminación esperada. [cg_hern_002]",
+    "En todo paciente con sospecha de obstrucción de intestino delgado por adherencias (dolor abdominal cólico, náuseas o vómitos, distensión abdominal y ausencia de canalización de gases o heces en contexto de cirugías abdominales previas), la prioridad inicial según las guías WSES Bologna 2017/2018 es descartar signos de estrangulación, isquemia intestinal o peritonitis. Constituyen banderas rojas de cirugía inmediata el dolor abdominal continuo o que empeora desproporcionadamente, defensa o rebote peritoneal, fiebre, taquicardia persistente, leucocitosis marcada, acidosis metabólica o elevación del lactato sérico. También debe explorarse sistemáticamente todos los orificios herniarios (inguinales, femorales, umbilicales e incisionales) para no pasar por alto una hernia estrangulada. [cg_obs_001]",
+    "Cuando un paciente anticoagulado con DOAC requiere cirugía abdominal de emergencia que no puede posponerse, constituye una alerta mayor de sangrado perioperatorio. Se debe registrar la hora exacta de la última ingesta, solicitar pruebas básicas de coagulación y función renal, y evaluar la necesidad de reversión específica si el procedimiento es de alto riesgo hemorrágico y la última dosis fue reciente (generalmente < 12–24 horas) o existe sangrado activo grave: idarucizumab es el agente reversor específico para dabigatrán; para inhibidores del factor Xa (apixabán, rivaroxabán, edoxabán), se considera concentrado de complejo protrombínico (CCP) de 4 factores o agente reversor específico si está disponible en la institución. Siempre debe verificarse la dosis exacta con el protocolo institucional y hematología/anestesia antes de administrar. [cg_ant_003]"
+  ],
+  "consideraciones_intraoperatorias": [
+    "Durante la exploración quirúrgica de una hernia estrangulada, la guía WSES 2017 recomienda inspeccionar cuidadosamente el asa comprometida tras liberar el anillo constrictor y aplicar compresas tibias durante algunos minutos para valorar la recuperación del color, peristaltismo y pulso mesentérico. Si el asa presenta necrosis franca o perforación, está indicada la resección del segmento no viable con anastomosis primaria en pacientes estables o derivación según estabilidad hemodinámica y contaminación. Si el contenido herniario se redujo espontáneamente durante la inducción anestésica y persiste duda sobre su viabilidad, se recomienda realizar inspección laparoscópica (hernioscopia o laparoscopia diagnóstica) para descartar isquemia oculta. [cg_hern_004]",
+    "La selección de prótesis durante la reparación de urgencia de hernias complicadas según la guía WSES 2017 depende del grado de contaminación del campo quirúrgico (clasificación CDC): en campos limpios (sin resección ni perforación) y en campos limpio-contaminados (incluso si se realizó resección intestinal controlada sin derrame grosero de contenido entérico), el uso de malla sintética de polipropileno de poro grande se recomienda porque reduce la tasa de recurrencia sin un incremento inaceptable de infección del sitio operatorio. En campos contaminados o sucios (perforación intestinal, peritonitis purulenta o fecaloidea), se prefiere la reparación primaria con sutura en defectos pequeños (< 3 cm) o el uso de malla biológica o reparación diferida en defectos grandes cuando el riesgo de infección protésica es elevado. [cg_hern_003]"
+  ],
+  "seguimiento_postoperatorio": [],
+  "contexto_preoperatorio_relacionado": [],
+  "escalas": [
+    {
+      "nombre": "Clasificación ASA",
+      "calculable": true,
+      "valor": "ASA 3",
+      "interpretacion": "Estado físico ASA 3 registrado en el caso (dato aportado por el clínico, no calculado por el sistema).",
+      "datos_faltantes": []
+    }
+  ],
+  "citations": [
+    {
+      "chunk_id": "cg_hern_001",
+      "source_id": "wses_hernias_2017",
+      "fuente": "WSES Guidelines — Emergency Repair of Complicated Abdominal Wall Hernias (Birindelli et al., WJES 2017)",
+      "anio": 2017,
+      "seccion": "Clinical Assessment and Biomarkers of Strangulation",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "hernia_complicada",
+      "relacion": "sindrome_caso"
+    },
+    {
+      "chunk_id": "cg_hern_002",
+      "source_id": "wses_hernias_2017",
+      "fuente": "WSES Guidelines — Emergency Repair of Complicated Abdominal Wall Hernias (Birindelli et al., WJES 2017)",
+      "anio": 2017,
+      "seccion": "Timing of Emergency Hernia Repair",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "hernia_complicada",
+      "relacion": "sindrome_caso"
+    },
+    {
+      "chunk_id": "cg_hern_004",
+      "source_id": "wses_hernias_2017",
+      "fuente": "WSES Guidelines — Emergency Repair of Complicated Abdominal Wall Hernias (Birindelli et al., WJES 2017)",
+      "anio": 2017,
+      "seccion": "Bowel Viability and Laparoscopic Evaluation",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "hernia_complicada",
+      "relacion": "sindrome_caso"
+    },
+    {
+      "chunk_id": "cg_hern_003",
+      "source_id": "wses_hernias_2017",
+      "fuente": "WSES Guidelines — Emergency Repair of Complicated Abdominal Wall Hernias (Birindelli et al., WJES 2017)",
+      "anio": 2017,
+      "seccion": "Mesh Selection According to Contamination Class",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "hernia_complicada",
+      "relacion": "sindrome_caso"
+    },
+    {
+      "chunk_id": "cg_obs_001",
+      "source_id": "wses_asbo_2018",
+      "fuente": "WSES Bologna Guidelines — Adhesive Small Bowel Obstruction (Ten Broek et al., WJES 2018)",
+      "anio": 2018,
+      "seccion": "Initial Evaluation and Signs of Strangulation",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "obstruccion_intestinal",
+      "relacion": "sindrome_relacionado"
+    },
+    {
+      "chunk_id": "cg_ant_003",
+      "source_id": "peri_doac_gi_surg_2020",
+      "fuente": "Perioperative Antithrombotic Management of DOACs in GI Surgery (Ann Gastroenterol Surg 2020)",
+      "anio": 2020,
+      "seccion": "Emergency Surgery Under Active Anticoagulation and Reversal",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "anticoagulacion_perioperatoria",
+      "relacion": "perioperatorio_general"
+    }
+  ],
+  "model_metadata": {
+    "engine": "medlocal-cirugia-general-prototype-v0.2",
+    "mode": "rules_and_rag_draft",
+    "generated_at_utc": "2026-12-19T22:19:49.484643+00:00",
+    "rag_chunks_retrieved": 6
+  }
+}

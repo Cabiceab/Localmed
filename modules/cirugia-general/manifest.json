@@ -1,0 +1,53 @@
+{
+  "id": "cirugia-general",
+  "version": "0.2.0-prototipo",
+  "name": "Cirugía General",
+  "description": "Módulo de apoyo a la decisión clínica 100% offline para Cirugía General del adulto: abdomen agudo, fases pre, intra y postoperatoria, y complicaciones postoperatorias.",
+  "language": "es",
+  "population": "adulto",
+  "license_required": "medlocal-cirugia-general",
+  "status": "prototype_commercializable",
+  "architecture_layer": "rules -> rag -> local_llm",
+  "phases": [
+    "preoperatoria",
+    "intraoperatoria",
+    "postoperatoria"
+  ],
+  "schemas": {
+    "input": "schemas/input.schema.json",
+    "output": "schemas/output.schema.json"
+  },
+  "prompts": {
+    "system": "prompts/system.md",
+    "consulta": "prompts/consulta.md"
+  },
+  "rules": {
+    "red_flags": "rules/red_flags.yaml"
+  },
+  "templates": {
+    "nota_valoracion": "templates/nota_valoracion_quirurgica.md"
+  },
+  "knowledge_base": {
+    "sources_dir": "../../knowledge-base/sources/cirugia-general",
+    "sources_manifest": "../../knowledge-base/sources/cirugia-general/sources.json",
+    "chunks_file": "../../knowledge-base/sources/cirugia-general/chunks.jsonl",
+    "index_engine": "sqlite-fts5-bm25 (mvp_prototype) / sqlite-vec (production)"
+  },
+  "eval": {
+    "seed_cases": "eval/casos_semilla.jsonl",
+    "outputs_dir": "eval/salidas"
+  },
+  "out_of_scope": [
+    "pediatria (<18 anos)",
+    "obstetricia_modulo_propio",
+    "prescripcion_autonoma",
+    "interpretacion_primaria_imagenes_dicom"
+  ],
+  "counts": {
+    "chunks": 101,
+    "sources_cc_by_4": 26,
+    "seed_cases": 18,
+    "red_flag_rules": 18,
+    "missing_data_rules": 7
+  }
+}

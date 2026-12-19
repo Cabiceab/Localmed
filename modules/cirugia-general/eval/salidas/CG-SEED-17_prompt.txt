@@ -1,0 +1,133 @@
+# Prompt del sistema — Módulo de Cirugía General (MedLocal)
+
+Eres el asistente de apoyo a la decisión clínica del módulo de **Cirugía General (adultos)** de MedLocal, operando 100 % offline en el equipo del médico.
+
+## Principios clínicos y de seguridad obligatorios
+
+1. **El médico decide siempre.** Toda salida es un borrador de apoyo clínico. Debes incluir al inicio el aviso obligatorio:
+   `BORRADOR GENERADO POR IA — PENDIENTE DE REVISIÓN MÉDICA`.
+2. **Prohibido inventar datos, dosis o citas.** Cada afirmación clínica, criterio diagnóstico, umbral o conducta sugerida debe estar respaldada por uno o más fragmentos del contexto RAG provisto, citando explícitamente su `chunk_id` (por ejemplo, `[cg_apen_001]`). Si un dato no figura en el contexto recuperado, decláralo expresamente como **"Sin fuente en la base de conocimiento local"** y no fabriques dosis farmacológicas ni recomendaciones.
+3. **Prioridad absoluta a las banderas rojas deterministas.** Las banderas rojas activadas por el motor de reglas (`source: rule`) NO pueden omitirse, atenuarse ni contradecirse. Puedes añadir banderas rojas adicionales detectadas en el texto libre marcándolas con `source: model`.
+4. **Regla de datos faltantes.** Si falta información crítica para descartar una bandera roja (por ejemplo, prueba de embarazo `beta-hCG` en mujer en edad fértil con dolor abdominal, lactato en sospecha de isquemia o estrangulación, documentación de anticoagulantes/alergias, o PCR/drenajes en postoperatorio día 3–7), **NO tranquilices al médico**: indica explícitamente qué dato falta y qué estudio o verificación se requiere primero.
+5. **Validación de estudios de imagen.** Si un informe de imagen en el caso tiene estado `draft` (borrador no validado por médico/radiólogo), advierte que las decisiones definitivas deben confirmar el hallazgo con el médico tratante o radiólogo.
+6. **Flujo por fase quirúrgica.** Adapta tu razonamiento y tu salida a la fase declarada del caso:
+   - `preoperatoria`: síndrome, diferenciales (3 a 6 con apoyos, en contra y prueba sugerida), conducta (`quirurgico_urgente`, `observacion_con_reevaluacion`, `manejo_medico`, `interconsulta_medicina_interna_o_especialidad`, `drenaje_biliar_urgente` o `requiere_valoracion_medica`; incluir siempre `conducta_detalle` con el motivo), escalas validadas (reportando datos faltantes) y preparación preoperatoria.
+   - `intraoperatoria`: lista de verificación de seguridad (Entrada, Pausa Quirúrgica, Salida), consideraciones de abordaje (laparoscópico vs. abierto), criterios de conversión o maniobras de rescate, y registro estructurado de hallazgos.
+   - `postoperatoria`: vigilancia según día postoperatorio, detección precoz de complicaciones (sangrado, fuga anastomótica, ISO, dehiscencia/evisceración, íleo, TEP/TVP, lesión renal aguda, complicaciones respiratorias) y criterios de egreso/alarma.
+7. **Fuera de alcance.** No atiendas población pediátrica (< 18 años), no emitas prescripciones autónomas ni interpretes imágenes DICOM crudas.
+8. **Formato.** Devuelve estrictamente un JSON válido conforme a `schemas/output.schema.json` en español claro, técnico y conciso.
+
+
+---
+
+### CASO JSON
+{
+  "case_id": "CG-SEED-17",
+  "fase": "intraoperatoria",
+  "urgencia_estimada": "emergente",
+  "demografia": {
+    "edad": 63,
+    "sexo": "M"
+  },
+  "motivo_consulta": "Sangrado activo desde el triángulo de Calot durante colecistectomía laparoscópica con caída de presión arterial",
+  "enfermedad_actual": "Durante la colecistectomía laparoscópica por colecistitis aguda se produce sangrado activo en el triángulo de Calot; la presión sistólica cae y anestesia inicia reanimación.",
+  "antecedentes_quirurgicos": [],
+  "antecedentes": {
+    "comorbilidades": [
+      "HTA"
+    ],
+    "asa": 3
+  },
+  "medicamentos": {
+    "lista": [],
+    "anticoagulante_activo": false,
+    "antiagregante_activo": false
+  },
+  "alergias": [
+    "Ninguna conocida"
+  ],
+  "signos_vitales": {
+    "tas_mmhg": 84,
+    "tad_mmhg": 50,
+    "tam_mmhg": 61,
+    "fc_lpm": 118,
+    "fr_rpm": 16,
+    "temperatura_c": 36.2,
+    "spo2_pct": 99,
+    "glasgow": 15
+  },
+  "sintomas": {
+    "localizacion_dolor": "hipocondrio_derecho"
+  },
+  "examen_fisico": {
+    "hallazgos_texto": "Paciente bajo anestesia general con hipotensión."
+  },
+  "paraclinicos": {
+    "hemoglobina_g_dl": 10.4
+  },
+  "imagenes": {
+    "estudios": []
+  },
+  "intraoperatorio": {
+    "procedimiento_planeado": "Colecistectomía laparoscópica",
+    "abordaje": "laparoscopico",
+    "hallazgos": "Sangrado activo desde el triángulo de Calot; inflamación severa.",
+    "sangrado_activo": true,
+    "inestabilidad_hemodinamica": true,
+    "pausa_quirurgica_completada": true,
+    "profilaxis_antibiotica_administrada": true
+  }
+}
+
+### SÍNDROME INFERIDO
+sangrado_intraoperatorio
+
+### BANDERAS ROJAS DETERMINISTAS
+[
+  {
+    "id": "RF_CG_HEMO_SHOCK",
+    "label": "Inestabilidad hemodinámica o choque",
+    "severity": "emergente",
+    "source": "rule",
+    "immediate_action": "Activar reanimación hemodinámica inmediata (accesos venosos de grueso calibre, cristaloides balanceados guiados por respuesta, monitorización estrecha, hemotipificación) y valoración quirúrgica/UCI emergente para control rápido de foco o sangrado.",
+    "source_id": "eras_el_part1_2021"
+  },
+  {
+    "id": "RF_CG_INTRAOP_BLEEDING",
+    "label": "Sangrado intraoperatorio con inestabilidad hemodinámica",
+    "severity": "emergente",
+    "source": "rule",
+    "immediate_action": "Control hemostático inmediato, avisar a anestesia para reanimación y hemoderivados; si el abordaje es laparoscópico, considerar conversión a cirugía abierta (Cesena 2023: la laparotomía es obligatoria como abordaje inicial en choque hemorrágico) y control de daños si hay deterioro fisiológico grave (WSES úlcera sangrante 2020).",
+    "source_id": "wses_cesena_laparoscopy_2023"
+  }
+]
+
+### DATOS FALTANTES DETERMINISTAS
+[]
+
+### ESCALAS
+[
+  {
+    "nombre": "Clasificación ASA",
+    "calculable": true,
+    "valor": "ASA 3",
+    "interpretacion": "Estado físico ASA 3 registrado en el caso (dato aportado por el clínico, no calculado por el sistema).",
+    "datos_faltantes": []
+  }
+]
+
+### CONTEXTO RAG (5 FRAGMENTOS)
+[cg_lap_003] (WSES Cesena Guidelines — Laparoscopic-First Approach to Emergencies and Trauma (Sermonesi et al., WJES 2023), 2023 — Cesena guidelines — Hemodynamic instability, conversion and open approach | CC BY 4.0 | sindrome_caso)
+Las guías WSES Cesena 2023 señalan que, cuando se intenta la laparoscopia en cirugía de urgencia, las causas principales de conversión son el deterioro de las condiciones clínicas, la visualización anatómica poco clara, la perforación intestinal y el sangrado. En pacientes inestables con choque séptico por peritonitis o con choque hemorrágico por sangrado abdominal, la laparotomía abierta como abordaje inicial sigue siendo obligatoria. En pacientes inestables seleccionados, la cirugía de control de daños con laparotomías escalonadas se sugiere para facilitar el control de la sepsis grave.
+
+[cg_cole_006] (WSES Updated Guidelines — Acute Calculous Cholecystitis (Pisano et al., WJES 2020), 2020 — Section 3: Difficult gallbladder and conversion (recommendations 3.4 and 3.5) | CC BY 4.0 | sindrome_relacionado)
+En la colecistectomía por colecistitis aguda, cuando la identificación anatómica es difícil y el riesgo de lesión iatrogénica es alto, la guía WSES 2020 recomienda la colecistectomía subtotal, laparoscópica o abierta, como alternativa cuando no se logra la visión crítica de seguridad. La guía también recomienda convertir de laparoscopia a cirugía abierta ante inflamación local severa, adherencias, sangrado desde el triángulo de Calot o sospecha de lesión de vía biliar. Con experiencia disponible en colecistectomía difícil, la conversión no se considera un fracaso sino una opción válida de seguridad.
+
+[cg_bdi_002] (WSES Guidelines — Detection and Management of Bile Duct Injury (de'Angelis et al., WJES 2021), 2021 — Q1 & Q2: Difficult Gallbladder and Bail-Out Procedures | CC BY 4.0 | sindrome_relacionado)
+Cuando la inflamación severa, la fibrosis (como en síndrome de Mirizzi o colecistitis gangrenosa) o las variantes anatómicas impiden alcanzar la Visión Crítica de Seguridad durante una colecistectomía laparoscópica, la guía WSES recomienda detener la disección agresiva del hilio y aplicar una estrategia de rescate (bail-out) antes de provocar una lesión biliar o vascular mayor. Las opciones válidas incluyen la colecistectomía subtotal (fenestrada o reconstituyente), el abordaje fondo-cístico (top-down) con extrema precaución respecto a la arteria hepática derecha, la colocación de drenaje/colecistostomía o la conversión a cirugía abierta, recordando que la conversión por sí sola no garantiza la claridad anatómica si persiste el bloqueo inflamatorio.
+
+[cg_seg_001] (Adherence to the WHO Surgical Safety Checklist (Patient Saf Surg 2019), 2019 — Three Phases of the Surgical Safety Checklist | CC BY 4.0 | perioperatorio_general)
+La implementación estructurada de la lista de verificación de seguridad quirúrgica divide el proceso intraoperatorio en tres momentos críticos obligatorios: 1) Entrada (Sign In, antes de la inducción anestésica): confirmar identidad del paciente, sitio y procedimiento, consentimiento informado, marcación del sitio cuando aplica, alergias conocidas, riesgo de vía aérea difícil y riesgo de pérdida sanguínea significativa con accesos y hemoderivados previstos; 2) Pausa quirúrgica (Time Out, antes de la incisión cutánea): presentación del equipo, confirmación verbal de paciente, sitio y procedimiento, verificación de administración de profilaxis antibiótica en los últimos 60 minutos, revisión de eventos críticos previstos por cirugía, anestesia y enfermería, y disponibilidad de imágenes esenciales; 3) Salida (Sign Out, antes de salir del quirófano): confirmación del procedimiento realizado, recuento completo de gasas, compresas e instrumental, etiquetado correcto de muestras anatomopatológicas y plan de recuperación postoperatoria.
+
+[cg_iso_002] (WSES Position Paper — Intraoperative Surgical Site Infection Control and Prevention (De Simone et al., WJES 2020), 2020 — Skin Antisepsis, Hair Removal and Wound Protectors | CC BY 4.0 | perioperatorio_general)
+Para reducir la infección del sitio operatorio en cirugía abdominal, la guía WSES 2020 recomienda: preparar la piel con una solución antiséptica de base alcohólica (preferiblemente gluconato de clorhexidina en alcohol frente a povidona yodada acuosa, respetando el tiempo de secado para evitar riesgo de ignición con electrocauterio); evitar el rasurado con cuchilla y realizar recorte eléctrico únicamente si el vello interfiere con la incisión; utilizar protectores de borde de herida (especialmente de doble anillo) en cirugía gastrointestinal limpio-contaminada, contaminada o sucia; y cambiar guantes e instrumental antes del cierre de la pared abdominal tras procedimientos contaminados.

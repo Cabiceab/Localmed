@@ -1,0 +1,161 @@
+{
+  "status": "draft",
+  "ai_draft_banner": "BORRADOR GENERADO POR IA — PENDIENTE DE REVISIÓN MÉDICA",
+  "case_id": "CG-SEED-10",
+  "fase": "preoperatoria",
+  "sindrome": "infeccion_tejidos_blandos",
+  "urgencia": "emergente",
+  "conducta_sugerida": "quirurgico_urgente",
+  "conducta_detalle": "Bandera roja emergente: valoración quirúrgica inmediata.",
+  "case_summary": "Paciente adulto (56 años, sexo M) en fase preoperatoria. Motivo: Dolor severo y eritema rápidamente progresivo en región perineal y flanco. Signos vitales: TAS 86 mmHg, FC 128 lpm, T 39.1 °C, SpO2 94 %. Síndrome principal inferido: infeccion tejidos blandos. Banderas rojas deterministas activadas: 4. Conducta: Bandera roja emergente: valoración quirúrgica inmediata.",
+  "red_flags": [
+    {
+      "id": "RF_CG_HEMO_SHOCK",
+      "label": "Inestabilidad hemodinámica o choque",
+      "severity": "emergente",
+      "source": "rule",
+      "immediate_action": "Activar reanimación hemodinámica inmediata (accesos venosos de grueso calibre, cristaloides balanceados guiados por respuesta, monitorización estrecha, hemotipificación) y valoración quirúrgica/UCI emergente para control rápido de foco o sangrado.",
+      "source_id": "eras_el_part1_2021"
+    },
+    {
+      "id": "RF_CG_SEPSIS_ABDOMINAL",
+      "label": "Sospecha de sepsis o choque séptico de origen quirúrgico",
+      "severity": "emergente",
+      "source": "rule",
+      "immediate_action": "Activar protocolo de sepsis: hemocultivos, antibióticos intravenosos de amplio espectro dentro de la primera hora, reanimación guiada y control urgente del foco infeccioso.",
+      "source_id": "gais_iai_survival_2024"
+    },
+    {
+      "id": "RF_CG_ALTERED_MENTAL",
+      "label": "Alteración aguda del estado de conciencia",
+      "severity": "emergente",
+      "source": "rule",
+      "immediate_action": "Asegurar vía aérea, medir glucemia capilar, evaluar perfusión y oxigenación, y descartar choque séptico, hemorragia, colangitis grado III o delirium por complicación postoperatoria.",
+      "source_id": "cholangitis_tg18_ed_2024"
+    },
+    {
+      "id": "RF_CG_NECROTIZING_FASCIITIS",
+      "label": "Sospecha de infección necrotizante de tejidos blandos / fascitis necrotizante",
+      "severity": "emergente",
+      "source": "rule",
+      "immediate_action": "Desbridamiento quirúrgico emergente radical sin retraso por imágenes ni por puntaje LRINEC bajo; iniciar antibióticos IV de amplio espectro con cobertura para SARM, gramnegativos, anaerobios y efecto antitoxina (clindamicina o linezolid).",
+      "source_id": "wses_ssti_2018"
+    }
+  ],
+  "differentials": [
+    {
+      "diagnostico": "Fascitis necrotizante / infección necrotizante de tejidos blandos",
+      "supports": [
+        "Dolor desproporcionado a los hallazgos cutáneos, progresión rápida, crepitación, ampollas o choque"
+      ],
+      "against": [
+        "Un puntaje LRINEC bajo NO la descarta"
+      ],
+      "suggested_test": "Exploración y desbridamiento quirúrgico inmediato; no retrasar por imágenes"
+    },
+    {
+      "diagnostico": "Celulitis complicada con absceso profundo",
+      "supports": [
+        "Eritema, dolor y fiebre"
+      ],
+      "against": [
+        "Crepitación, necrosis o toxicidad sistémica orientan a fascitis"
+      ],
+      "suggested_test": "No retrasar quirófano si hay alta sospecha de necrosis"
+    },
+    {
+      "diagnostico": "Mionecrosis clostridial / gangrena de Fournier",
+      "supports": [
+        "Gas subcutáneo y sepsis fulminante"
+      ],
+      "against": [
+        "Confirmación intraoperatoria"
+      ],
+      "suggested_test": "Desbridamiento emergente y cultivos profundos"
+    }
+  ],
+  "suggested_workup": [
+    "Exploración y desbridamiento quirúrgico inmediato; no retrasar por imágenes",
+    "No retrasar quirófano si hay alta sospecha de necrosis",
+    "Desbridamiento emergente y cultivos profundos"
+  ],
+  "missing_information": [],
+  "preparacion_preoperatoria": [
+    "El consenso WSES/SIS-E 2018 clasifica las infecciones de piel y tejidos blandos según su carácter necrotizante o no necrotizante, extensión anatómica, purulencia y condición clínica del paciente. Las infecciones necrotizantes de tejidos blandos (incluyendo fascitis necrotizante y gangrena de Fournier) son emergencias quirúrgicas de altísima mortalidad. Constituyen banderas rojas de sospecha inmediata el dolor intenso desproporcionado a los signos cutáneos visibles, la rápida progresión del eritema o edema más allá de los bordes marcados, induración leñosa, ampollas o bulas hemorrágicas, equimosis o necrosis cutánea, crepitación subcutánea (gas en tejidos), anestesia cutánea local y toxicidad sistémica (fiebre, hipotensión, taquicardia o disfunción orgánica). [cg_ssti_001]",
+    "La guía WSES/SIS-E 2018 señala que la escala LRINEC (Laboratory Risk Indicator for Necrotizing Fasciitis, basada en PCR, leucocitos, hemoglobina, sodio, creatinina y glucosa) puede servir como herramienta complementaria cuando la sospecha clínica es dudosa, pero carece de sensibilidad suficiente para descartar una infección necrotizante de tejidos blandos. Un puntaje LRINEC bajo nunca debe utilizarse para tranquilizar ni para diferir la exploración quirúrgica cuando el cuadro clínico sugiere fascitis necrotizante. Las imágenes (radiografía, ecografía o tomografía) pueden demostrar gas subcutáneo o colecciones profundas en pacientes estables con duda diagnóstica, pero jamás deben retrasar el desbridamiento en pacientes con alta sospecha clínica o sepsis. [cg_ssti_002]",
+    "El consenso ADQI/POQI 2021 recomienda realizar una evaluación de salud renal (Kidney Health Assessment) antes y después de la cirugía, ajustada al riesgo del paciente (enfermedad renal crónica previa, diabetes, hipertensión, sepsis, cirugía abdominal mayor de urgencia). Las medidas clave de nefroprotección perioperatoria incluyen: evitar episodios de hipotensión intraoperatoria y postoperatoria manteniendo presión de perfusión adecuada, utilizar cristaloides balanceados evitando tanto la hipovolemia como la sobrecarga hídrica, suspender o evitar fármacos nefrotóxicos cuando sea posible (AINEs, aminoglucósidos, inhibidores del sistema renina-angiotensina en escenarios de hipotensión/hipovolemia) y reevaluar el volumen intravascular ante oliguria postoperatoria antes de administrar diuréticos. [cg_aki_002]",
+    "Todo paciente evaluado para cirugía abdominal de urgencia debe someterse a tamizaje inmediato de sepsis según ERAS Parte 1 (2021). Cuando se identifica sepsis o sospecha de infección intraabdominal grave con disfunción orgánica o choque séptico, se deben obtener hemocultivos (sin retrasar el tratamiento) e iniciar antibióticos empíricos intravenosos de amplio espectro lo antes posible (idealmente dentro de la primera hora del reconocimiento de sepsis), combinados con control oportuno del foco quirúrgico. [cg_pre_003]"
+  ],
+  "consideraciones_intraoperatorias": [
+    "El pilar del tratamiento de las infecciones necrotizantes de tejidos blandos según WSES/SIS-E 2018 es el desbridamiento quirúrgico emergente, temprano y radical de todo el tejido necrótico e infectado hasta alcanzar tejido sangrante viable, acompañado de reanimación hemodinámica intensiva y toma de cultivos profundos y hemocultivos. La demora quirúrgica más allá de 12–24 horas incrementa drásticamente la mortalidad. Se debe iniciar de inmediato antibioticoterapia empírica intravenosa de amplio espectro cubriendo grampositivos (incluyendo SARM con vancomicina o linezolid), gramnegativos y anaerobios (por ejemplo piperacilina-tazobactam o carbapenémico), asociando un inhibidor de la síntesis proteica con efecto antitoxina (como clindamicina o linezolid). Se recomienda una revisión quirúrgica programada en quirófano cada 12 a 24 horas hasta confirmar ausencia de necrosis progresiva. [cg_ssti_003]"
+  ],
+  "seguimiento_postoperatorio": [],
+  "contexto_preoperatorio_relacionado": [],
+  "escalas": [
+    {
+      "nombre": "Clasificación ASA",
+      "calculable": true,
+      "valor": "ASA 4",
+      "interpretacion": "Estado físico ASA 4 registrado en el caso (dato aportado por el clínico, no calculado por el sistema).",
+      "datos_faltantes": []
+    }
+  ],
+  "citations": [
+    {
+      "chunk_id": "cg_ssti_001",
+      "source_id": "wses_ssti_2018",
+      "fuente": "WSES/SIS-E Consensus Conference — Skin and Soft-Tissue Infections (Sartelli et al., WJES 2018)",
+      "anio": 2018,
+      "seccion": "Classification of SSTIs and Red Flags of Necrotizing Soft Tissue Infection",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "infeccion_tejidos_blandos",
+      "relacion": "sindrome_caso"
+    },
+    {
+      "chunk_id": "cg_ssti_002",
+      "source_id": "wses_ssti_2018",
+      "fuente": "WSES/SIS-E Consensus Conference — Skin and Soft-Tissue Infections (Sartelli et al., WJES 2018)",
+      "anio": 2018,
+      "seccion": "Role and Limitations of LRINEC Score and Imaging",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "infeccion_tejidos_blandos",
+      "relacion": "sindrome_caso"
+    },
+    {
+      "chunk_id": "cg_ssti_003",
+      "source_id": "wses_ssti_2018",
+      "fuente": "WSES/SIS-E Consensus Conference — Skin and Soft-Tissue Infections (Sartelli et al., WJES 2018)",
+      "anio": 2018,
+      "seccion": "Urgent Surgical Debridement and Empiric Antibiotics",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "infeccion_tejidos_blandos",
+      "relacion": "sindrome_caso"
+    },
+    {
+      "chunk_id": "cg_aki_002",
+      "source_id": "adqi_poqi_aki_2021",
+      "fuente": "ADQI/POQI Joint Consensus Report — Postoperative Acute Kidney Injury in Adult Non-Cardiac Surgery (Prowle et al., Nat Rev Nephrol 2021)",
+      "anio": 2021,
+      "seccion": "Perioperative Kidney Health Assessment and Nephroprotection",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "lesion_renal_postoperatoria",
+      "relacion": "perioperatorio_general"
+    },
+    {
+      "chunk_id": "cg_pre_003",
+      "source_id": "eras_el_part1_2021",
+      "fuente": "ERAS Society Recommendations — Emergency Laparotomy Part 1: Preoperative Care (Peden et al., World J Surg 2021)",
+      "anio": 2021,
+      "seccion": "Sepsis Screening and Early Broad-Spectrum Antibiotics",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "evaluacion_preoperatoria",
+      "relacion": "perioperatorio_general"
+    }
+  ],
+  "model_metadata": {
+    "engine": "medlocal-cirugia-general-prototype-v0.2",
+    "mode": "rules_and_rag_draft",
+    "generated_at_utc": "2026-12-19T22:19:49.519657+00:00",
+    "rag_chunks_retrieved": 5
+  }
+}

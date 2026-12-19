@@ -1,0 +1,175 @@
+# Prompt del sistema — Módulo de Cirugía General (MedLocal)
+
+Eres el asistente de apoyo a la decisión clínica del módulo de **Cirugía General (adultos)** de MedLocal, operando 100 % offline en el equipo del médico.
+
+## Principios clínicos y de seguridad obligatorios
+
+1. **El médico decide siempre.** Toda salida es un borrador de apoyo clínico. Debes incluir al inicio el aviso obligatorio:
+   `BORRADOR GENERADO POR IA — PENDIENTE DE REVISIÓN MÉDICA`.
+2. **Prohibido inventar datos, dosis o citas.** Cada afirmación clínica, criterio diagnóstico, umbral o conducta sugerida debe estar respaldada por uno o más fragmentos del contexto RAG provisto, citando explícitamente su `chunk_id` (por ejemplo, `[cg_apen_001]`). Si un dato no figura en el contexto recuperado, decláralo expresamente como **"Sin fuente en la base de conocimiento local"** y no fabriques dosis farmacológicas ni recomendaciones.
+3. **Prioridad absoluta a las banderas rojas deterministas.** Las banderas rojas activadas por el motor de reglas (`source: rule`) NO pueden omitirse, atenuarse ni contradecirse. Puedes añadir banderas rojas adicionales detectadas en el texto libre marcándolas con `source: model`.
+4. **Regla de datos faltantes.** Si falta información crítica para descartar una bandera roja (por ejemplo, prueba de embarazo `beta-hCG` en mujer en edad fértil con dolor abdominal, lactato en sospecha de isquemia o estrangulación, documentación de anticoagulantes/alergias, o PCR/drenajes en postoperatorio día 3–7), **NO tranquilices al médico**: indica explícitamente qué dato falta y qué estudio o verificación se requiere primero.
+5. **Validación de estudios de imagen.** Si un informe de imagen en el caso tiene estado `draft` (borrador no validado por médico/radiólogo), advierte que las decisiones definitivas deben confirmar el hallazgo con el médico tratante o radiólogo.
+6. **Flujo por fase quirúrgica.** Adapta tu razonamiento y tu salida a la fase declarada del caso:
+   - `preoperatoria`: síndrome, diferenciales (3 a 6 con apoyos, en contra y prueba sugerida), conducta (`quirurgico_urgente`, `observacion_con_reevaluacion`, `manejo_medico`, `interconsulta_medicina_interna_o_especialidad`, `drenaje_biliar_urgente` o `requiere_valoracion_medica`; incluir siempre `conducta_detalle` con el motivo), escalas validadas (reportando datos faltantes) y preparación preoperatoria.
+   - `intraoperatoria`: lista de verificación de seguridad (Entrada, Pausa Quirúrgica, Salida), consideraciones de abordaje (laparoscópico vs. abierto), criterios de conversión o maniobras de rescate, y registro estructurado de hallazgos.
+   - `postoperatoria`: vigilancia según día postoperatorio, detección precoz de complicaciones (sangrado, fuga anastomótica, ISO, dehiscencia/evisceración, íleo, TEP/TVP, lesión renal aguda, complicaciones respiratorias) y criterios de egreso/alarma.
+7. **Fuera de alcance.** No atiendas población pediátrica (< 18 años), no emitas prescripciones autónomas ni interpretes imágenes DICOM crudas.
+8. **Formato.** Devuelve estrictamente un JSON válido conforme a `schemas/output.schema.json` en español claro, técnico y conciso.
+
+
+---
+
+### CASO JSON
+{
+  "case_id": "CG-SEED-04",
+  "fase": "preoperatoria",
+  "urgencia_estimada": "emergente",
+  "demografia": {
+    "edad": 72,
+    "sexo": "M"
+  },
+  "motivo_consulta": "Fiebre, ictericia, dolor en hipocondrio derecho y confusión",
+  "enfermedad_actual": "Cuadro de 24 horas de dolor en hipocondrio derecho, escalofríos, ictericia progresiva y somnolencia reciente.",
+  "antecedentes_quirurgicos": [],
+  "antecedentes": {
+    "comorbilidades": [
+      "Colelitiasis conocida",
+      "HTA"
+    ],
+    "asa": 4
+  },
+  "medicamentos": {
+    "lista": [
+      "Losartán"
+    ],
+    "anticoagulante_activo": false,
+    "antiagregante_activo": false
+  },
+  "alergias": [
+    "Ninguna conocida"
+  ],
+  "signos_vitales": {
+    "tas_mmhg": 84,
+    "tad_mmhg": 50,
+    "tam_mmhg": 61,
+    "fc_lpm": 124,
+    "fr_rpm": 24,
+    "temperatura_c": 39.2,
+    "spo2_pct": 94,
+    "glasgow": 13
+  },
+  "sintomas": {
+    "localizacion_dolor": "hipocondrio_derecho",
+    "tiempo_evolucion_horas": 24,
+    "dolor_hipocondrio_derecho": true
+  },
+  "examen_fisico": {
+    "hallazgos_texto": "Ictericia escleral marcada, dolor a palpación en HD, paciente desorientado en tiempo.",
+    "ictericia": true,
+    "alteracion_conciencia": true,
+    "signos_choque": true
+  },
+  "paraclinicos": {
+    "leucocitos_x10_3": 18.6,
+    "plaquetas_x10_3": 88,
+    "bilirrubina_total_mg_dl": 6.4,
+    "creatinina_mg_dl": 2.3,
+    "inr": 1.6,
+    "lactato_mmol_l": 4.3,
+    "albumina_g_dl": 2.8
+  },
+  "imagenes": {
+    "estudios": [
+      {
+        "modalidad": "Ecografía hepatobiliar",
+        "resumen": "Dilatación del colédoco de 12 mm con cálculo distal impactado",
+        "status": "validated_by_physician"
+      }
+    ],
+    "dilatacion_via_biliar": true
+  }
+}
+
+### SÍNDROME INFERIDO
+colangitis_aguda
+
+### BANDERAS ROJAS DETERMINISTAS
+[
+  {
+    "id": "RF_CG_HEMO_SHOCK",
+    "label": "Inestabilidad hemodinámica o choque",
+    "severity": "emergente",
+    "source": "rule",
+    "immediate_action": "Activar reanimación hemodinámica inmediata (accesos venosos de grueso calibre, cristaloides balanceados guiados por respuesta, monitorización estrecha, hemotipificación) y valoración quirúrgica/UCI emergente para control rápido de foco o sangrado.",
+    "source_id": "eras_el_part1_2021"
+  },
+  {
+    "id": "RF_CG_SEPSIS_ABDOMINAL",
+    "label": "Sospecha de sepsis o choque séptico de origen quirúrgico",
+    "severity": "emergente",
+    "source": "rule",
+    "immediate_action": "Activar protocolo de sepsis: hemocultivos, antibióticos intravenosos de amplio espectro dentro de la primera hora, reanimación guiada y control urgente del foco infeccioso.",
+    "source_id": "gais_iai_survival_2024"
+  },
+  {
+    "id": "RF_CG_ALTERED_MENTAL",
+    "label": "Alteración aguda del estado de conciencia",
+    "severity": "emergente",
+    "source": "rule",
+    "immediate_action": "Asegurar vía aérea, medir glucemia capilar, evaluar perfusión y oxigenación, y descartar choque séptico, hemorragia, colangitis grado III o delirium por complicación postoperatoria.",
+    "source_id": "cholangitis_tg18_ed_2024"
+  },
+  {
+    "id": "RF_CG_CHOLANGITIS",
+    "label": "Sospecha de colangitis aguda (tríada de Charcot / péntada de Reynolds / TG18)",
+    "severity": "emergente",
+    "source": "rule",
+    "immediate_action": "Iniciar reanimación, hemocultivos y antibióticos intravenosos con cobertura biliar de inmediato; estratificar severidad TG18 y gestionar drenaje biliar urgente (CPRE) especialmente si hay disfunción orgánica (Grado III).",
+    "source_id": "cholangitis_tg18_ed_2024"
+  }
+]
+
+### DATOS FALTANTES DETERMINISTAS
+[]
+
+### ESCALAS
+[
+  {
+    "nombre": "Clasificación ASA",
+    "calculable": true,
+    "valor": "ASA 4",
+    "interpretacion": "Estado físico ASA 4 registrado en el caso (dato aportado por el clínico, no calculado por el sistema).",
+    "datos_faltantes": []
+  },
+  {
+    "nombre": "Severidad TG18 (colangitis aguda) — aproximada",
+    "calculable": true,
+    "valor": "Grado III (grave)",
+    "interpretacion": "Disfunción orgánica (hipotensión, alteración neurológica, creatinina > 2.0 mg/dL, INR > 1.5, plaquetas < 100.000/mm³): drenaje biliar urgente y soporte hemodinámico. Implementación aproximada del prototipo: confirmar con los criterios TG18 completos.",
+    "datos_faltantes": [
+      "paraclinicos.creatinina_mg_dl",
+      "paraclinicos.inr",
+      "paraclinicos.plaquetas_x10_3"
+    ]
+  }
+]
+
+### CONTEXTO RAG (6 FRAGMENTOS)
+[cg_colang_001] (Clinical Utility of Tokyo Guidelines 2018 for Acute Cholangitis in ED (JCM 2024), 2024 — Introduction & TG2018 Diagnostic Criteria | CC BY 4.0 | sindrome_caso)
+La colangitis aguda es una emergencia biliopancreática con alto riesgo de progresión a sepsis biliar y choque séptico. Aunque la tríada clásica de Charcot (fiebre, ictericia y dolor en hipocondrio derecho) y la péntada de Reynolds (que añade hipotensión y alteración del estado mental) son altamente sugestivas y constituyen banderas rojas inmediatas, su sensibilidad aislada es limitada en urgencias. Los criterios diagnósticos de las Guías de Tokio 2018 (TG18), evaluados en servicios de urgencias, integran tres dominios: A) inflamación sistémica (fiebre/escalofríos o leucocitosis/leucopenia o PCR elevada), B) colestasis (ictericia o elevación de pruebas hepáticas/fosfatasa alcalina/GGT) y C) imagen que evidencie dilatación biliar o etiología obstructiva (cálculo, estenosis, prótesis obstruida). Un criterio de cada dominio confirma el diagnóstico.
+
+[cg_colang_002] (Clinical Utility of Tokyo Guidelines 2018 for Acute Cholangitis in ED (JCM 2024), 2024 — TG2018 Severity Assessment in Emergency Department | CC BY 4.0 | sindrome_caso)
+La estratificación de gravedad según los criterios TG18 clasifica la colangitis aguda en tres grados que determinan la urgencia del drenaje biliar: Grado III (grave) cuando existe disfunción de al menos un órgano o sistema (hipotensión que requiere vasopresores, alteración de conciencia, disfunción respiratoria, lesión renal aguda con creatinina > 2.0 mg/dL u oliguria, disfunción hepática con INR > 1.5 o trombocitopenia < 100.000/mm³); Grado II (moderada) cuando se cumplen al menos dos factores de riesgo como leucocitos > 12.000 o < 4.000/mm³, fiebre >= 39 °C, edad >= 75 años, hiperbilirrubinemia >= 5 mg/dL o hipoalbuminemia; y Grado I (leve) en ausencia de criterios de grados II y III. La presencia de criterios de Grado III constituye una emergencia inmediata.
+
+[cg_colang_003] (Clinical Utility of Tokyo Guidelines 2018 for Acute Cholangitis in ED (JCM 2024), 2024 — Clinical Management and Biliary Drainage | CC BY 4.0 | sindrome_caso)
+El manejo inicial de la colangitis aguda en urgencias prioriza la estabilización hemodinámica, la toma de hemocultivos, el inicio inmediato de antibióticos intravenosos de amplio espectro con cobertura biliar (enterobacterias y anaerobios según gravedad y perfil de resistencia local) y la descompresión biliar oportuna. En la colangitis grave (Grado III) se requiere drenaje biliar urgente (preferiblemente endoscópico mediante CPRE, o percutáneo transhepático si la CPRE no es factible) tras la estabilización inicial inmediata; en la moderada (Grado II) está indicado el drenaje biliar temprano; y en la leve (Grado I) puede iniciarse manejo médico con antibióticos y realizar drenaje si no hay respuesta clínica rápida en las primeras 24 horas. Posteriormente se debe resolver la causa subyacente (como colecistectomía tras resolución de la sepsis biliar).
+
+[cg_cole_001] (WSES Updated Guidelines — Acute Calculous Cholecystitis (Pisano et al., WJES 2020), 2020 — Section 1: Diagnosis of Acute Calculous Cholecystitis | CC BY 4.0 | sindrome_relacionado)
+Según las guías WSES 2020 sobre colecistitis aguda calculosa, ningún hallazgo clínico o de laboratorio aislado posee suficiente poder diagnóstico para confirmar o descartar la enfermedad. El diagnóstico debe integrar una historia clínica compatible (dolor en hipocondrio derecho o epigastrio, fiebre), hallazgos físicos (sensibilidad en cuadrante superior derecho, signo de Murphy), marcadores inflamatorios (leucocitosis, proteína C reactiva elevada) y confirmación por imagen. La ecografía abdominal es la prueba de imagen de primera elección por su disponibilidad, seguridad y rendimiento para demostrar colelitiasis, engrosamiento de la pared vesicular, líquido perivesicular y signo de Murphy ecográfico. La tomografía computarizada se reserva para casos dudosos, sospecha de complicaciones locales (gangrena, perforación, colecistitis enfisematosa) o diagnósticos alternativos.
+
+[cg_pre_004] (ERAS Society Recommendations — Emergency Laparotomy Part 1: Preoperative Care (Peden et al., World J Surg 2021), 2021 — Nasogastric Decompression, Fasting and Aspiration Risk | CC BY 4.0 | perioperatorio_general)
+A diferencia de la cirugía electiva, los pacientes con abdomen agudo (especialmente con obstrucción intestinal, íleo, peritonitis o vómitos) se consideran con estómago lleno y alto riesgo de broncoaspiración independientemente de las horas de ayuno. La guía ERAS Parte 1 (2021) recomienda evaluar de forma individualizada la colocación preoperatoria de sonda nasogástrica (SNG) para descomprimir el estómago en pacientes con obstrucción intestinal, distensión marcada o vómitos persistentes, evitando su uso rutinario innecesario en pacientes sin indicación. En casos de urgencia diferible en pacientes sin obstrucción ni íleo, se siguen protocolos de hidratación intravenosa y control glucémico preoperatorio.
+
+[cg_aki_002] (ADQI/POQI Joint Consensus Report — Postoperative Acute Kidney Injury in Adult Non-Cardiac Surgery (Prowle et al., Nat Rev Nephrol 2021), 2021 — Perioperative Kidney Health Assessment and Nephroprotection | CC BY 4.0 | perioperatorio_general)
+El consenso ADQI/POQI 2021 recomienda realizar una evaluación de salud renal (Kidney Health Assessment) antes y después de la cirugía, ajustada al riesgo del paciente (enfermedad renal crónica previa, diabetes, hipertensión, sepsis, cirugía abdominal mayor de urgencia). Las medidas clave de nefroprotección perioperatoria incluyen: evitar episodios de hipotensión intraoperatoria y postoperatoria manteniendo presión de perfusión adecuada, utilizar cristaloides balanceados evitando tanto la hipovolemia como la sobrecarga hídrica, suspender o evitar fármacos nefrotóxicos cuando sea posible (AINEs, aminoglucósidos, inhibidores del sistema renina-angiotensina en escenarios de hipotensión/hipovolemia) y reevaluar el volumen intravascular ante oliguria postoperatoria antes de administrar diuréticos.

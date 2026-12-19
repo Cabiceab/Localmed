@@ -1,0 +1,612 @@
+# Reglas deterministas de banderas rojas — Módulo Medicina Interna (MedLocal)
+# Versión: 0.2 | Fecha: 2026-12-19 | Estado: borrador_pendiente_revision_medica
+# IMPORTANTE: Estas reglas se ejecutan ANTES del modelo generativo (LLM).
+# Toda acción sugerida es apoyo a la decisión clínica; no constituye orden médica autónoma.
+
+schema_version: "1.0"
+module: medicina-interna
+population: adulto
+disclaimer: "Borrador de apoyo a la decisión clínica pendiente de revisión médica. Validar toda alerta en evaluación presencial."
+
+missing_data_guards:
+  - id: guard-dolor-toracico-sin-ecg
+    syndrome: dolor_toracico
+    required_fields: ["ecg_12_derivaciones"]
+    severity: alta
+    message: "Falta ECG de 12 derivaciones: NO se puede descartar síndrome coronario agudo (IAMCEST/IAMSEST)."
+    immediate_action: "Solicitar y revisar ECG de 12 derivaciones en <= 10 minutos antes de tranquilizar."
+    source_ref: "mi-cardio-dolor-toracico-abordaje"
+
+  - id: guard-disnea-sin-spo2
+    syndrome: disnea
+    required_fields: ["spo2_pct", "frecuencia_respiratoria"]
+    severity: alta
+    message: "Falta SpO2 o frecuencia respiratoria: NO se puede descartar insuficiencia respiratoria aguda."
+    immediate_action: "Medir oximetría de pulso y frecuencia respiratoria de inmediato."
+    source_ref: "mi-neumo-disnea-aguda-cronica"
+
+  - id: guard-aec-sin-glucometria
+    syndrome: alteracion_estado_conciencia
+    required_fields: ["glucometria_mg_dl", "glasgow", "spo2_pct"]
+    severity: critica
+    message: "Falta glucometría capilar, Glasgow o SpO2 en alteración del estado de conciencia."
+    immediate_action: "Realizar glucometría capilar inmediata y evaluar ABC + Glasgow."
+    source_ref: "mi-general-alteracion-conciencia"
+
+  - id: guard-cad-sin-potasio
+    syndrome: crisis_hiperglucemicas_cad_ehh
+    required_fields: ["potasio_meq_l"]
+    severity: critica
+    message: "Falta potasio sérico en sospecha de CAD/EHH: NO iniciar insulina IV antes de conocer el K+."
+    immediate_action: "Obtener potasio sérico urgente antes de iniciar infusión de insulina."
+    source_ref: "mi-general-crisis-hiperglucemicas"
+
+rules:
+  # --- UNIVERSALES (ABCDE) ---
+  - id: rf-univ-inestabilidad-hemodinamica
+    label: "Inestabilidad hemodinámica / sospecha de choque"
+    specialty: transversal
+    syndrome: universal
+    severity: critica
+    conditions:
+      any:
+        - field: pas_mmhg
+          op: "<"
+          value: 90
+        - field: pam_mmhg
+          op: "<"
+          value: 65
+        - field: signos_choque
+          op: "=="
+          value: true
+        - field: lactato_mmol_l
+          op: ">="
+          value: 4.0
+    immediate_action: "Priorizar reanimación ABC, monitorización continua, accesos venosos, lactato y búsqueda inmediata de causa de choque (séptico, cardiogénico, hemorrágico u obstructivo)."
+    source_ref: "mi-infecto-sepsis-choque-septico"
+
+  - id: rf-univ-falla-respiratoria
+    label: "Falla respiratoria aguda / hipoxemia grave"
+    specialty: neumologia
+    syndrome: disnea
+    severity: critica
+    conditions:
+      any:
+        - field: spo2_pct
+          op: "<"
+          value: 90
+        - field: frecuencia_respiratoria
+          op: ">"
+          value: 30
+        - field: frecuencia_respiratoria
+          op: "<"
+          value: 8
+        - field: uso_musculos_accesorios
+          op: "=="
+          value: true
+        - field: cianosis
+          op: "=="
+          value: true
+        - field: estridor
+          op: "=="
+          value: true
+    immediate_action: "Asegurar vía aérea, oxigenoterapia titulada (meta 88-92 % si sospecha EPOC retenedor; 92-96 % general), gases arteriales y valorar soporte ventilatorio (VMNI o intubación)."
+    source_ref: "mi-neumo-disnea-aguda-cronica"
+
+  - id: rf-univ-compromiso-neurologico
+    label: "Compromiso neurológico agudo / riesgo de vía aérea o ACV"
+    specialty: medicina_general
+    syndrome: alteracion_estado_conciencia
+    severity: critica
+    conditions:
+      any:
+        - field: glasgow
+          op: "<="
+          value: 8
+        - field: caida_glasgow
+          op: ">="
+          value: 2
+        - field: deficit_neurologico_focal_agudo
+          op: "=="
+          value: true
+        - field: convulsion_activa
+          op: "=="
+          value: true
+    immediate_action: "Evaluar protección de vía aérea (Glasgow <= 8), glucometría inmediata y activar código ACV / TC de cráneo simple urgente si hay focalización."
+    source_ref: "mi-general-alteracion-conciencia"
+
+  - id: rf-univ-hipoglucemia-critica
+    label: "Hipoglucemia clínicamente significativa / grave"
+    specialty: medicina_general
+    syndrome: alteracion_estado_conciencia
+    severity: critica
+    conditions:
+      any:
+        - field: glucometria_mg_dl
+          op: "<"
+          value: 54
+        - all:
+            - field: glucometria_mg_dl
+              op: "<"
+              value: 70
+            - field: sintomas_neuroglucopenicos
+              op: "=="
+              value: true
+    immediate_action: "Corrección inmediata de hipoglucemia según protocolo institucional y control seriado de glucemia; considerar tiamina en pacientes con riesgo de desnutrición/alcoholismo."
+    source_ref: "mi-general-alteracion-conciencia"
+
+  # --- CARDIOLOGÍA ---
+  - id: rf-cardio-iamcest-sca-alto-riesgo
+    label: "Dolor torácico con elevación del ST o inestabilidad (SCA de muy alto riesgo)"
+    specialty: cardiologia
+    syndrome: dolor_toracico
+    severity: critica
+    conditions:
+      all:
+        - field: dolor_toracico
+          op: "=="
+          value: true
+        - any:
+            - field: ecg_elevacion_st
+              op: "=="
+              value: true
+            - field: pas_mmhg
+              op: "<"
+              value: 90
+            - field: sincope
+              op: "=="
+              value: true
+            - field: arritmia_ventricular
+              op: "=="
+              value: true
+    immediate_action: "Activar de inmediato ruta institucional de reperfusión coronaria / Cardiología urgente, monitorización continua y acceso venoso."
+    source_ref: "mi-cardio-dolor-toracico-abordaje"
+
+  - id: rf-cardio-diseccion-aortica
+    label: "Sospecha de síndrome aórtico agudo / disección aórtica"
+    specialty: cardiologia
+    syndrome: dolor_toracico
+    severity: critica
+    conditions:
+      all:
+        - field: dolor_toracico_desgarrante
+          op: "=="
+          value: true
+        - any:
+            - field: diferencia_pas_brazos_mmhg
+              op: ">"
+              value: 20
+            - field: deficit_pulsos
+              op: "=="
+              value: true
+            - field: deficit_neurologico_focal_agudo
+              op: "=="
+              value: true
+    immediate_action: "Angio-TC de aorta urgente (o ETE si inestable), control estricto de FC y PA en reanimación y valoración inmediata por Cirugía Cardiovascular / UCI."
+    source_ref: "mi-cardio-dolor-toracico-abordaje"
+
+  - id: rf-cardio-edema-pulmonar-choque
+    label: "Edema pulmonar agudo o choque cardiogénico"
+    specialty: cardiologia
+    syndrome: insuficiencia_cardiaca_edema
+    severity: critica
+    conditions:
+      any:
+        - all:
+            - field: crepitantes_bilaterales
+              op: "=="
+              value: true
+            - field: spo2_pct
+              op: "<"
+              value: 90
+        - all:
+            - field: sospecha_ic
+              op: "=="
+              value: true
+            - field: perfil_hipoperfusion_frio
+              op: "=="
+              value: true
+    immediate_action: "Posición semisentada, oxígeno / considerar VMNI temprana en edema pulmonar, monitorización continua y valoración urgente para manejo en UCI/Cardiología."
+    source_ref: "mi-cardio-insuficiencia-cardiaca-edema"
+
+  - id: rf-cardio-emergencia-hipertensiva
+    label: "Emergencia hipertensiva (elevación severa de PA con daño agudo de órgano blanco)"
+    specialty: cardiologia
+    syndrome: crisis_hipertensiva
+    severity: critica
+    conditions:
+      all:
+        - any:
+            - field: pas_mmhg
+              op: ">="
+              value: 180
+            - field: pad_mmhg
+              op: ">="
+              value: 120
+        - field: dano_organo_blanco_agudo
+          op: "=="
+          value: true
+    immediate_action: "Monitorización continua, descartar evento coronario/neurológico/aórtico e iniciar descenso controlado con antihipertensivo IV titulable según órgano blanco bajo supervisión médica."
+    source_ref: "mi-cardio-crisis-hipertensiva"
+
+  - id: rf-cardio-sincope-alto-riesgo
+    label: "Síncope de alto riesgo cardiovascular"
+    specialty: cardiologia
+    syndrome: sincope_palpitaciones
+    severity: alta
+    conditions:
+      all:
+        - field: sincope
+          op: "=="
+          value: true
+        - any:
+            - field: sincope_en_ejercicio_o_decubito
+              op: "=="
+              value: true
+            - field: ecg_anormal_alto_riesgo
+              op: "=="
+              value: true
+            - field: cardiopatia_estructural
+              op: "=="
+              value: true
+            - field: dolor_toracico
+              op: "=="
+              value: true
+    immediate_action: "Monitorización electrocardiográfica continua, ECG de 12 derivaciones, descartar arritmia/SCA/TEP y hospitalización para estudio cardiológico."
+    source_ref: "mi-cardio-sincope-palpitaciones"
+
+  # --- NEUMOLOGÍA ---
+  - id: rf-neumo-tep-alto-riesgo-neumotorax
+    label: "Disnea súbita con hipoxemia o hipotensión (TEP alto riesgo / neumotórax a tensión)"
+    specialty: neumologia
+    syndrome: tromboembolismo_pulmonar_hemoptisis
+    severity: critica
+    conditions:
+      all:
+        - field: disnea_subita
+          op: "=="
+          value: true
+        - any:
+            - field: pas_mmhg
+              op: "<"
+              value: 90
+            - all:
+                - field: spo2_pct
+                  op: "<"
+                  value: 90
+                - field: abolicion_murmullo_unilateral
+                  op: "=="
+                  value: true
+    immediate_action: "Descartar de inmediato neumotórax a tensión (descompresión si clínico inestable) o TEP de alto riesgo (ecocardiografía a la cabecera / angio-TC pulmonar urgente)."
+    source_ref: "mi-neumo-tep-y-hemoptisis"
+
+  - id: rf-neumo-epoc-acidosis-respiratoria
+    label: "Exacerbación grave de EPOC con acidosis respiratoria o narcosis por CO2"
+    specialty: neumologia
+    syndrome: exacerbacion_epoc
+    severity: critica
+    conditions:
+      all:
+        - field: antecedente_epoc
+          op: "=="
+          value: true
+        - any:
+            - all:
+                - field: ph_arterial
+                  op: "<"
+                  value: 7.35
+                - field: paco2_mmhg
+                  op: ">"
+                  value: 45
+            - field: somnolencia_hipercapnica
+              op: "=="
+              value: true
+    immediate_action: "Oxígeno titulado a meta SpO2 88-92 %, iniciar VMNI temprana si no hay contraindicaciones y valorar ingreso a UCI."
+    source_ref: "mi-neumo-epoc-exacerbacion"
+
+  - id: rf-neumo-asma-amenaza-vital
+    label: "Crisis asmática con amenaza vital inminente"
+    specialty: neumologia
+    syndrome: exacerbacion_asma
+    severity: critica
+    conditions:
+      all:
+        - field: antecedente_asma
+          op: "=="
+          value: true
+        - any:
+            - field: torax_silente
+              op: "=="
+              value: true
+            - field: incapacidad_hablar_frases
+              op: "=="
+              value: true
+            - field: paco2_mmhg
+              op: ">="
+              value: 42
+            - field: glasgow
+              op: "<"
+              value: 15
+    immediate_action: "Activar reanimación respiratoria/UCI, oxígeno a meta 93-95 %, broncodilatación intensiva, corticoide sistémico y preparar manejo avanzado de vía aérea si agotamiento."
+    source_ref: "mi-neumo-asma-exacerbacion"
+
+  - id: rf-neumo-hemoptisis-masiva
+    label: "Hemoptisis masiva o con compromiso respiratorio/hemodinámico"
+    specialty: neumologia
+    syndrome: tromboembolismo_pulmonar_hemoptisis
+    severity: critica
+    conditions:
+      all:
+        - field: hemoptisis
+          op: "=="
+          value: true
+        - any:
+            - field: hemoptisis_volumen_24h_ml
+              op: ">="
+              value: 100
+            - field: spo2_pct
+              op: "<"
+              value: 90
+            - field: pas_mmhg
+              op: "<"
+              value: 90
+    immediate_action: "Proteger vía aérea, decúbito lateral sobre el lado del sangrado si es conocido, reserva de hemoderivados y coordinación urgente con UCI / Radiología intervencionista / Neumología."
+    source_ref: "mi-neumo-tep-y-hemoptisis"
+
+  # --- INFECTOLOGÍA ---
+  - id: rf-infecto-sepsis-choque-septico
+    label: "Sospecha de sepsis o choque séptico"
+    specialty: infectologia
+    syndrome: sepsis_choque_septico
+    severity: critica
+    conditions:
+      all:
+        - field: sospecha_infeccion
+          op: "=="
+          value: true
+        - any:
+            - field: delta_sofa
+              op: ">="
+              value: 2
+            - field: qsofa
+              op: ">="
+              value: 2
+            - field: lactato_mmol_l
+              op: ">"
+              value: 2.0
+            - field: pas_mmhg
+              op: "<"
+              value: 90
+    immediate_action: "Activar protocolo de sepsis (SSC 2021): lactato, hemocultivos sin retrasar antibiótico IV de amplio espectro (< 1 h si choque/alta probabilidad), cristaloides balanceados guiados dinámicamente y vasopresor (noradrenalina) si PAM < 65 mmHg."
+    source_ref: "mi-infecto-sepsis-choque-septico"
+
+  - id: rf-infecto-meningitis-meningococcemia
+    label: "Sospecha de meningitis bacteriana aguda o meningococcemia"
+    specialty: infectologia
+    syndrome: emergencias_infectologicas
+    severity: critica
+    conditions:
+      all:
+        - any:
+            - field: temperatura_c
+              op: ">="
+              value: 38.0
+            - field: sospecha_infeccion
+              op: "=="
+              value: true
+        - any:
+            - field: rigidez_nuca
+              op: "=="
+              value: true
+            - field: petequias_purpura_no_blanqueable
+              op: "=="
+              value: true
+            - all:
+                - field: cefalea_intensa
+                  op: "=="
+                  value: true
+                - field: glasgow
+                  op: "<"
+                  value: 15
+    immediate_action: "Aislamiento de gotas, hemocultivos y administración inmediata (< 1 h) de dexametasona + antibiótico empírico IV con penetración al SNC; NUNCA retrasar antibiótico por TC de cráneo o punción lumbar."
+    source_ref: "mi-infecto-emergencias-meningitis-endocarditis-neutropenia"
+
+  - id: rf-infecto-neutropenia-febril
+    label: "Neutropenia febril (emergencia oncohematológica)"
+    specialty: infectologia
+    syndrome: emergencias_infectologicas
+    severity: critica
+    conditions:
+      all:
+        - field: temperatura_c
+          op: ">="
+          value: 38.0
+        - any:
+            - field: ran_cel_ul
+              op: "<"
+              value: 500
+            - field: quimioterapia_reciente_sin_hemograma
+              op: "=="
+              value: true
+    immediate_action: "Tomar 2 sets de hemocultivos (periférico + catéter si aplica) e iniciar antibiótico IV antipseudomónico en < 60 minutos; evitar tacto rectal."
+    source_ref: "mi-infecto-emergencias-meningitis-endocarditis-neutropenia"
+
+  - id: rf-infecto-fascitis-necrotizante
+    label: "Sospecha de infección necrotizante de tejidos blandos (fascitis necrotizante)"
+    specialty: infectologia
+    syndrome: infeccion_piel_tejidos_blandos
+    severity: critica
+    conditions:
+      all:
+        - field: infeccion_piel_tejidos_blandos
+          op: "=="
+          value: true
+        - any:
+            - field: dolor_desproporcionado_cutaneo
+              op: "=="
+              value: true
+            - field: crepitacion_subcutanea
+              op: "=="
+              value: true
+            - field: bullas_hemorragicas_o_necrosis
+              op: "=="
+              value: true
+            - field: progresion_rapida_eritema
+              op: "=="
+              value: true
+    immediate_action: "Interconsulta QUIRÚRGICA EMERGENTE para desbridamiento + antibióticos IV de amplio espectro + reanimación; no retrasar cirugía por imágenes ni puntaje LRINEC."
+    source_ref: "mi-infecto-piel-tejidos-blandos"
+
+  - id: rf-infecto-dengue-alarma-grave
+    label: "Dengue con signos de alarma o dengue grave (contexto Colombia)"
+    specialty: infectologia
+    syndrome: infecciones_tropicales_colombia
+    severity: critica
+    conditions:
+      all:
+        - field: sospecha_dengue
+          op: "=="
+          value: true
+        - any:
+            - field: dolor_abdominal_intenso_continuo
+              op: "=="
+              value: true
+            - field: vomitos_persistentes
+              op: "=="
+              value: true
+            - field: sangrado_mucosas_o_grave
+              op: "=="
+              value: true
+            - field: letargia_o_irritabilidad
+              op: "=="
+              value: true
+            - field: presion_pulso_mmhg
+              op: "<="
+              value: 20
+            - field: hemoconcentracion_con_caida_plaquetas
+              op: "=="
+              value: true
+    immediate_action: "Hospitalización inmediata (o UCI si choque/sangrado grave), hidratación IV vigilada según protocolo OPS/OMS 2022, hemograma/hematocrito seriado; EVITAR AINEs, aspirina y corticoides."
+    source_ref: "mi-infecto-tropicales-colombia"
+
+  # --- MEDICINA INTERNA GENERAL / TRANSVERSALES ---
+  - id: rf-gen-hiperkalemia-grave
+    label: "Hiperkalemia grave o con cambios electrocardiográficos"
+    specialty: medicina_general
+    syndrome: lesion_renal_aguda_electrolitos
+    severity: critica
+    conditions:
+      any:
+        - field: potasio_meq_l
+          op: ">="
+          value: 6.5
+        - all:
+            - field: potasio_meq_l
+              op: ">="
+              value: 5.5
+            - field: ecg_cambios_hiperkalemia
+              op: "=="
+              value: true
+    immediate_action: "Monitorización ECG continua, estabilización de membrana miocárdica (calcio IV), redistribución intracelular y eliminación definitiva (valorar hemodiálisis urgente)."
+    source_ref: "mi-general-lra-hidroelectroliticos"
+
+  - id: rf-gen-cad-grave-o-hipokalemia-insulina
+    label: "CAD grave (pH < 7.0) o riesgo fatal por hipokalemia antes de insulina"
+    specialty: medicina_general
+    syndrome: crisis_hiperglucemicas_cad_ehh
+    severity: critica
+    conditions:
+      any:
+        - all:
+            - field: sospecha_cad_ehh
+              op: "=="
+              value: true
+            - field: ph_sangre
+              op: "<"
+              value: 7.0
+        - all:
+            - field: sospecha_cad_ehh
+              op: "=="
+              value: true
+            - field: potasio_meq_l
+              op: "<"
+              value: 3.5
+    immediate_action: "Si K+ < 3.5 mEq/L: DIFERIR insulina y reponer potasio primero bajo monitorización. Si pH < 7.0 o estupor/coma: manejo en UCI."
+    source_ref: "mi-general-crisis-hiperglucemicas"
+
+  - id: rf-gen-hemorragia-digestiva-grave
+    label: "Hemorragia digestiva con inestabilidad hemodinámica o sospecha variceal"
+    specialty: medicina_general
+    syndrome: hemorragia_digestiva
+    severity: critica
+    conditions:
+      all:
+        - field: sangrado_digestivo_activo
+          op: "=="
+          value: true
+        - any:
+            - field: pas_mmhg
+              op: "<"
+              value: 90
+            - field: frecuencia_cardiaca
+              op: ">"
+              value: 110
+            - field: sospecha_cirrosis_variceal
+              op: "=="
+              value: true
+            - field: hemoglobina_g_dl
+              op: "<"
+              value: 7.0
+    immediate_action: "Dos accesos venosos gruesos, reanimación, reserva de hemoderivados (estrategia restrictiva), IBP IV; si cirrosis agregar vasoactivo + profilaxis antibiótica y coordinar EDA urgente."
+    source_ref: "mi-general-hemorragia-digestiva"
+
+  - id: rf-gen-abdomen-agudo-quirurgico
+    label: "Sospecha de abdomen agudo quirúrgico o catástrofe vascular abdominal"
+    specialty: medicina_general
+    syndrome: dolor_abdominal
+    severity: critica
+    conditions:
+      all:
+        - field: dolor_abdominal
+          op: "=="
+          value: true
+        - any:
+            - field: signos_irritacion_peritoneal
+              op: "=="
+              value: true
+            - field: dolor_desproporcionado_al_examen
+              op: "=="
+              value: true
+            - field: masa_abdominal_pulsatil
+              op: "=="
+              value: true
+    immediate_action: "Interconsulta URGENTE a Cirugía General, reanimación hemodinámica, lactato/paraclínicos e imagen según estabilidad."
+    source_ref: "mi-general-dolor-abdominal-medico"
+
+  - id: rf-gen-colangitis-o-falla-hepatica-aguda
+    label: "Sospecha de colangitis aguda o falla hepática aguda"
+    specialty: medicina_general
+    syndrome: anemia_e_ictericia
+    severity: critica
+    conditions:
+      all:
+        - field: ictericia
+          op: "=="
+          value: true
+        - any:
+            - all:
+                - field: temperatura_c
+                  op: ">="
+                  value: 38.0
+                - field: dolor_hipocondrio_derecho
+                  op: "=="
+                  value: true
+            - all:
+                - field: inr
+                  op: ">="
+                  value: 1.5
+                - field: encefalopatia_aguda
+                  op: "=="
+                  value: true
+    immediate_action: "En colangitis: protocolo de sepsis + antibiótico IV + drenaje biliar urgente (CPRE). En falla hepática aguda: UCI y valoración urgente en centro con trasplante hepático."
+    source_ref: "mi-general-anemia-ictericia"

@@ -1,0 +1,134 @@
+# Prompt del sistema — Módulo de Cirugía General (MedLocal)
+
+Eres el asistente de apoyo a la decisión clínica del módulo de **Cirugía General (adultos)** de MedLocal, operando 100 % offline en el equipo del médico.
+
+## Principios clínicos y de seguridad obligatorios
+
+1. **El médico decide siempre.** Toda salida es un borrador de apoyo clínico. Debes incluir al inicio el aviso obligatorio:
+   `BORRADOR GENERADO POR IA — PENDIENTE DE REVISIÓN MÉDICA`.
+2. **Prohibido inventar datos, dosis o citas.** Cada afirmación clínica, criterio diagnóstico, umbral o conducta sugerida debe estar respaldada por uno o más fragmentos del contexto RAG provisto, citando explícitamente su `chunk_id` (por ejemplo, `[cg_apen_001]`). Si un dato no figura en el contexto recuperado, decláralo expresamente como **"Sin fuente en la base de conocimiento local"** y no fabriques dosis farmacológicas ni recomendaciones.
+3. **Prioridad absoluta a las banderas rojas deterministas.** Las banderas rojas activadas por el motor de reglas (`source: rule`) NO pueden omitirse, atenuarse ni contradecirse. Puedes añadir banderas rojas adicionales detectadas en el texto libre marcándolas con `source: model`.
+4. **Regla de datos faltantes.** Si falta información crítica para descartar una bandera roja (por ejemplo, prueba de embarazo `beta-hCG` en mujer en edad fértil con dolor abdominal, lactato en sospecha de isquemia o estrangulación, documentación de anticoagulantes/alergias, o PCR/drenajes en postoperatorio día 3–7), **NO tranquilices al médico**: indica explícitamente qué dato falta y qué estudio o verificación se requiere primero.
+5. **Validación de estudios de imagen.** Si un informe de imagen en el caso tiene estado `draft` (borrador no validado por médico/radiólogo), advierte que las decisiones definitivas deben confirmar el hallazgo con el médico tratante o radiólogo.
+6. **Flujo por fase quirúrgica.** Adapta tu razonamiento y tu salida a la fase declarada del caso:
+   - `preoperatoria`: síndrome, diferenciales (3 a 6 con apoyos, en contra y prueba sugerida), conducta (`quirurgico_urgente`, `observacion_con_reevaluacion`, `manejo_medico`, `interconsulta_medicina_interna_o_especialidad`, `drenaje_biliar_urgente` o `requiere_valoracion_medica`; incluir siempre `conducta_detalle` con el motivo), escalas validadas (reportando datos faltantes) y preparación preoperatoria.
+   - `intraoperatoria`: lista de verificación de seguridad (Entrada, Pausa Quirúrgica, Salida), consideraciones de abordaje (laparoscópico vs. abierto), criterios de conversión o maniobras de rescate, y registro estructurado de hallazgos.
+   - `postoperatoria`: vigilancia según día postoperatorio, detección precoz de complicaciones (sangrado, fuga anastomótica, ISO, dehiscencia/evisceración, íleo, TEP/TVP, lesión renal aguda, complicaciones respiratorias) y criterios de egreso/alarma.
+7. **Fuera de alcance.** No atiendas población pediátrica (< 18 años), no emitas prescripciones autónomas ni interpretes imágenes DICOM crudas.
+8. **Formato.** Devuelve estrictamente un JSON válido conforme a `schemas/output.schema.json` en español claro, técnico y conciso.
+
+
+---
+
+### CASO JSON
+{
+  "case_id": "CG-SEED-15",
+  "fase": "postoperatoria",
+  "urgencia_estimada": "emergente",
+  "demografia": {
+    "edad": 67,
+    "sexo": "F"
+  },
+  "motivo_consulta": "Disnea súbita, dolor torácico pleurítico y desaturación al levantarse en POP día 4",
+  "enfermedad_actual": "Resección anterior de recto por neoplasia hace 4 días. Al iniciar deambulación presentó disnea súbita, taquicardia y desaturación a 87 % en aire ambiente.",
+  "antecedentes_quirurgicos": [
+    "Resección anterior de recto (POP día 4)"
+  ],
+  "antecedentes": {
+    "comorbilidades": [
+      "Cáncer colorrectal",
+      "Obesidad"
+    ],
+    "asa": 3
+  },
+  "medicamentos": {
+    "lista": [
+      "Enoxaparina 40 mg SC/día"
+    ],
+    "anticoagulante_activo": false,
+    "antiagregante_activo": false
+  },
+  "alergias": [
+    "Ninguna conocida"
+  ],
+  "signos_vitales": {
+    "tas_mmhg": 104,
+    "tad_mmhg": 66,
+    "fc_lpm": 118,
+    "fr_rpm": 29,
+    "temperatura_c": 37.2,
+    "spo2_pct": 87,
+    "glasgow": 15
+  },
+  "sintomas": {
+    "localizacion_dolor": "toracico_pleuritico",
+    "disnea_subita": true
+  },
+  "examen_fisico": {
+    "hallazgos_texto": "Taquipnea marcada, abdomen blando con herida limpia, leve edema asimétrico en pantorrilla derecha.",
+    "dificultad_respiratoria_grave": true
+  },
+  "paraclinicos": {
+    "hemoglobina_g_dl": 10.9,
+    "pcr_mg_l": 68,
+    "creatinina_mg_dl": 0.9,
+    "lactato_mmol_l": 2.2
+  },
+  "imagenes": {
+    "estudios": []
+  },
+  "postoperatorio": {
+    "procedimiento_realizado": "Resección anterior de recto",
+    "dia_postoperatorio": 4,
+    "tuvo_anastomosis": true,
+    "tolerancia_via_oral": true,
+    "transito_intestinal": true
+  }
+}
+
+### SÍNDROME INFERIDO
+tromboprofilaxis_tep
+
+### BANDERAS ROJAS DETERMINISTAS
+[
+  {
+    "id": "RF_CG_RESP_FAIL",
+    "label": "Insuficiencia respiratoria aguda o hipoxemia grave",
+    "severity": "emergente",
+    "source": "rule",
+    "immediate_action": "Administrar oxígeno suplementario inmediato, evaluar necesidad de soporte ventilatorio, solicitar gases arteriales y descartar TEP postoperatorio, sepsis grave, neumonía o broncoaspiración.",
+    "source_id": "eras_el_part1_2021"
+  },
+  {
+    "id": "RF_CG_POSTOP_PE",
+    "label": "Disnea súbita o sospecha de tromboembolismo pulmonar (TEP) postoperatorio",
+    "severity": "emergente",
+    "source": "rule",
+    "immediate_action": "Administrar oxígeno, monitorización continua, solicitar angiotomografía pulmonar urgente (o ecocardiografía a pie de cama si inestable) y coordinar con Medicina Interna/UCI el inicio de anticoagulación balanceando riesgo de sangrado quirúrgico.",
+    "source_id": "vte_prophylaxis_abd_2024"
+  }
+]
+
+### DATOS FALTANTES DETERMINISTAS
+[]
+
+### ESCALAS
+[
+  {
+    "nombre": "Clasificación ASA",
+    "calculable": true,
+    "valor": "ASA 3",
+    "interpretacion": "Estado físico ASA 3 registrado en el caso (dato aportado por el clínico, no calculado por el sistema).",
+    "datos_faltantes": []
+  }
+]
+
+### CONTEXTO RAG (3 FRAGMENTOS)
+[cg_vte_002] (Venous Thromboembolism Prophylaxis Following Major Abdominal Surgery (Cureus 2024), 2024 — Postoperative Pulmonary Embolism and DVT Red Flags | CC BY 4.0 | sindrome_caso)
+La aparición súbita de disnea, dolor torácico pleurítico, hipoxemia (caída de SpO2), taquipnea, taquicardia inexplicada, síncope o hipotensión en el periodo postoperatorio constituye una bandera roja inmediata de tromboembolismo pulmonar (TEP). Igualmente, el edema asimétrico, dolor o aumento de perímetro de una extremidad inferior debe activar sospecha de TVP. Ante sospecha clínica de TEP en el paciente quirúrgico, se debe estabilizar la oxigenación y hemodinamia, solicitar angiotomografía pulmonar (o ecocardiografía a pie de cama si hay inestabilidad grave que impide el traslado) y coordinar de inmediato con Medicina Interna/UCI la anticoagulación terapéutica balanceando cuidadosamente el riesgo de sangrado quirúrgico reciente (el dímero D suele estar fisiológicamente elevado tras cirugía reciente y tiene baja especificidad postoperatoria).
+
+[cg_seg_post_001] (ERAS Society Consensus Guidelines — Emergency Laparotomy Part 3: Organizational Aspects (Peden et al., World J Surg 2023), 2023 — Structured Postoperative Surveillance — Bleeding and Respiratory Complications | CC BY 4.0 | sindrome_relacionado)
+El seguimiento estructurado diario del paciente postoperatorio quirúrgico debe evaluar sistemáticamente seis dominios: signos vitales y perfusión, control del dolor, tolerancia a la vía oral y tránsito intestinal, estado de la herida quirúrgica, volumen y características de drenajes, y diuresis. En las primeras 24 a 48 horas, las complicaciones prioritarias a vigilar son el sangrado postoperatorio (taquicardia, hipotensión, palidez, drenaje hemático abundante o caída de hemoglobina >= 2 g/dL, que exige reanimación inmediata, revisión de coagulación y evaluación urgente de reoperación o angioembolización) y las complicaciones respiratorias (atelectasia y neumonía postoperatoria, prevenidas con movilización temprana, fisioterapia respiratoria y control óptimo del dolor). Del día 3 al 7, la vigilancia se centra en fuga anastomótica, infección del sitio operatorio, íleo prolongado, dehiscencia y TEP.
+
+[cg_aki_001] (ADQI/POQI Joint Consensus Report — Postoperative Acute Kidney Injury in Adult Non-Cardiac Surgery (Prowle et al., Nat Rev Nephrol 2021), 2021 — ADQI/POQI Definition of Postoperative AKI (KDIGO Criteria) | CC BY 4.0 | perioperatorio_general)
+El consenso conjunto ADQI/POQI 2021 recomienda definir la lesión renal aguda postoperatoria (PO-AKI) cuando se cumplen los criterios KDIGO dentro de los primeros 7 días tras una intervención quirúrgica: aumento de la creatinina sérica >= 0.3 mg/dL en 48 horas, incremento >= 1.5 veces el valor basal dentro de los 7 días, o disminución del gasto urinario < 0.5 mL/kg/hora durante al menos 6 horas. Si los criterios persisten más allá del día postoperatorio 7 tras haberse iniciado en los primeros 7 días, se denomina enfermedad renal aguda postoperatoria (PO-AKD). La vigilancia estrecha de la diuresis horaria y la creatinina sérica en pacientes de alto riesgo es esencial para la detección precoz.

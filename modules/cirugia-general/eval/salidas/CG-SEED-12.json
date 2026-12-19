@@ -1,0 +1,111 @@
+{
+  "status": "draft",
+  "ai_draft_banner": "BORRADOR GENERADO POR IA — PENDIENTE DE REVISIÓN MÉDICA",
+  "case_id": "CG-SEED-12",
+  "fase": "postoperatoria",
+  "sindrome": "sangrado_postoperatorio",
+  "urgencia": "emergente",
+  "conducta_sugerida": "quirurgico_urgente",
+  "conducta_detalle": "Complicación postoperatoria con bandera roja emergente: valoración quirúrgica inmediata.",
+  "case_summary": "Paciente adulto (66 años, sexo M) en fase postoperatoria. Motivo: Taquicardia, hipotensión y salida abundante de sangre fresca por drenaje en POP día 1. Signos vitales: TAS 86 mmHg, FC 124 lpm, T 36.4 °C, SpO2 96 %. Síndrome principal inferido: sangrado postoperatorio. Banderas rojas deterministas activadas: 2. Conducta: Complicación postoperatoria con bandera roja emergente: valoración quirúrgica inmediata.",
+  "red_flags": [
+    {
+      "id": "RF_CG_HEMO_SHOCK",
+      "label": "Inestabilidad hemodinámica o choque",
+      "severity": "emergente",
+      "source": "rule",
+      "immediate_action": "Activar reanimación hemodinámica inmediata (accesos venosos de grueso calibre, cristaloides balanceados guiados por respuesta, monitorización estrecha, hemotipificación) y valoración quirúrgica/UCI emergente para control rápido de foco o sangrado.",
+      "source_id": "eras_el_part1_2021"
+    },
+    {
+      "id": "RF_CG_POSTOP_BLEEDING",
+      "label": "Sospecha de sangrado postoperatorio activo",
+      "severity": "emergente",
+      "source": "rule",
+      "immediate_action": "Reanimación inmediata, suspender anticoagulantes/tromboprofilaxis farmacológica, controlar hemoglobina/coagulación, reservar hemoderivados y valorar reoperación hemostática o angioembolización urgente.",
+      "source_id": "eras_el_part3_2023"
+    }
+  ],
+  "differentials": [
+    {
+      "diagnostico": "Sangrado postoperatorio activo (hemoperitoneo)",
+      "supports": [
+        "Postoperatorio temprano, caída de hemoglobina, drenaje hemático, taquicardia/hipotensión"
+      ],
+      "against": [
+        "Evaluar coagulopatía y fuente"
+      ],
+      "suggested_test": "Hemograma seriado, coagulación, reserva de hemoderivados y evaluación de reoperación o angioembolización"
+    },
+    {
+      "diagnostico": "Coagulopatía",
+      "supports": [
+        "Anticoagulantes, alteración de coagulación"
+      ],
+      "against": [
+        "Drenaje hemático abundante orienta a origen quirúrgico"
+      ],
+      "suggested_test": "Tiempos de coagulación"
+    },
+    {
+      "diagnostico": "Fuga anastomótica temprana / sepsis postoperatoria",
+      "supports": [
+        "Inestabilidad y taquicardia"
+      ],
+      "against": [
+        "Drenaje hemático fresco y caída de Hb orientan a hemorragia"
+      ],
+      "suggested_test": "Lactato y valoración quirúrgica inmediata"
+    }
+  ],
+  "suggested_workup": [
+    "Hemograma seriado, coagulación, reserva de hemoderivados y evaluación de reoperación o angioembolización",
+    "Tiempos de coagulación",
+    "Lactato y valoración quirúrgica inmediata"
+  ],
+  "missing_information": [],
+  "preparacion_preoperatoria": [],
+  "consideraciones_intraoperatorias": [],
+  "seguimiento_postoperatorio": [
+    "El seguimiento estructurado diario del paciente postoperatorio quirúrgico debe evaluar sistemáticamente seis dominios: signos vitales y perfusión, control del dolor, tolerancia a la vía oral y tránsito intestinal, estado de la herida quirúrgica, volumen y características de drenajes, y diuresis. En las primeras 24 a 48 horas, las complicaciones prioritarias a vigilar son el sangrado postoperatorio (taquicardia, hipotensión, palidez, drenaje hemático abundante o caída de hemoglobina >= 2 g/dL, que exige reanimación inmediata, revisión de coagulación y evaluación urgente de reoperación o angioembolización) y las complicaciones respiratorias (atelectasia y neumonía postoperatoria, prevenidas con movilización temprana, fisioterapia respiratoria y control óptimo del dolor). Del día 3 al 7, la vigilancia se centra en fuga anastomótica, infección del sitio operatorio, íleo prolongado, dehiscencia y TEP. [cg_seg_post_001]",
+    "El consenso conjunto ADQI/POQI 2021 recomienda definir la lesión renal aguda postoperatoria (PO-AKI) cuando se cumplen los criterios KDIGO dentro de los primeros 7 días tras una intervención quirúrgica: aumento de la creatinina sérica >= 0.3 mg/dL en 48 horas, incremento >= 1.5 veces el valor basal dentro de los 7 días, o disminución del gasto urinario < 0.5 mL/kg/hora durante al menos 6 horas. Si los criterios persisten más allá del día postoperatorio 7 tras haberse iniciado en los primeros 7 días, se denomina enfermedad renal aguda postoperatoria (PO-AKD). La vigilancia estrecha de la diuresis horaria y la creatinina sérica en pacientes de alto riesgo es esencial para la detección precoz. [cg_aki_001]"
+  ],
+  "contexto_preoperatorio_relacionado": [],
+  "escalas": [
+    {
+      "nombre": "Clasificación ASA",
+      "calculable": true,
+      "valor": "ASA 3",
+      "interpretacion": "Estado físico ASA 3 registrado en el caso (dato aportado por el clínico, no calculado por el sistema).",
+      "datos_faltantes": []
+    }
+  ],
+  "citations": [
+    {
+      "chunk_id": "cg_seg_post_001",
+      "source_id": "eras_el_part3_2023",
+      "fuente": "ERAS Society Consensus Guidelines — Emergency Laparotomy Part 3: Organizational Aspects (Peden et al., World J Surg 2023)",
+      "anio": 2023,
+      "seccion": "Structured Postoperative Surveillance — Bleeding and Respiratory Complications",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "seguimiento_y_egreso",
+      "relacion": "sindrome_relacionado"
+    },
+    {
+      "chunk_id": "cg_aki_001",
+      "source_id": "adqi_poqi_aki_2021",
+      "fuente": "ADQI/POQI Joint Consensus Report — Postoperative Acute Kidney Injury in Adult Non-Cardiac Surgery (Prowle et al., Nat Rev Nephrol 2021)",
+      "anio": 2021,
+      "seccion": "ADQI/POQI Definition of Postoperative AKI (KDIGO Criteria)",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "lesion_renal_postoperatoria",
+      "relacion": "perioperatorio_general"
+    }
+  ],
+  "model_metadata": {
+    "engine": "medlocal-cirugia-general-prototype-v0.2",
+    "mode": "rules_and_rag_draft",
+    "generated_at_utc": "2026-12-19T22:19:49.591814+00:00",
+    "rag_chunks_retrieved": 2
+  }
+}

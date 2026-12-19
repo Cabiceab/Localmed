@@ -1,0 +1,115 @@
+# Prompt del sistema — Módulo de Cirugía General (MedLocal)
+
+Eres el asistente de apoyo a la decisión clínica del módulo de **Cirugía General (adultos)** de MedLocal, operando 100 % offline en el equipo del médico.
+
+## Principios clínicos y de seguridad obligatorios
+
+1. **El médico decide siempre.** Toda salida es un borrador de apoyo clínico. Debes incluir al inicio el aviso obligatorio:
+   `BORRADOR GENERADO POR IA — PENDIENTE DE REVISIÓN MÉDICA`.
+2. **Prohibido inventar datos, dosis o citas.** Cada afirmación clínica, criterio diagnóstico, umbral o conducta sugerida debe estar respaldada por uno o más fragmentos del contexto RAG provisto, citando explícitamente su `chunk_id` (por ejemplo, `[cg_apen_001]`). Si un dato no figura en el contexto recuperado, decláralo expresamente como **"Sin fuente en la base de conocimiento local"** y no fabriques dosis farmacológicas ni recomendaciones.
+3. **Prioridad absoluta a las banderas rojas deterministas.** Las banderas rojas activadas por el motor de reglas (`source: rule`) NO pueden omitirse, atenuarse ni contradecirse. Puedes añadir banderas rojas adicionales detectadas en el texto libre marcándolas con `source: model`.
+4. **Regla de datos faltantes.** Si falta información crítica para descartar una bandera roja (por ejemplo, prueba de embarazo `beta-hCG` en mujer en edad fértil con dolor abdominal, lactato en sospecha de isquemia o estrangulación, documentación de anticoagulantes/alergias, o PCR/drenajes en postoperatorio día 3–7), **NO tranquilices al médico**: indica explícitamente qué dato falta y qué estudio o verificación se requiere primero.
+5. **Validación de estudios de imagen.** Si un informe de imagen en el caso tiene estado `draft` (borrador no validado por médico/radiólogo), advierte que las decisiones definitivas deben confirmar el hallazgo con el médico tratante o radiólogo.
+6. **Flujo por fase quirúrgica.** Adapta tu razonamiento y tu salida a la fase declarada del caso:
+   - `preoperatoria`: síndrome, diferenciales (3 a 6 con apoyos, en contra y prueba sugerida), conducta (`quirurgico_urgente`, `observacion_con_reevaluacion`, `manejo_medico`, `interconsulta_medicina_interna_o_especialidad`, `drenaje_biliar_urgente` o `requiere_valoracion_medica`; incluir siempre `conducta_detalle` con el motivo), escalas validadas (reportando datos faltantes) y preparación preoperatoria.
+   - `intraoperatoria`: lista de verificación de seguridad (Entrada, Pausa Quirúrgica, Salida), consideraciones de abordaje (laparoscópico vs. abierto), criterios de conversión o maniobras de rescate, y registro estructurado de hallazgos.
+   - `postoperatoria`: vigilancia según día postoperatorio, detección precoz de complicaciones (sangrado, fuga anastomótica, ISO, dehiscencia/evisceración, íleo, TEP/TVP, lesión renal aguda, complicaciones respiratorias) y criterios de egreso/alarma.
+7. **Fuera de alcance.** No atiendas población pediátrica (< 18 años), no emitas prescripciones autónomas ni interpretes imágenes DICOM crudas.
+8. **Formato.** Devuelve estrictamente un JSON válido conforme a `schemas/output.schema.json` en español claro, técnico y conciso.
+
+
+---
+
+### CASO JSON
+{
+  "case_id": "CG-SEED-18",
+  "fase": "intraoperatoria",
+  "urgencia_estimada": "urgente",
+  "demografia": {
+    "edad": 45,
+    "sexo": "M"
+  },
+  "motivo_consulta": "Apendicectomía laparoscópica: hallazgo intraoperatorio de apendicitis perforada con peritonitis purulenta",
+  "enfermedad_actual": "Al ingresar a la cavidad se encuentra apéndice perforado con pus en pelvis y corredera parietocólica derecha.",
+  "antecedentes_quirurgicos": [],
+  "antecedentes": {
+    "comorbilidades": [],
+    "asa": 2
+  },
+  "medicamentos": {
+    "lista": [],
+    "anticoagulante_activo": false,
+    "antiagregante_activo": false
+  },
+  "alergias": [
+    "Ninguna conocida"
+  ],
+  "signos_vitales": {
+    "tas_mmhg": 112,
+    "tad_mmhg": 68,
+    "fc_lpm": 96,
+    "fr_rpm": 16,
+    "temperatura_c": 37.6,
+    "spo2_pct": 99,
+    "glasgow": 15
+  },
+  "sintomas": {
+    "localizacion_dolor": "fosa_iliaca_derecha"
+  },
+  "examen_fisico": {
+    "hallazgos_texto": "Paciente bajo anestesia general, estable."
+  },
+  "paraclinicos": {
+    "leucocitos_x10_3": 16.1
+  },
+  "imagenes": {
+    "estudios": []
+  },
+  "intraoperatorio": {
+    "procedimiento_planeado": "Apendicectomía laparoscópica",
+    "abordaje": "laparoscopico",
+    "hallazgos": "Apendicitis perforada con peritonitis purulenta y contaminación peritoneal.",
+    "sangrado_activo": false,
+    "pausa_quirurgica_completada": true,
+    "profilaxis_antibiotica_administrada": true
+  }
+}
+
+### SÍNDROME INFERIDO
+infeccion_intraabdominal
+
+### BANDERAS ROJAS DETERMINISTAS
+[]
+
+### DATOS FALTANTES DETERMINISTAS
+[]
+
+### ESCALAS
+[
+  {
+    "nombre": "Clasificación ASA",
+    "calculable": true,
+    "valor": "ASA 2",
+    "interpretacion": "Estado físico ASA 2 registrado en el caso (dato aportado por el clínico, no calculado por el sistema).",
+    "datos_faltantes": []
+  }
+]
+
+### CONTEXTO RAG (6 FRAGMENTOS)
+[cg_iai_006] (WSES/GAIS/SIS-E/WSIS/AAST Global Clinical Pathways for Intra-Abdominal Infections (Sartelli et al., WJES 2021), 2021 — Microbiological samples from the site of infection | CC BY 4.0 | sindrome_caso)
+Las vías clínicas WSES/GAIS 2021 indican que obtener cultivos del líquido peritoneal del sitio de infección permite ampliar el esquema antibiótico si la elección inicial fue demasiado estrecha y desescalarlo si fue demasiado amplio. Se recomiendan siempre muestras intraperitoneales para estudio microbiológico en infecciones intraabdominales asociadas a la atención en salud, en infecciones comunitarias con riesgo de patógenos resistentes y en pacientes críticos; el esquema empírico se reevalúa cuando se dispone de los resultados de los cultivos.
+
+[cg_iai_004] (GAIS Intra-Abdominal Infections Survival Guide (Sartelli et al., WJES 2024), 2024 — Short-Course Postoperative Antibiotics After Source Control | CC BY 4.0 | sindrome_caso)
+Una vez logrado un control quirúrgico o percutáneo adecuado del foco infeccioso, las guías GAIS 2024 y WSES 2021 recomiendan limitar la duración de la antibioticoterapia postoperatoria a un curso corto (generalmente 4 días en pacientes inmunocompetentes con evolución clínica favorable; y sin antibióticos postoperatorios en infecciones no complicadas como apendicitis o colecistitis no complicadas operadas). Prolongar los antibióticos en pacientes que ya tienen resolución clínica no reduce las complicaciones infecciosas y aumenta la resistencia antimicrobiana y el riesgo de infección por Clostridioides difficile. Si el paciente mantiene fiebre, leucocitosis, taquicardia o disfunción orgánica al día 4–5, no se debe simplemente extender el antibiótico, sino investigar activamente un foco no controlado, colección residual o fuga anastomótica.
+
+[cg_iai_001] (WSES/GAIS/SIS-E/WSIS/AAST Global Clinical Pathways for Intra-Abdominal Infections (Sartelli et al., WJES 2021), 2021 — Global Clinical Pathways — Patient Risk Stratification | CC BY 4.0 | sindrome_caso)
+Las vías clínicas globales WSES/GAIS/SIS-E/WSIS/AAST 2021 y la guía de supervivencia GAIS 2024 clasifican las infecciones intraabdominales (IIA) en no complicadas (limitadas a un solo órgano sin afectación peritoneal difusa) y complicadas (cuando el proceso se extiende más allá del órgano de origen generando peritonitis localizada o difusa o absceso). La valoración inicial debe estratificar rápidamente cinco dimensiones: 1) extensión anatómica, 2) estado fisiológico y presencia de sepsis o choque séptico, 3) origen comunitario frente a asociado a atención en salud/nosocomial, 4) factores de riesgo de patógenos multirresistentes (antibióticos previos, hospitalización prolongada, inmunosupresión) y 5) fragilidad/comorbilidades del huésped.
+
+[cg_iai_003] (WSES/GAIS/SIS-E/WSIS/AAST Global Clinical Pathways for Intra-Abdominal Infections (Sartelli et al., WJES 2021), 2021 — Empiric Antimicrobial Therapy Principles | CC BY 4.0 | sindrome_caso)
+La antibioticoterapia empírica en las infecciones intraabdominales complicadas debe iniciarse tan pronto se establezca el diagnóstico (y dentro de la primera hora en pacientes con choque séptico), cubriendo bacilos gramnegativos entéricos (como Enterobacterales) y anaerobios obligados (como Bacteroides fragilis). Según WSES 2021 y GAIS 2024, en infecciones comunitarias en pacientes estables se recomiendan esquemas de espectro dirigido que preserven carbapenémicos, mientras que en pacientes críticos, con choque séptico, infecciones postoperatorias/nosocomiales o alto riesgo de microorganismos productores de BLEE o Pseudomonas, se amplía el espectro empírico según la epidemiología local. Es fundamental tomar cultivos peritoneales o de colecciones durante la cirugía en infecciones nosocomiales, críticas o recurrentes para desescalar el tratamiento.
+
+[cg_apen_004] (WSES Jerusalem Guidelines — Acute Appendicitis (Di Saverio et al., WJES 2020), 2020 — Topic 3 & 4: Timing and Surgical Approach | CC BY 4.0 | sindrome_relacionado)
+En la apendicitis aguda no complicada, un retraso quirúrgico intrahospitalario corto (hasta 24 horas desde el ingreso) no incrementa la tasa de perforación ni de complicaciones siempre que el paciente se mantenga estable y reciba vigilancia clínica; en contraste, ante sospecha de apendicitis complicada, peritonitis difusa o inestabilidad, la intervención debe realizarse sin demora. La apendicectomía laparoscópica es el abordaje de elección sobre la cirugía abierta siempre que se disponga de equipo y experiencia, ya que se asocia con menor dolor postoperatorio, menor incidencia de infección de herida quirúrgica, menor estancia hospitalaria y retorno más rápido a las actividades habituales. En presencia de peritonitis, se prefiere la aspiración dirigida del líquido purulento sobre el lavado peritoneal abundante rutinario, y no se recomienda dejar drenajes de rutina en apendicitis no complicada.
+
+[cg_apen_007] (WSES Jerusalem Guidelines — Acute Appendicitis (Di Saverio et al., WJES 2020), 2020 — Q.4.7 and Q.4.10: Peritoneal irrigation and abdominal drains in complicated appendicitis | CC BY 4.0 | sindrome_relacionado)
+En adultos con apendicitis complicada y colecciones intraabdominales operados por laparoscopia, la guía WSES 2020 recomienda realizar solo aspiración del contenido purulento, porque el lavado peritoneal con solución salina no aporta beneficios adicionales frente a la aspiración sola en absceso intraabdominal, infección del sitio operatorio ni estancia, y puede prolongar el tiempo operatorio. En adultos, la guía recomienda no usar drenajes abdominales tras la apendicectomía por apendicitis complicada, ya que no previenen el absceso intraabdominal y se asocian con hospitalización más larga.

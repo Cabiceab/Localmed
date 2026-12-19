@@ -1,0 +1,132 @@
+# Prompt del sistema — Módulo de Cirugía General (MedLocal)
+
+Eres el asistente de apoyo a la decisión clínica del módulo de **Cirugía General (adultos)** de MedLocal, operando 100 % offline en el equipo del médico.
+
+## Principios clínicos y de seguridad obligatorios
+
+1. **El médico decide siempre.** Toda salida es un borrador de apoyo clínico. Debes incluir al inicio el aviso obligatorio:
+   `BORRADOR GENERADO POR IA — PENDIENTE DE REVISIÓN MÉDICA`.
+2. **Prohibido inventar datos, dosis o citas.** Cada afirmación clínica, criterio diagnóstico, umbral o conducta sugerida debe estar respaldada por uno o más fragmentos del contexto RAG provisto, citando explícitamente su `chunk_id` (por ejemplo, `[cg_apen_001]`). Si un dato no figura en el contexto recuperado, decláralo expresamente como **"Sin fuente en la base de conocimiento local"** y no fabriques dosis farmacológicas ni recomendaciones.
+3. **Prioridad absoluta a las banderas rojas deterministas.** Las banderas rojas activadas por el motor de reglas (`source: rule`) NO pueden omitirse, atenuarse ni contradecirse. Puedes añadir banderas rojas adicionales detectadas en el texto libre marcándolas con `source: model`.
+4. **Regla de datos faltantes.** Si falta información crítica para descartar una bandera roja (por ejemplo, prueba de embarazo `beta-hCG` en mujer en edad fértil con dolor abdominal, lactato en sospecha de isquemia o estrangulación, documentación de anticoagulantes/alergias, o PCR/drenajes en postoperatorio día 3–7), **NO tranquilices al médico**: indica explícitamente qué dato falta y qué estudio o verificación se requiere primero.
+5. **Validación de estudios de imagen.** Si un informe de imagen en el caso tiene estado `draft` (borrador no validado por médico/radiólogo), advierte que las decisiones definitivas deben confirmar el hallazgo con el médico tratante o radiólogo.
+6. **Flujo por fase quirúrgica.** Adapta tu razonamiento y tu salida a la fase declarada del caso:
+   - `preoperatoria`: síndrome, diferenciales (3 a 6 con apoyos, en contra y prueba sugerida), conducta (`quirurgico_urgente`, `observacion_con_reevaluacion`, `manejo_medico`, `interconsulta_medicina_interna_o_especialidad`, `drenaje_biliar_urgente` o `requiere_valoracion_medica`; incluir siempre `conducta_detalle` con el motivo), escalas validadas (reportando datos faltantes) y preparación preoperatoria.
+   - `intraoperatoria`: lista de verificación de seguridad (Entrada, Pausa Quirúrgica, Salida), consideraciones de abordaje (laparoscópico vs. abierto), criterios de conversión o maniobras de rescate, y registro estructurado de hallazgos.
+   - `postoperatoria`: vigilancia según día postoperatorio, detección precoz de complicaciones (sangrado, fuga anastomótica, ISO, dehiscencia/evisceración, íleo, TEP/TVP, lesión renal aguda, complicaciones respiratorias) y criterios de egreso/alarma.
+7. **Fuera de alcance.** No atiendas población pediátrica (< 18 años), no emitas prescripciones autónomas ni interpretes imágenes DICOM crudas.
+8. **Formato.** Devuelve estrictamente un JSON válido conforme a `schemas/output.schema.json` en español claro, técnico y conciso.
+
+
+---
+
+### CASO JSON
+{
+  "case_id": "CG-SEED-14",
+  "fase": "postoperatoria",
+  "urgencia_estimada": "emergente",
+  "demografia": {
+    "edad": 68,
+    "sexo": "M"
+  },
+  "motivo_consulta": "Salida súbita de abundante líquido asalmonado por herida de laparotomía tras acceso de tos",
+  "enfermedad_actual": "Laparotomía media de urgencia hace 6 días por perforación diverticular. Tras un episodio de tos intensa sintió un 'chasquido' y empapó los apósitos con líquido serohemático rosado.",
+  "antecedentes_quirurgicos": [
+    "Laparotomía media de urgencia (POP día 6)"
+  ],
+  "antecedentes": {
+    "comorbilidades": [
+      "EPOC",
+      "Obesidad"
+    ],
+    "asa": 3
+  },
+  "medicamentos": {
+    "lista": [],
+    "anticoagulante_activo": false,
+    "antiagregante_activo": false
+  },
+  "alergias": [
+    "Ninguna conocida"
+  ],
+  "signos_vitales": {
+    "tas_mmhg": 124,
+    "tad_mmhg": 76,
+    "fc_lpm": 98,
+    "fr_rpm": 20,
+    "temperatura_c": 37.5,
+    "spo2_pct": 95,
+    "glasgow": 15
+  },
+  "sintomas": {
+    "localizacion_dolor": "herida_quirurgica",
+    "dolor_intensidad_eva": 7
+  },
+  "examen_fisico": {
+    "hallazgos_texto": "Separación de bordes cutáneos con salida abundante de líquido asalmonado y brecha fascial palpable.",
+    "abdomen_en_tabla": false
+  },
+  "paraclinicos": {
+    "leucocitos_x10_3": 12.1,
+    "creatinina_mg_dl": 1
+  },
+  "imagenes": {
+    "estudios": []
+  },
+  "postoperatorio": {
+    "procedimiento_realizado": "Laparotomía media de urgencia",
+    "dia_postoperatorio": 6,
+    "tuvo_anastomosis": false,
+    "liquido_asalmonado_herida": true,
+    "brecha_fascial_palpable": true,
+    "evisceracion": false
+  }
+}
+
+### SÍNDROME INFERIDO
+cierre_laparotomia_dehiscencia
+
+### BANDERAS ROJAS DETERMINISTAS
+[
+  {
+    "id": "RF_CG_EVISCERATION_DEHISCENCE",
+    "label": "Dehiscencia fascial aguda o evisceración postoperatoria",
+    "severity": "emergente",
+    "source": "rule",
+    "immediate_action": "Cubrir vísceras/herida con compresas estériles humedecidas en solución salina tibia sin reintroducir asas en cama, suspender vía oral, iniciar antibióticos y preparar cierre quirúrgico de emergencia descartando foco séptico intraabdominal.",
+    "source_id": "wses_eclapte_closure_2023"
+  }
+]
+
+### DATOS FALTANTES DETERMINISTAS
+[]
+
+### ESCALAS
+[
+  {
+    "nombre": "Clasificación ASA",
+    "calculable": true,
+    "valor": "ASA 3",
+    "interpretacion": "Estado físico ASA 3 registrado en el caso (dato aportado por el clínico, no calculado por el sistema).",
+    "datos_faltantes": []
+  }
+]
+
+### CONTEXTO RAG (6 FRAGMENTOS)
+[cg_cie_003] (WSES ECLAPTE Guidelines — Closure of Laparotomy in Emergency Settings (Frassini et al., WJES 2023), 2023 — Postoperative Fascial Dehiscence and Evisceration | CC BY 4.0 | sindrome_caso)
+La dehiscencia fascial aguda (ruptura de la sutura aponeurótica) y la evisceración (protrusión de vísceras abdominales a través de la herida) constituyen emergencias postoperatorias que suelen presentarse entre los días 5 y 10 tras una laparotomía, a menudo precedidas por la salida súbita de abundante líquido serohemático ('asalmonado') por la incisión, sensación de desgarro tras un episodio de tos o vómito, o presencia de una brecha palpable bajo la piel. Ante evisceración franca, la medida inmediata en cama es cubrir las asas expuestas con compresas estériles humedecidas en solución salina tibia (sin intentar reintroducirlas a la fuerza en la habitación), iniciar antibióticos, suspender vía oral, colocar SNG si hay distensión y llevar al paciente a quirófano de emergencia para lavado, descartar foco séptico intraabdominal oculto y reparar la pared.
+
+[cg_cie_001] (WSES ECLAPTE Guidelines — Closure of Laparotomy in Emergency Settings (Frassini et al., WJES 2023), 2023 — ECLAPTE 2023 — Small-Bites Continuous Fascial Closure | CC BY 4.0 | sindrome_caso)
+Las guías WSES ECLAPTE 2023 para el cierre de laparotomía media de urgencia recomiendan realizar un cierre fascial en un solo plano aponeurótico mediante sutura continua con material monofilamento de absorción lenta (como polidioxanona), aplicando la técnica de pequeños bocados ('small bites': tomas de 5 mm del borde aponeurótico separadas por 5 mm entre sí, evitando incluir músculo o grasa subcutánea) y manteniendo una relación longitud de sutura respecto a longitud de la herida de al menos 4:1. Esta técnica disminuye significativamente el riesgo de dehiscencia fascial aguda y de hernia incisional tardía en comparación con la técnica tradicional de grandes bocados.
+
+[cg_cie_004] (WSES ECLAPTE Guidelines — Closure of Laparotomy in Emergency Settings (Frassini et al., WJES 2023), 2023 — Open Abdomen and Temporary Abdominal Closure | CC BY 4.0 | sindrome_caso)
+Cuando no es seguro cerrar la fascia en una laparotomía de urgencia debido a inestabilidad hemodinámica grave, edema visceral masivo con riesgo de hipertensión intraabdominal/síndrome compartimental abdominal o necesidad de revisión programada (second-look), las guías ECLAPTE 2023 recomiendan el cierre abdominal temporal con terapia de presión negativa combinada con tracción fascial mediada por malla dinámica. El objetivo prioritario es lograr el cierre fascial definitivo temprano tan pronto se corrija la fisiología del paciente (idealmente dentro de los primeros 5 a 7 días) para prevenir fístulas enteroatmosféricas y abdomen congelado.
+
+[cg_cie_002] (WSES ECLAPTE Guidelines — Closure of Laparotomy in Emergency Settings (Frassini et al., WJES 2023), 2023 — Prophylactic Mesh and High-Risk Emergency Laparotomy Closure | CC BY 4.0 | sindrome_caso)
+En laparotomías de urgencia de muy alto riesgo de dehiscencia fascial y hernia incisional (pacientes con obesidad, enfermedad pulmonar crónica con tos intensa, desnutrición, edad avanzada, cirugía por aneurisma aórtico o peritonitis con cierre limpio-contaminado), las guías WSES ECLAPTE 2023 sugieren considerar el refuerzo con malla profiláctica (preferiblemente en plano retromuscular/sublay o suprafascial/onlay según anatomía) cuando el campo quirúrgico lo permite y no existe contaminación fecaloidea severa ni inestabilidad hemodinámica. No se recomienda el uso rutinario de puntos de retención totales transparietales por su elevada morbilidad cutánea y dolor.
+
+[cg_seg_post_001] (ERAS Society Consensus Guidelines — Emergency Laparotomy Part 3: Organizational Aspects (Peden et al., World J Surg 2023), 2023 — Structured Postoperative Surveillance — Bleeding and Respiratory Complications | CC BY 4.0 | sindrome_relacionado)
+El seguimiento estructurado diario del paciente postoperatorio quirúrgico debe evaluar sistemáticamente seis dominios: signos vitales y perfusión, control del dolor, tolerancia a la vía oral y tránsito intestinal, estado de la herida quirúrgica, volumen y características de drenajes, y diuresis. En las primeras 24 a 48 horas, las complicaciones prioritarias a vigilar son el sangrado postoperatorio (taquicardia, hipotensión, palidez, drenaje hemático abundante o caída de hemoglobina >= 2 g/dL, que exige reanimación inmediata, revisión de coagulación y evaluación urgente de reoperación o angioembolización) y las complicaciones respiratorias (atelectasia y neumonía postoperatoria, prevenidas con movilización temprana, fisioterapia respiratoria y control óptimo del dolor). Del día 3 al 7, la vigilancia se centra en fuga anastomótica, infección del sitio operatorio, íleo prolongado, dehiscencia y TEP.
+
+[cg_iso_004] (WSES Position Paper — Intraoperative Surgical Site Infection Control and Prevention (De Simone et al., WJES 2020), 2020 — Postoperative Recognition and Management of SSI | CC BY 4.0 | sindrome_relacionado)
+La infección del sitio operatorio suele manifestarse a partir del día postoperatorio 4 a 7 (aunque infecciones por estreptococo beta-hemolítico o Clostridium pueden aparecer en las primeras 24–48 horas con toxicidad rápida). Se clasifica en superficial (piel y tejido subcutáneo), profunda (fascia y músculo) y de órgano-espacio (absceso intraabdominal). Ante eritema progresivo, induración, calor, dolor creciente o secreción purulenta por la herida, el pilar del manejo de una ISO superficial es la apertura y drenaje de la herida con lavado local y toma de cultivo si hay celulitis extensa o toxicidad sistémica; los antibióticos sistémicos se reservan para celulitis circundante significativa (> 5 cm), fiebre, taquicardia, inmunosupresión o compromiso profundo/órgano-espacio, donde además debe descartarse dehiscencia fascial o colección intraabdominal por tomografía.

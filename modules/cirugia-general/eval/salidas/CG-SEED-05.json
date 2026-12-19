@@ -1,0 +1,162 @@
+{
+  "status": "draft",
+  "ai_draft_banner": "BORRADOR GENERADO POR IA — PENDIENTE DE REVISIÓN MÉDICA",
+  "case_id": "CG-SEED-05",
+  "fase": "preoperatoria",
+  "sindrome": "ulcera_peptica_perforada",
+  "urgencia": "emergente",
+  "conducta_sugerida": "quirurgico_urgente",
+  "conducta_detalle": "Bandera roja emergente: valoración quirúrgica inmediata.",
+  "case_summary": "Paciente adulto (58 años, sexo M) en fase preoperatoria. Motivo: Dolor epigástrico súbito en puñalada con abdomen rígido. Signos vitales: TAS 102 mmHg, FC 114 lpm, T 37.8 °C, SpO2 96 %. Síndrome principal inferido: ulcera peptica perforada. Banderas rojas deterministas activadas: 2. Conducta: Bandera roja emergente: valoración quirúrgica inmediata.",
+  "red_flags": [
+    {
+      "id": "RF_CG_SEPSIS_ABDOMINAL",
+      "label": "Sospecha de sepsis o choque séptico de origen quirúrgico",
+      "severity": "emergente",
+      "source": "rule",
+      "immediate_action": "Activar protocolo de sepsis: hemocultivos, antibióticos intravenosos de amplio espectro dentro de la primera hora, reanimación guiada y control urgente del foco infeccioso.",
+      "source_id": "gais_iai_survival_2024"
+    },
+    {
+      "id": "RF_CG_PERITONITIS",
+      "label": "Peritonitis difusa / abdomen en tabla (posible perforación de víscera hueca)",
+      "severity": "emergente",
+      "source": "rule",
+      "immediate_action": "Nada por vía oral, reanimación IV inmediata, antibióticos empíricos de amplio espectro, valoración urgente por cirugía general para laparotomía o laparoscopia de emergencia sin demorar por estudios innecesarios si hay inestabilidad.",
+      "source_id": "wses_peptic_ulcer_2020"
+    }
+  ],
+  "differentials": [
+    {
+      "diagnostico": "Úlcera péptica perforada",
+      "supports": [
+        "Dolor epigástrico súbito, uso de AINEs, abdomen en tabla o neumoperitoneo"
+      ],
+      "against": [
+        "Confirmar sitio anatómico en TC o cirugía"
+      ],
+      "suggested_test": "TC abdominal urgente (sin demorar cirugía si inestable)"
+    },
+    {
+      "diagnostico": "Perforación de otra víscera hueca (diverticulitis, apendicitis perforada)",
+      "supports": [
+        "Peritonitis generalizada y aire libre"
+      ],
+      "against": [
+        "Inicio epigástrico súbito favorece tracto digestivo superior"
+      ],
+      "suggested_test": "TC abdominal contrastada si estable"
+    },
+    {
+      "diagnostico": "Pancreatitis aguda grave / isquemia mesentérica",
+      "supports": [
+        "Dolor abdominal severo con taquicardia"
+      ],
+      "against": [
+        "Neumoperitoneo orienta a perforación"
+      ],
+      "suggested_test": "Lipasa, lactato y angiotomografía si duda"
+    }
+  ],
+  "suggested_workup": [
+    "TC abdominal urgente (sin demorar cirugía si inestable)",
+    "TC abdominal contrastada si estable",
+    "Lipasa, lactato y angiotomografía si duda"
+  ],
+  "missing_information": [
+    {
+      "field": "imagenes.estudios",
+      "reason": "El estudio 'TC abdominal' está en estado 'draft' (no validado por médico): confirmar hallazgos antes de decisiones definitivas.",
+      "source_id": "modulo"
+    }
+  ],
+  "preparacion_preoperatoria": [
+    "La úlcera péptica perforada (UPP) se presenta clásicamente con dolor epigástrico súbito, intenso y de inicio agudo que progresa rápidamente a peritonitis difusa con abdomen en tabla, defensa involuntaria y taquicardia. Constituye una emergencia quirúrgica en la que cada hora de retraso hacia la cirugía incrementa la mortalidad. La guía WSES 2020 recomienda estratificar precozmente el riesgo de mortalidad mediante escalas validadas como la puntuación de Boey (que evalúa choque preoperatorio, comorbilidad médica mayor y duración de la perforación > 24 horas) o el puntaje PULP, útiles para identificar pacientes de alto riesgo que requieren reanimación intensiva inmediata y acceso prioritario a quirófano y UCI. [cg_upp_001]",
+    "Antes de la intervención en la úlcera péptica perforada, la guía WSES 2020 enfatiza iniciar de inmediato la reanimación con fluidos cristaloides para corregir hipovolemia y choque, suspender vía oral, colocar sonda nasogástrica de descompresión, iniciar inhibidores de la bomba de protones intravenosos y administrar antibióticos empíricos de amplio espectro con cobertura para gramnegativos, grampositivos y anaerobios desde la primera hora en casos de sepsis. La adición de terapia antifúngica empírica no se indica de forma rutinaria en pacientes inmunocompetentes estables, pero debe considerarse en pacientes de alto riesgo (choque séptico, inmunosupresión, perforación tardía > 24 h, edad avanzada o exposición previa a antibióticos/esteroides). [cg_upp_003]",
+    "En pacientes con sospecha de perforación de víscera hueca por úlcera péptica, la guía WSES 2020 recomienda la tomografía computarizada abdominal como el estudio diagnóstico de mayor sensibilidad y especificidad para detectar neumoperitoneo (incluso pequeñas burbujas de aire libre), líquido libre peritoneal y localizar el sitio probable de perforación. Si no se dispone de tomografía de forma inmediata, una radiografía de tórax o abdomen en bipedestación/decúbito lateral puede demostrar aire subdiafragmático, pero un resultado negativo no excluye la perforación. En pacientes con peritonitis franca e inestabilidad hemodinámica grave, los estudios de imagen no deben retrasar la reanimación ni la laparotomía de emergencia. [cg_upp_002]",
+    "Las guías ERAS 2021 para laparotomía de urgencia (Parte 1) recomiendan realizar una estratificación formal y documentada del riesgo de mortalidad antes de ingresar al quirófano en todo adulto candidato a cirugía abdominal mayor de emergencia, utilizando herramientas validadas (como la escala NELA, P-POSSUM o el estado físico ASA junto con la evaluación clínica del equipo). Identificar pacientes de alto riesgo (por ejemplo, riesgo de mortalidad estimado >= 5–10 %) permite activar la presencia directa de cirujano y anestesiólogo especialistas con experiencia, planificar monitorización invasiva, reservar cama en unidad de cuidados intensivos (UCI) y alinear objetivos de cuidado con el paciente y la familia. [cg_pre_001]",
+    "En pacientes con abdomen agudo candidato a laparotomía de urgencia, la guía ERAS Parte 1 (2021) recomienda acceso prioritario a tomografía computarizada con reporte rápido cuando la estabilidad lo permita, sin demorar la reanimación ni la cirugía en pacientes inestables. La optimización preoperatoria incluye corrección temprana de la hipovolemia y trastornos hidroelectrolíticos (especialmente potasio y magnesio), medición de lactato sérico y gases arteriales, monitorización de diuresis, reserva oportuna de hemoderivados en caso de anemia o hemorragia, y prevención de hipotermia desde urgencias. La reanimación no debe prolongarse de forma indefinida cuando la causa del choque es un foco séptico o hemorrágico que solo se controla en quirófano. [cg_pre_002]"
+  ],
+  "consideraciones_intraoperatorias": [
+    "En la úlcera péptica perforada, la cirugía urgente es el estándar de tratamiento (el manejo no operatorio solo es excepcional en pacientes estrictamente seleccionados, estables, sin peritonitis difusa y con perforación sellada demostrada por estudio con contraste hidrosoluble). La guía WSES 2020 recomienda el abordaje laparoscópico en pacientes hemodinámicamente estables cuando existe experiencia quirúrgica; en pacientes en choque séptico o con inestabilidad hemodinámica se prefiere la laparotomía abierta rápida. Para perforaciones pequeñas (< 2 cm), la técnica recomendada es el cierre primario con o sin parche de epiplón (parche de Graham). En perforaciones gástricas, se deben tomar biopsias del borde de la úlcera para descartar malignidad. El lavado peritoneal se dirige a retirar residuos alimentarios y contaminación purulenta. [cg_upp_004]"
+  ],
+  "seguimiento_postoperatorio": [],
+  "contexto_preoperatorio_relacionado": [],
+  "escalas": [
+    {
+      "nombre": "Clasificación ASA",
+      "calculable": true,
+      "valor": "ASA 3",
+      "interpretacion": "Estado físico ASA 3 registrado en el caso (dato aportado por el clínico, no calculado por el sistema).",
+      "datos_faltantes": []
+    }
+  ],
+  "citations": [
+    {
+      "chunk_id": "cg_upp_001",
+      "source_id": "wses_peptic_ulcer_2020",
+      "fuente": "WSES Guidelines — Perforated and Bleeding Peptic Ulcer (Tarasconi et al., WJES 2020)",
+      "anio": 2020,
+      "seccion": "Perforated Peptic Ulcer — Diagnosis and Risk Stratification",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "ulcera_peptica_perforada",
+      "relacion": "sindrome_caso"
+    },
+    {
+      "chunk_id": "cg_upp_003",
+      "source_id": "wses_peptic_ulcer_2020",
+      "fuente": "WSES Guidelines — Perforated and Bleeding Peptic Ulcer (Tarasconi et al., WJES 2020)",
+      "anio": 2020,
+      "seccion": "Preoperative Resuscitation and Antimicrobial Therapy",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "ulcera_peptica_perforada",
+      "relacion": "sindrome_caso"
+    },
+    {
+      "chunk_id": "cg_upp_002",
+      "source_id": "wses_peptic_ulcer_2020",
+      "fuente": "WSES Guidelines — Perforated and Bleeding Peptic Ulcer (Tarasconi et al., WJES 2020)",
+      "anio": 2020,
+      "seccion": "Imaging in Suspected Perforated Peptic Ulcer",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "ulcera_peptica_perforada",
+      "relacion": "sindrome_caso"
+    },
+    {
+      "chunk_id": "cg_upp_004",
+      "source_id": "wses_peptic_ulcer_2020",
+      "fuente": "WSES Guidelines — Perforated and Bleeding Peptic Ulcer (Tarasconi et al., WJES 2020)",
+      "anio": 2020,
+      "seccion": "Surgical Treatment of Perforated Peptic Ulcer",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "ulcera_peptica_perforada",
+      "relacion": "sindrome_caso"
+    },
+    {
+      "chunk_id": "cg_pre_001",
+      "source_id": "eras_el_part1_2021",
+      "fuente": "ERAS Society Recommendations — Emergency Laparotomy Part 1: Preoperative Care (Peden et al., World J Surg 2021)",
+      "anio": 2021,
+      "seccion": "Rapid Risk Assessment and Mortality Scoring",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "evaluacion_preoperatoria",
+      "relacion": "perioperatorio_general"
+    },
+    {
+      "chunk_id": "cg_pre_002",
+      "source_id": "eras_el_part1_2021",
+      "fuente": "ERAS Society Recommendations — Emergency Laparotomy Part 1: Preoperative Care (Peden et al., World J Surg 2021)",
+      "anio": 2021,
+      "seccion": "Rapid Diagnosis, CT Access and Physiological Resuscitation",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "evaluacion_preoperatoria",
+      "relacion": "perioperatorio_general"
+    }
+  ],
+  "model_metadata": {
+    "engine": "medlocal-cirugia-general-prototype-v0.2",
+    "mode": "rules_and_rag_draft",
+    "generated_at_utc": "2026-12-19T22:19:49.281454+00:00",
+    "rag_chunks_retrieved": 6
+  }
+}

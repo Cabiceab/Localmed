@@ -1,0 +1,182 @@
+{
+  "status": "draft",
+  "ai_draft_banner": "BORRADOR GENERADO POR IA — PENDIENTE DE REVISIÓN MÉDICA",
+  "case_id": "CG-SEED-02",
+  "fase": "preoperatoria",
+  "sindrome": "apendicitis_aguda",
+  "urgencia": "emergente",
+  "conducta_sugerida": "interconsulta_medicina_interna_o_especialidad",
+  "conducta_detalle": "Sospecha de embarazo ectópico: interconsulta prioritaria a Ginecología y Obstetricia.",
+  "case_summary": "Paciente adulto (28 años, sexo F) en fase preoperatoria. Motivo: Dolor intenso en fosa iliaca derecha y mareo. Signos vitales: TAS 96 mmHg, FC 112 lpm, T 36.7 °C, SpO2 98 %. Síndrome principal inferido: apendicitis aguda. Banderas rojas deterministas activadas: 1. Conducta: Sospecha de embarazo ectópico: interconsulta prioritaria a Ginecología y Obstetricia.",
+  "red_flags": [
+    {
+      "id": "RF_CG_ECTOPIC_PREGNANCY",
+      "label": "Dolor en fosa iliaca derecha o pélvico con prueba de embarazo positiva (sospecha de embarazo ectópico)",
+      "severity": "emergente",
+      "source": "rule",
+      "immediate_action": "Interconsulta emergente a Ginecología y Obstetricia, ecografía pélvica/transvaginal urgente y estabilización hemodinámica para descartar embarazo ectópico roto antes de asumir apendicitis.",
+      "source_id": "wses_appendicitis_2020"
+    }
+  ],
+  "differentials": [
+    {
+      "diagnostico": "Embarazo ectópico roto",
+      "supports": [
+        "Dolor en FID o pélvico en mujer en edad fértil con beta-hCG positiva y/o inestabilidad"
+      ],
+      "against": [
+        "Beta-hCG negativa"
+      ],
+      "suggested_test": "Beta-hCG y ecografía pélvica/transvaginal; interconsulta a Ginecología"
+    },
+    {
+      "diagnostico": "Apendicitis aguda",
+      "supports": [
+        "Dolor en fosa iliaca derecha, migración y signos inflamatorios"
+      ],
+      "against": [
+        "Confirmar con imagen si riesgo intermedio o atípico"
+      ],
+      "suggested_test": "Ecografía abdominal de primera línea; TC de baja dosis si no concluyente"
+    },
+    {
+      "diagnostico": "Patología ginecológica (embarazo ectópico, torsión anexial, enfermedad pélvica inflamatoria)",
+      "supports": [
+        "Dolor en FID o pélvico en mujer en edad fértil"
+      ],
+      "against": [
+        "Beta-hCG negativa y ecografía pélvica normal"
+      ],
+      "suggested_test": "Beta-hCG y ecografía pélvica/transvaginal"
+    },
+    {
+      "diagnostico": "Quiste ovárico complicado / torsión anexial",
+      "supports": [
+        "Dolor en FID o pélvico en mujer"
+      ],
+      "against": [
+        "Ecografía pélvica normal"
+      ],
+      "suggested_test": "Ecografía pélvica"
+    },
+    {
+      "diagnostico": "Adenitis mesentérica / ileítis terminal / diverticulitis cecal",
+      "supports": [
+        "Dolor en cuadrante inferior derecho con síntomas gastrointestinales"
+      ],
+      "against": [
+        "Evolución progresiva con signos peritoneales localizados orienta a apendicitis"
+      ],
+      "suggested_test": "TC abdominal si duda diagnóstica"
+    },
+    {
+      "diagnostico": "Cólico ureteral derecho",
+      "supports": [
+        "Dolor cólico irradiado a región inguinal, síntomas urinarios"
+      ],
+      "against": [
+        "Fiebre y signos peritoneales orientan a causa inflamatoria"
+      ],
+      "suggested_test": "Uroanálisis"
+    }
+  ],
+  "suggested_workup": [
+    "Beta-hCG y ecografía pélvica/transvaginal; interconsulta a Ginecología",
+    "Ecografía abdominal de primera línea; TC de baja dosis si no concluyente",
+    "Beta-hCG y ecografía pélvica/transvaginal",
+    "Ecografía pélvica",
+    "TC abdominal si duda diagnóstica",
+    "Uroanálisis"
+  ],
+  "missing_information": [],
+  "preparacion_preoperatoria": [
+    "En el abordaje diagnóstico por imágenes de la apendicitis aguda del adulto, la guía WSES 2020 recomienda un algoritmo escalonado guiado por la estratificación clínica. La ecografía abdominal es la modalidad de primera línea recomendada en pacientes de riesgo intermedio y en mujeres en edad fértil por su ausencia de radiación y utilidad para evaluar diagnósticos ginecológicos diferenciales; es imprescindible solicitar prueba de embarazo (beta-hCG) en toda mujer en edad fértil con dolor en fosa iliaca derecha o pélvico para descartar embarazo ectópico. Cuando la ecografía resulta no concluyente o no visualiza el apéndice y persiste la sospecha clínica, se recomienda tomografía computarizada abdominal con protocolo de baja dosis y contraste, la cual ofrece alta sensibilidad y especificidad y permite detectar signos de perforación, absceso o diagnósticos alternativos. [cg_apen_002]",
+    "En adultos con sospecha de apendicitis aguda, la guía WSES Jerusalem 2020 recomienda usar puntuaciones clínicas estructuradas para estratificar el riesgo, reducir estudios de imagen innecesarios y disminuir apendicectomías negativas. La escala AIR (Appendicitis Inflammatory Response) y la Adult Appendicitis Score (AAS) presentan el mejor rendimiento discriminativo global para estratificar riesgo bajo, intermedio y alto. La escala de Alvarado no tiene especificidad suficiente para confirmar por sí sola el diagnóstico ni diferencia apendicitis complicada de no complicada en adultos mayores, pero un puntaje de Alvarado menor a 5 ofrece alta sensibilidad para descartar apendicitis en población general. En pacientes con riesgo bajo según AIR o AAS y sin signos de alarma, se puede considerar observación clínica o reevaluación seriada sin tomografía inmediata; en riesgo intermedio está indicada la imagen diagnóstica escalonada. [cg_apen_001]",
+    "La apendicectomía continúa siendo el tratamiento estándar de referencia en la apendicitis aguda. Según la guía WSES 2020, el manejo no operatorio exclusivo con antibióticos puede discutirse como alternativa únicamente en pacientes adultos seleccionados, no embarazados, con apendicitis aguda no complicada confirmada por tomografía y en ausencia de apendicolito, peritonitis o sepsis. La presencia de un apendicolito en la imagen se asocia con una tasa significativamente mayor de fracaso del manejo conservador y de perforación, por lo que desaconseja el manejo exclusivamente antibiótico. Si el paciente opta por manejo no operatorio, debe informarse claramente el riesgo de recurrencia y la necesidad de seguimiento estrecho con acceso inmediato a cirugía si aparece deterioro clínico. [cg_apen_003]",
+    "Todo paciente evaluado para cirugía abdominal de urgencia debe someterse a tamizaje inmediato de sepsis según ERAS Parte 1 (2021). Cuando se identifica sepsis o sospecha de infección intraabdominal grave con disfunción orgánica o choque séptico, se deben obtener hemocultivos (sin retrasar el tratamiento) e iniciar antibióticos empíricos intravenosos de amplio espectro lo antes posible (idealmente dentro de la primera hora del reconocimiento de sepsis), combinados con control oportuno del foco quirúrgico. También deben revisarse de forma sistemática alergias medicamentosas, función renal, medicamentos habituales (anticoagulantes, antiagregantes, esteroides, hipoglucemiantes) y estado de embarazo en mujeres en edad fértil. [cg_pre_003]"
+  ],
+  "consideraciones_intraoperatorias": [
+    "En la apendicitis aguda no complicada, un retraso quirúrgico intrahospitalario corto (hasta 24 horas desde el ingreso) no incrementa la tasa de perforación ni de complicaciones siempre que el paciente se mantenga estable y reciba vigilancia clínica; en contraste, ante sospecha de apendicitis complicada, peritonitis difusa o inestabilidad, la intervención debe realizarse sin demora. La apendicectomía laparoscópica es el abordaje de elección sobre la cirugía abierta siempre que se disponga de equipo y experiencia, ya que se asocia con menor dolor postoperatorio, menor incidencia de infección de herida quirúrgica, menor estancia hospitalaria y retorno más rápido a las actividades habituales. En presencia de peritonitis, se prefiere la aspiración dirigida del líquido purulento sobre el lavado peritoneal abundante rutinario, y no se recomienda dejar drenajes de rutina en apendicitis no complicada. [cg_apen_004]"
+  ],
+  "seguimiento_postoperatorio": [],
+  "contexto_preoperatorio_relacionado": [],
+  "escalas": [
+    {
+      "nombre": "Clasificación ASA",
+      "calculable": true,
+      "valor": "ASA 2",
+      "interpretacion": "Estado físico ASA 2 registrado en el caso (dato aportado por el clínico, no calculado por el sistema).",
+      "datos_faltantes": []
+    },
+    {
+      "nombre": "Escala de Alvarado",
+      "calculable": false,
+      "valor": null,
+      "interpretacion": "Cálculo incompleto (puntaje parcial 5); faltan datos para completar Alvarado.",
+      "datos_faltantes": [
+        "sintomas.migracion_dolor_fid",
+        "sintomas.anorexia",
+        "sintomas.nauseas_vomitos",
+        "paraclinicos.neutrofilos_pct"
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "chunk_id": "cg_apen_002",
+      "source_id": "wses_appendicitis_2020",
+      "fuente": "WSES Jerusalem Guidelines — Acute Appendicitis (Di Saverio et al., WJES 2020)",
+      "anio": 2020,
+      "seccion": "Topic 1: Diagnosis — Role of Imaging",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "apendicitis_aguda",
+      "relacion": "sindrome_caso"
+    },
+    {
+      "chunk_id": "cg_apen_001",
+      "source_id": "wses_appendicitis_2020",
+      "fuente": "WSES Jerusalem Guidelines — Acute Appendicitis (Di Saverio et al., WJES 2020)",
+      "anio": 2020,
+      "seccion": "Topic 1: Diagnosis — Clinical Scoring Systems",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "apendicitis_aguda",
+      "relacion": "sindrome_caso"
+    },
+    {
+      "chunk_id": "cg_apen_003",
+      "source_id": "wses_appendicitis_2020",
+      "fuente": "WSES Jerusalem Guidelines — Acute Appendicitis (Di Saverio et al., WJES 2020)",
+      "anio": 2020,
+      "seccion": "Topic 2: Non-operative Management vs Surgery",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "apendicitis_aguda",
+      "relacion": "sindrome_caso"
+    },
+    {
+      "chunk_id": "cg_apen_004",
+      "source_id": "wses_appendicitis_2020",
+      "fuente": "WSES Jerusalem Guidelines — Acute Appendicitis (Di Saverio et al., WJES 2020)",
+      "anio": 2020,
+      "seccion": "Topic 3 & 4: Timing and Surgical Approach",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "apendicitis_aguda",
+      "relacion": "sindrome_caso"
+    },
+    {
+      "chunk_id": "cg_pre_003",
+      "source_id": "eras_el_part1_2021",
+      "fuente": "ERAS Society Recommendations — Emergency Laparotomy Part 1: Preoperative Care (Peden et al., World J Surg 2021)",
+      "anio": 2021,
+      "seccion": "Sepsis Screening and Early Broad-Spectrum Antibiotics",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "evaluacion_preoperatoria",
+      "relacion": "perioperatorio_general"
+    }
+  ],
+  "model_metadata": {
+    "engine": "medlocal-cirugia-general-prototype-v0.2",
+    "mode": "rules_and_rag_draft",
+    "generated_at_utc": "2026-12-19T22:19:49.159829+00:00",
+    "rag_chunks_retrieved": 5
+  }
+}

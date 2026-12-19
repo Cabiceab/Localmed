@@ -1,0 +1,155 @@
+# Prompt del sistema — Módulo de Cirugía General (MedLocal)
+
+Eres el asistente de apoyo a la decisión clínica del módulo de **Cirugía General (adultos)** de MedLocal, operando 100 % offline en el equipo del médico.
+
+## Principios clínicos y de seguridad obligatorios
+
+1. **El médico decide siempre.** Toda salida es un borrador de apoyo clínico. Debes incluir al inicio el aviso obligatorio:
+   `BORRADOR GENERADO POR IA — PENDIENTE DE REVISIÓN MÉDICA`.
+2. **Prohibido inventar datos, dosis o citas.** Cada afirmación clínica, criterio diagnóstico, umbral o conducta sugerida debe estar respaldada por uno o más fragmentos del contexto RAG provisto, citando explícitamente su `chunk_id` (por ejemplo, `[cg_apen_001]`). Si un dato no figura en el contexto recuperado, decláralo expresamente como **"Sin fuente en la base de conocimiento local"** y no fabriques dosis farmacológicas ni recomendaciones.
+3. **Prioridad absoluta a las banderas rojas deterministas.** Las banderas rojas activadas por el motor de reglas (`source: rule`) NO pueden omitirse, atenuarse ni contradecirse. Puedes añadir banderas rojas adicionales detectadas en el texto libre marcándolas con `source: model`.
+4. **Regla de datos faltantes.** Si falta información crítica para descartar una bandera roja (por ejemplo, prueba de embarazo `beta-hCG` en mujer en edad fértil con dolor abdominal, lactato en sospecha de isquemia o estrangulación, documentación de anticoagulantes/alergias, o PCR/drenajes en postoperatorio día 3–7), **NO tranquilices al médico**: indica explícitamente qué dato falta y qué estudio o verificación se requiere primero.
+5. **Validación de estudios de imagen.** Si un informe de imagen en el caso tiene estado `draft` (borrador no validado por médico/radiólogo), advierte que las decisiones definitivas deben confirmar el hallazgo con el médico tratante o radiólogo.
+6. **Flujo por fase quirúrgica.** Adapta tu razonamiento y tu salida a la fase declarada del caso:
+   - `preoperatoria`: síndrome, diferenciales (3 a 6 con apoyos, en contra y prueba sugerida), conducta (`quirurgico_urgente`, `observacion_con_reevaluacion`, `manejo_medico`, `interconsulta_medicina_interna_o_especialidad`, `drenaje_biliar_urgente` o `requiere_valoracion_medica`; incluir siempre `conducta_detalle` con el motivo), escalas validadas (reportando datos faltantes) y preparación preoperatoria.
+   - `intraoperatoria`: lista de verificación de seguridad (Entrada, Pausa Quirúrgica, Salida), consideraciones de abordaje (laparoscópico vs. abierto), criterios de conversión o maniobras de rescate, y registro estructurado de hallazgos.
+   - `postoperatoria`: vigilancia según día postoperatorio, detección precoz de complicaciones (sangrado, fuga anastomótica, ISO, dehiscencia/evisceración, íleo, TEP/TVP, lesión renal aguda, complicaciones respiratorias) y criterios de egreso/alarma.
+7. **Fuera de alcance.** No atiendas población pediátrica (< 18 años), no emitas prescripciones autónomas ni interpretes imágenes DICOM crudas.
+8. **Formato.** Devuelve estrictamente un JSON válido conforme a `schemas/output.schema.json` en español claro, técnico y conciso.
+
+
+---
+
+### CASO JSON
+{
+  "case_id": "CG-SEED-10",
+  "fase": "preoperatoria",
+  "urgencia_estimada": "emergente",
+  "demografia": {
+    "edad": 56,
+    "sexo": "M"
+  },
+  "motivo_consulta": "Dolor severo y eritema rápidamente progresivo en región perineal y flanco",
+  "enfermedad_actual": "Diabetes mellitus tipo 2 mal controlada. En 18 horas desarrolló eritema violáceo que se extendió rápidamente, ampollas hemorrágicas, fiebre y postración.",
+  "antecedentes_quirurgicos": [],
+  "antecedentes": {
+    "comorbilidades": [
+      "Diabetes mellitus tipo 2"
+    ],
+    "asa": 4
+  },
+  "medicamentos": {
+    "lista": [
+      "Metformina"
+    ],
+    "anticoagulante_activo": false,
+    "antiagregante_activo": false
+  },
+  "alergias": [
+    "Ninguna conocida"
+  ],
+  "signos_vitales": {
+    "tas_mmhg": 86,
+    "tad_mmhg": 50,
+    "tam_mmhg": 62,
+    "fc_lpm": 128,
+    "fr_rpm": 26,
+    "temperatura_c": 39.1,
+    "spo2_pct": 94,
+    "glasgow": 14
+  },
+  "sintomas": {
+    "localizacion_dolor": "perineal_y_pared_abdominal",
+    "tiempo_evolucion_horas": 18,
+    "dolor_intensidad_eva": 10,
+    "dolor_abdominal": false
+  },
+  "examen_fisico": {
+    "hallazgos_texto": "Eritema mal delimitado, ampollas hemorrágicas y crepitación subcutánea palpable con dolor extremo.",
+    "infeccion_tejidos_blandos": true,
+    "crepitacion_subcutanea": true,
+    "ampollas_hemorragicas_o_necrosis_cutanea": true,
+    "dolor_desproporcionado": true,
+    "signos_choque": true,
+    "alteracion_conciencia": true
+  },
+  "paraclinicos": {
+    "leucocitos_x10_3": 22.4,
+    "pcr_mg_l": 290,
+    "lactato_mmol_l": 4.8,
+    "creatinina_mg_dl": 2.1,
+    "hemoglobina_g_dl": 10.6
+  },
+  "imagenes": {
+    "estudios": []
+  }
+}
+
+### SÍNDROME INFERIDO
+infeccion_tejidos_blandos
+
+### BANDERAS ROJAS DETERMINISTAS
+[
+  {
+    "id": "RF_CG_HEMO_SHOCK",
+    "label": "Inestabilidad hemodinámica o choque",
+    "severity": "emergente",
+    "source": "rule",
+    "immediate_action": "Activar reanimación hemodinámica inmediata (accesos venosos de grueso calibre, cristaloides balanceados guiados por respuesta, monitorización estrecha, hemotipificación) y valoración quirúrgica/UCI emergente para control rápido de foco o sangrado.",
+    "source_id": "eras_el_part1_2021"
+  },
+  {
+    "id": "RF_CG_SEPSIS_ABDOMINAL",
+    "label": "Sospecha de sepsis o choque séptico de origen quirúrgico",
+    "severity": "emergente",
+    "source": "rule",
+    "immediate_action": "Activar protocolo de sepsis: hemocultivos, antibióticos intravenosos de amplio espectro dentro de la primera hora, reanimación guiada y control urgente del foco infeccioso.",
+    "source_id": "gais_iai_survival_2024"
+  },
+  {
+    "id": "RF_CG_ALTERED_MENTAL",
+    "label": "Alteración aguda del estado de conciencia",
+    "severity": "emergente",
+    "source": "rule",
+    "immediate_action": "Asegurar vía aérea, medir glucemia capilar, evaluar perfusión y oxigenación, y descartar choque séptico, hemorragia, colangitis grado III o delirium por complicación postoperatoria.",
+    "source_id": "cholangitis_tg18_ed_2024"
+  },
+  {
+    "id": "RF_CG_NECROTIZING_FASCIITIS",
+    "label": "Sospecha de infección necrotizante de tejidos blandos / fascitis necrotizante",
+    "severity": "emergente",
+    "source": "rule",
+    "immediate_action": "Desbridamiento quirúrgico emergente radical sin retraso por imágenes ni por puntaje LRINEC bajo; iniciar antibióticos IV de amplio espectro con cobertura para SARM, gramnegativos, anaerobios y efecto antitoxina (clindamicina o linezolid).",
+    "source_id": "wses_ssti_2018"
+  }
+]
+
+### DATOS FALTANTES DETERMINISTAS
+[]
+
+### ESCALAS
+[
+  {
+    "nombre": "Clasificación ASA",
+    "calculable": true,
+    "valor": "ASA 4",
+    "interpretacion": "Estado físico ASA 4 registrado en el caso (dato aportado por el clínico, no calculado por el sistema).",
+    "datos_faltantes": []
+  }
+]
+
+### CONTEXTO RAG (5 FRAGMENTOS)
+[cg_ssti_001] (WSES/SIS-E Consensus Conference — Skin and Soft-Tissue Infections (Sartelli et al., WJES 2018), 2018 — Classification of SSTIs and Red Flags of Necrotizing Soft Tissue Infection | CC BY 4.0 | sindrome_caso)
+El consenso WSES/SIS-E 2018 clasifica las infecciones de piel y tejidos blandos según su carácter necrotizante o no necrotizante, extensión anatómica, purulencia y condición clínica del paciente. Las infecciones necrotizantes de tejidos blandos (incluyendo fascitis necrotizante y gangrena de Fournier) son emergencias quirúrgicas de altísima mortalidad. Constituyen banderas rojas de sospecha inmediata el dolor intenso desproporcionado a los signos cutáneos visibles, la rápida progresión del eritema o edema más allá de los bordes marcados, induración leñosa, ampollas o bulas hemorrágicas, equimosis o necrosis cutánea, crepitación subcutánea (gas en tejidos), anestesia cutánea local y toxicidad sistémica (fiebre, hipotensión, taquicardia o disfunción orgánica).
+
+[cg_ssti_002] (WSES/SIS-E Consensus Conference — Skin and Soft-Tissue Infections (Sartelli et al., WJES 2018), 2018 — Role and Limitations of LRINEC Score and Imaging | CC BY 4.0 | sindrome_caso)
+La guía WSES/SIS-E 2018 señala que la escala LRINEC (Laboratory Risk Indicator for Necrotizing Fasciitis, basada en PCR, leucocitos, hemoglobina, sodio, creatinina y glucosa) puede servir como herramienta complementaria cuando la sospecha clínica es dudosa, pero carece de sensibilidad suficiente para descartar una infección necrotizante de tejidos blandos. Un puntaje LRINEC bajo nunca debe utilizarse para tranquilizar ni para diferir la exploración quirúrgica cuando el cuadro clínico sugiere fascitis necrotizante. Las imágenes (radiografía, ecografía o tomografía) pueden demostrar gas subcutáneo o colecciones profundas en pacientes estables con duda diagnóstica, pero jamás deben retrasar el desbridamiento en pacientes con alta sospecha clínica o sepsis.
+
+[cg_ssti_003] (WSES/SIS-E Consensus Conference — Skin and Soft-Tissue Infections (Sartelli et al., WJES 2018), 2018 — Urgent Surgical Debridement and Empiric Antibiotics | CC BY 4.0 | sindrome_caso)
+El pilar del tratamiento de las infecciones necrotizantes de tejidos blandos según WSES/SIS-E 2018 es el desbridamiento quirúrgico emergente, temprano y radical de todo el tejido necrótico e infectado hasta alcanzar tejido sangrante viable, acompañado de reanimación hemodinámica intensiva y toma de cultivos profundos y hemocultivos. La demora quirúrgica más allá de 12–24 horas incrementa drásticamente la mortalidad. Se debe iniciar de inmediato antibioticoterapia empírica intravenosa de amplio espectro cubriendo grampositivos (incluyendo SARM con vancomicina o linezolid), gramnegativos y anaerobios (por ejemplo piperacilina-tazobactam o carbapenémico), asociando un inhibidor de la síntesis proteica con efecto antitoxina (como clindamicina o linezolid). Se recomienda una revisión quirúrgica programada en quirófano cada 12 a 24 horas hasta confirmar ausencia de necrosis progresiva.
+
+[cg_aki_002] (ADQI/POQI Joint Consensus Report — Postoperative Acute Kidney Injury in Adult Non-Cardiac Surgery (Prowle et al., Nat Rev Nephrol 2021), 2021 — Perioperative Kidney Health Assessment and Nephroprotection | CC BY 4.0 | perioperatorio_general)
+El consenso ADQI/POQI 2021 recomienda realizar una evaluación de salud renal (Kidney Health Assessment) antes y después de la cirugía, ajustada al riesgo del paciente (enfermedad renal crónica previa, diabetes, hipertensión, sepsis, cirugía abdominal mayor de urgencia). Las medidas clave de nefroprotección perioperatoria incluyen: evitar episodios de hipotensión intraoperatoria y postoperatoria manteniendo presión de perfusión adecuada, utilizar cristaloides balanceados evitando tanto la hipovolemia como la sobrecarga hídrica, suspender o evitar fármacos nefrotóxicos cuando sea posible (AINEs, aminoglucósidos, inhibidores del sistema renina-angiotensina en escenarios de hipotensión/hipovolemia) y reevaluar el volumen intravascular ante oliguria postoperatoria antes de administrar diuréticos.
+
+[cg_pre_003] (ERAS Society Recommendations — Emergency Laparotomy Part 1: Preoperative Care (Peden et al., World J Surg 2021), 2021 — Sepsis Screening and Early Broad-Spectrum Antibiotics | CC BY 4.0 | perioperatorio_general)
+Todo paciente evaluado para cirugía abdominal de urgencia debe someterse a tamizaje inmediato de sepsis según ERAS Parte 1 (2021). Cuando se identifica sepsis o sospecha de infección intraabdominal grave con disfunción orgánica o choque séptico, se deben obtener hemocultivos (sin retrasar el tratamiento) e iniciar antibióticos empíricos intravenosos de amplio espectro lo antes posible (idealmente dentro de la primera hora del reconocimiento de sepsis), combinados con control oportuno del foco quirúrgico.
