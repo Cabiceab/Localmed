@@ -19,14 +19,21 @@ def _exit_when_parent_dies() -> None:
 
     def watch() -> None:
         import ctypes
+        import time
 
         kernel32 = ctypes.windll.kernel32
-        synchronize = 0x00100000
-        handle = kernel32.OpenProcess(synchronize, False, parent)
-        if not handle:
-            return
-        kernel32.WaitForSingleObject(handle, 0xFFFFFFFF)
-        os._exit(0)
+        query = 0x1000  # PROCESS_QUERY_LIMITED_INFORMATION
+        still_active = 259
+        while True:
+            handle = kernel32.OpenProcess(query, False, parent)
+            if not handle:
+                os._exit(0)
+            code = ctypes.c_ulong()
+            kernel32.GetExitCodeProcess(handle, ctypes.byref(code))
+            kernel32.CloseHandle(handle)
+            if code.value != still_active:
+                os._exit(0)
+            time.sleep(0.4)
 
     threading.Thread(target=watch, daemon=True).start()
 

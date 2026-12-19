@@ -9,6 +9,72 @@ const CORE_PORT: &str = "8765";
 
 struct CoreProcess(Mutex<Option<Child>>);
 
+#[cfg(windows)]
+static CORE_JOB: std::sync::atomic::AtomicIsize = std::sync::atomic::AtomicIsize::new(0);
+
+#[cfg(windows)]
+fn bind_kill_on_close(child: &Child) {
+    use std::os::windows::io::AsRawHandle;
+    #[repr(C)]
+    struct BasicLimit {
+        per_process_user_time_limit: i64,
+        per_job_user_time_limit: i64,
+        limit_flags: u32,
+        minimum_working_set_size: usize,
+        maximum_working_set_size: usize,
+        active_process_limit: u32,
+        affinity: usize,
+        priority_class: u32,
+        scheduling_class: u32,
+    }
+    #[repr(C)]
+    struct IoCounters {
+        read_operation_count: u64,
+        write_operation_count: u64,
+        other_operation_count: u64,
+        read_transfer_count: u64,
+        write_transfer_count: u64,
+        other_transfer_count: u64,
+    }
+    #[repr(C)]
+    struct ExtendedLimit {
+        basic: BasicLimit,
+        io: IoCounters,
+        process_memory_limit: usize,
+        job_memory_limit: usize,
+        peak_process_memory_used: usize,
+        peak_job_memory_used: usize,
+    }
+    #[link(name = "kernel32")]
+    extern "system" {
+        fn CreateJobObjectW(attrs: *mut core::ffi::c_void, name: *const u16) -> isize;
+        fn SetInformationJobObject(job: isize, class: i32, info: *const core::ffi::c_void, len: u32) -> i32;
+        fn AssignProcessToJobObject(job: isize, process: isize) -> i32;
+    }
+    const JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE: u32 = 0x0000_2000;
+    const JOB_OBJECT_EXTENDED_LIMIT_INFORMATION: i32 = 9;
+    unsafe {
+        let job = CreateJobObjectW(std::ptr::null_mut(), std::ptr::null());
+        if job == 0 {
+            return;
+        }
+        let mut info: ExtendedLimit = std::mem::zeroed();
+        info.basic.limit_flags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+        if SetInformationJobObject(
+            job,
+            JOB_OBJECT_EXTENDED_LIMIT_INFORMATION,
+            &info as *const _ as *const core::ffi::c_void,
+            std::mem::size_of::<ExtendedLimit>() as u32,
+        ) == 0
+        {
+            return;
+        }
+        if AssignProcessToJobObject(job, child.as_raw_handle() as isize) != 0 {
+            CORE_JOB.store(job, std::sync::atomic::Ordering::SeqCst);
+        }
+    }
+}
+
 fn exe_name(base: &str) -> String {
     if cfg!(windows) {
         format!("{base}.exe")
@@ -132,7 +198,11 @@ fn start_core(app: &tauri::App) -> Option<Child> {
     }
 
     match cmd.spawn() {
-        Ok(child) => Some(child),
+        Ok(child) => {
+            #[cfg(windows)]
+            bind_kill_on_close(&child);
+            Some(child)
+        }
         Err(err) => {
             eprintln!("Localmed: no se pudo iniciar el núcleo: {err}");
             None
