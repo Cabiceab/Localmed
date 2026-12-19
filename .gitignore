@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Node / Tauri
+node_modules/
+src/desktop/dist/
+src/desktop/src-tauri/target/
+src/desktop/src-tauri/binaries/
+src/desktop/src-tauri/gen/
+
+# Runtime
+data/
+knowledge-base/indexes/**/*.sqlite
+knowledge-base/indexes/**/*.jsonl
+!knowledge-base/indexes/radiologia/
+!knowledge-base/indexes/radiologia/**
+!knowledge-base/indexes/radiologia/**/*.sqlite
+!knowledge-base/indexes/radiologia/**/*.jsonl
+src/core/.pytest_cache/
+models/*.gguf
+models/embeddings/
+vendor/
+modules/cirugia-general/prototype/*.sqlite
+
+*.lic.bak
+
+# Secrets — never commit private license keys
+tools/license-issuer/keys/
+**/private.pem
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db

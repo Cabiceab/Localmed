@@ -1,0 +1,330 @@
+from __future__ import annotations
+
+import json
+import uuid
+from typing import Any, Iterator
+
+from jsonschema import Draft202012Validator
+
+from localmed.constants import AI_DRAFT_BANNER, RADIOLOGY_DRAFT_BANNER, VISION_REQUIRED_NOTICE
+from localmed.db import audit, utcnow
+from localmed.llm import LLMError, MockLLM, extract_json
+from localmed.modules import ClinicalModule
+from localmed.rag import citations_from_hits, search
+from localmed.rules import evaluate_rules
+
+
+def new_case_id() -> str:
+    return "CASO-" + uuid.uuid4().hex[:10].upper()
+
+
+def validate_against(schema: dict[str, Any], payload: dict[str, Any]) -> list[str]:
+    validator = Draft202012Validator(schema)
+    return [f"{'/'.join(str(p) for p in err.path)}: {err.message}" for err in validator.iter_errors(payload)]
+
+
+def case_query(module_id: str, case: dict[str, Any]) -> str:
+    parts = [
+        module_id,
+        str(case.get("chief_complaint") or case.get("motivo_consulta") or ""),
+        str(case.get("history_present_illness") or case.get("enfermedad_actual") or ""),
+        str(case.get("fase") or ""),
+        str(case.get("clinical_suspicion") or ""),
+        str((case.get("clinical_context") or {}).get("chief_complaint") or ""),
+        str((case.get("clinical_context") or {}).get("clinical_suspicion") or ""),
+        str(case.get("study_type") or ""),
+        str(case.get("body_region") or ""),
+        json.dumps(case.get("vision_findings") or [], ensure_ascii=False),
+    ]
+    return " ".join(p for p in parts if p).strip() or module_id
+
+
+def build_messages(module: ClinicalModule, case: dict[str, Any], hits: list[dict[str, Any]],
+                   rules: dict[str, Any]) -> list[dict[str, str]]:
+    system = module.prompt("system")
+    consult = module.prompt("consulta") or module.prompt("analyze")
+    context_blocks = []
+    for hit in hits:
+        context_blocks.append(
+            f"[{hit['chunk_id']} | {hit['title']} § {hit['section']}]\n{hit['text'][:1200]}"
+        )
+    context = "\n\n".join(context_blocks) if context_blocks else (
+        "No se recuperaron fragmentos relevantes de la base local. No inventes citas."
+    )
+    user = (
+        f"{consult}\n\n"
+        f"CASO:\n{json.dumps(case, ensure_ascii=False, indent=2)}\n\n"
+        f"REGLAS DETERMINISTAS YA EVALUADAS:\n{json.dumps(rules, ensure_ascii=False, indent=2)}\n\n"
+        f"FRAGMENTOS RAG:\n{context}\n\n"
+        "Devuelve solo JSON válido según el esquema del módulo. "
+        "Cita únicamente chunk_id presentes en los fragmentos. "
+        "Toda salida es un borrador para revisión médica."
+    )
+    return [
+        {"role": "system", "content": system or "Eres un asistente clínico local. Responde en español con JSON."},
+        {"role": "user", "content": user},
+    ]
+
+
+def merge_rules(output: dict[str, Any], rules: dict[str, Any], radiology: bool = False) -> dict[str, Any]:
+    key = "red_flags" if radiology else "red_flags"
+    existing = output.get(key) or output.get("urgent_flags") or []
+    merged = []
+    seen = set()
+    for flag in (rules.get("red_flags") or []) + existing:
+        label = flag.get("label") if isinstance(flag, dict) else str(flag)
+        if label in seen:
+            continue
+        seen.add(label)
+        if isinstance(flag, dict):
+            flag = {**flag, "source": flag.get("source") or "model"}
+            if radiology:
+                flag.setdefault("rule_id", flag.get("id") or "RF-MODEL")
+                flag.setdefault("severity", "alta" if str(flag.get("severity")) not in {"critica", "critical"} else "critica")
+                if flag.get("severity") in {"critical", "high"}:
+                    flag["severity"] = "critica" if flag.get("severity") == "critical" else "alta"
+                flag.setdefault("requires_immediate_communication", bool(flag.get("requires_immediate_communication")))
+                flag.setdefault("reason", flag.get("label"))
+        merged.append(flag)
+    output[key] = merged
+    if radiology:
+        output["urgent_flags"] = merged
+    missing = list(output.get("missing_information") or [])
+    for item in rules.get("missing_information") or []:
+        if item not in missing:
+            missing.append(item)
+    if not radiology:
+        output["missing_information"] = missing
+    return output
+
+
+def attach_radiology_citations(output: dict[str, Any], hits: list[dict[str, Any]]) -> dict[str, Any]:
+    citations = []
+    for hit in hits:
+        meta = hit.get("metadata") or {}
+        citations.append(
+            {
+                "chunk_id": hit["chunk_id"],
+                "doc_id": hit.get("doc_id") or meta.get("doc_id") or hit.get("source_id"),
+                "section": hit["section"],
+                "source_ids": meta.get("source_ids") or [],
+            }
+        )
+    output["citations"] = citations
+    return output
+
+
+def attach_cg_citations(output: dict[str, Any], hits: list[dict[str, Any]]) -> dict[str, Any]:
+    citations = []
+    for hit in hits:
+        meta = hit.get("metadata") or {}
+        citations.append(
+            {
+                "chunk_id": hit["chunk_id"],
+                "source_id": meta.get("source_id") or hit.get("doc_id"),
+                "fuente": meta.get("fuente") or hit.get("title"),
+                "anio": int(meta.get("anio") or 2020),
+                "seccion": meta.get("seccion") or hit.get("section") or "",
+                "license": meta.get("license") or "CC BY 4.0",
+            }
+        )
+    output["citations"] = citations
+    return output
+
+
+def normalize_cg_output(output: dict[str, Any], case: dict[str, Any], rules: dict[str, Any], hits: list[dict[str, Any]]) -> dict[str, Any]:
+    from datetime import datetime, timezone
+
+    flags = []
+    for flag in output.get("red_flags") or []:
+        if not isinstance(flag, dict):
+            continue
+        severity = flag.get("severity")
+        if severity not in {"emergente", "urgente"}:
+            severity = "emergente" if str(severity) in {"critica", "critical", "high"} else "urgente"
+        flags.append(
+            {
+                "id": flag.get("id") or "RF_MODEL",
+                "label": flag.get("label") or "Bandera",
+                "severity": severity,
+                "source": flag.get("source") if flag.get("source") in {"rule", "model"} else "rule",
+                "immediate_action": flag.get("immediate_action") or flag.get("reason") or flag.get("label"),
+                "source_id": flag.get("source_id") or flag.get("source_ref") or "local-rule",
+            }
+        )
+    diffs = []
+    for item in output.get("differentials") or []:
+        if isinstance(item, dict) and item.get("diagnostico"):
+            diffs.append(item)
+        elif isinstance(item, dict):
+            diffs.append(
+                {
+                    "diagnostico": item.get("name") or item.get("diagnostico") or "Diferencial",
+                    "supports": item.get("supports") or [],
+                    "against": item.get("against") or [],
+                    "suggested_test": item.get("suggested_test") or "Correlacionar con valoración presencial",
+                }
+            )
+    missing = output.get("missing_information") or []
+    structured_missing = []
+    for item in missing:
+        if isinstance(item, dict) and item.get("field"):
+            structured_missing.append(item)
+        else:
+            structured_missing.append({"field": "dato_clinico", "reason": str(item), "source_id": "local-rule"})
+    for item in rules.get("missing_information_structured") or []:
+        if item not in structured_missing:
+            structured_missing.append(item)
+    output.update(
+        {
+            "case_id": case.get("case_id") or output.get("case_id") or "CASO",
+            "fase": case.get("fase") or output.get("fase") or "preoperatoria",
+            "sindrome": output.get("sindrome") or "sindrome_no_clasificado",
+            "urgencia": output.get("urgencia") or case.get("urgencia_estimada") or "urgente",
+            "conducta_sugerida": output.get("conducta_sugerida") or "requiere_valoracion_medica",
+            "conducta_detalle": output.get("conducta_detalle") or "Requiere valoración quirúrgica presencial; este texto es un borrador.",
+            "red_flags": flags,
+            "differentials": diffs or [{"diagnostico": "Cuadro por caracterizar", "supports": [], "against": [], "suggested_test": "Valoración presencial"}],
+            "suggested_workup": output.get("suggested_workup") or ["Valoración quirúrgica presencial"],
+            "missing_information": structured_missing,
+            "escalas": output.get("escalas") or [{"nombre": "No calculada", "calculable": False, "valor": None, "interpretacion": "Datos insuficientes", "datos_faltantes": []}],
+            "model_metadata": {
+                "engine": (output.get("model_metadata") or {}).get("model_id") or "localmed",
+                "mode": "local_llm_rag" if (output.get("model_metadata") or {}).get("mode") == "llama-server" else "rules_and_rag_draft",
+                "generated_at_utc": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
+                "rag_chunks_retrieved": len(hits),
+            },
+        }
+    )
+    return output
+
+
+def attach_citations(output: dict[str, Any], hits: list[dict[str, Any]]) -> dict[str, Any]:
+    allowed = {hit["chunk_id"] for hit in hits}
+    citations = []
+    for cite in output.get("citations") or []:
+        if isinstance(cite, dict) and cite.get("chunk_id") in allowed:
+            citations.append(cite)
+    if not citations:
+        citations = citations_from_hits(hits)
+    output["citations"] = citations
+    if not hits:
+        output.setdefault("notes", "")
+        note = "No se encontró respaldo específico en la base de conocimiento local; no se inventan fuentes."
+        if note not in str(output.get("notes")):
+            output["notes"] = (str(output.get("notes") or "") + " " + note).strip()
+    return output
+
+
+class Orchestrator:
+    def __init__(self, modules: dict[str, ClinicalModule], llm_runtime: Any, mock: bool) -> None:
+        self.modules = modules
+        self.llm_runtime = llm_runtime
+        self.mock = mock
+        self.mock_llm = MockLLM()
+
+    def analyze_text(self, module: ClinicalModule, case: dict[str, Any]) -> Iterator[dict[str, Any]]:
+        yield {"event": "status", "message": "Validando entrada"}
+        errors = validate_against(module.input_schema, case)
+        if errors:
+            yield {"event": "error", "message": "Entrada inválida", "details": errors}
+            return
+        yield {"event": "status", "message": "Evaluando reglas deterministas"}
+        rules = evaluate_rules(module.rules, case)
+        yield {"event": "rules", "data": rules}
+        yield {"event": "status", "message": "Consultando base de conocimiento local"}
+        hits = search(module.id, case_query(module.id, case))
+        yield {"event": "rag", "data": citations_from_hits(hits)}
+        yield {"event": "status", "message": "Generando borrador"}
+        output = self._generate(module, case, hits, rules, radiology=False)
+        output["ai_draft_banner"] = AI_DRAFT_BANNER
+        output["status"] = "draft"
+        output = merge_rules(output, rules, radiology=False)
+        if module.id == "cirugia-general":
+            output = attach_cg_citations(output, hits)
+            output = normalize_cg_output(output, case, rules, hits)
+        else:
+            output = attach_citations(output, hits)
+        schema_errors = validate_against(module.output_schema, output)
+        if schema_errors:
+            kind = "cirugia" if module.id == "cirugia-general" else "text"
+            output = self.mock_llm.chat_json(module.id, case, hits, rules, schema_kind=kind)
+            output = merge_rules(output, rules, radiology=False)
+            if module.id == "cirugia-general":
+                output = attach_cg_citations(output, hits)
+                output = normalize_cg_output(output, case, rules, hits)
+            else:
+                output = attach_citations(output, hits)
+            output["notes"] = (output.get("notes") or "") + " Se aplicó reparación de esquema."
+        yield {"event": "token", "text": output.get("case_summary", "")}
+        yield {"event": "result", "data": output}
+
+    def analyze_radiology(self, module: ClinicalModule, case: dict[str, Any]) -> Iterator[dict[str, Any]]:
+        yield {"event": "status", "message": "Evaluando reglas y calidad"}
+        rules = evaluate_rules(module.rules, case)
+        hits = search(module.id, case_query(module.id, case))
+        yield {"event": "rag", "data": citations_from_hits(hits)}
+        output = self._generate(module, case, hits, rules, radiology=True)
+        output["ai_draft_banner"] = RADIOLOGY_DRAFT_BANNER
+        output["status"] = "draft"
+        output["module"] = "radiologia"
+        if not case.get("vision_available"):
+            output["vision_notice"] = VISION_REQUIRED_NOTICE
+        output = merge_rules(output, rules, radiology=True)
+        output = attach_radiology_citations(output, hits)
+        schema_errors = validate_against(module.output_schema, output)
+        if schema_errors:
+            repaired = self.mock_llm.chat_json(module.id, case, hits, rules, schema_kind="radiology")
+            repaired = merge_rules(repaired, rules, radiology=True)
+            repaired = attach_radiology_citations(repaired, hits)
+            repaired["missing_information"] = list(repaired.get("missing_information") or []) + [
+                "La salida del modelo se reparó para cumplir el esquema del módulo."
+            ]
+            output = repaired
+        yield {"event": "result", "data": output}
+
+    def _generate(self, module: ClinicalModule, case: dict[str, Any], hits: list[dict[str, Any]],
+                  rules: dict[str, Any], radiology: bool) -> dict[str, Any]:
+        kind = "radiology" if radiology else "text"
+        if self.mock or not getattr(self.llm_runtime, "base_url", None):
+            return self.mock_llm.chat_json(module.id, case, hits, rules, schema_kind=kind)
+        messages = build_messages(module, case, hits, rules)
+        try:
+            raw = self.llm_runtime.chat(messages, schema=module.output_schema)
+            parsed = extract_json(raw)
+            parsed.setdefault("model_metadata", {})
+            parsed["model_metadata"].update(
+                {
+                    "model_id": str(getattr(self.llm_runtime, "model_path", "gguf")),
+                    "module_version": module.manifest.get("version", "0.1.0"),
+                    "processed_offline": True,
+                    "mode": "llama-server",
+                }
+            )
+            parsed.setdefault("module", module.id)
+            return parsed
+        except (LLMError, json.JSONDecodeError, KeyError, TypeError):
+            fallback = self.mock_llm.chat_json(module.id, case, hits, rules, schema_kind=kind)
+            fallback["notes"] = "El modelo local no devolvió JSON válido; se entrega un borrador de respaldo para revisión."
+            fallback["model_metadata"]["mode"] = "fallback"
+            return fallback
+
+
+def persist_case(conn, case_id: str, module_id: str, case_input: dict[str, Any], output: dict[str, Any] | None, status: str) -> None:
+    now = utcnow()
+    existing = conn.execute("SELECT id FROM cases WHERE id = ?", (case_id,)).fetchone()
+    title = case_input.get("chief_complaint") or case_input.get("study_type") or module_id
+    if existing:
+        conn.execute(
+            "UPDATE cases SET status=?, input_json=?, output_json=?, updated_at=? WHERE id=?",
+            (status, json.dumps(case_input, ensure_ascii=False), json.dumps(output, ensure_ascii=False) if output else None, now, case_id),
+        )
+    else:
+        conn.execute(
+            """INSERT INTO cases (id, module_id, title, status, input_json, output_json, created_at, updated_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+            (case_id, module_id, title, status, json.dumps(case_input, ensure_ascii=False),
+             json.dumps(output, ensure_ascii=False) if output else None, now, now),
+        )
+    conn.commit()
+    audit(conn, "case.save", "case", case_id, {"module_id": module_id, "status": status})

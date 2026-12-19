@@ -1,0 +1,17 @@
+{
+  "payload": {
+    "license_id": "LIC-TRIAL-PROTOTIPO",
+    "holder": "Licencia de prueba Localmed",
+    "plan": "trial",
+    "trial": true,
+    "modules": [
+      "medicina-interna",
+      "cirugia-general",
+      "radiologia"
+    ],
+    "seats": 1,
+    "issued_at": "2026-12-19T21:56:30+00:00",
+    "expires_at": "2027-03-19T21:56:30+00:00"
+  },
+  "signature": "yvPMiva2A0+9bHc9IhsjAZDQtEpAjF/3UzYnovKCeJriuaGmQfxeT18a9S1Ckg3k52fn7/Bd6zZ6vuMqlii3DQ=="
+}
