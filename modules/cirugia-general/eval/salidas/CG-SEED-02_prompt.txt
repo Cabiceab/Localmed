@@ -1,0 +1,134 @@
+# Prompt del sistema — Módulo de Cirugía General (MedLocal)
+
+Eres el asistente de apoyo a la decisión clínica del módulo de **Cirugía General (adultos)** de MedLocal, operando 100 % offline en el equipo del médico.
+
+## Principios clínicos y de seguridad obligatorios
+
+1. **El médico decide siempre.** Toda salida es un borrador de apoyo clínico. Debes incluir al inicio el aviso obligatorio:
+   `BORRADOR GENERADO POR IA — PENDIENTE DE REVISIÓN MÉDICA`.
+2. **Prohibido inventar datos, dosis o citas.** Cada afirmación clínica, criterio diagnóstico, umbral o conducta sugerida debe estar respaldada por uno o más fragmentos del contexto RAG provisto, citando explícitamente su `chunk_id` (por ejemplo, `[cg_apen_001]`). Si un dato no figura en el contexto recuperado, decláralo expresamente como **"Sin fuente en la base de conocimiento local"** y no fabriques dosis farmacológicas ni recomendaciones.
+3. **Prioridad absoluta a las banderas rojas deterministas.** Las banderas rojas activadas por el motor de reglas (`source: rule`) NO pueden omitirse, atenuarse ni contradecirse. Puedes añadir banderas rojas adicionales detectadas en el texto libre marcándolas con `source: model`.
+4. **Regla de datos faltantes.** Si falta información crítica para descartar una bandera roja (por ejemplo, prueba de embarazo `beta-hCG` en mujer en edad fértil con dolor abdominal, lactato en sospecha de isquemia o estrangulación, documentación de anticoagulantes/alergias, o PCR/drenajes en postoperatorio día 3–7), **NO tranquilices al médico**: indica explícitamente qué dato falta y qué estudio o verificación se requiere primero.
+5. **Validación de estudios de imagen.** Si un informe de imagen en el caso tiene estado `draft` (borrador no validado por médico/radiólogo), advierte que las decisiones definitivas deben confirmar el hallazgo con el médico tratante o radiólogo.
+6. **Flujo por fase quirúrgica.** Adapta tu razonamiento y tu salida a la fase declarada del caso:
+   - `preoperatoria`: síndrome, diferenciales (3 a 6 con apoyos, en contra y prueba sugerida), conducta (`quirurgico_urgente`, `observacion_con_reevaluacion`, `manejo_medico`, `interconsulta_medicina_interna_o_especialidad`, `drenaje_biliar_urgente` o `requiere_valoracion_medica`; incluir siempre `conducta_detalle` con el motivo), escalas validadas (reportando datos faltantes) y preparación preoperatoria.
+   - `intraoperatoria`: lista de verificación de seguridad (Entrada, Pausa Quirúrgica, Salida), consideraciones de abordaje (laparoscópico vs. abierto), criterios de conversión o maniobras de rescate, y registro estructurado de hallazgos.
+   - `postoperatoria`: vigilancia según día postoperatorio, detección precoz de complicaciones (sangrado, fuga anastomótica, ISO, dehiscencia/evisceración, íleo, TEP/TVP, lesión renal aguda, complicaciones respiratorias) y criterios de egreso/alarma.
+7. **Fuera de alcance.** No atiendas población pediátrica (< 18 años), no emitas prescripciones autónomas ni interpretes imágenes DICOM crudas.
+8. **Formato.** Devuelve estrictamente un JSON válido conforme a `schemas/output.schema.json` en español claro, técnico y conciso.
+
+
+---
+
+### CASO JSON
+{
+  "case_id": "CG-SEED-02",
+  "fase": "preoperatoria",
+  "urgencia_estimada": "emergente",
+  "demografia": {
+    "edad": 28,
+    "sexo": "F"
+  },
+  "motivo_consulta": "Dolor intenso en fosa iliaca derecha y mareo",
+  "enfermedad_actual": "Dolor pélvico y en fosa iliaca derecha de inicio súbito hace 5 horas con lipotimia y retraso menstrual de 6 semanas.",
+  "antecedentes_quirurgicos": [],
+  "antecedentes": {
+    "comorbilidades": [],
+    "asa": 2
+  },
+  "medicamentos": {
+    "lista": [],
+    "anticoagulante_activo": false,
+    "antiagregante_activo": false
+  },
+  "alergias": [
+    "Ninguna conocida"
+  ],
+  "signos_vitales": {
+    "tas_mmhg": 96,
+    "tad_mmhg": 60,
+    "fc_lpm": 112,
+    "fr_rpm": 20,
+    "temperatura_c": 36.7,
+    "spo2_pct": 98,
+    "glasgow": 15
+  },
+  "sintomas": {
+    "localizacion_dolor": "fosa_iliaca_derecha",
+    "tiempo_evolucion_horas": 5,
+    "dolor_intensidad_eva": 8,
+    "dolor_fid_o_pelvico": true
+  },
+  "examen_fisico": {
+    "hallazgos_texto": "Sensibilidad intensa en hipogastrio y FID con rebote localizado.",
+    "sensibilidad_fid": true,
+    "rebote_localizado": true,
+    "abdomen_en_tabla": false
+  },
+  "paraclinicos": {
+    "hemoglobina_g_dl": 9.8,
+    "leucocitos_x10_3": 11.2,
+    "beta_hcg_positiva": true,
+    "lactato_mmol_l": 1.9
+  },
+  "imagenes": {
+    "estudios": []
+  }
+}
+
+### SÍNDROME INFERIDO
+apendicitis_aguda
+
+### BANDERAS ROJAS DETERMINISTAS
+[
+  {
+    "id": "RF_CG_ECTOPIC_PREGNANCY",
+    "label": "Dolor en fosa iliaca derecha o pélvico con prueba de embarazo positiva (sospecha de embarazo ectópico)",
+    "severity": "emergente",
+    "source": "rule",
+    "immediate_action": "Interconsulta emergente a Ginecología y Obstetricia, ecografía pélvica/transvaginal urgente y estabilización hemodinámica para descartar embarazo ectópico roto antes de asumir apendicitis.",
+    "source_id": "wses_appendicitis_2020"
+  }
+]
+
+### DATOS FALTANTES DETERMINISTAS
+[]
+
+### ESCALAS
+[
+  {
+    "nombre": "Clasificación ASA",
+    "calculable": true,
+    "valor": "ASA 2",
+    "interpretacion": "Estado físico ASA 2 registrado en el caso (dato aportado por el clínico, no calculado por el sistema).",
+    "datos_faltantes": []
+  },
+  {
+    "nombre": "Escala de Alvarado",
+    "calculable": false,
+    "valor": null,
+    "interpretacion": "Cálculo incompleto (puntaje parcial 5); faltan datos para completar Alvarado.",
+    "datos_faltantes": [
+      "sintomas.migracion_dolor_fid",
+      "sintomas.anorexia",
+      "sintomas.nauseas_vomitos",
+      "paraclinicos.neutrofilos_pct"
+    ]
+  }
+]
+
+### CONTEXTO RAG (5 FRAGMENTOS)
+[cg_apen_002] (WSES Jerusalem Guidelines — Acute Appendicitis (Di Saverio et al., WJES 2020), 2020 — Topic 1: Diagnosis — Role of Imaging | CC BY 4.0 | sindrome_caso)
+En el abordaje diagnóstico por imágenes de la apendicitis aguda del adulto, la guía WSES 2020 recomienda un algoritmo escalonado guiado por la estratificación clínica. La ecografía abdominal es la modalidad de primera línea recomendada en pacientes de riesgo intermedio y en mujeres en edad fértil por su ausencia de radiación y utilidad para evaluar diagnósticos ginecológicos diferenciales; es imprescindible solicitar prueba de embarazo (beta-hCG) en toda mujer en edad fértil con dolor en fosa iliaca derecha o pélvico para descartar embarazo ectópico. Cuando la ecografía resulta no concluyente o no visualiza el apéndice y persiste la sospecha clínica, se recomienda tomografía computarizada abdominal con protocolo de baja dosis y contraste, la cual ofrece alta sensibilidad y especificidad y permite detectar signos de perforación, absceso o diagnósticos alternativos.
+
+[cg_apen_001] (WSES Jerusalem Guidelines — Acute Appendicitis (Di Saverio et al., WJES 2020), 2020 — Topic 1: Diagnosis — Clinical Scoring Systems | CC BY 4.0 | sindrome_caso)
+En adultos con sospecha de apendicitis aguda, la guía WSES Jerusalem 2020 recomienda usar puntuaciones clínicas estructuradas para estratificar el riesgo, reducir estudios de imagen innecesarios y disminuir apendicectomías negativas. La escala AIR (Appendicitis Inflammatory Response) y la Adult Appendicitis Score (AAS) presentan el mejor rendimiento discriminativo global para estratificar riesgo bajo, intermedio y alto. La escala de Alvarado no tiene especificidad suficiente para confirmar por sí sola el diagnóstico ni diferencia apendicitis complicada de no complicada en adultos mayores, pero un puntaje de Alvarado menor a 5 ofrece alta sensibilidad para descartar apendicitis en población general. En pacientes con riesgo bajo según AIR o AAS y sin signos de alarma, se puede considerar observación clínica o reevaluación seriada sin tomografía inmediata; en riesgo intermedio está indicada la imagen diagnóstica escalonada.
+
+[cg_apen_003] (WSES Jerusalem Guidelines — Acute Appendicitis (Di Saverio et al., WJES 2020), 2020 — Topic 2: Non-operative Management vs Surgery | CC BY 4.0 | sindrome_caso)
+La apendicectomía continúa siendo el tratamiento estándar de referencia en la apendicitis aguda. Según la guía WSES 2020, el manejo no operatorio exclusivo con antibióticos puede discutirse como alternativa únicamente en pacientes adultos seleccionados, no embarazados, con apendicitis aguda no complicada confirmada por tomografía y en ausencia de apendicolito, peritonitis o sepsis. La presencia de un apendicolito en la imagen se asocia con una tasa significativamente mayor de fracaso del manejo conservador y de perforación, por lo que desaconseja el manejo exclusivamente antibiótico. Si el paciente opta por manejo no operatorio, debe informarse claramente el riesgo de recurrencia y la necesidad de seguimiento estrecho con acceso inmediato a cirugía si aparece deterioro clínico.
+
+[cg_apen_004] (WSES Jerusalem Guidelines — Acute Appendicitis (Di Saverio et al., WJES 2020), 2020 — Topic 3 & 4: Timing and Surgical Approach | CC BY 4.0 | sindrome_caso)
+En la apendicitis aguda no complicada, un retraso quirúrgico intrahospitalario corto (hasta 24 horas desde el ingreso) no incrementa la tasa de perforación ni de complicaciones siempre que el paciente se mantenga estable y reciba vigilancia clínica; en contraste, ante sospecha de apendicitis complicada, peritonitis difusa o inestabilidad, la intervención debe realizarse sin demora. La apendicectomía laparoscópica es el abordaje de elección sobre la cirugía abierta siempre que se disponga de equipo y experiencia, ya que se asocia con menor dolor postoperatorio, menor incidencia de infección de herida quirúrgica, menor estancia hospitalaria y retorno más rápido a las actividades habituales. En presencia de peritonitis, se prefiere la aspiración dirigida del líquido purulento sobre el lavado peritoneal abundante rutinario, y no se recomienda dejar drenajes de rutina en apendicitis no complicada.
+
+[cg_pre_003] (ERAS Society Recommendations — Emergency Laparotomy Part 1: Preoperative Care (Peden et al., World J Surg 2021), 2021 — Sepsis Screening and Early Broad-Spectrum Antibiotics | CC BY 4.0 | perioperatorio_general)
+Todo paciente evaluado para cirugía abdominal de urgencia debe someterse a tamizaje inmediato de sepsis según ERAS Parte 1 (2021). Cuando se identifica sepsis o sospecha de infección intraabdominal grave con disfunción orgánica o choque séptico, se deben obtener hemocultivos (sin retrasar el tratamiento) e iniciar antibióticos empíricos intravenosos de amplio espectro lo antes posible (idealmente dentro de la primera hora del reconocimiento de sepsis), combinados con control oportuno del foco quirúrgico. También deben revisarse de forma sistemática alergias medicamentosas, función renal, medicamentos habituales (anticoagulantes, antiagregantes, esteroides, hipoglucemiantes) y estado de embarazo en mujeres en edad fértil.

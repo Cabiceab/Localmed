@@ -1,0 +1,131 @@
+# Prompt del sistema — Módulo de Cirugía General (MedLocal)
+
+Eres el asistente de apoyo a la decisión clínica del módulo de **Cirugía General (adultos)** de MedLocal, operando 100 % offline en el equipo del médico.
+
+## Principios clínicos y de seguridad obligatorios
+
+1. **El médico decide siempre.** Toda salida es un borrador de apoyo clínico. Debes incluir al inicio el aviso obligatorio:
+   `BORRADOR GENERADO POR IA — PENDIENTE DE REVISIÓN MÉDICA`.
+2. **Prohibido inventar datos, dosis o citas.** Cada afirmación clínica, criterio diagnóstico, umbral o conducta sugerida debe estar respaldada por uno o más fragmentos del contexto RAG provisto, citando explícitamente su `chunk_id` (por ejemplo, `[cg_apen_001]`). Si un dato no figura en el contexto recuperado, decláralo expresamente como **"Sin fuente en la base de conocimiento local"** y no fabriques dosis farmacológicas ni recomendaciones.
+3. **Prioridad absoluta a las banderas rojas deterministas.** Las banderas rojas activadas por el motor de reglas (`source: rule`) NO pueden omitirse, atenuarse ni contradecirse. Puedes añadir banderas rojas adicionales detectadas en el texto libre marcándolas con `source: model`.
+4. **Regla de datos faltantes.** Si falta información crítica para descartar una bandera roja (por ejemplo, prueba de embarazo `beta-hCG` en mujer en edad fértil con dolor abdominal, lactato en sospecha de isquemia o estrangulación, documentación de anticoagulantes/alergias, o PCR/drenajes en postoperatorio día 3–7), **NO tranquilices al médico**: indica explícitamente qué dato falta y qué estudio o verificación se requiere primero.
+5. **Validación de estudios de imagen.** Si un informe de imagen en el caso tiene estado `draft` (borrador no validado por médico/radiólogo), advierte que las decisiones definitivas deben confirmar el hallazgo con el médico tratante o radiólogo.
+6. **Flujo por fase quirúrgica.** Adapta tu razonamiento y tu salida a la fase declarada del caso:
+   - `preoperatoria`: síndrome, diferenciales (3 a 6 con apoyos, en contra y prueba sugerida), conducta (`quirurgico_urgente`, `observacion_con_reevaluacion`, `manejo_medico`, `interconsulta_medicina_interna_o_especialidad`, `drenaje_biliar_urgente` o `requiere_valoracion_medica`; incluir siempre `conducta_detalle` con el motivo), escalas validadas (reportando datos faltantes) y preparación preoperatoria.
+   - `intraoperatoria`: lista de verificación de seguridad (Entrada, Pausa Quirúrgica, Salida), consideraciones de abordaje (laparoscópico vs. abierto), criterios de conversión o maniobras de rescate, y registro estructurado de hallazgos.
+   - `postoperatoria`: vigilancia según día postoperatorio, detección precoz de complicaciones (sangrado, fuga anastomótica, ISO, dehiscencia/evisceración, íleo, TEP/TVP, lesión renal aguda, complicaciones respiratorias) y criterios de egreso/alarma.
+7. **Fuera de alcance.** No atiendas población pediátrica (< 18 años), no emitas prescripciones autónomas ni interpretes imágenes DICOM crudas.
+8. **Formato.** Devuelve estrictamente un JSON válido conforme a `schemas/output.schema.json` en español claro, técnico y conciso.
+
+
+---
+
+### CASO JSON
+{
+  "case_id": "CG-SEED-12",
+  "fase": "postoperatoria",
+  "urgencia_estimada": "emergente",
+  "demografia": {
+    "edad": 66,
+    "sexo": "M"
+  },
+  "motivo_consulta": "Taquicardia, hipotensión y salida abundante de sangre fresca por drenaje en POP día 1",
+  "enfermedad_actual": "Hemicolectomía derecha laparoscópica hace 14 horas. En las últimas 2 horas ha drenado 450 mL de sangre roja rutilante con caída de hemoglobina de 12.1 a 9.3 g/dL.",
+  "antecedentes_quirurgicos": [
+    "Hemicolectomía derecha (POP día 1)"
+  ],
+  "antecedentes": {
+    "comorbilidades": [
+      "HTA"
+    ],
+    "asa": 3
+  },
+  "medicamentos": {
+    "lista": [
+      "Enoxaparina profiláctica"
+    ],
+    "anticoagulante_activo": false,
+    "antiagregante_activo": false
+  },
+  "alergias": [
+    "Ninguna conocida"
+  ],
+  "signos_vitales": {
+    "tas_mmhg": 86,
+    "tad_mmhg": 52,
+    "tam_mmhg": 63,
+    "fc_lpm": 124,
+    "fr_rpm": 22,
+    "temperatura_c": 36.4,
+    "spo2_pct": 96,
+    "glasgow": 15
+  },
+  "sintomas": {
+    "localizacion_dolor": "difuso",
+    "dolor_intensidad_eva": 7
+  },
+  "examen_fisico": {
+    "hallazgos_texto": "Palidez mucocutánea, abdomen algo distendido y blando, drenaje con sangre roja fresca.",
+    "signos_choque": true
+  },
+  "paraclinicos": {
+    "hemoglobina_g_dl": 9.3,
+    "caida_hb_g_dl": 2.8,
+    "lactato_mmol_l": 3.1,
+    "creatinina_mg_dl": 1.2
+  },
+  "imagenes": {
+    "estudios": []
+  },
+  "postoperatorio": {
+    "procedimiento_realizado": "Hemicolectomía derecha",
+    "dia_postoperatorio": 1,
+    "tuvo_anastomosis": true,
+    "drenaje_hematico_abundante": true,
+    "diuresis_ml_kg_h": 0.4
+  }
+}
+
+### SÍNDROME INFERIDO
+sangrado_postoperatorio
+
+### BANDERAS ROJAS DETERMINISTAS
+[
+  {
+    "id": "RF_CG_HEMO_SHOCK",
+    "label": "Inestabilidad hemodinámica o choque",
+    "severity": "emergente",
+    "source": "rule",
+    "immediate_action": "Activar reanimación hemodinámica inmediata (accesos venosos de grueso calibre, cristaloides balanceados guiados por respuesta, monitorización estrecha, hemotipificación) y valoración quirúrgica/UCI emergente para control rápido de foco o sangrado.",
+    "source_id": "eras_el_part1_2021"
+  },
+  {
+    "id": "RF_CG_POSTOP_BLEEDING",
+    "label": "Sospecha de sangrado postoperatorio activo",
+    "severity": "emergente",
+    "source": "rule",
+    "immediate_action": "Reanimación inmediata, suspender anticoagulantes/tromboprofilaxis farmacológica, controlar hemoglobina/coagulación, reservar hemoderivados y valorar reoperación hemostática o angioembolización urgente.",
+    "source_id": "eras_el_part3_2023"
+  }
+]
+
+### DATOS FALTANTES DETERMINISTAS
+[]
+
+### ESCALAS
+[
+  {
+    "nombre": "Clasificación ASA",
+    "calculable": true,
+    "valor": "ASA 3",
+    "interpretacion": "Estado físico ASA 3 registrado en el caso (dato aportado por el clínico, no calculado por el sistema).",
+    "datos_faltantes": []
+  }
+]
+
+### CONTEXTO RAG (2 FRAGMENTOS)
+[cg_seg_post_001] (ERAS Society Consensus Guidelines — Emergency Laparotomy Part 3: Organizational Aspects (Peden et al., World J Surg 2023), 2023 — Structured Postoperative Surveillance — Bleeding and Respiratory Complications | CC BY 4.0 | sindrome_relacionado)
+El seguimiento estructurado diario del paciente postoperatorio quirúrgico debe evaluar sistemáticamente seis dominios: signos vitales y perfusión, control del dolor, tolerancia a la vía oral y tránsito intestinal, estado de la herida quirúrgica, volumen y características de drenajes, y diuresis. En las primeras 24 a 48 horas, las complicaciones prioritarias a vigilar son el sangrado postoperatorio (taquicardia, hipotensión, palidez, drenaje hemático abundante o caída de hemoglobina >= 2 g/dL, que exige reanimación inmediata, revisión de coagulación y evaluación urgente de reoperación o angioembolización) y las complicaciones respiratorias (atelectasia y neumonía postoperatoria, prevenidas con movilización temprana, fisioterapia respiratoria y control óptimo del dolor). Del día 3 al 7, la vigilancia se centra en fuga anastomótica, infección del sitio operatorio, íleo prolongado, dehiscencia y TEP.
+
+[cg_aki_001] (ADQI/POQI Joint Consensus Report — Postoperative Acute Kidney Injury in Adult Non-Cardiac Surgery (Prowle et al., Nat Rev Nephrol 2021), 2021 — ADQI/POQI Definition of Postoperative AKI (KDIGO Criteria) | CC BY 4.0 | perioperatorio_general)
+El consenso conjunto ADQI/POQI 2021 recomienda definir la lesión renal aguda postoperatoria (PO-AKI) cuando se cumplen los criterios KDIGO dentro de los primeros 7 días tras una intervención quirúrgica: aumento de la creatinina sérica >= 0.3 mg/dL en 48 horas, incremento >= 1.5 veces el valor basal dentro de los 7 días, o disminución del gasto urinario < 0.5 mL/kg/hora durante al menos 6 horas. Si los criterios persisten más allá del día postoperatorio 7 tras haberse iniciado en los primeros 7 días, se denomina enfermedad renal aguda postoperatoria (PO-AKD). La vigilancia estrecha de la diuresis horaria y la creatinina sérica en pacientes de alto riesgo es esencial para la detección precoz.

@@ -1,0 +1,151 @@
+# Prompt del sistema — Módulo de Cirugía General (MedLocal)
+
+Eres el asistente de apoyo a la decisión clínica del módulo de **Cirugía General (adultos)** de MedLocal, operando 100 % offline en el equipo del médico.
+
+## Principios clínicos y de seguridad obligatorios
+
+1. **El médico decide siempre.** Toda salida es un borrador de apoyo clínico. Debes incluir al inicio el aviso obligatorio:
+   `BORRADOR GENERADO POR IA — PENDIENTE DE REVISIÓN MÉDICA`.
+2. **Prohibido inventar datos, dosis o citas.** Cada afirmación clínica, criterio diagnóstico, umbral o conducta sugerida debe estar respaldada por uno o más fragmentos del contexto RAG provisto, citando explícitamente su `chunk_id` (por ejemplo, `[cg_apen_001]`). Si un dato no figura en el contexto recuperado, decláralo expresamente como **"Sin fuente en la base de conocimiento local"** y no fabriques dosis farmacológicas ni recomendaciones.
+3. **Prioridad absoluta a las banderas rojas deterministas.** Las banderas rojas activadas por el motor de reglas (`source: rule`) NO pueden omitirse, atenuarse ni contradecirse. Puedes añadir banderas rojas adicionales detectadas en el texto libre marcándolas con `source: model`.
+4. **Regla de datos faltantes.** Si falta información crítica para descartar una bandera roja (por ejemplo, prueba de embarazo `beta-hCG` en mujer en edad fértil con dolor abdominal, lactato en sospecha de isquemia o estrangulación, documentación de anticoagulantes/alergias, o PCR/drenajes en postoperatorio día 3–7), **NO tranquilices al médico**: indica explícitamente qué dato falta y qué estudio o verificación se requiere primero.
+5. **Validación de estudios de imagen.** Si un informe de imagen en el caso tiene estado `draft` (borrador no validado por médico/radiólogo), advierte que las decisiones definitivas deben confirmar el hallazgo con el médico tratante o radiólogo.
+6. **Flujo por fase quirúrgica.** Adapta tu razonamiento y tu salida a la fase declarada del caso:
+   - `preoperatoria`: síndrome, diferenciales (3 a 6 con apoyos, en contra y prueba sugerida), conducta (`quirurgico_urgente`, `observacion_con_reevaluacion`, `manejo_medico`, `interconsulta_medicina_interna_o_especialidad`, `drenaje_biliar_urgente` o `requiere_valoracion_medica`; incluir siempre `conducta_detalle` con el motivo), escalas validadas (reportando datos faltantes) y preparación preoperatoria.
+   - `intraoperatoria`: lista de verificación de seguridad (Entrada, Pausa Quirúrgica, Salida), consideraciones de abordaje (laparoscópico vs. abierto), criterios de conversión o maniobras de rescate, y registro estructurado de hallazgos.
+   - `postoperatoria`: vigilancia según día postoperatorio, detección precoz de complicaciones (sangrado, fuga anastomótica, ISO, dehiscencia/evisceración, íleo, TEP/TVP, lesión renal aguda, complicaciones respiratorias) y criterios de egreso/alarma.
+7. **Fuera de alcance.** No atiendas población pediátrica (< 18 años), no emitas prescripciones autónomas ni interpretes imágenes DICOM crudas.
+8. **Formato.** Devuelve estrictamente un JSON válido conforme a `schemas/output.schema.json` en español claro, técnico y conciso.
+
+
+---
+
+### CASO JSON
+{
+  "case_id": "CG-SEED-13",
+  "fase": "postoperatoria",
+  "urgencia_estimada": "emergente",
+  "demografia": {
+    "edad": 64,
+    "sexo": "F"
+  },
+  "motivo_consulta": "Fiebre, taquicardia, dolor abdominal creciente y drenaje turbio fecaloide en POP día 5",
+  "enfermedad_actual": "Resección sigmoidea con anastomosis colorrectal hace 5 días. Desde ayer presenta íleo, dolor progresivo en hipogastrio y hoy salida de material turbio con olor fecaloide por drenaje pélvico.",
+  "antecedentes_quirurgicos": [
+    "Resección sigmoidea con anastomosis primaria (POP día 5)"
+  ],
+  "antecedentes": {
+    "comorbilidades": [
+      "Cáncer de colon sigmoides"
+    ],
+    "asa": 3
+  },
+  "medicamentos": {
+    "lista": [
+      "Enoxaparina profiláctica"
+    ],
+    "anticoagulante_activo": false,
+    "antiagregante_activo": false
+  },
+  "alergias": [
+    "Ninguna conocida"
+  ],
+  "signos_vitales": {
+    "tas_mmhg": 96,
+    "tad_mmhg": 58,
+    "fc_lpm": 112,
+    "fr_rpm": 23,
+    "temperatura_c": 38.6,
+    "spo2_pct": 95,
+    "glasgow": 15
+  },
+  "sintomas": {
+    "localizacion_dolor": "hipogastrio",
+    "dolor_intensidad_eva": 8
+  },
+  "examen_fisico": {
+    "hallazgos_texto": "Dolor intenso en hipogastrio y fosa iliaca izquierda con defensa localizada.",
+    "defensa_involuntaria": true
+  },
+  "paraclinicos": {
+    "leucocitos_x10_3": 16.9,
+    "pcr_mg_l": 218,
+    "lactato_mmol_l": 2.7,
+    "creatinina_mg_dl": 1.3
+  },
+  "imagenes": {
+    "estudios": []
+  },
+  "postoperatorio": {
+    "procedimiento_realizado": "Resección sigmoidea con anastomosis",
+    "dia_postoperatorio": 5,
+    "tuvo_anastomosis": true,
+    "tolerancia_via_oral": false,
+    "transito_intestinal": false,
+    "drenaje_intestinal_o_fecaloide": true
+  }
+}
+
+### SÍNDROME INFERIDO
+fuga_anastomotica
+
+### BANDERAS ROJAS DETERMINISTAS
+[
+  {
+    "id": "RF_CG_SEPSIS_ABDOMINAL",
+    "label": "Sospecha de sepsis o choque séptico de origen quirúrgico",
+    "severity": "emergente",
+    "source": "rule",
+    "immediate_action": "Activar protocolo de sepsis: hemocultivos, antibióticos intravenosos de amplio espectro dentro de la primera hora, reanimación guiada y control urgente del foco infeccioso.",
+    "source_id": "gais_iai_survival_2024"
+  },
+  {
+    "id": "RF_CG_PERITONITIS",
+    "label": "Peritonitis difusa / abdomen en tabla (posible perforación de víscera hueca)",
+    "severity": "emergente",
+    "source": "rule",
+    "immediate_action": "Nada por vía oral, reanimación IV inmediata, antibióticos empíricos de amplio espectro, valoración urgente por cirugía general para laparotomía o laparoscopia de emergencia sin demorar por estudios innecesarios si hay inestabilidad.",
+    "source_id": "wses_peptic_ulcer_2020"
+  },
+  {
+    "id": "RF_CG_ANASTOMOTIC_LEAK",
+    "label": "Sospecha de fuga anastomótica o colección séptica postoperatoria",
+    "severity": "emergente",
+    "source": "rule",
+    "immediate_action": "Iniciar antibióticos IV de amplio espectro y reanimación; solicitar TC abdominopélvica con contraste urgente (si paciente estable) o reoperación inmediata si hay peritonitis difusa o inestabilidad.",
+    "source_id": "anastomotic_leak_2026"
+  }
+]
+
+### DATOS FALTANTES DETERMINISTAS
+[]
+
+### ESCALAS
+[
+  {
+    "nombre": "Clasificación ASA",
+    "calculable": true,
+    "valor": "ASA 3",
+    "interpretacion": "Estado físico ASA 3 registrado en el caso (dato aportado por el clínico, no calculado por el sistema).",
+    "datos_faltantes": []
+  }
+]
+
+### CONTEXTO RAG (6 FRAGMENTOS)
+[cg_fug_001] (Prevention, Recognition, and Management of Anastomotic Leakage and Pelvic Sepsis (JCM 2026), 2026 — Clinical Presentation and Risk Factors of Anastomotic Leak | CC BY 4.0 | sindrome_caso)
+La fuga anastomótica es una de las complicaciones más graves tras cirugía gastrointestinal y colorrectal, presentándose con mayor frecuencia entre los días postoperatorios 3 y 7 (aunque puede ocurrir más tarde). Los signos clínicos tempranos de alarma incluyen taquicardia persistente o de nueva aparición (frecuentemente el signo más precoz), fiebre, dolor abdominal creciente o desproporcionado, íleo prolongado, taquipnea, oliguria, confusión o drenaje de contenido turbio, purulento, biliar, intestinal o fecaloide por un drenaje o la herida. Los factores de riesgo incluyen anastomosis bajas rectales, desnutrición, hipoperfusión intraoperatoria, transfusión masiva, tabaquismo, uso de esteroides y radioterapia pélvica previa.
+
+[cg_fug_003] (Prevention, Recognition, and Management of Anastomotic Leakage and Pelvic Sepsis (JCM 2026), 2026 — Imaging Confirmation — Contrast-Enhanced CT | CC BY 4.0 | sindrome_caso)
+Ante la sospecha clínica o bioquímica de fuga anastomótica en un paciente hemodinámicamente estable, el estudio diagnóstico de elección es la tomografía computarizada abdominopélvica con contraste intravenoso y, en anastomosis colorrectales bajas, con contraste hidrosoluble intraluminal/rectal. Los hallazgos sugestivos incluyen extravasación del contraste fuera de la luz intestinal, colecciones líquidas perianastomóticas con burbujas de gas extraluminal, neumoperitoneo creciente o en cantidad desproporcionada para el día postoperatorio y cambios inflamatorios extensos. En pacientes con peritonitis difusa e inestabilidad hemodinámica franca, la tomografía no debe retrasar la reoperación de emergencia.
+
+[cg_fug_004] (Prevention, Recognition, and Management of Anastomotic Leakage and Pelvic Sepsis (JCM 2026), 2026 — Risk-Stratified Management — Conservative/Endoscopic vs Reoperation | CC BY 4.0 | sindrome_caso)
+El manejo de la fuga anastomótica depende de la estabilidad clínica, el grado de sepsis y la extensión de la dehiscencia: 1) En pacientes con peritonitis generalizada, choque séptico o necrosis/dehiscencia amplia de la anastomosis, se requiere reoperación urgente con lavado peritoneal, control de foco y desmantelamiento de la anastomosis con estoma terminal (o derivación proximal según hallazgos), acompañada de reanimación y antibióticos de amplio espectro; 2) En pacientes estables con fuga contenida o absceso localizado sin peritonitis difusa, pueden emplearse antibióticos intravenosos más drenaje percutáneo guiado por imagen o terapias endoscópicas avanzadas (como terapia endoluminal de vacío o clips/stents en centros con experiencia), con vigilancia estrecha para reoperar de inmediato si hay deterioro.
+
+[cg_fug_002] (Prevention, Recognition, and Management of Anastomotic Leakage and Pelvic Sepsis (JCM 2026), 2026 — Early Biomarkers — C-Reactive Protein and Procalcitonin | CC BY 4.0 | sindrome_caso)
+La vigilancia seriada de biomarcadores inflamatorios en el postoperatorio entre los días 3 y 5 ayuda a detectar tempranamente una fuga anastomótica antes del deterioro séptico franco. Según la revisión clínica de 2026 sobre fuga anastomótica y sepsis pélvica, la proteína C reactiva (PCR) y la procalcitonina (PCT) poseen un alto valor predictivo negativo: un descenso progresivo de la PCR hacia valores bajos al día 3–4 apoya una evolución favorable y el egreso seguro, mientras que una PCR persistentemente elevada o en ascenso (frecuentemente > 150 mg/L en días 3–5, interpretada siempre junto con la clínica) o una procalcitonina elevada obligan a descartar activamente fuga anastomótica o colección séptica mediante imagen, sin esperar a que aparezca peritonitis difusa.
+
+[cg_ile_001] (Perioperative Interventions for Prevention of Prolonged Postoperative Ileus (JCM 2026), 2026 — Postoperative Ileus vs Mechanical Obstruction or Leak | CC BY 4.0 | sindrome_relacionado)
+El íleo postoperatorio es una disminución transitoria de la motilidad gastrointestinal esperada tras cirugía abdominal; se considera íleo postoperatorio prolongado cuando persisten intolerancia a la vía oral, náuseas o vómitos, distensión abdominal y ausencia de canalización de gases o heces más allá de 3 a 5 días postoperatorios. Antes de asumir un íleo funcional benigno, el clínico debe descartar activamente causas secundarias graves como fuga anastomótica, absceso intraabdominal, obstrucción mecánica temprana, hematoma, isquemia o alteraciones electrolíticas severas (hipopotasemia, hipomagnesemia). La presencia de fiebre, taquicardia, dolor intenso o elevación de PCR obliga a descartar complicación séptica mediante TC.
+
+[cg_ile_002] (Perioperative Interventions for Prevention of Prolonged Postoperative Ileus (JCM 2026), 2026 — Multimodal Prevention and Conservative Management of Ileus | CC BY 4.0 | sindrome_relacionado)
+La revisión sistemática de 2026 sobre prevención del íleo postoperatorio prolongado en cirugía colorrectal y abdominal respalda un paquete multimodal perioperatorio: abordaje mínimamente invasivo cuando sea factible, analgesia multimodal ahorradora de opioides (analgesia regional/epidural o bloqueos de pared, paracetamol y AINEs si no hay contraindicación renal o anastomótica), evitar sobrecarga hídrica intravenosa (evitando edema de pared intestinal), evitar el uso rutinario de sonda nasogástrica profiláctica, movilización temprana desde el primer día postoperatorio e inicio precoz de dieta oral tolerada (así como goma de mascar o café en protocolos seleccionados). Cuando se instala el íleo, el manejo conservador consiste en reposo intestinal temporal, descompresión con SNG solo si hay vómitos o distensión severa, corrección de electrolitos y revisión diaria para descartar causas quirúrgicas.

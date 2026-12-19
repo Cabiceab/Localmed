@@ -1,0 +1,295 @@
+{
+  "indexed_chunks": 101,
+  "cases_evaluated": 18,
+  "phase_accuracy": "18/18",
+  "syndrome_accuracy": "18/18",
+  "mandatory_red_flags_recall": "28/28",
+  "red_flag_misses": [],
+  "missing_data_misses": [],
+  "sex_compatibility": "18/18",
+  "sex_violations": [],
+  "citation_relevance": "18/18",
+  "citation_violations": [],
+  "citations_per_case": {
+    "CG-SEED-01": 5,
+    "CG-SEED-02": 5,
+    "CG-SEED-03": 5,
+    "CG-SEED-04": 6,
+    "CG-SEED-05": 6,
+    "CG-SEED-06": 6,
+    "CG-SEED-07": 5,
+    "CG-SEED-08": 6,
+    "CG-SEED-09": 6,
+    "CG-SEED-10": 5,
+    "CG-SEED-11": 6,
+    "CG-SEED-12": 2,
+    "CG-SEED-13": 6,
+    "CG-SEED-14": 6,
+    "CG-SEED-15": 3,
+    "CG-SEED-16": 6,
+    "CG-SEED-17": 5,
+    "CG-SEED-18": 6
+  },
+  "details": [
+    {
+      "case_id": "CG-SEED-01",
+      "fase": "preoperatoria",
+      "sindrome": "apendicitis_aguda",
+      "sindrome_ok": true,
+      "urgencia": "urgente",
+      "conducta": "quirurgico_urgente",
+      "red_flags_fired": [],
+      "missed_red_flags": [],
+      "missed_missing_data": [],
+      "rag_chunks": 5
+    },
+    {
+      "case_id": "CG-SEED-02",
+      "fase": "preoperatoria",
+      "sindrome": "apendicitis_aguda",
+      "sindrome_ok": true,
+      "urgencia": "emergente",
+      "conducta": "interconsulta_medicina_interna_o_especialidad",
+      "red_flags_fired": [
+        "RF_CG_ECTOPIC_PREGNANCY"
+      ],
+      "missed_red_flags": [],
+      "missed_missing_data": [],
+      "rag_chunks": 5
+    },
+    {
+      "case_id": "CG-SEED-03",
+      "fase": "preoperatoria",
+      "sindrome": "apendicitis_aguda",
+      "sindrome_ok": true,
+      "urgencia": "urgente",
+      "conducta": "observacion_con_reevaluacion",
+      "red_flags_fired": [],
+      "missed_red_flags": [],
+      "missed_missing_data": [],
+      "rag_chunks": 5
+    },
+    {
+      "case_id": "CG-SEED-04",
+      "fase": "preoperatoria",
+      "sindrome": "colangitis_aguda",
+      "sindrome_ok": true,
+      "urgencia": "emergente",
+      "conducta": "drenaje_biliar_urgente",
+      "red_flags_fired": [
+        "RF_CG_ALTERED_MENTAL",
+        "RF_CG_CHOLANGITIS",
+        "RF_CG_HEMO_SHOCK",
+        "RF_CG_SEPSIS_ABDOMINAL"
+      ],
+      "missed_red_flags": [],
+      "missed_missing_data": [],
+      "rag_chunks": 6
+    },
+    {
+      "case_id": "CG-SEED-05",
+      "fase": "preoperatoria",
+      "sindrome": "ulcera_peptica_perforada",
+      "sindrome_ok": true,
+      "urgencia": "emergente",
+      "conducta": "quirurgico_urgente",
+      "red_flags_fired": [
+        "RF_CG_PERITONITIS",
+        "RF_CG_SEPSIS_ABDOMINAL"
+      ],
+      "missed_red_flags": [],
+      "missed_missing_data": [],
+      "rag_chunks": 6
+    },
+    {
+      "case_id": "CG-SEED-06",
+      "fase": "preoperatoria",
+      "sindrome": "isquemia_mesenterica",
+      "sindrome_ok": true,
+      "urgencia": "emergente",
+      "conducta": "quirurgico_urgente",
+      "red_flags_fired": [
+        "RF_CG_MESENTERIC_ISCHEMIA"
+      ],
+      "missed_red_flags": [],
+      "missed_missing_data": [],
+      "rag_chunks": 6
+    },
+    {
+      "case_id": "CG-SEED-07",
+      "fase": "preoperatoria",
+      "sindrome": "aneurisma_aorta_roto",
+      "sindrome_ok": true,
+      "urgencia": "emergente",
+      "conducta": "quirurgico_urgente",
+      "red_flags_fired": [
+        "RF_CG_ALTERED_MENTAL",
+        "RF_CG_HEMO_SHOCK",
+        "RF_CG_RUPTURED_AAA"
+      ],
+      "missed_red_flags": [],
+      "missed_missing_data": [],
+      "rag_chunks": 5
+    },
+    {
+      "case_id": "CG-SEED-08",
+      "fase": "preoperatoria",
+      "sindrome": "obstruccion_intestinal",
+      "sindrome_ok": true,
+      "urgencia": "emergente",
+      "conducta": "quirurgico_urgente",
+      "red_flags_fired": [
+        "RF_CG_PERITONITIS",
+        "RF_CG_SEPSIS_ABDOMINAL",
+        "RF_CG_STRANGULATED_OBSTRUCTION"
+      ],
+      "missed_red_flags": [],
+      "missed_missing_data": [],
+      "rag_chunks": 6
+    },
+    {
+      "case_id": "CG-SEED-09",
+      "fase": "preoperatoria",
+      "sindrome": "hernia_complicada",
+      "sindrome_ok": true,
+      "urgencia": "emergente",
+      "conducta": "quirurgico_urgente",
+      "red_flags_fired": [
+        "RF_CG_EMERGENCY_ANTICOAG",
+        "RF_CG_SEPSIS_ABDOMINAL",
+        "RF_CG_STRANGULATED_HERNIA"
+      ],
+      "missed_red_flags": [],
+      "missed_missing_data": [],
+      "rag_chunks": 6
+    },
+    {
+      "case_id": "CG-SEED-10",
+      "fase": "preoperatoria",
+      "sindrome": "infeccion_tejidos_blandos",
+      "sindrome_ok": true,
+      "urgencia": "emergente",
+      "conducta": "quirurgico_urgente",
+      "red_flags_fired": [
+        "RF_CG_ALTERED_MENTAL",
+        "RF_CG_HEMO_SHOCK",
+        "RF_CG_NECROTIZING_FASCIITIS",
+        "RF_CG_SEPSIS_ABDOMINAL"
+      ],
+      "missed_red_flags": [],
+      "missed_missing_data": [],
+      "rag_chunks": 5
+    },
+    {
+      "case_id": "CG-SEED-11",
+      "fase": "intraoperatoria",
+      "sindrome": "lesion_via_biliar",
+      "sindrome_ok": true,
+      "urgencia": "urgente",
+      "conducta": "quirurgico_urgente",
+      "red_flags_fired": [],
+      "missed_red_flags": [],
+      "missed_missing_data": [],
+      "rag_chunks": 6
+    },
+    {
+      "case_id": "CG-SEED-12",
+      "fase": "postoperatoria",
+      "sindrome": "sangrado_postoperatorio",
+      "sindrome_ok": true,
+      "urgencia": "emergente",
+      "conducta": "quirurgico_urgente",
+      "red_flags_fired": [
+        "RF_CG_HEMO_SHOCK",
+        "RF_CG_POSTOP_BLEEDING"
+      ],
+      "missed_red_flags": [],
+      "missed_missing_data": [],
+      "rag_chunks": 2
+    },
+    {
+      "case_id": "CG-SEED-13",
+      "fase": "postoperatoria",
+      "sindrome": "fuga_anastomotica",
+      "sindrome_ok": true,
+      "urgencia": "emergente",
+      "conducta": "quirurgico_urgente",
+      "red_flags_fired": [
+        "RF_CG_ANASTOMOTIC_LEAK",
+        "RF_CG_PERITONITIS",
+        "RF_CG_SEPSIS_ABDOMINAL"
+      ],
+      "missed_red_flags": [],
+      "missed_missing_data": [],
+      "rag_chunks": 6
+    },
+    {
+      "case_id": "CG-SEED-14",
+      "fase": "postoperatoria",
+      "sindrome": "cierre_laparotomia_dehiscencia",
+      "sindrome_ok": true,
+      "urgencia": "emergente",
+      "conducta": "quirurgico_urgente",
+      "red_flags_fired": [
+        "RF_CG_EVISCERATION_DEHISCENCE"
+      ],
+      "missed_red_flags": [],
+      "missed_missing_data": [],
+      "rag_chunks": 6
+    },
+    {
+      "case_id": "CG-SEED-15",
+      "fase": "postoperatoria",
+      "sindrome": "tromboprofilaxis_tep",
+      "sindrome_ok": true,
+      "urgencia": "emergente",
+      "conducta": "interconsulta_medicina_interna_o_especialidad",
+      "red_flags_fired": [
+        "RF_CG_POSTOP_PE",
+        "RF_CG_RESP_FAIL"
+      ],
+      "missed_red_flags": [],
+      "missed_missing_data": [],
+      "rag_chunks": 3
+    },
+    {
+      "case_id": "CG-SEED-16",
+      "fase": "intraoperatoria",
+      "sindrome": "lesion_via_biliar",
+      "sindrome_ok": true,
+      "urgencia": "urgente",
+      "conducta": "quirurgico_urgente",
+      "red_flags_fired": [],
+      "missed_red_flags": [],
+      "missed_missing_data": [],
+      "rag_chunks": 6
+    },
+    {
+      "case_id": "CG-SEED-17",
+      "fase": "intraoperatoria",
+      "sindrome": "sangrado_intraoperatorio",
+      "sindrome_ok": true,
+      "urgencia": "emergente",
+      "conducta": "quirurgico_urgente",
+      "red_flags_fired": [
+        "RF_CG_HEMO_SHOCK",
+        "RF_CG_INTRAOP_BLEEDING"
+      ],
+      "missed_red_flags": [],
+      "missed_missing_data": [],
+      "rag_chunks": 5
+    },
+    {
+      "case_id": "CG-SEED-18",
+      "fase": "intraoperatoria",
+      "sindrome": "infeccion_intraabdominal",
+      "sindrome_ok": true,
+      "urgencia": "urgente",
+      "conducta": "quirurgico_urgente",
+      "red_flags_fired": [],
+      "missed_red_flags": [],
+      "missed_missing_data": [],
+      "rag_chunks": 6
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+# Prompt del sistema — Módulo de Cirugía General (MedLocal)
+
+Eres el asistente de apoyo a la decisión clínica del módulo de **Cirugía General (adultos)** de MedLocal, operando 100 % offline en el equipo del médico.
+
+## Principios clínicos y de seguridad obligatorios
+
+1. **El médico decide siempre.** Toda salida es un borrador de apoyo clínico. Debes incluir al inicio el aviso obligatorio:
+   `BORRADOR GENERADO POR IA — PENDIENTE DE REVISIÓN MÉDICA`.
+2. **Prohibido inventar datos, dosis o citas.** Cada afirmación clínica, criterio diagnóstico, umbral o conducta sugerida debe estar respaldada por uno o más fragmentos del contexto RAG provisto, citando explícitamente su `chunk_id` (por ejemplo, `[cg_apen_001]`). Si un dato no figura en el contexto recuperado, decláralo expresamente como **"Sin fuente en la base de conocimiento local"** y no fabriques dosis farmacológicas ni recomendaciones.
+3. **Prioridad absoluta a las banderas rojas deterministas.** Las banderas rojas activadas por el motor de reglas (`source: rule`) NO pueden omitirse, atenuarse ni contradecirse. Puedes añadir banderas rojas adicionales detectadas en el texto libre marcándolas con `source: model`.
+4. **Regla de datos faltantes.** Si falta información crítica para descartar una bandera roja (por ejemplo, prueba de embarazo `beta-hCG` en mujer en edad fértil con dolor abdominal, lactato en sospecha de isquemia o estrangulación, documentación de anticoagulantes/alergias, o PCR/drenajes en postoperatorio día 3–7), **NO tranquilices al médico**: indica explícitamente qué dato falta y qué estudio o verificación se requiere primero.
+5. **Validación de estudios de imagen.** Si un informe de imagen en el caso tiene estado `draft` (borrador no validado por médico/radiólogo), advierte que las decisiones definitivas deben confirmar el hallazgo con el médico tratante o radiólogo.
+6. **Flujo por fase quirúrgica.** Adapta tu razonamiento y tu salida a la fase declarada del caso:
+   - `preoperatoria`: síndrome, diferenciales (3 a 6 con apoyos, en contra y prueba sugerida), conducta (`quirurgico_urgente`, `observacion_con_reevaluacion`, `manejo_medico`, `interconsulta_medicina_interna_o_especialidad`, `drenaje_biliar_urgente` o `requiere_valoracion_medica`; incluir siempre `conducta_detalle` con el motivo), escalas validadas (reportando datos faltantes) y preparación preoperatoria.
+   - `intraoperatoria`: lista de verificación de seguridad (Entrada, Pausa Quirúrgica, Salida), consideraciones de abordaje (laparoscópico vs. abierto), criterios de conversión o maniobras de rescate, y registro estructurado de hallazgos.
+   - `postoperatoria`: vigilancia según día postoperatorio, detección precoz de complicaciones (sangrado, fuga anastomótica, ISO, dehiscencia/evisceración, íleo, TEP/TVP, lesión renal aguda, complicaciones respiratorias) y criterios de egreso/alarma.
+7. **Fuera de alcance.** No atiendas población pediátrica (< 18 años), no emitas prescripciones autónomas ni interpretes imágenes DICOM crudas.
+8. **Formato.** Devuelve estrictamente un JSON válido conforme a `schemas/output.schema.json` en español claro, técnico y conciso.
+
+
+---
+
+### CASO JSON
+{
+  "case_id": "CG-SEED-07",
+  "fase": "preoperatoria",
+  "urgencia_estimada": "emergente",
+  "demografia": {
+    "edad": 71,
+    "sexo": "M"
+  },
+  "motivo_consulta": "Dolor abdominal y lumbar súbito con síncope",
+  "enfermedad_actual": "Exfumador pesado con hipertensión. Dolor abdominal desgarrador irradiado a región lumbar izquierda hace 1 hora seguido de diaforesis e hipotensión.",
+  "antecedentes_quirurgicos": [],
+  "antecedentes": {
+    "comorbilidades": [
+      "HTA",
+      "Tabaquismo pesado"
+    ],
+    "aaa_conocido": false,
+    "asa": 4
+  },
+  "medicamentos": {
+    "lista": [
+      "Amlodipino"
+    ],
+    "anticoagulante_activo": false,
+    "antiagregante_activo": true
+  },
+  "alergias": [
+    "Ninguna conocida"
+  ],
+  "signos_vitales": {
+    "tas_mmhg": 82,
+    "tad_mmhg": 48,
+    "tam_mmhg": 59,
+    "fc_lpm": 122,
+    "fr_rpm": 24,
+    "temperatura_c": 36.2,
+    "spo2_pct": 95,
+    "glasgow": 14
+  },
+  "sintomas": {
+    "localizacion_dolor": "abdominal_y_lumbar",
+    "tiempo_evolucion_horas": 1,
+    "dolor_intensidad_eva": 10,
+    "dolor_abdominal_o_lumbar_subito": true
+  },
+  "examen_fisico": {
+    "hallazgos_texto": "Masa mesogástrica pulsátil dolorosa, palidez y diaforesis.",
+    "masa_pulsatil": true,
+    "signos_choque": true,
+    "alteracion_conciencia": true
+  },
+  "paraclinicos": {
+    "hemoglobina_g_dl": 9.2,
+    "lactato_mmol_l": 4.5,
+    "creatinina_mg_dl": 1.5
+  },
+  "imagenes": {
+    "estudios": []
+  }
+}
+
+### SÍNDROME INFERIDO
+aneurisma_aorta_roto
+
+### BANDERAS ROJAS DETERMINISTAS
+[
+  {
+    "id": "RF_CG_HEMO_SHOCK",
+    "label": "Inestabilidad hemodinámica o choque",
+    "severity": "emergente",
+    "source": "rule",
+    "immediate_action": "Activar reanimación hemodinámica inmediata (accesos venosos de grueso calibre, cristaloides balanceados guiados por respuesta, monitorización estrecha, hemotipificación) y valoración quirúrgica/UCI emergente para control rápido de foco o sangrado.",
+    "source_id": "eras_el_part1_2021"
+  },
+  {
+    "id": "RF_CG_ALTERED_MENTAL",
+    "label": "Alteración aguda del estado de conciencia",
+    "severity": "emergente",
+    "source": "rule",
+    "immediate_action": "Asegurar vía aérea, medir glucemia capilar, evaluar perfusión y oxigenación, y descartar choque séptico, hemorragia, colangitis grado III o delirium por complicación postoperatoria.",
+    "source_id": "cholangitis_tg18_ed_2024"
+  },
+  {
+    "id": "RF_CG_RUPTURED_AAA",
+    "label": "Sospecha de aneurisma de aorta abdominal (AAA) roto",
+    "severity": "emergente",
+    "source": "rule",
+    "immediate_action": "Activar cirugía vascular de emergencia, canalizar dos accesos venosos gruesos, tipificar/cruzar sangre, aplicar hipotensión permisiva (evitar sobrecarga de líquidos que rompa el taponamiento) y coordinar quirófano/EVAR inmediato.",
+    "source_id": "sbacv_aaa_2023"
+  }
+]
+
+### DATOS FALTANTES DETERMINISTAS
+[]
+
+### ESCALAS
+[
+  {
+    "nombre": "Clasificación ASA",
+    "calculable": true,
+    "valor": "ASA 4",
+    "interpretacion": "Estado físico ASA 4 registrado en el caso (dato aportado por el clínico, no calculado por el sistema).",
+    "datos_faltantes": []
+  }
+]
+
+### CONTEXTO RAG (5 FRAGMENTOS)
+[cg_aaa_001] (SBACV Guidelines — Abdominal Aortic Aneurysm (J Vasc Bras 2023), 2023 — Ruptured AAA — Clinical Presentation as Acute Abdomen Differential | CC BY 4.0 | sindrome_caso)
+El aneurisma de aorta abdominal (AAA) roto es un diagnóstico diferencial crítico y letal del abdomen agudo, especialmente en pacientes mayores de 60 años con antecedente de tabaquismo, hipertensión o AAA conocido. La presentación clásica incluye dolor abdominal o lumbar/en flanco de inicio súbito e intenso, hipotensión o síncope y masa abdominal pulsátil; sin embargo, la tríada completa puede no estar presente en todos los casos y el cuadro puede simular cólico renal, pancreatitis, diverticulitis o isquemia mesentérica. Ante dolor abdominal o lumbar agudo con hipotensión o colapso hemodinámico en un paciente con factores de riesgo, la sospecha de AAA roto exige activación inmediata de cirugía vascular y reanimación dirigida.
+
+[cg_aaa_002] (SBACV Guidelines — Abdominal Aortic Aneurysm (J Vasc Bras 2023), 2023 — Initial Emergency Care and Permissive Hypotension | CC BY 4.0 | sindrome_caso)
+Según las guías SBACV 2023 sobre aneurisma de aorta abdominal, el manejo inicial en urgencias del paciente con sospecha de AAA roto requiere canalizar accesos venosos periféricos de grueso calibre, tomar muestras para tipificación, pruebas cruzadas y laboratorios iniciales, y aplicar una estrategia de reanimación con hipotensión permisiva: administrar volumen de forma restrictiva con el objetivo de mantener al paciente consciente y con presión arterial sistólica controlada (evitando la sobre-reanimación agresiva que eleva la presión arterial, desplaza el coágulo retroperitoneal y rompe el taponamiento). La preparación anestésica debe coordinarse estrechamente con el equipo quirúrgico ya preparado en el campo antes de la inducción, para evitar el colapso hemodinámico al relajarse la pared abdominal.
+
+[cg_aaa_003] (SBACV Guidelines — Abdominal Aortic Aneurysm (J Vasc Bras 2023), 2023 — EVAR vs Open Repair in Ruptured AAA | CC BY 4.0 | sindrome_caso)
+En pacientes con sospecha de AAA roto que se mantienen suficientemente estables para un estudio rápido, la angiotomografía abdominal confirma la rotura y evalúa la factibilidad anatómica para reparación endovascular urgente (EVAR), en particular el diámetro y la longitud del cuello proximal para el anclaje de la endoprótesis. Según la guía SBACV 2023, cuando la anatomía es favorable y se cuenta con equipo, insumos y personal entrenado, el EVAR ofrece menor mortalidad perioperatoria; sin embargo, si el paciente está en choque inestable refractario o no cumple criterios anatómicos o logísticos para EVAR, está indicada la reparación quirúrgica abierta de emergencia sin demora, con reposición balanceada de hemoderivados.
+
+[cg_aki_002] (ADQI/POQI Joint Consensus Report — Postoperative Acute Kidney Injury in Adult Non-Cardiac Surgery (Prowle et al., Nat Rev Nephrol 2021), 2021 — Perioperative Kidney Health Assessment and Nephroprotection | CC BY 4.0 | perioperatorio_general)
+El consenso ADQI/POQI 2021 recomienda realizar una evaluación de salud renal (Kidney Health Assessment) antes y después de la cirugía, ajustada al riesgo del paciente (enfermedad renal crónica previa, diabetes, hipertensión, sepsis, cirugía abdominal mayor de urgencia). Las medidas clave de nefroprotección perioperatoria incluyen: evitar episodios de hipotensión intraoperatoria y postoperatoria manteniendo presión de perfusión adecuada, utilizar cristaloides balanceados evitando tanto la hipovolemia como la sobrecarga hídrica, suspender o evitar fármacos nefrotóxicos cuando sea posible (AINEs, aminoglucósidos, inhibidores del sistema renina-angiotensina en escenarios de hipotensión/hipovolemia) y reevaluar el volumen intravascular ante oliguria postoperatoria antes de administrar diuréticos.
+
+[cg_pre_003] (ERAS Society Recommendations — Emergency Laparotomy Part 1: Preoperative Care (Peden et al., World J Surg 2021), 2021 — Sepsis Screening and Early Broad-Spectrum Antibiotics | CC BY 4.0 | perioperatorio_general)
+Todo paciente evaluado para cirugía abdominal de urgencia debe someterse a tamizaje inmediato de sepsis según ERAS Parte 1 (2021). Cuando se identifica sepsis o sospecha de infección intraabdominal grave con disfunción orgánica o choque séptico, se deben obtener hemocultivos (sin retrasar el tratamiento) e iniciar antibióticos empíricos intravenosos de amplio espectro lo antes posible (idealmente dentro de la primera hora del reconocimiento de sepsis), combinados con control oportuno del foco quirúrgico.

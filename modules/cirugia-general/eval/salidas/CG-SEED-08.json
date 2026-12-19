@@ -1,0 +1,164 @@
+{
+  "status": "draft",
+  "ai_draft_banner": "BORRADOR GENERADO POR IA — PENDIENTE DE REVISIÓN MÉDICA",
+  "case_id": "CG-SEED-08",
+  "fase": "preoperatoria",
+  "sindrome": "obstruccion_intestinal",
+  "urgencia": "emergente",
+  "conducta_sugerida": "quirurgico_urgente",
+  "conducta_detalle": "Bandera roja emergente: valoración quirúrgica inmediata.",
+  "case_summary": "Paciente adulto (63 años, sexo F) en fase preoperatoria. Motivo: Distensión abdominal, vómitos fecaloides y dolor continuo. Signos vitales: TAS 100 mmHg, FC 118 lpm, T 38.4 °C, SpO2 96 %. Síndrome principal inferido: obstruccion intestinal. Banderas rojas deterministas activadas: 3. Conducta: Bandera roja emergente: valoración quirúrgica inmediata.",
+  "red_flags": [
+    {
+      "id": "RF_CG_SEPSIS_ABDOMINAL",
+      "label": "Sospecha de sepsis o choque séptico de origen quirúrgico",
+      "severity": "emergente",
+      "source": "rule",
+      "immediate_action": "Activar protocolo de sepsis: hemocultivos, antibióticos intravenosos de amplio espectro dentro de la primera hora, reanimación guiada y control urgente del foco infeccioso.",
+      "source_id": "gais_iai_survival_2024"
+    },
+    {
+      "id": "RF_CG_PERITONITIS",
+      "label": "Peritonitis difusa / abdomen en tabla (posible perforación de víscera hueca)",
+      "severity": "emergente",
+      "source": "rule",
+      "immediate_action": "Nada por vía oral, reanimación IV inmediata, antibióticos empíricos de amplio espectro, valoración urgente por cirugía general para laparotomía o laparoscopia de emergencia sin demorar por estudios innecesarios si hay inestabilidad.",
+      "source_id": "wses_peptic_ulcer_2020"
+    },
+    {
+      "id": "RF_CG_STRANGULATED_OBSTRUCTION",
+      "label": "Obstrucción intestinal con signos de estrangulación o isquemia",
+      "severity": "emergente",
+      "source": "rule",
+      "immediate_action": "Contraindicado el manejo conservador prolongado: iniciar reanimación IV, descompresión con SNG, antibióticos empíricos y llevar a cirugía de emergencia.",
+      "source_id": "wses_asbo_2018"
+    }
+  ],
+  "differentials": [
+    {
+      "diagnostico": "Obstrucción de intestino delgado por adherencias (evaluar estrangulación)",
+      "supports": [
+        "Cirugías abdominales previas, distensión, vómitos, ausencia de gases"
+      ],
+      "against": [
+        "Descartar hernia oculta o neoplasia"
+      ],
+      "suggested_test": "TC abdominal con contraste IV, lactato y electrolitos"
+    },
+    {
+      "diagnostico": "Hernia interna o de pared abdominal estrangulada",
+      "supports": [
+        "Dolor continuo progresivo y signos de isquemia"
+      ],
+      "against": [
+        "Orificios herniarios externos libres no descartan hernia interna"
+      ],
+      "suggested_test": "Exploración de orificios herniarios y TC contrastada"
+    },
+    {
+      "diagnostico": "Obstrucción colónica maligna / vólvulo",
+      "supports": [
+        "Distensión marcada"
+      ],
+      "against": [
+        "Nivel de transición en TC diferencia intestino delgado y colon"
+      ],
+      "suggested_test": "TC abdominal con contraste"
+    }
+  ],
+  "suggested_workup": [
+    "TC abdominal con contraste IV, lactato y electrolitos",
+    "Exploración de orificios herniarios y TC contrastada",
+    "TC abdominal con contraste"
+  ],
+  "missing_information": [],
+  "preparacion_preoperatoria": [
+    "En todo paciente con sospecha de obstrucción de intestino delgado por adherencias (dolor abdominal cólico, náuseas o vómitos, distensión abdominal y ausencia de canalización de gases o heces en contexto de cirugías abdominales previas), la prioridad inicial según las guías WSES Bologna 2017/2018 es descartar signos de estrangulación, isquemia intestinal o peritonitis. Constituyen banderas rojas de cirugía inmediata el dolor abdominal continuo o que empeora desproporcionadamente, defensa o rebote peritoneal, fiebre, taquicardia persistente, leucocitosis marcada, acidosis metabólica o elevación del lactato sérico. También debe explorarse sistemáticamente todos los orificios herniarios (inguinales, femorales, umbilicales e incisionales) para no pasar por alto una hernia estrangulada. [cg_obs_001]",
+    "La tomografía computarizada abdominal con contraste intravenoso es el estudio diagnóstico de elección en la obstrucción de intestino delgado según las guías WSES Bologna, ya que confirma el sitio y grado de obstrucción, identifica la etiología (adherencias frente a tumores, hernias internas o vólvulos) y detecta signos radiológicos de isquemia o estrangulación (ausencia de realce mural, engrosamiento de pared, edema mesentérico, signo del remolino, neumatosis intestinal o líquido libre abundante). En ausencia de signos de estrangulación o peritonitis, la administración de medio de contraste hidrosoluble (como diatrizoato de meglumina/Gastrografin) por vía oral o sonda nasogástrica cumple una doble función diagnóstica y terapéutica: la llegada del contraste al colon en 24 horas predice con alta precisión la resolución sin cirugía. [cg_obs_002]",
+    "En pacientes con obstrucción intestinal por adherencias sin signos clínicos ni tomográficos de peritonitis, estrangulación o isquemia, las guías WSES Bologna recomiendan iniciar manejo no operatorio con nada por vía oral, descompresión gastrointestinal con sonda nasogástrica (especialmente si hay vómitos o distensión importante), reanimación con cristaloides intravenosos y corrección estricta de trastornos hidroelectrolíticos (en particular potasio y cloro). El manejo conservador es seguro hasta por 72 horas siempre que exista vigilancia clínica seriada frecuente; prolongar el manejo no operatorio más allá de 72 horas sin resolución se asocia con un aumento significativo de morbilidad, necesidad de resección intestinal y mortalidad. [cg_obs_003]",
+    "En adultos mayores con obstrucción intestinal baja (distensión abdominal progresiva, ausencia de gases y heces, vómitos tardíos o fecaloideos), el cáncer colorrectal obstructivo es una causa principal. Según las guías WSES 2017/2018 sobre emergencias en cáncer colorrectal, la tomografía computarizada abdominal con contraste confirma el nivel de obstrucción, evalúa la competencia de la válvula ileocecal y detecta signos de inminente perforación o isquemia colónica. La presencia de una válvula ileocecal competente genera una obstrucción en asa cerrada con riesgo elevado de perforación diastásica del ciego (especialmente ante dilatación cecal marcada o dolor localizado en fosa iliaca derecha), lo cual exige descompresión o cirugía de emergencia. [cg_crc_001]",
+    "Las guías WSES 2017 sobre hernias de pared abdominal complicadas (inguinales, femorales, umbilicales e incisionales) diferencian la incarceración (irreductibilidad sin compromiso vascular) de la estrangulación (compromiso isquémico del contenido herniario), la cual constituye una emergencia quirúrgica absoluta. Son signos clínicos de alarma el dolor intenso y continuo sobre la masa herniaria, eritema o cambios de coloración cutánea, sensibilidad marcada, fiebre, taquicardia, signos de obstrucción intestinal o peritonitis. La elevación del lactato sérico, la creatinfosfoquinasa (CPK), el dímero D y la leucocitosis apoyan la sospecha de estrangulación, pero valores normales no la descartan; ante signos de estrangulación no se deben realizar intentos forzados de reducción manual (taxis). [cg_hern_001]"
+  ],
+  "consideraciones_intraoperatorias": [
+    "La intervención quirúrgica urgente en la obstrucción de intestino delgado está indicada de forma inmediata ante peritonitis, estrangulación o isquemia sospechada en clínica o TC, y de forma urgente cuando fracasa el manejo conservador (ausencia de paso del contraste hidrosoluble al colon a las 24–36 horas o falta de resolución clínica a las 72 horas). Aunque la laparotomía abierta sigue siendo el abordaje más utilizado en pacientes inestables, con múltiples cirugías previas o distensión extrema, las guías WSES Bologna contemplan la adherenciolisis laparoscópica en pacientes seleccionados hemodinámicamente estables (idealmente con menos de dos laparotomías previas y sospecha de banda adherencial única), con umbral bajo de conversión si hay riesgo de enterotomía inadvertida. [cg_obs_004]"
+  ],
+  "seguimiento_postoperatorio": [],
+  "contexto_preoperatorio_relacionado": [],
+  "escalas": [
+    {
+      "nombre": "Clasificación ASA",
+      "calculable": true,
+      "valor": "ASA 3",
+      "interpretacion": "Estado físico ASA 3 registrado en el caso (dato aportado por el clínico, no calculado por el sistema).",
+      "datos_faltantes": []
+    }
+  ],
+  "citations": [
+    {
+      "chunk_id": "cg_obs_001",
+      "source_id": "wses_asbo_2018",
+      "fuente": "WSES Bologna Guidelines — Adhesive Small Bowel Obstruction (Ten Broek et al., WJES 2018)",
+      "anio": 2018,
+      "seccion": "Initial Evaluation and Signs of Strangulation",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "obstruccion_intestinal",
+      "relacion": "sindrome_caso"
+    },
+    {
+      "chunk_id": "cg_obs_002",
+      "source_id": "wses_asbo_2018",
+      "fuente": "WSES Bologna Guidelines — Adhesive Small Bowel Obstruction (Ten Broek et al., WJES 2018)",
+      "anio": 2018,
+      "seccion": "Role of CT Scan and Water-Soluble Contrast",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "obstruccion_intestinal",
+      "relacion": "sindrome_caso"
+    },
+    {
+      "chunk_id": "cg_obs_003",
+      "source_id": "wses_asbo_2018",
+      "fuente": "WSES Bologna Guidelines — Adhesive Small Bowel Obstruction (Ten Broek et al., WJES 2018)",
+      "anio": 2018,
+      "seccion": "Non-Operative Management and 72-Hour Window",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "obstruccion_intestinal",
+      "relacion": "sindrome_caso"
+    },
+    {
+      "chunk_id": "cg_obs_004",
+      "source_id": "wses_asbo_2018",
+      "fuente": "WSES Bologna Guidelines — Adhesive Small Bowel Obstruction (Ten Broek et al., WJES 2018)",
+      "anio": 2018,
+      "seccion": "Operative Management — Laparoscopy vs Open",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "obstruccion_intestinal",
+      "relacion": "sindrome_caso"
+    },
+    {
+      "chunk_id": "cg_crc_001",
+      "source_id": "wses_crc_emergencies_2018",
+      "fuente": "WSES Guidelines — Colon and Rectal Cancer Emergencies (Pisano et al., WJES 2018)",
+      "anio": 2018,
+      "seccion": "Malignant Large Bowel Obstruction — Diagnosis and Cecal Perforation Risk",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "emergencia_colorrectal",
+      "relacion": "sindrome_relacionado"
+    },
+    {
+      "chunk_id": "cg_hern_001",
+      "source_id": "wses_hernias_2017",
+      "fuente": "WSES Guidelines — Emergency Repair of Complicated Abdominal Wall Hernias (Birindelli et al., WJES 2017)",
+      "anio": 2017,
+      "seccion": "Clinical Assessment and Biomarkers of Strangulation",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "hernia_complicada",
+      "relacion": "sindrome_relacionado"
+    }
+  ],
+  "model_metadata": {
+    "engine": "medlocal-cirugia-general-prototype-v0.2",
+    "mode": "rules_and_rag_draft",
+    "generated_at_utc": "2026-12-19T22:19:49.446422+00:00",
+    "rag_chunks_retrieved": 6
+  }
+}

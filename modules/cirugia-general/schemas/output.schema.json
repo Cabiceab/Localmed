@@ -1,0 +1,294 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://medlocal.local/schemas/cirugia-general/output.schema.json",
+  "title": "Salida estructurada — Módulo Cirugía General (MedLocal)",
+  "type": "object",
+  "required": [
+    "status",
+    "ai_draft_banner",
+    "case_id",
+    "fase",
+    "sindrome",
+    "urgencia",
+    "conducta_sugerida",
+    "case_summary",
+    "red_flags",
+    "differentials",
+    "suggested_workup",
+    "missing_information",
+    "escalas",
+    "citations",
+    "model_metadata",
+    "conducta_detalle"
+  ],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft"
+      ]
+    },
+    "ai_draft_banner": {
+      "type": "string",
+      "const": "BORRADOR GENERADO POR IA — PENDIENTE DE REVISIÓN MÉDICA"
+    },
+    "case_id": {
+      "type": "string"
+    },
+    "fase": {
+      "type": "string",
+      "enum": [
+        "preoperatoria",
+        "intraoperatoria",
+        "postoperatoria"
+      ]
+    },
+    "sindrome": {
+      "type": "string"
+    },
+    "urgencia": {
+      "type": "string",
+      "enum": [
+        "emergente",
+        "urgente",
+        "electiva"
+      ]
+    },
+    "conducta_sugerida": {
+      "type": "string",
+      "enum": [
+        "quirurgico_urgente",
+        "observacion_con_reevaluacion",
+        "manejo_medico",
+        "interconsulta_medicina_interna_o_especialidad",
+        "drenaje_biliar_urgente",
+        "requiere_valoracion_medica"
+      ]
+    },
+    "case_summary": {
+      "type": "string"
+    },
+    "red_flags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "severity",
+          "source",
+          "immediate_action",
+          "source_id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "emergente",
+              "urgente"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "rule",
+              "model"
+            ]
+          },
+          "immediate_action": {
+            "type": "string"
+          },
+          "source_id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "differentials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "diagnostico",
+          "supports",
+          "against",
+          "suggested_test"
+        ],
+        "properties": {
+          "diagnostico": {
+            "type": "string"
+          },
+          "supports": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "against": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "suggested_test": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "suggested_workup": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "missing_information": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "field",
+          "reason",
+          "source_id"
+        ],
+        "properties": {
+          "field": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "source_id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "preparacion_preoperatoria": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "consideraciones_intraoperatorias": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "seguimiento_postoperatorio": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "escalas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "nombre",
+          "calculable",
+          "valor",
+          "interpretacion",
+          "datos_faltantes"
+        ],
+        "properties": {
+          "nombre": {
+            "type": "string"
+          },
+          "calculable": {
+            "type": "boolean"
+          },
+          "valor": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
+          "interpretacion": {
+            "type": "string"
+          },
+          "datos_faltantes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "chunk_id",
+          "source_id",
+          "fuente",
+          "anio",
+          "seccion",
+          "license"
+        ],
+        "properties": {
+          "chunk_id": {
+            "type": "string"
+          },
+          "source_id": {
+            "type": "string"
+          },
+          "fuente": {
+            "type": "string"
+          },
+          "anio": {
+            "type": "integer"
+          },
+          "seccion": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "model_metadata": {
+      "type": "object",
+      "required": [
+        "engine",
+        "mode",
+        "generated_at_utc",
+        "rag_chunks_retrieved"
+      ],
+      "properties": {
+        "engine": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "rules_and_rag_draft",
+            "local_llm_rag"
+          ]
+        },
+        "generated_at_utc": {
+          "type": "string"
+        },
+        "rag_chunks_retrieved": {
+          "type": "integer"
+        }
+      }
+    },
+    "conducta_detalle": {
+      "type": "string",
+      "description": "Explicación en texto de la conducta sugerida (motivo y acción principal)."
+    }
+  }
+}

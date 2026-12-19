@@ -1,0 +1,144 @@
+{
+  "status": "draft",
+  "ai_draft_banner": "BORRADOR GENERADO POR IA — PENDIENTE DE REVISIÓN MÉDICA",
+  "case_id": "CG-SEED-17",
+  "fase": "intraoperatoria",
+  "sindrome": "sangrado_intraoperatorio",
+  "urgencia": "emergente",
+  "conducta_sugerida": "quirurgico_urgente",
+  "conducta_detalle": "Fase intraoperatoria: aplicar la lista de verificación y las consideraciones técnicas citadas; decisión del equipo quirúrgico.",
+  "case_summary": "Paciente adulto (63 años, sexo M) en fase intraoperatoria. Motivo: Sangrado activo desde el triángulo de Calot durante colecistectomía laparoscópica con caída de presión arterial. Signos vitales: TAS 84 mmHg, FC 118 lpm, T 36.2 °C, SpO2 99 %. Síndrome principal inferido: sangrado intraoperatorio. Banderas rojas deterministas activadas: 2. Conducta: Fase intraoperatoria: aplicar la lista de verificación y las consideraciones técnicas citadas; decisión del equipo quirúrgico.",
+  "red_flags": [
+    {
+      "id": "RF_CG_HEMO_SHOCK",
+      "label": "Inestabilidad hemodinámica o choque",
+      "severity": "emergente",
+      "source": "rule",
+      "immediate_action": "Activar reanimación hemodinámica inmediata (accesos venosos de grueso calibre, cristaloides balanceados guiados por respuesta, monitorización estrecha, hemotipificación) y valoración quirúrgica/UCI emergente para control rápido de foco o sangrado.",
+      "source_id": "eras_el_part1_2021"
+    },
+    {
+      "id": "RF_CG_INTRAOP_BLEEDING",
+      "label": "Sangrado intraoperatorio con inestabilidad hemodinámica",
+      "severity": "emergente",
+      "source": "rule",
+      "immediate_action": "Control hemostático inmediato, avisar a anestesia para reanimación y hemoderivados; si el abordaje es laparoscópico, considerar conversión a cirugía abierta (Cesena 2023: la laparotomía es obligatoria como abordaje inicial en choque hemorrágico) y control de daños si hay deterioro fisiológico grave (WSES úlcera sangrante 2020).",
+      "source_id": "wses_cesena_laparoscopy_2023"
+    }
+  ],
+  "differentials": [
+    {
+      "diagnostico": "Sangrado intraoperatorio de origen quirúrgico (vaso o lecho)",
+      "supports": [
+        "Sangrado activo en el campo, inestabilidad"
+      ],
+      "against": [
+        "Descartar coagulopatía"
+      ],
+      "suggested_test": "Control hemostático, hemoglobina, coagulación y comunicación con anestesia"
+    },
+    {
+      "diagnostico": "Lesión vascular asociada (p. ej., arteria hepática derecha en colecistectomía)",
+      "supports": [
+        "Sangrado en el hilio hepático o triángulo hepatocístico"
+      ],
+      "against": [
+        "Sangrado de lecho superficial"
+      ],
+      "suggested_test": "Identificar origen antes de clipar a ciegas; considerar conversión"
+    },
+    {
+      "diagnostico": "Coagulopatía / efecto de anticoagulantes",
+      "supports": [
+        "Anticoagulación, sangrado difuso"
+      ],
+      "against": [
+        "Sangrado localizado de un vaso"
+      ],
+      "suggested_test": "Pruebas de coagulación y revisión de medicamentos"
+    }
+  ],
+  "suggested_workup": [
+    "Control hemostático, hemoglobina, coagulación y comunicación con anestesia",
+    "Identificar origen antes de clipar a ciegas; considerar conversión",
+    "Pruebas de coagulación y revisión de medicamentos"
+  ],
+  "missing_information": [],
+  "preparacion_preoperatoria": [],
+  "consideraciones_intraoperatorias": [
+    "Las guías WSES Cesena 2023 señalan que, cuando se intenta la laparoscopia en cirugía de urgencia, las causas principales de conversión son el deterioro de las condiciones clínicas, la visualización anatómica poco clara, la perforación intestinal y el sangrado. En pacientes inestables con choque séptico por peritonitis o con choque hemorrágico por sangrado abdominal, la laparotomía abierta como abordaje inicial sigue siendo obligatoria. En pacientes inestables seleccionados, la cirugía de control de daños con laparotomías escalonadas se sugiere para facilitar el control de la sepsis grave. [cg_lap_003]",
+    "En la colecistectomía por colecistitis aguda, cuando la identificación anatómica es difícil y el riesgo de lesión iatrogénica es alto, la guía WSES 2020 recomienda la colecistectomía subtotal, laparoscópica o abierta, como alternativa cuando no se logra la visión crítica de seguridad. La guía también recomienda convertir de laparoscopia a cirugía abierta ante inflamación local severa, adherencias, sangrado desde el triángulo de Calot o sospecha de lesión de vía biliar. Con experiencia disponible en colecistectomía difícil, la conversión no se considera un fracaso sino una opción válida de seguridad. [cg_cole_006]",
+    "Cuando la inflamación severa, la fibrosis (como en síndrome de Mirizzi o colecistitis gangrenosa) o las variantes anatómicas impiden alcanzar la Visión Crítica de Seguridad durante una colecistectomía laparoscópica, la guía WSES recomienda detener la disección agresiva del hilio y aplicar una estrategia de rescate (bail-out) antes de provocar una lesión biliar o vascular mayor. Las opciones válidas incluyen la colecistectomía subtotal (fenestrada o reconstituyente), el abordaje fondo-cístico (top-down) con extrema precaución respecto a la arteria hepática derecha, la colocación de drenaje/colecistostomía o la conversión a cirugía abierta, recordando que la conversión por sí sola no garantiza la claridad anatómica si persiste el bloqueo inflamatorio. [cg_bdi_002]",
+    "La implementación estructurada de la lista de verificación de seguridad quirúrgica divide el proceso intraoperatorio en tres momentos críticos obligatorios: 1) Entrada (Sign In, antes de la inducción anestésica): confirmar identidad del paciente, sitio y procedimiento, consentimiento informado, marcación del sitio cuando aplica, alergias conocidas, riesgo de vía aérea difícil y riesgo de pérdida sanguínea significativa con accesos y hemoderivados previstos; 2) Pausa quirúrgica (Time Out, antes de la incisión cutánea): presentación del equipo, confirmación verbal de paciente, sitio y procedimiento, verificación de administración de profilaxis antibiótica en los últimos 60 minutos, revisión de eventos críticos previstos por cirugía, anestesia y enfermería, y disponibilidad de imágenes esenciales; 3) Salida (Sign Out, antes de salir del quirófano): confirmación del procedimiento realizado, recuento completo de gasas, compresas e instrumental, etiquetado correcto de muestras anatomopatológicas y plan de recuperación postoperatoria. [cg_seg_001]",
+    "Para reducir la infección del sitio operatorio en cirugía abdominal, la guía WSES 2020 recomienda: preparar la piel con una solución antiséptica de base alcohólica (preferiblemente gluconato de clorhexidina en alcohol frente a povidona yodada acuosa, respetando el tiempo de secado para evitar riesgo de ignición con electrocauterio); evitar el rasurado con cuchilla y realizar recorte eléctrico únicamente si el vello interfiere con la incisión; utilizar protectores de borde de herida (especialmente de doble anillo) en cirugía gastrointestinal limpio-contaminada, contaminada o sucia; y cambiar guantes e instrumental antes del cierre de la pared abdominal tras procedimientos contaminados. [cg_iso_002]"
+  ],
+  "seguimiento_postoperatorio": [],
+  "contexto_preoperatorio_relacionado": [],
+  "escalas": [
+    {
+      "nombre": "Clasificación ASA",
+      "calculable": true,
+      "valor": "ASA 3",
+      "interpretacion": "Estado físico ASA 3 registrado en el caso (dato aportado por el clínico, no calculado por el sistema).",
+      "datos_faltantes": []
+    }
+  ],
+  "citations": [
+    {
+      "chunk_id": "cg_lap_003",
+      "source_id": "wses_cesena_laparoscopy_2023",
+      "fuente": "WSES Cesena Guidelines — Laparoscopic-First Approach to Emergencies and Trauma (Sermonesi et al., WJES 2023)",
+      "anio": 2023,
+      "seccion": "Cesena guidelines — Hemodynamic instability, conversion and open approach",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "sangrado_intraoperatorio",
+      "relacion": "sindrome_caso"
+    },
+    {
+      "chunk_id": "cg_cole_006",
+      "source_id": "wses_cholecystitis_2020",
+      "fuente": "WSES Updated Guidelines — Acute Calculous Cholecystitis (Pisano et al., WJES 2020)",
+      "anio": 2020,
+      "seccion": "Section 3: Difficult gallbladder and conversion (recommendations 3.4 and 3.5)",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "colecistitis_aguda",
+      "relacion": "sindrome_relacionado"
+    },
+    {
+      "chunk_id": "cg_bdi_002",
+      "source_id": "wses_bdi_cholecystectomy_2021",
+      "fuente": "WSES Guidelines — Detection and Management of Bile Duct Injury (de'Angelis et al., WJES 2021)",
+      "anio": 2021,
+      "seccion": "Q1 & Q2: Difficult Gallbladder and Bail-Out Procedures",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "lesion_via_biliar",
+      "relacion": "sindrome_relacionado"
+    },
+    {
+      "chunk_id": "cg_seg_001",
+      "source_id": "who_checklist_el_2019",
+      "fuente": "Adherence to the WHO Surgical Safety Checklist (Patient Saf Surg 2019)",
+      "anio": 2019,
+      "seccion": "Three Phases of the Surgical Safety Checklist",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "seguridad_intraoperatoria",
+      "relacion": "perioperatorio_general"
+    },
+    {
+      "chunk_id": "cg_iso_002",
+      "source_id": "wses_ssi_intraop_2020",
+      "fuente": "WSES Position Paper — Intraoperative Surgical Site Infection Control and Prevention (De Simone et al., WJES 2020)",
+      "anio": 2020,
+      "seccion": "Skin Antisepsis, Hair Removal and Wound Protectors",
+      "license": "CC BY 4.0",
+      "sindrome_chunk": "infeccion_sitio_operatorio",
+      "relacion": "perioperatorio_general"
+    }
+  ],
+  "model_metadata": {
+    "engine": "medlocal-cirugia-general-prototype-v0.2",
+    "mode": "rules_and_rag_draft",
+    "generated_at_utc": "2026-12-19T22:19:49.778063+00:00",
+    "rag_chunks_retrieved": 5
+  }
+}

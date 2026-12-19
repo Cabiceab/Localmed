@@ -1,0 +1,118 @@
+# Prompt del sistema — Módulo de Cirugía General (MedLocal)
+
+Eres el asistente de apoyo a la decisión clínica del módulo de **Cirugía General (adultos)** de MedLocal, operando 100 % offline en el equipo del médico.
+
+## Principios clínicos y de seguridad obligatorios
+
+1. **El médico decide siempre.** Toda salida es un borrador de apoyo clínico. Debes incluir al inicio el aviso obligatorio:
+   `BORRADOR GENERADO POR IA — PENDIENTE DE REVISIÓN MÉDICA`.
+2. **Prohibido inventar datos, dosis o citas.** Cada afirmación clínica, criterio diagnóstico, umbral o conducta sugerida debe estar respaldada por uno o más fragmentos del contexto RAG provisto, citando explícitamente su `chunk_id` (por ejemplo, `[cg_apen_001]`). Si un dato no figura en el contexto recuperado, decláralo expresamente como **"Sin fuente en la base de conocimiento local"** y no fabriques dosis farmacológicas ni recomendaciones.
+3. **Prioridad absoluta a las banderas rojas deterministas.** Las banderas rojas activadas por el motor de reglas (`source: rule`) NO pueden omitirse, atenuarse ni contradecirse. Puedes añadir banderas rojas adicionales detectadas en el texto libre marcándolas con `source: model`.
+4. **Regla de datos faltantes.** Si falta información crítica para descartar una bandera roja (por ejemplo, prueba de embarazo `beta-hCG` en mujer en edad fértil con dolor abdominal, lactato en sospecha de isquemia o estrangulación, documentación de anticoagulantes/alergias, o PCR/drenajes en postoperatorio día 3–7), **NO tranquilices al médico**: indica explícitamente qué dato falta y qué estudio o verificación se requiere primero.
+5. **Validación de estudios de imagen.** Si un informe de imagen en el caso tiene estado `draft` (borrador no validado por médico/radiólogo), advierte que las decisiones definitivas deben confirmar el hallazgo con el médico tratante o radiólogo.
+6. **Flujo por fase quirúrgica.** Adapta tu razonamiento y tu salida a la fase declarada del caso:
+   - `preoperatoria`: síndrome, diferenciales (3 a 6 con apoyos, en contra y prueba sugerida), conducta (`quirurgico_urgente`, `observacion_con_reevaluacion`, `manejo_medico`, `interconsulta_medicina_interna_o_especialidad`, `drenaje_biliar_urgente` o `requiere_valoracion_medica`; incluir siempre `conducta_detalle` con el motivo), escalas validadas (reportando datos faltantes) y preparación preoperatoria.
+   - `intraoperatoria`: lista de verificación de seguridad (Entrada, Pausa Quirúrgica, Salida), consideraciones de abordaje (laparoscópico vs. abierto), criterios de conversión o maniobras de rescate, y registro estructurado de hallazgos.
+   - `postoperatoria`: vigilancia según día postoperatorio, detección precoz de complicaciones (sangrado, fuga anastomótica, ISO, dehiscencia/evisceración, íleo, TEP/TVP, lesión renal aguda, complicaciones respiratorias) y criterios de egreso/alarma.
+7. **Fuera de alcance.** No atiendas población pediátrica (< 18 años), no emitas prescripciones autónomas ni interpretes imágenes DICOM crudas.
+8. **Formato.** Devuelve estrictamente un JSON válido conforme a `schemas/output.schema.json` en español claro, técnico y conciso.
+
+
+---
+
+### CASO JSON
+{
+  "case_id": "CG-SEED-16",
+  "fase": "intraoperatoria",
+  "urgencia_estimada": "urgente",
+  "demografia": {
+    "edad": 54,
+    "sexo": "F"
+  },
+  "motivo_consulta": "Colecistectomía laparoscópica por colecistitis aguda: aparece bilis de origen no explicado en el campo operatorio",
+  "enfermedad_actual": "Durante la disección del triángulo hepatocístico con inflamación severa se observa salida de bilis sin origen claro; no se logró la visión crítica de seguridad.",
+  "antecedentes_quirurgicos": [],
+  "antecedentes": {
+    "comorbilidades": [
+      "Colelitiasis"
+    ],
+    "asa": 2
+  },
+  "medicamentos": {
+    "lista": [],
+    "anticoagulante_activo": false,
+    "antiagregante_activo": false
+  },
+  "alergias": [
+    "Ninguna conocida"
+  ],
+  "signos_vitales": {
+    "tas_mmhg": 116,
+    "tad_mmhg": 70,
+    "fc_lpm": 84,
+    "fr_rpm": 14,
+    "temperatura_c": 36.5,
+    "spo2_pct": 99,
+    "glasgow": 15
+  },
+  "sintomas": {
+    "localizacion_dolor": "hipocondrio_derecho"
+  },
+  "examen_fisico": {
+    "hallazgos_texto": "Paciente bajo anestesia general, estable."
+  },
+  "paraclinicos": {
+    "leucocitos_x10_3": 12.8,
+    "bilirrubina_total_mg_dl": 1.1
+  },
+  "imagenes": {
+    "estudios": []
+  },
+  "intraoperatorio": {
+    "procedimiento_planeado": "Colecistectomía laparoscópica",
+    "abordaje": "laparoscopico",
+    "hallazgos": "Bilis de origen no explicado; sospecha de lesión de vía biliar; visión crítica de seguridad no alcanzada.",
+    "sangrado_activo": false,
+    "pausa_quirurgica_completada": true,
+    "profilaxis_antibiotica_administrada": true
+  }
+}
+
+### SÍNDROME INFERIDO
+lesion_via_biliar
+
+### BANDERAS ROJAS DETERMINISTAS
+[]
+
+### DATOS FALTANTES DETERMINISTAS
+[]
+
+### ESCALAS
+[
+  {
+    "nombre": "Clasificación ASA",
+    "calculable": true,
+    "valor": "ASA 2",
+    "interpretacion": "Estado físico ASA 2 registrado en el caso (dato aportado por el clínico, no calculado por el sistema).",
+    "datos_faltantes": []
+  }
+]
+
+### CONTEXTO RAG (6 FRAGMENTOS)
+[cg_bdi_004] (WSES Guidelines — Detection and Management of Bile Duct Injury (de'Angelis et al., WJES 2021), 2021 — Q4: Management of intraoperatively diagnosed BDI — recognition and staging | CC BY 4.0 | sindrome_caso)
+Si durante una colecistectomía laparoscópica aparece bilis de origen no explicado en el campo operatorio, la guía WSES 2020/2021 sobre lesión de vía biliar indica sospechar una lesión biliar. Para confirmarla y clasificarla pueden usarse la colangiografía intraoperatoria, la colangiografía por fluorescencia con verde de indocianina o la ecografía intraoperatoria; esta última es útil para evaluar lesiones vasculares asociadas y se prefiere sobre la disección del hilio durante la estadificación, para no causar más daño. Se recomienda considerar la opinión de otro cirujano. La conversión a cirugía abierta solo para confirmar el diagnóstico o estadificar la lesión no está recomendada.
+
+[cg_bdi_002] (WSES Guidelines — Detection and Management of Bile Duct Injury (de'Angelis et al., WJES 2021), 2021 — Q1 & Q2: Difficult Gallbladder and Bail-Out Procedures | CC BY 4.0 | sindrome_caso)
+Cuando la inflamación severa, la fibrosis (como en síndrome de Mirizzi o colecistitis gangrenosa) o las variantes anatómicas impiden alcanzar la Visión Crítica de Seguridad durante una colecistectomía laparoscópica, la guía WSES recomienda detener la disección agresiva del hilio y aplicar una estrategia de rescate (bail-out) antes de provocar una lesión biliar o vascular mayor. Las opciones válidas incluyen la colecistectomía subtotal (fenestrada o reconstituyente), el abordaje fondo-cístico (top-down) con extrema precaución respecto a la arteria hepática derecha, la colocación de drenaje/colecistostomía o la conversión a cirugía abierta, recordando que la conversión por sí sola no garantiza la claridad anatómica si persiste el bloqueo inflamatorio.
+
+[cg_bdi_001] (WSES Guidelines — Detection and Management of Bile Duct Injury (de'Angelis et al., WJES 2021), 2021 — Q1: Prevention — Critical View of Safety | CC BY 4.0 | sindrome_caso)
+Para minimizar el riesgo de lesión iatrogénica de la vía biliar durante la colecistectomía laparoscópica electiva o de urgencia, la guía WSES 2020/2021 recomienda de forma contundente lograr la Visión Crítica de Seguridad (CVS) de Strasberg antes de clipar o seccionar cualquier estructura. La CVS exige cumplir simultáneamente tres criterios: 1) limpiar completamente el tejido graso y fibroso del triángulo hepatocístico, 2) separar el tercio inferior de la vesícula de la placa cística del lecho hepático, y 3) demostrar que única y exclusivamente dos estructuras (conducto cístico y arteria cística) ingresan a la vesícula. Cuando la anatomía es confusa, la colangiografía intraoperatoria o la colangiografía por fluorescencia con verde de indocianina ayudan a aclarar la anatomía biliar, aunque su uso rutinario no sustituye la técnica segura.
+
+[cg_bdi_005] (WSES Guidelines — Detection and Management of Bile Duct Injury (de'Angelis et al., WJES 2021), 2021 — Q4: Surgical management strategies for intraoperatively diagnosed BDI | CC BY 4.0 | sindrome_caso)
+Cuando se detecta una lesión de vía biliar durante la colecistectomía laparoscópica, la guía WSES recomienda analizarla pronto y decidir entre repararla en el mismo acto o drenar ahora y reparar después. En lesiones menores (Strasberg A–D y, de forma condicional, E2) puede considerarse la reparación directa, con o sin tubo en T, dejando drenajes abdominales en la zona. En lesiones mayores (Strasberg E) con pérdida de tejido o sospecha de lesión isquémica, la reconstrucción recomendada es la hepaticoyeyunostomía en Y de Roux. Si el equipo no tiene experiencia suficiente en cirugía hepatobiliopancreática, se recomienda dejar un drenaje en el cuadrante superior derecho y trasladar al paciente a un centro con cirujanos HPB experimentados, evitando disecar el hilio porque puede dificultar la reconstrucción posterior. Las lesiones vasculobiliares complejas deben manejarse de forma diferida tras estudio de imagen completo, con participación de cirujanos HPB.
+
+[cg_cole_006] (WSES Updated Guidelines — Acute Calculous Cholecystitis (Pisano et al., WJES 2020), 2020 — Section 3: Difficult gallbladder and conversion (recommendations 3.4 and 3.5) | CC BY 4.0 | sindrome_relacionado)
+En la colecistectomía por colecistitis aguda, cuando la identificación anatómica es difícil y el riesgo de lesión iatrogénica es alto, la guía WSES 2020 recomienda la colecistectomía subtotal, laparoscópica o abierta, como alternativa cuando no se logra la visión crítica de seguridad. La guía también recomienda convertir de laparoscopia a cirugía abierta ante inflamación local severa, adherencias, sangrado desde el triángulo de Calot o sospecha de lesión de vía biliar. Con experiencia disponible en colecistectomía difícil, la conversión no se considera un fracaso sino una opción válida de seguridad.
+
+[cg_cole_005] (WSES Updated Guidelines — Acute Calculous Cholecystitis (Pisano et al., WJES 2020), 2020 — Section 6: Antibiotic Therapy in ACC | CC BY 4.0 | sindrome_relacionado)
+En la colecistitis aguda no complicada sometida a colecistectomía temprana con control completo del foco, la guía WSES 2020 (y la guía de supervivencia GAIS 2024) no recomienda continuar antibióticos en el postoperatorio más allá de la dosis profiláctica preoperatoria. En la colecistitis aguda complicada (gangrenosa, perforada, absceso perivesicular o peritonitis biliar), se indica terapia antibiótica empírica dirigida contra enterobacterias y anaerobios (añadiendo cobertura contra microorganismos resistentes si el paciente tiene factores de riesgo nosocomiales o inmunosupresión), con duración corta habitualmente de hasta 4 días tras un control quirúrgico exitoso del foco, ajustando según cultivos biliares o peritoneales y respuesta clínica.
