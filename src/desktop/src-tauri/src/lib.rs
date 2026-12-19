@@ -106,6 +106,30 @@ fn start_core(app: &tauri::App) -> Option<Child> {
         cmd.creation_flags(CREATE_NO_WINDOW);
     }
 
+    // El núcleo y llama-server forman su propio grupo de procesos para poder
+    // cerrarlos juntos. En Unix, si la app muere de forma abrupta, el núcleo
+    // recibe SIGTERM (PR_SET_PDEATHSIG).
+    #[cfg(unix)]
+    {
+        use std::os::unix::process::CommandExt;
+        cmd.process_group(0);
+    }
+    #[cfg(target_os = "linux")]
+    {
+        use std::os::unix::process::CommandExt;
+        let parent = unsafe { libc::getpid() };
+        unsafe {
+            cmd.pre_exec(move || {
+                libc::prctl(libc::PR_SET_PDEATHSIG, libc::SIGTERM);
+                // Si la app murió entre el fork y prctl, no quedarse huérfano.
+                if libc::getppid() != parent {
+                    libc::raise(libc::SIGTERM);
+                }
+                Ok(())
+            });
+        }
+    }
+
     match cmd.spawn() {
         Ok(child) => Some(child),
         Err(err) => {
@@ -116,7 +140,30 @@ fn start_core(app: &tauri::App) -> Option<Child> {
 }
 
 fn stop_core(child: &mut Child) {
-    // Terminar también a llama-server, que es hijo del núcleo.
+    // Cierre ordenado: SIGTERM al núcleo y a todo su grupo de procesos (incluye
+    // llama-server). Con SIGKILL el núcleo no ejecutaría su apagado y llama-server
+    // quedaría huérfano.
+    #[cfg(unix)]
+    {
+        let pid = child.id() as i32;
+        unsafe {
+            libc::kill(-pid, libc::SIGTERM);
+            libc::kill(pid, libc::SIGTERM);
+        }
+        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(10);
+        while std::time::Instant::now() < deadline {
+            let core_done = matches!(child.try_wait(), Ok(Some(_)));
+            let group_done = unsafe { libc::kill(-pid, 0) != 0 };
+            if core_done && group_done {
+                return;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(100));
+        }
+        unsafe {
+            libc::kill(-pid, libc::SIGKILL);
+        }
+    }
+    // En Windows, terminar también a llama-server, que es hijo del núcleo.
     #[cfg(windows)]
     {
         use std::os::windows::process::CommandExt;
