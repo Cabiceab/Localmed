@@ -1,0 +1,28 @@
+# Modelos y pesos (demasiado grandes para git)
+*.gguf
+*.onnx
+*.safetensors
+models/
+
+# Datos clínicos locales, licencias y secretos
+*.db
+*.sqlite
+*.lic
+.env
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node / Tauri
+node_modules/
+target/
+apps/**/src-tauri/binaries/
+
+# Sistema
+.DS_Store
+Thumbs.db
