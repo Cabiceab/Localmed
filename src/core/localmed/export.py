@@ -39,7 +39,15 @@ def render_text(payload: dict[str, Any], banner: str) -> str:
         lines.append("Informe")
         for key in ("indication", "technique", "comparison", "findings", "findings_text", "impression", "recommendations"):
             if report.get(key):
-                lines += [key, str(report[key]), ""]
+                value = report[key]
+                if isinstance(value, list):
+                    value = "\n".join(str(item) for item in value)
+                lines += [key, str(value), ""]
+    if payload.get("suggested_plan"):
+        lines.append("Plan")
+        for item in payload["suggested_plan"]:
+            lines.append(f"- {item}")
+        lines.append("")
     if payload.get("suggested_workup"):
         lines.append("Plan sugerido")
         for item in payload["suggested_workup"]:

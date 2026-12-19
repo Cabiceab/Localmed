@@ -69,6 +69,7 @@ fn start_core(app: &tauri::App) -> Option<Child> {
     cmd.args(["--port", CORE_PORT])
         .env("LOCALMED_ROOT", &resource_dir)
         .env("LOCALMED_DATA", &data_dir)
+        .env("LOCALMED_PARENT_PID", std::process::id().to_string())
         .stdin(Stdio::null());
 
     if let Some(llama_dir) = find_llama_dir(&resource_dir) {

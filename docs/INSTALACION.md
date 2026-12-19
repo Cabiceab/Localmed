@@ -16,11 +16,32 @@
 | :--- | :--- |
 | LLM de texto GGUF | `models/*.gguf` o `LOCALMED_MODEL_PATH` |
 | Embeddings ONNX | `models/embeddings/multilingual-e5-small/model.onnx` y `tokenizer.json` |
-| VLM opcional | un GGUF con `vl`/`vision` en el nombre y su `*mmproj*.gguf` |
+| VLM opcional | `models/vlm/SmolVLM-500M-Instruct-Q8_0.gguf` y `models/vlm/mmproj-SmolVLM-500M-Instruct-Q8_0.gguf` |
 | llama-server | `vendor/llama/**/llama-server` o `LOCALMED_LLAMA_SERVER` |
 
 Sin embeddings, el RAG sigue funcionando con FTS5 y un vector hash local.
-Sin VLM, Radiología carga y previsualiza la imagen, pero no interpreta píxeles.
+Sin VLM, Radiología carga y previsualiza la imagen, pero no interpreta píxeles. El visor sí usa los píxeles originales para zoom, paneo y ventana/nivel.
+
+## Códecs DICOM
+
+El núcleo incluye `pylibjpeg` (MIT) y `pylibjpeg-openjpeg` (MIT, OpenJPEG BSD) para JPEG 2000. `pylibjpeg-libjpeg` es **GPLv3**: permite redistribución, pero obligaría a licenciar el conjunto bajo GPL, así que no se empaqueta. Si un DICOM comprimido no se puede decodificar, la carga devuelve un mensaje claro y no cierra la aplicación.
+
+## Clasificador de RX de tórax (opcional)
+
+`densenet121-res224-nih` de TorchXRayVision, Apache-2.0, solo RX de tórax frontal. No se usa la variante `-all`. Descarga/exportación: `python tools/fetch_models.py --chest-onnx` (requiere torch solo en la máquina de descarga). Si el ONNX ya está en `models/vision/`, el instalador lo incluye como recurso local.
+
+Atribución NIH ChestX-ray14: datos del NIH Clinical Center, https://nihcc.app.box.com/v/ChestXray-NIHCC. Cita: Wang et al., ChestX-ray8, IEEE CVPR 2017.
+
+## Modelo de visión opcional
+
+El prototipo usa **SmolVLM-500M-Instruct** (Hugging Face `HuggingFaceTB/SmolVLM-500M-Instruct`, pesos GGUF `ggml-org/SmolVLM-500M-Instruct-GGUF`).
+
+- Licencia: **Apache 2.0**, que permite uso comercial si se conservan los avisos de licencia.
+- Motor: `llama-server --mmproj`.
+- Descarga: `python tools/fetch_models.py --vlm`.
+- No se eligió Qwen2.5-VL-3B porque sus pesos están bajo Qwen Research License (no comercial sin acuerdo aparte).
+
+Sin ese par GGUF + mmproj, el informe declara que la imagen no fue leída.
 
 ## Windows
 

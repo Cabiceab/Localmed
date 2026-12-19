@@ -38,6 +38,8 @@ a = Analysis(
         "sqlite_vec",
         "onnxruntime",
         "pydicom",
+        "pylibjpeg",
+        "openjpeg",
         "PIL",
         "yaml",
         "jsonschema",

@@ -1,8 +1,7 @@
 {
   "id": "radiologia",
   "name": "Radiología",
-  "description": "Apoyo a la lectura preliminar de RX, correlato clínico y borrador de informe.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "clinical_status": "borrador_pendiente_revision_radiologo",
   "disclaimer": "Herramienta de apoyo a la interpretación preliminar, correlación clínica y redacción de borradores. No es un dispositivo médico diagnóstico autónomo.",
   "license_feature": "module.radiologia",
@@ -45,5 +44,58 @@
     "PUT /api/v1/radiology/report/{study_id}/validate",
     "GET /api/v1/radiology/studies/{study_id}",
     "POST /api/v1/radiology/export/{study_id}"
-  ]
+  ],
+  "description": "Módulo de Radiología funcional offline: visor DICOM/JPG-PNG interactivo, clasificador ONNX opcional para RX de tórax, correlación con motivo de estudio, red flags deterministas y borrador estructurado editable/versionado.",
+  "workstation_capabilities": {
+    "viewer": {
+      "formats": [
+        "DICOM",
+        "PNG",
+        "JPG",
+        "JPEG"
+      ],
+      "tools_mvp": [
+        "zoom",
+        "pan",
+        "window_level",
+        "brightness_contrast",
+        "presets_by_modality",
+        "invert_monochrome1",
+        "rotate_flip",
+        "fit_and_1to1",
+        "distance_measure",
+        "annotations",
+        "series_thumbnails"
+      ],
+      "tools_phase2": [
+        "angle_measure",
+        "cine_multiframe_full",
+        "side_by_side_prior_sync",
+        "watch_folder"
+      ]
+    },
+    "vision_classifier": {
+      "recommended_model": "torchxrayvision/densenet121-res224-nih",
+      "format": "ONNX",
+      "license": "Apache-2.0",
+      "approx_size_mb": 29,
+      "supported_modalities": [
+        "RX_TORAX"
+      ],
+      "optional": true,
+      "fallback_mode": "physician_viewer_only_or_metadata_and_clinical"
+    },
+    "report_workflow": {
+      "states": [
+        "ingested",
+        "ai_draft",
+        "edited",
+        "validated_by_physician",
+        "exported",
+        "amended_draft"
+      ],
+      "immutable_validated_versions": true,
+      "requires_red_flag_ack_before_sign": true
+    }
+  }
 }

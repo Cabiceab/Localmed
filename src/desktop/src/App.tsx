@@ -1,5 +1,6 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { analyzeStream, api, bootstrap, downloadResponse } from "./api";
+import RadiologyViewer from "./RadiologyViewer";
 
 type View = "license" | "home" | "case" | "radiology" | "settings" | "result";
 
@@ -171,7 +172,18 @@ function LicenseScreen({ onActivated }: { onActivated: () => Promise<void> }) {
       <input type="file" accept=".lic,.json" onChange={(e) => e.target.files && onFile(e.target.files[0])} />
       <label>O pegue el contenido</label>
       <textarea value={text} onChange={(e) => setText(e.target.value)} />
-      <p><button className="primary" onClick={activate}>Activar</button></p>
+      <p>
+        <button className="primary" onClick={activate}>Activar</button>{" "}
+        <button className="secondary" onClick={async () => {
+          try {
+            await api.trial();
+            setMsg("Licencia de prueba activada");
+            await onActivated();
+          } catch (err) {
+            setMsg(String(err));
+          }
+        }}>Activar licencia de prueba del prototipo</button>
+      </p>
       {msg && <p>{msg}</p>}
     </div>
   );
@@ -214,7 +226,7 @@ function Home({ license, modules, cases, onOpen, onCase }: any) {
 function CaseForm({ moduleId, busy, stream, onAnalyze }: any) {
   const [form, setForm] = useState<any>({
     age: 55, sex: "M", chief_complaint: "", history_present_illness: "", past_history: "",
-    medications: "", allergies: "", physical_exam: "", labs: "", ecg: "", surgical_history: "", imaging: "",
+    medications: "", allergies: "", physical_exam: "", labs: "", ecg: "",     surgical_history: "", imaging: "", fase: "preoperatoria",
     vitals: { ...emptyVitals },
   });
   const title = moduleId === "cirugia-general" ? "Cirugía General" : "Medicina Interna";
@@ -242,6 +254,12 @@ function CaseForm({ moduleId, busy, stream, onAnalyze }: any) {
       <textarea value={form.past_history} onChange={(e) => set("past_history", e.target.value)} />
       {moduleId === "cirugia-general" && (
         <>
+          <label>Fase quirúrgica</label>
+          <select value={form.fase} onChange={(e) => set("fase", e.target.value)}>
+            <option value="preoperatoria">Preoperatoria</option>
+            <option value="intraoperatoria">Intraoperatoria</option>
+            <option value="postoperatoria">Postoperatoria</option>
+          </select>
           <label>Antecedentes quirúrgicos</label>
           <textarea value={form.surgical_history} onChange={(e) => set("surgical_history", e.target.value)} />
         </>
@@ -313,11 +331,11 @@ function RadiologyView({ onDone }: { onDone: (id: string, data: any) => void }) 
       <input type="file" multiple accept=".dcm,.png,.jpg,.jpeg" onChange={(e) => setFiles(e.target.files)} />
       <p><button className="secondary" onClick={upload} disabled={busy}>Cargar y previsualizar</button></p>
       {ingest && (
-        <div className="grid three">
+        <div>
           {ingest.images.map((img: any) => (
             <div key={img.image_id}>
-              <img className="preview" src={img.preview_url} alt={img.filename} />
-              <p className="muted">{img.filename} · {img.source_type}</p>
+              <RadiologyViewer studyId={ingest.study_id} imageId={img.image_id} studyType={form.study_type} label={`${img.filename} · ${img.source_type}`} />
+              <p className="muted">{img.filename} · {img.source_type}{img.series_uid ? ` · serie ${img.series_uid}` : ""}</p>
               <ul>{(img.quality?.notes || []).map((n: string) => <li key={n}>{n}</li>)}</ul>
             </div>
           ))}
@@ -350,6 +368,8 @@ function ResultView({ moduleId, caseId, result, onChange, onBack }: any) {
   const radiology = moduleId === "radiologia";
   const [ack, setAck] = useState(false);
   const [signedMsg, setSignedMsg] = useState("");
+  const [amendReason, setAmendReason] = useState("");
+  const [versions, setVersions] = useState<any[]>([]);
   const flags = result.red_flags || result.urgent_flags || [];
   const report = result.report_draft || {};
   const validated = ["validated", "validated_by_physician"].includes(result.status);
@@ -366,14 +386,42 @@ function ResultView({ moduleId, caseId, result, onChange, onBack }: any) {
       onChange(signed.edited);
     }
     setSignedMsg("Validado por el médico. El borrador original de IA se conserva en el registro.");
+    if (radiology) {
+      const study = await api.radiologyStudy(caseId);
+      setVersions(study.report_versions || []);
+    }
+  }
+  async function amend() {
+    if (!amendReason.trim()) {
+      setSignedMsg("Indique el motivo de la enmienda.");
+      return;
+    }
+    const amended = await api.amend(caseId, amendReason.trim(), result.report_draft || result);
+    onChange(amended.output || amended);
+    const study = await api.radiologyStudy(caseId);
+    setVersions(study.report_versions || []);
+    setSignedMsg(`Enmienda v${amended.version} abierta. La versión firmada anterior se conserva.`);
   }
   return (
     <div className="card">
       {validated ? <div className="banner">Documento validado por el médico</div> : (result.ai_draft_banner && <div className="banner">{result.ai_draft_banner}</div>)}
       {signedMsg && <p className="ok">{signedMsg}</p>}
+      {radiology && versions.length > 0 && (
+        <p className="muted">Versiones: {versions.map((item) => `v${item.version_number} ${item.status}`).join(" · ")}</p>
+      )}
       {result.vision_notice && <p className="error">{result.vision_notice}</p>}
       <h2>Resultado · {caseId}</h2>
       {result.case_summary && <p>{result.case_summary}</p>}
+      {(result.fase || result.urgencia || result.sindrome) && (
+        <p className="muted">Fase: {result.fase || "—"} · Urgencia: {result.urgencia || "—"} · Síndrome: {String(result.sindrome || "—").replace(/_/g, " ")}</p>
+      )}
+      {result.technical_quality && (
+        <>
+          <h3>Calidad técnica</h3>
+          <p>Adecuación: {result.technical_quality.adequacy}{result.technical_quality.non_dicom_warning ? " · advertencia no DICOM" : ""}</p>
+          <ul>{(result.technical_quality.limitations || []).map((n: string, i: number) => <li key={i}>{n}</li>)}</ul>
+        </>
+      )}
       {flags.length > 0 && (
         <div>
           <h3>Banderas / alertas</h3>
@@ -388,7 +436,7 @@ function ResultView({ moduleId, caseId, result, onChange, onBack }: any) {
       {result.differentials && (
         <>
           <h3>Diagnósticos diferenciales</h3>
-          <ol>{result.differentials.map((d: any, i: number) => <li key={i}><strong>{asText(d)}</strong>{d?.supports && <div className="muted">A favor: {asText(d.supports)}</div>}</li>)}</ol>
+          <ol>{result.differentials.map((d: any, i: number) => <li key={i}><strong>{asText(d)}</strong>{d?.supports && <div className="muted">A favor: {asText(d.supports)}</div>}{d?.against && <div className="muted">En contra: {asText(d.against)}</div>}{d?.reasoning && <div className="muted">Razonamiento: {asText(d.reasoning)}</div>}{d?.suggested_test && <div className="muted">Estudio sugerido: {asText(d.suggested_test)}</div>}</li>)}</ol>
         </>
       )}
       {result.conducta_sugerida && <p><strong>Conducta sugerida:</strong> {String(result.conducta_sugerida).replace(/_/g, " ")}. {result.conducta_detalle}</p>}
@@ -409,6 +457,30 @@ function ResultView({ moduleId, caseId, result, onChange, onBack }: any) {
         <>
           <h3>Plan / estudios sugeridos</h3>
           <ul>{result.suggested_workup.map((x: any, i: number) => <li key={i}>{asText(x)}</li>)}</ul>
+        </>
+      )}
+      {result.suggested_plan && (
+        <>
+          <h3>Plan sugerido</h3>
+          <ul>{result.suggested_plan.map((x: any, i: number) => <li key={i}>{asText(x)}</li>)}</ul>
+        </>
+      )}
+      {result.preparacion_preoperatoria?.length > 0 && (
+        <>
+          <h3>Preparación preoperatoria</h3>
+          <ul>{result.preparacion_preoperatoria.map((x: any, i: number) => <li key={i}>{asText(x)}</li>)}</ul>
+        </>
+      )}
+      {result.consideraciones_intraoperatorias?.length > 0 && (
+        <>
+          <h3>Consideraciones intraoperatorias</h3>
+          <ul>{result.consideraciones_intraoperatorias.map((x: any, i: number) => <li key={i}>{asText(x)}</li>)}</ul>
+        </>
+      )}
+      {result.seguimiento_postoperatorio?.length > 0 && (
+        <>
+          <h3>Seguimiento postoperatorio</h3>
+          <ul>{result.seguimiento_postoperatorio.map((x: any, i: number) => <li key={i}>{asText(x)}</li>)}</ul>
         </>
       )}
       {result.missing_information?.length > 0 && (
@@ -436,6 +508,12 @@ function ResultView({ moduleId, caseId, result, onChange, onBack }: any) {
       <ul>{(result.citations || []).map((c: any) => <li className="cite" key={c.chunk_id}>{c.title || c.fuente || c.doc_id || c.source_id} · {c.section || c.seccion} · {c.chunk_id}</li>)}</ul>
       <p>
         <button className="primary" onClick={validate} disabled={validated}>Validar / firmar</button>{" "}
+        {radiology && validated && (
+          <>
+            <input value={amendReason} onChange={(e) => setAmendReason(e.target.value)} placeholder="Motivo de la enmienda" />
+            <button className="secondary" onClick={amend}>Crear enmienda</button>{" "}
+          </>
+        )}
         <button className="secondary" onClick={() => exportFmt("pdf")}>Exportar PDF</button>{" "}
         <button className="secondary" onClick={() => exportFmt("docx")}>DOCX</button>{" "}
         <button className="secondary" onClick={() => exportFmt("txt")}>TXT</button>{" "}
@@ -457,7 +535,8 @@ function SettingsView({ settings, onRebuild }: any) {
       <p>Modelo en disco: {settings.model_path || "no encontrado"}</p>
       <p>llama-server: {settings.mock_llm ? "no activo en este arranque" : (settings.llama_binary || "no encontrado")} {settings.llama_error ? `· ${settings.llama_error}` : ""}</p>
       <p>Embeddings: {settings.embedding_backend}</p>
-      <p>Visión: {settings.vision_model || "no hay modelo de visión; Radiología usa metadatos + clínica"}</p>
+      <p>Visión: {settings.vision_ready ? `activa · ${settings.vision_model}` : (settings.vision_model || "no hay modelo de visión; Radiología no lee píxeles y lo declara")}</p>
+      {settings.vision_error && <p className="muted">Visión: {settings.vision_error}</p>}
       <p>Hardware: {settings.hardware?.os} · RAM {settings.hardware?.ram_gb} GB · CPU {settings.hardware?.cpu_count} · {settings.hardware?.gpu}</p>
       <p>Datos: {settings.data_dir}</p>
       <button className="primary" onClick={onRebuild}>Reconstruir índices RAG</button>

@@ -29,3 +29,20 @@ Responde estrictamente en JSON válido conforme a `schemas/output.schema.json`, 
 - `anti_omission_checklist`
 - `citations` (referencias exactas a `chunk_id`, `doc_id`, `section` y `source_ids`)
 - `missing_information`
+
+---
+
+## Reglas adicionales de Estación Radiológica Funcional (v0.2.0)
+
+1. **Transparencia sobre la fuente de visión (`vision_source`):**
+   - Si existe salida de clasificador ONNX de RX de tórax (`vision_findings`) **y** observaciones del médico en el visor (`viewer_findings`), combina ambas y marca `vision_source: "hybrid_onnx_and_physician"`.
+   - Si solo hay observaciones del médico desde el visor (`viewer_findings`), marca `vision_source: "physician_viewer_only"` y redacta el borrador con base en lo observado por el médico + contexto clínico.
+   - Si **no** hay modelo de visión instalado ni observaciones del visor (o si es RX de abdomen/ósea sin observaciones visuales), marca `vision_source: "metadata_and_clinical_only"`, advierte explícitamente que no se analizaron píxeles y **nunca inventes hallazgos visuales**; en su lugar, orienta qué signos buscar dirigidamente en el visor según el motivo de estudio y sugiere el borrador base editable.
+2. **Correlación explícita con el motivo de estudio (`study_reason_correlation`):**
+   - Responde de forma directa si los hallazgos explican el motivo de estudio (`si_probable`, `parcial`, `no_explica`, `no_evaluable_sin_imagen`).
+   - Advierte falsos negativos frecuentes de la radiografía simple cuando el estudio es normal frente a una sospecha clínica grave (p. ej., TEP, disección aórtica, perforación temprana, isquemia mesentérica, fractura oculta de escafoides o Salter-Harris I/V).
+3. **Diagnósticos diferenciales ordenados (`differential_diagnoses`):**
+   - Propón 2 a 4 diagnósticos diferenciales ordenados por plausibilidad clínica, señalando brevemente hallazgos a favor y aspectos en contra o por descartar.
+4. **Informe estructurado editable en 6 bloques:**
+   - Rellena siempre `indication`, `technique`, `comparison`, `findings` (y `findings_by_compartment` cuando sea posible), `impression` (lista numerada, hallazgo crítico primero) y `recommendations`.
+   - Si una imagen es JPG/PNG (8 bits), incluye la advertencia de limitación técnica dentro de `technique`.

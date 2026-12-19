@@ -10,12 +10,13 @@ def test_radiology_eval_red_flags():
     module = load_module(modules_dir() / "radiologia")
     path = modules_dir() / "radiologia" / "eval" / "casos_prueba.jsonl"
     cases = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
-    assert len(cases) == 6
+    assert len(cases) == 8
     failures = []
     for case in cases:
         result = evaluate_rules(module.rules, case["input"])
         got = {flag.get("rule_id") or flag.get("id") for flag in result["red_flags"]}
-        expected = set(case["expected_output"].get("expected_red_flags") or [])
+        expected_block = case.get("expected_output") or case
+        expected = set(expected_block.get("expected_red_flags") or [])
         if expected - got:
             failures.append({"case_id": case["case_id"], "missing": sorted(expected - got), "got": sorted(got)})
     assert not failures, failures

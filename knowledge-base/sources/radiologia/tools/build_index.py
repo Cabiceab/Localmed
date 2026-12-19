@@ -43,6 +43,11 @@ DEFAULT_EVAL_QUERIES = [
     ("estructura informe radiológico", "GENERAL", "general"),
     ("signo de Chilaiditi neumoperitoneo", "RX", "abdomen"),
     ("derrame pleural signo del menisco", "RX", "torax"),
+    ("MONOCHROME1 VOI LUT ventana nivel DICOM", "GENERAL", "general"),
+    ("pliegues cutáneos artefactos neumotórax portátil", "GENERAL", "general"),
+    ("disnea aguda RX tórax falsos negativos TEP", "GENERAL", "general"),
+    ("flujo validación firma enmienda borrador IA", "GENERAL", "general"),
+    ("descripción hallazgos localización morfología informe", "GENERAL", "general"),
 ]
 
 

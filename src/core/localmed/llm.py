@@ -45,6 +45,14 @@ def find_llama_server() -> Path | None:
     return None
 
 
+VISION_NAME_TAGS = ("vl", "vision", "llava", "smolvlm", "moondream", "qwen2-vl", "qwen2.5-vl")
+
+
+def _is_vision_weight(path: Path) -> bool:
+    name = path.name.lower()
+    return "mmproj" in name or any(tag in name for tag in VISION_NAME_TAGS)
+
+
 def find_gguf_model() -> Path | None:
     env = os.environ.get("LOCALMED_MODEL_PATH")
     if env and Path(env).is_file():
@@ -53,9 +61,17 @@ def find_gguf_model() -> Path | None:
     for models in model_search_dirs():
         if models.is_dir():
             ggufs.extend(sorted(models.glob("*.gguf")) + sorted(models.rglob("*.gguf")))
-    # Prefer text models over mmproj
-    text = [p for p in ggufs if "mmproj" not in p.name.lower() and "embed" not in p.name.lower()]
-    return text[0] if text else None
+    # Prefer text models over mmproj / VLM weights
+    text = [p for p in ggufs if not _is_vision_weight(p) and "embed" not in p.name.lower()]
+    # Deduplicate while preserving order
+    seen: set[Path] = set()
+    unique = []
+    for path in text:
+        resolved = path.resolve()
+        if resolved not in seen:
+            seen.add(resolved)
+            unique.append(path)
+    return unique[0] if unique else None
 
 
 def find_vlm() -> tuple[Path | None, Path | None]:
@@ -64,7 +80,7 @@ def find_vlm() -> tuple[Path | None, Path | None]:
         if models.is_dir():
             ggufs.extend(models.rglob("*.gguf"))
     mmproj = next((p for p in ggufs if "mmproj" in p.name.lower()), None)
-    vlm = next((p for p in ggufs if any(tag in p.name.lower() for tag in ("vl", "vision", "llava", "qwen2-vl", "qwen2.5-vl"))), None)
+    vlm = next((p for p in ggufs if "mmproj" not in p.name.lower() and any(tag in p.name.lower() for tag in VISION_NAME_TAGS)), None)
     return vlm, mmproj
 
 
@@ -88,7 +104,8 @@ class LlamaServer:
             return f"http://127.0.0.1:{self.port}"
         return None
 
-    def start(self, model_path: Path | None = None, extra_args: list[str] | None = None) -> bool:
+    def start(self, model_path: Path | None = None, extra_args: list[str] | None = None,
+              mmproj: Path | None = None) -> bool:
         self.binary = find_llama_server()
         self.model_path = model_path or find_gguf_model()
         if not self.binary:
@@ -107,6 +124,8 @@ class LlamaServer:
             "-ngl", os.environ.get("LOCALMED_NGL", "0"),
             "--jinja",
         ]
+        if mmproj:
+            cmd.extend(["--mmproj", str(mmproj)])
         if extra_args:
             cmd.extend(extra_args)
         try:
@@ -192,6 +211,20 @@ class LlamaServer:
             except (httpx.HTTPError, KeyError, IndexError) as exc:
                 last_error = str(exc)
         raise LLMError(f"Error llamando a llama-server: {last_error}")
+
+    def chat_vision(self, prompt: str, image_paths: list[Path], schema: dict[str, Any] | None = None,
+                    max_tokens: int = 1800) -> str:
+        import base64
+
+        content: list[dict[str, Any]] = [{"type": "text", "text": prompt}]
+        for path in image_paths[:4]:
+            raw = path.read_bytes()
+            mime = "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
+            content.append({
+                "type": "image_url",
+                "image_url": {"url": f"data:{mime};base64,{base64.b64encode(raw).decode('ascii')}"},
+            })
+        return self.chat([{"role": "user", "content": content}], schema=schema, max_tokens=max_tokens)
 
     def stream_chat(self, messages: list[dict[str, Any]], temperature: float = 0.2,
                     max_tokens: int = 1800) -> Iterator[str]:
@@ -280,11 +313,13 @@ class MockLLM:
 
     def chat_json(self, module_id: str, case: dict[str, Any], hits: list[dict[str, Any]],
                   rules: dict[str, Any], schema_kind: str = "text") -> dict[str, Any]:
+        from localmed.drafts import draft_cirugia, draft_internal_medicine, draft_radiology
+
         if schema_kind == "radiology":
-            return self._radiology(case, hits, rules)
+            return draft_radiology(case, hits, rules, vision_output=case.get("_vision_output"))
         if schema_kind == "cirugia" or module_id == "cirugia-general":
-            return self._cirugia(case, hits, rules)
-        return self._text(module_id, case, hits, rules)
+            return draft_cirugia(case, hits, rules)
+        return draft_internal_medicine(case, hits, rules)
 
     def _text(self, module_id: str, case: dict[str, Any], hits: list[dict[str, Any]], rules: dict[str, Any]) -> dict[str, Any]:
         complaint = case.get("chief_complaint") or case.get("motivo") or "consulta clínica"

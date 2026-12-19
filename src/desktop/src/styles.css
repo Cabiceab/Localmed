@@ -60,6 +60,14 @@ textarea { min-height: 80px; }
 .flag { background: #fde8ea; border-left: 4px solid var(--danger); padding: 8px 10px; margin: 6px 0; }
 .cite { font-size: 0.9rem; color: var(--muted); }
 .preview { max-width: 100%; background: black; border-radius: 8px; }
+.viewer { margin: 12px 0 18px; }
+.viewer-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.viewer-stage {
+  height: 520px; overflow: hidden; background: #050505; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; cursor: grab;
+}
+.viewer-stage canvas { transform-origin: center center; max-width: none; image-rendering: pixelated; }
+main { max-width: 1280px; }
 .muted { color: var(--muted); }
 .error { color: var(--danger); }
 .ok { color: var(--ok); }
