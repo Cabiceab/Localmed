@@ -37,8 +37,13 @@ export const api = {
   validateCase: (id: string, edited: unknown) =>
     request(`/api/v1/cases/${id}/validate`, { method: "PUT", body: JSON.stringify({ edited, physician_name: "Médico tratante" }) }),
   exportCase: async (id: string, format: string) => {
-    const res = await request(`/api/v1/cases/${id}/export`, { method: "POST", body: JSON.stringify({ format }) });
-    return res as Response;
+    const res = await fetch(`${API}/api/v1/cases/${id}/export`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Localmed-Token": token },
+      body: JSON.stringify({ format }),
+    });
+    if (!res.ok) throw new Error(await res.text());
+    return res;
   },
   settings: () => request("/api/v1/settings"),
   sources: () => request("/api/v1/sources"),
@@ -58,8 +63,13 @@ export const api = {
       body: JSON.stringify({ edited, physician_name: "Médico tratante", urgent_flags_acknowledged: ack }),
     }),
   exportRadiology: async (id: string, format: string) => {
-    const res = await request(`/api/v1/radiology/export/${id}`, { method: "POST", body: JSON.stringify({ format }) });
-    return res as Response;
+    const res = await fetch(`${API}/api/v1/radiology/export/${id}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Localmed-Token": token },
+      body: JSON.stringify({ format }),
+    });
+    if (!res.ok) throw new Error(await res.text());
+    return res;
   },
 };
 

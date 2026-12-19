@@ -211,16 +211,23 @@ def create_app() -> FastAPI:
         case_input = body.input
         if body.module_id == "cirugia-general":
             case_input = _normalize_cg_input(case_input, case_id)
+        elif body.module_id == "medicina-interna":
+            case_input = _sanitize_vitals(case_input)
         persist_case(get_state().conn, case_id, body.module_id, case_input, None, "analyzing")
 
         def events():
             output = None
+            failed = False
             for event in get_state().orchestrator.analyze_text(module, case_input):
                 if event.get("event") == "result":
                     output = event["data"]
+                if event.get("event") == "error":
+                    failed = True
                 yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
             if output:
                 persist_case(get_state().conn, case_id, body.module_id, case_input, output, "draft")
+            elif failed:
+                persist_case(get_state().conn, case_id, body.module_id, case_input, None, "error")
 
         return StreamingResponse(events(), media_type="text/event-stream")
 
@@ -533,10 +540,28 @@ def _normalize_radiology_input(payload: dict[str, Any], image_items: list[dict[s
     return data
 
 
+def _sanitize_vitals(payload: dict[str, Any]) -> dict[str, Any]:
+    data = dict(payload)
+    vitals = dict(data.get("vitals") or {})
+    cleaned = {}
+    for key, value in vitals.items():
+        if value in ("", None):
+            cleaned[key] = None
+        else:
+            try:
+                cleaned[key] = float(value)
+            except (TypeError, ValueError):
+                cleaned[key] = None
+    data["vitals"] = cleaned
+    return data
+
+
 def _normalize_cg_input(payload: dict[str, Any], case_id: str) -> dict[str, Any]:
-    if payload.get("demografia") and payload.get("motivo_consulta") and payload.get("signos_vitales") and payload.get("fase"):
+    if payload.get("demografia") and payload.get("motivo_consulta") and payload.get("signos_vitales") is not None and payload.get("fase"):
         data = dict(payload)
         data.setdefault("case_id", case_id)
+        vitals = dict(data.get("signos_vitales") or {})
+        data["signos_vitales"] = {k: v for k, v in vitals.items() if v not in (None, "")}
         return data
     vitals = payload.get("vitals") or {}
     sex = payload.get("sex") if payload.get("sex") in {"M", "F"} else "M"
@@ -553,13 +578,17 @@ def _normalize_cg_input(payload: dict[str, Any], case_id: str) -> dict[str, Any]
         "enfermedad_actual": payload.get("history_present_illness") or "",
         "antecedentes_quirurgicos": [history] if history else [],
         "signos_vitales": {
-            "tas_mmhg": vitals.get("bp_sys"),
-            "tad_mmhg": vitals.get("bp_dia"),
-            "fc_lpm": vitals.get("hr"),
-            "fr_rpm": vitals.get("rr"),
-            "temperatura_c": vitals.get("temp"),
-            "spo2_pct": vitals.get("spo2"),
-            "glasgow": vitals.get("gcs"),
+            key: value
+            for key, value in {
+                "tas_mmhg": vitals.get("bp_sys"),
+                "tad_mmhg": vitals.get("bp_dia"),
+                "fc_lpm": vitals.get("hr"),
+                "fr_rpm": vitals.get("rr"),
+                "temperatura_c": vitals.get("temp"),
+                "spo2_pct": vitals.get("spo2"),
+                "glasgow": vitals.get("gcs"),
+            }.items()
+            if value not in (None, "")
         },
         "examen_fisico": {"hallazgos_texto": payload.get("physical_exam") or ""},
         "paraclinicos": {},

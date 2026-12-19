@@ -3,7 +3,30 @@ import { analyzeStream, api, bootstrap, downloadResponse } from "./api";
 
 type View = "license" | "home" | "case" | "radiology" | "settings" | "result";
 
-const emptyVitals = { bp_sys: "", bp_dia: "", hr: "", rr: "", spo2: "", temp: "", glucose: "", gcs: "" };
+const emptyVitals = { bp_sys: null, bp_dia: null, hr: null, rr: null, spo2: null, temp: null, glucose: null, gcs: null };
+const vitalLabels: Record<string, string> = {
+  bp_sys: "PA sistólica (mmHg)", bp_dia: "PA diastólica (mmHg)", hr: "FC (lpm)", rr: "FR (rpm)",
+  spo2: "SpO2 (%)", temp: "Temperatura (°C)", glucose: "Glucometría (mg/dL)", gcs: "Glasgow",
+};
+const reportLabels: Record<string, string> = {
+  indication: "Indicación", technique: "Técnica", comparison: "Comparación",
+  findings: "Hallazgos", impression: "Impresión", recommendations: "Recomendaciones",
+};
+
+function asText(value: any): string {
+  if (value == null) return "";
+  if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") return String(value);
+  if (Array.isArray(value)) return value.map(asText).filter(Boolean).join("; ");
+  return value.diagnostico || value.name || value.title || value.label || value.reason || value.description || value.finding || JSON.stringify(value);
+}
+
+function sanitizeCaseInput(input: any) {
+  const vitals: Record<string, number | null> = {};
+  for (const [key, value] of Object.entries(input.vitals || {})) {
+    vitals[key] = value === "" || value == null || Number.isNaN(Number(value)) ? null : Number(value);
+  }
+  return { ...input, vitals };
+}
 
 export default function App() {
   const [ready, setReady] = useState(false);
@@ -51,9 +74,9 @@ export default function App() {
       <header>
         <h1>Localmed · apoyo clínico offline</h1>
         <nav>
-          <button onClick={() => setView("home")}>Inicio</button>
-          <button onClick={() => { api.settings().then(setSettings); setView("settings"); }}>Ajustes</button>
-          <button onClick={() => { api.settings().then(setSettings); setView("settings"); }}>Fuentes</button>
+          <button onClick={() => { setError(""); setView("home"); }}>Inicio</button>
+          <button onClick={() => { setError(""); api.settings().then(setSettings); setView("settings"); }}>Ajustes</button>
+          <button onClick={() => { setError(""); api.settings().then(setSettings); setView("settings"); }}>Fuentes</button>
         </nav>
       </header>
       <main>
@@ -65,6 +88,7 @@ export default function App() {
             modules={modules}
             cases={cases}
             onOpen={(id: string) => {
+              setError("");
               setModuleId(id);
               setResult(null);
               setView(id === "radiologia" ? "radiology" : "case");
@@ -86,13 +110,14 @@ export default function App() {
             onAnalyze={async (input: any) => {
               setBusy(true); setStream(""); setError("");
               try {
-                const created = await api.createCase(moduleId, input);
+                const payload = sanitizeCaseInput(input);
+                const created = await api.createCase(moduleId, payload);
                 setCaseId(created.id);
-                await analyzeStream(created.id, moduleId, input, (event) => {
+                await analyzeStream(created.id, moduleId, payload, (event) => {
                   if (event.event === "status") setStream((s) => s + event.message + "\n");
                   if (event.event === "token") setStream((s) => s + event.text + "\n");
                   if (event.event === "result") { setResult(event.data); setView("result"); }
-                  if (event.event === "error") setError(event.message);
+                  if (event.event === "error") setError([event.message, ...(event.details || [])].join(" · "));
                 });
                 await refresh();
               } catch (err) {
@@ -225,7 +250,7 @@ function CaseForm({ moduleId, busy, stream, onAnalyze }: any) {
       <textarea value={form.physical_exam} onChange={(e) => set("physical_exam", e.target.value)} />
       <div className="row">
         {["bp_sys", "bp_dia", "hr", "rr", "spo2", "temp", "glucose", "gcs"].map((key) => (
-          <div key={key}><label>{key}</label><input value={form.vitals[key] ?? ""} onChange={(e) => setVital(key, e.target.value)} /></div>
+          <div key={key}><label>{vitalLabels[key]}</label><input value={form.vitals[key] ?? ""} onChange={(e) => setVital(key, e.target.value)} /></div>
         ))}
       </div>
       <label>Laboratorios</label>
@@ -324,8 +349,10 @@ function RadiologyView({ onDone }: { onDone: (id: string, data: any) => void }) 
 function ResultView({ moduleId, caseId, result, onChange, onBack }: any) {
   const radiology = moduleId === "radiologia";
   const [ack, setAck] = useState(false);
+  const [signedMsg, setSignedMsg] = useState("");
   const flags = result.red_flags || result.urgent_flags || [];
   const report = result.report_draft || {};
+  const validated = ["validated", "validated_by_physician"].includes(result.status);
   async function exportFmt(fmt: string) {
     const res = radiology ? await api.exportRadiology(caseId, fmt) : await api.exportCase(caseId, fmt);
     await downloadResponse(res, `${caseId}.${fmt}`);
@@ -338,10 +365,12 @@ function ResultView({ moduleId, caseId, result, onChange, onBack }: any) {
       const signed = await api.validateCase(caseId, result);
       onChange(signed.edited);
     }
+    setSignedMsg("Validado por el médico. El borrador original de IA se conserva en el registro.");
   }
   return (
     <div className="card">
-      {result.ai_draft_banner && <div className="banner">{result.ai_draft_banner}</div>}
+      {validated ? <div className="banner">Documento validado por el médico</div> : (result.ai_draft_banner && <div className="banner">{result.ai_draft_banner}</div>)}
+      {signedMsg && <p className="ok">{signedMsg}</p>}
       {result.vision_notice && <p className="error">{result.vision_notice}</p>}
       <h2>Resultado · {caseId}</h2>
       {result.case_summary && <p>{result.case_summary}</p>}
@@ -349,7 +378,7 @@ function ResultView({ moduleId, caseId, result, onChange, onBack }: any) {
         <div>
           <h3>Banderas / alertas</h3>
           {flags.map((flag: any, idx: number) => (
-            <div className="flag" key={idx}><strong>{flag.label || flag}</strong><div>{flag.reason}</div></div>
+            <div className="flag" key={idx}><strong>{asText(flag.label || flag)}</strong><div>{asText(flag.reason || flag.immediate_action)}</div></div>
           ))}
           {radiology && (
             <label><input type="checkbox" checked={ack} onChange={(e) => setAck(e.target.checked)} /> Confirmo que leí las alertas de urgencia</label>
@@ -359,33 +388,33 @@ function ResultView({ moduleId, caseId, result, onChange, onBack }: any) {
       {result.differentials && (
         <>
           <h3>Diagnósticos diferenciales</h3>
-          <ol>{result.differentials.map((d: any, i: number) => <li key={i}><strong>{d.diagnostico || d.name || d}</strong>{d.supports && <div className="muted">A favor: {(d.supports || []).join("; ")}</div>}</li>)}</ol>
+          <ol>{result.differentials.map((d: any, i: number) => <li key={i}><strong>{asText(d)}</strong>{d?.supports && <div className="muted">A favor: {asText(d.supports)}</div>}</li>)}</ol>
         </>
       )}
-      {result.conducta_sugerida && <p><strong>Conducta sugerida:</strong> {result.conducta_sugerida}. {result.conducta_detalle}</p>}
+      {result.conducta_sugerida && <p><strong>Conducta sugerida:</strong> {String(result.conducta_sugerida).replace(/_/g, " ")}. {result.conducta_detalle}</p>}
       {(result.suspicious_findings || result.findings) && (
         <>
           <h3>Hallazgos</h3>
-          <ul>{(result.suspicious_findings || result.findings).map((f: any, i: number) => <li key={i}>{f.finding || f.region}: {f.location || f.description} ({f.confidence})</li>)}</ul>
+          <ul>{(result.suspicious_findings || result.findings).map((f: any, i: number) => <li key={i}>{asText(f.finding || f.region)}: {asText(f.location || f.description)} ({asText(f.confidence)})</li>)}</ul>
         </>
       )}
       {result.clinical_correlation && (
         <>
           <h3>Correlato clínico</h3>
           <p>{result.clinical_correlation.summary}</p>
-          <ol>{(result.clinical_correlation.differentials || result.clinical_correlation.ordered_differentials || []).map((d: any) => <li key={d.name || d}>{d.name || d}</li>)}</ol>
+          <ol>{(result.clinical_correlation.differentials || result.clinical_correlation.ordered_differentials || []).map((d: any, i: number) => <li key={i}>{asText(d)}</li>)}</ol>
         </>
       )}
       {result.suggested_workup && (
         <>
           <h3>Plan / estudios sugeridos</h3>
-          <ul>{result.suggested_workup.map((x: string) => <li key={x}>{x}</li>)}</ul>
+          <ul>{result.suggested_workup.map((x: any, i: number) => <li key={i}>{asText(x)}</li>)}</ul>
         </>
       )}
       {result.missing_information?.length > 0 && (
         <>
           <h3>Información faltante</h3>
-          <ul>{result.missing_information.map((x: any, i: number) => <li key={i}>{x.reason || x}</li>)}</ul>
+          <ul>{result.missing_information.map((x: any, i: number) => <li key={i}>{asText(x.reason || x)}</li>)}</ul>
         </>
       )}
       {radiology && (
@@ -393,7 +422,7 @@ function ResultView({ moduleId, caseId, result, onChange, onBack }: any) {
           <h3>Borrador de informe (editable)</h3>
           {["indication", "technique", "comparison", "findings", "impression", "recommendations"].map((key) => (
             <div key={key}>
-              <label>{key}</label>
+              <label>{reportLabels[key] || key}</label>
               <textarea
                 value={Array.isArray(report[key]) ? report[key].join("\n") : (report[key] || report[`${key}_text`] || "")}
                 onChange={(e) => onChange({ ...result, report_draft: { ...report, [key]: key === "impression" ? e.target.value.split("\n") : e.target.value } })}
@@ -404,9 +433,9 @@ function ResultView({ moduleId, caseId, result, onChange, onBack }: any) {
       )}
       <h3>Citas de la base local</h3>
       {(result.citations || []).length === 0 && <p className="muted">No se recuperaron fuentes. El sistema no inventa citas.</p>}
-      <ul>{(result.citations || []).map((c: any) => <li className="cite" key={c.chunk_id}>{c.title} · {c.section} · {c.chunk_id}</li>)}</ul>
+      <ul>{(result.citations || []).map((c: any) => <li className="cite" key={c.chunk_id}>{c.title || c.fuente || c.doc_id || c.source_id} · {c.section || c.seccion} · {c.chunk_id}</li>)}</ul>
       <p>
-        <button className="primary" onClick={validate}>Validar / firmar</button>{" "}
+        <button className="primary" onClick={validate} disabled={validated}>Validar / firmar</button>{" "}
         <button className="secondary" onClick={() => exportFmt("pdf")}>Exportar PDF</button>{" "}
         <button className="secondary" onClick={() => exportFmt("docx")}>DOCX</button>{" "}
         <button className="secondary" onClick={() => exportFmt("txt")}>TXT</button>{" "}
@@ -424,9 +453,9 @@ function SettingsView({ settings, onRebuild }: any) {
   return (
     <div className="card">
       <h2>Ajustes y estado</h2>
-      <p>Modo LLM: {settings.mock_llm ? "simulado / respaldo" : "llama-server"}</p>
-      <p>Modelo: {settings.model_path || "no encontrado"}</p>
-      <p>llama-server: {settings.llama_binary || "no encontrado"} {settings.llama_error ? `· ${settings.llama_error}` : ""}</p>
+      <p>Modo LLM: {settings.mock_llm ? "simulado / respaldo (no se está usando el modelo GGUF en este arranque)" : "llama-server"}</p>
+      <p>Modelo en disco: {settings.model_path || "no encontrado"}</p>
+      <p>llama-server: {settings.mock_llm ? "no activo en este arranque" : (settings.llama_binary || "no encontrado")} {settings.llama_error ? `· ${settings.llama_error}` : ""}</p>
       <p>Embeddings: {settings.embedding_backend}</p>
       <p>Visión: {settings.vision_model || "no hay modelo de visión; Radiología usa metadatos + clínica"}</p>
       <p>Hardware: {settings.hardware?.os} · RAM {settings.hardware?.ram_gb} GB · CPU {settings.hardware?.cpu_count} · {settings.hardware?.gpu}</p>

@@ -215,6 +215,32 @@ class LlamaServer:
                         continue
 
 
+def _clinical_differentials(complaint: str, hits: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    text = (complaint or "").lower()
+    catalog = [
+        (["torac", "precordial", "opres"], ["Síndrome coronario agudo", "Disección aórtica", "Tromboembolismo pulmonar", "Pericarditis"]),
+        (["disnea", "ahogo"], ["Insuficiencia cardíaca", "Neumonía", "TEP", "EPOC exacerbado"]),
+        (["fiebre"], ["Sepsis", "Neumonía", "Infección urinaria", "Dengue u otra infección tropical"]),
+    ]
+    names: list[str] = []
+    for keys, options in catalog:
+        if any(key in text for key in keys):
+            names = options
+            break
+    if not names:
+        names = ["Cuadro clínico por caracterizar", "Causa grave a descartar según el motivo de consulta"]
+    differentials = []
+    for name in names:
+        support = hits[0]["title"] if hits else complaint
+        differentials.append({
+            "name": name,
+            "supports": [f"Motivo: {complaint}", f"Respaldo RAG: {support}"],
+            "against": ["Requiere examen físico, estudios y revisión médica"],
+            "likelihood": "por correlacionar",
+        })
+    return differentials
+
+
 def _infer_cg_syndrome(case: dict[str, Any], hits: list[dict[str, Any]]) -> str:
     text = " ".join(
         str(x) for x in [
@@ -261,16 +287,7 @@ class MockLLM:
             f"Paciente {sex} de {age} años. Motivo: {complaint}. "
             f"Enfermedad actual: {case.get('history_present_illness') or 'no detallada'}."
         )
-        differentials = []
-        for hit in hits[:4]:
-            differentials.append(
-                {
-                    "name": hit["title"],
-                    "supports": [f"Fragmento recuperado: {hit['section']}"],
-                    "against": ["Requiere correlación con examen físico y estudios"],
-                    "likelihood": "por correlacionar",
-                }
-            )
+        differentials = _clinical_differentials(complaint, hits)
         if not differentials:
             differentials = [{
                 "name": "Cuadro clínico por caracterizar",
@@ -333,13 +350,19 @@ class MockLLM:
                 "immediate_action": flag.get("immediate_action") or flag.get("reason"),
                 "source_id": flag.get("source_id") or "local-rule",
             })
+        syndrome = _infer_cg_syndrome(case, hits)
+        syndrome_diffs = {
+            "apendicitis_aguda": ["Apendicitis aguda", "Adenitis mesentérica", "Cólico ureteral derecho", "Patología ginecológica si aplica"],
+            "colangitis_aguda": ["Colangitis aguda", "Colecistitis aguda", "Pancreatitis biliar"],
+            "obstruccion_intestinal": ["Obstrucción intestinal", "Íleo", "Hernia complicada"],
+        }
         diffs = []
-        for hit in hits[:4]:
+        for name in syndrome_diffs.get(syndrome, ["Cuadro quirúrgico por caracterizar", "Causa grave a descartar"]):
             diffs.append({
-                "diagnostico": hit.get("title") or hit.get("section"),
-                "supports": [f"Fragmento {hit['chunk_id']}"],
-                "against": ["Requiere correlación clínica"],
-                "suggested_test": "Valoración presencial y estudios dirigidos",
+                "diagnostico": name,
+                "supports": [case.get("motivo_consulta") or "", case.get("enfermedad_actual") or ""],
+                "against": ["Requiere examen físico completo y valoración presencial"],
+                "suggested_test": "Valoración quirúrgica y estudios dirigidos",
             })
         missing = rules.get("missing_information_structured") or [
             {"field": "dato_clinico", "reason": msg, "source_id": "local-rule"}
@@ -354,7 +377,11 @@ class MockLLM:
             "urgencia": case.get("urgencia_estimada") or "urgente",
             "conducta_sugerida": "quirurgico_urgente" if flags else "requiere_valoracion_medica",
             "conducta_detalle": "Borrador de apoyo: el cirujano debe confirmar la conducta en valoración presencial.",
-            "case_summary": f"Paciente {demo.get('sexo', '?')} de {demo.get('edad', '?')} años. {case.get('motivo_consulta', '')}",
+            "case_summary": (
+                f"Paciente {demo.get('sexo', '?')} de {demo.get('edad', '?')} años. "
+                f"{case.get('motivo_consulta', '')}. {case.get('enfermedad_actual') or ''} "
+                f"{(case.get('examen_fisico') or {}).get('hallazgos_texto') or ''}"
+            ).strip(),
             "red_flags": flags,
             "differentials": diffs or [{"diagnostico": "Cuadro por caracterizar", "supports": [], "against": [], "suggested_test": "Valoración presencial"}],
             "suggested_workup": ["Completar examen físico y paraclínicos dirigidos", "Correlacionar con fragmentos RAG citados"],

@@ -1,6 +1,7 @@
 {
   "id": "radiologia",
   "name": "Radiología",
+  "description": "Apoyo a la lectura preliminar de RX, correlato clínico y borrador de informe.",
   "version": "0.1.0",
   "clinical_status": "borrador_pendiente_revision_radiologo",
   "disclaimer": "Herramienta de apoyo a la interpretación preliminar, correlación clínica y redacción de borradores. No es un dispositivo médico diagnóstico autónomo.",

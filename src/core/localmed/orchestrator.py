@@ -159,8 +159,8 @@ def normalize_cg_output(output: dict[str, Any], case: dict[str, Any], rules: dic
         elif isinstance(item, dict):
             diffs.append(
                 {
-                    "diagnostico": item.get("name") or item.get("diagnostico") or "Diferencial",
-                    "supports": item.get("supports") or [],
+                    "diagnostico": item.get("name") or item.get("diagnostico") or item.get("title") or "Diferencial",
+                    "supports": item.get("supports") or ([item["description"]] if item.get("description") else []),
                     "against": item.get("against") or [],
                     "suggested_test": item.get("suggested_test") or "Correlacionar con valoración presencial",
                 }
@@ -172,9 +172,13 @@ def normalize_cg_output(output: dict[str, Any], case: dict[str, Any], rules: dic
             structured_missing.append(item)
         else:
             structured_missing.append({"field": "dato_clinico", "reason": str(item), "source_id": "local-rule"})
+    seen_missing = {item.get("reason") for item in structured_missing}
+    structured_missing = [item for item in structured_missing if item.get("field") != "dato_clinico" or item.get("reason") not in {x.get("reason") for x in (rules.get("missing_information_structured") or [])}]
+    seen_missing = {item.get("reason") for item in structured_missing}
     for item in rules.get("missing_information_structured") or []:
-        if item not in structured_missing:
+        if item.get("reason") not in seen_missing:
             structured_missing.append(item)
+            seen_missing.add(item.get("reason"))
     output.update(
         {
             "case_id": case.get("case_id") or output.get("case_id") or "CASO",
@@ -185,7 +189,11 @@ def normalize_cg_output(output: dict[str, Any], case: dict[str, Any], rules: dic
             "conducta_detalle": output.get("conducta_detalle") or "Requiere valoración quirúrgica presencial; este texto es un borrador.",
             "red_flags": flags,
             "differentials": diffs or [{"diagnostico": "Cuadro por caracterizar", "supports": [], "against": [], "suggested_test": "Valoración presencial"}],
-            "suggested_workup": output.get("suggested_workup") or ["Valoración quirúrgica presencial"],
+            "suggested_workup": [
+                item if isinstance(item, str) else (item.get("title") or item.get("description") or str(item))
+                for item in (output.get("suggested_workup") or ["Valoración quirúrgica presencial"])
+            ],
+            "module": "cirugia-general",
             "missing_information": structured_missing,
             "escalas": output.get("escalas") or [{"nombre": "No calculada", "calculable": False, "valor": None, "interpretacion": "Datos insuficientes", "datos_faltantes": []}],
             "model_metadata": {
