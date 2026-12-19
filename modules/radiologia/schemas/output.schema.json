@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://medlocal.local/schemas/radiologia/output.schema.json",
+  "title": "RadiologiaCaseOutput",
+  "description": "Salida estructurada del módulo de Radiología de MedLocal (siempre borrador hasta validación médica).",
+  "type": "object",
+  "required": [
+    "module",
+    "study_id",
+    "status",
+    "ai_draft_banner",
+    "technical_quality",
+    "structured_description",
+    "suspicious_findings",
+    "red_flags",
+    "clinical_correlation",
+    "report_draft",
+    "anti_omission_checklist",
+    "citations",
+    "missing_information",
+    "model_metadata"
+  ],
+  "properties": {
+    "module": { "type": "string", "const": "radiologia" },
+    "study_id": { "type": "string" },
+    "status": { "type": "string", "enum": ["draft", "validated_by_physician"] },
+    "ai_draft_banner": {
+      "type": "string",
+      "const": "BORRADOR GENERADO POR IA — PENDIENTE DE REVISIÓN Y FIRMA MÉDICA"
+    },
+    "technical_quality": {
+      "type": "object",
+      "required": ["adequacy", "limitations"],
+      "properties": {
+        "adequacy": { "type": "string", "enum": ["adecuada", "suboptima", "no_diagnostica"] },
+        "non_dicom_warning": { "type": "boolean" },
+        "limitations": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "structured_description": {
+      "type": "object",
+      "description": "Observaciones anatómicas neutras organizadas por compartimento según el tipo de estudio.",
+      "additionalProperties": { "type": "string" }
+    },
+    "suspicious_findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["finding", "location", "confidence", "confidence_reason"],
+        "properties": {
+          "finding": { "type": "string" },
+          "location": { "type": "string" },
+          "severity_descriptor": { "type": "string" },
+          "confidence": { "type": "string", "enum": ["alta", "moderada", "baja"] },
+          "confidence_reason": { "type": "string" }
+        }
+      }
+    },
+    "red_flags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rule_id", "label", "severity", "source", "reason", "requires_immediate_communication"],
+        "properties": {
+          "rule_id": { "type": "string" },
+          "label": { "type": "string" },
+          "severity": { "type": "string", "enum": ["critica", "alta"] },
+          "source": { "type": "string", "enum": ["rule", "model", "rule+model"] },
+          "reason": { "type": "string" },
+          "requires_immediate_communication": { "type": "boolean" },
+          "suggested_action": { "type": "string" }
+        }
+      }
+    },
+    "clinical_correlation": {
+      "type": "object",
+      "required": ["concordance_with_suspicion", "summary", "differentials", "suggested_next_steps"],
+      "properties": {
+        "concordance_with_suspicion": { "type": "string", "enum": ["alta", "parcial", "baja", "discrepante"] },
+        "summary": { "type": "string" },
+        "differentials": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "supports", "against"],
+            "properties": {
+              "name": { "type": "string" },
+              "supports": { "type": "array", "items": { "type": "string" } },
+              "against": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "suggested_next_steps": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Sugerencias redactadas para consideración del médico tratante (nunca órdenes directas)."
+        }
+      }
+    },
+    "report_draft": {
+      "type": "object",
+      "required": ["indication", "technique", "comparison", "findings", "impression", "recommendations"],
+      "properties": {
+        "indication": { "type": "string" },
+        "technique": { "type": "string" },
+        "comparison": { "type": "string" },
+        "findings": { "type": "string" },
+        "impression": { "type": "array", "items": { "type": "string" } },
+        "recommendations": { "type": "string" }
+      }
+    },
+    "anti_omission_checklist": {
+      "type": "object",
+      "required": [
+        "technical_quality_checked",
+        "devices_checked",
+        "clinical_question_answered",
+        "pertinent_negatives_included",
+        "red_flags_screened",
+        "citations_verified"
+      ],
+      "properties": {
+        "technical_quality_checked": { "type": "boolean" },
+        "devices_checked": { "type": "boolean" },
+        "clinical_question_answered": { "type": "boolean" },
+        "pertinent_negatives_included": { "type": "boolean" },
+        "red_flags_screened": { "type": "boolean" },
+        "citations_verified": { "type": "boolean" }
+      }
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["chunk_id", "doc_id", "section", "source_ids"],
+        "properties": {
+          "chunk_id": { "type": "string" },
+          "doc_id": { "type": "string" },
+          "section": { "type": "string" },
+          "source_ids": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "missing_information": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "model_metadata": {
+      "type": "object",
+      "required": ["module_version", "processed_offline"],
+      "properties": {
+        "model_id": { "type": "string" },
+        "vision_model_id": { "type": "string" },
+        "module_version": { "type": "string" },
+        "rag_index_version": { "type": "string" },
+        "processed_offline": { "type": "boolean", "const": true }
+      }
+    }
+  }
+}
