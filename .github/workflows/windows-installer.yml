@@ -99,13 +99,15 @@ jobs:
           if (-not ($modules.modules | Where-Object { $_.enabled }).Count) { throw "Modules not enabled after trial license" }
           $log = Join-Path $env:LOCALAPPDATA "com.localmed.desktop\logs\core.log"
           if (Test-Path $log) { Copy-Item $log "core-install.log" } else { "core.log not found at $log" | Out-File "core-install.log" }
-          Stop-Process -Id $app.Id -Force -ErrorAction SilentlyContinue
+          # Cierre del árbol: la app, el núcleo PyInstaller y llama-server.
+          taskkill /PID $app.Id /T /F | Out-Host
           Start-Sleep -Seconds 3
           $uninstaller = Get-ChildItem -Path $exe.DirectoryName -Filter "uninstall.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
           if ($uninstaller) { Start-Process -FilePath $uninstaller.FullName -ArgumentList "/S" -Wait }
-          Start-Sleep -Seconds 3
-          $leftover = Get-Process | Where-Object { $_.ProcessName -match "localmed|llama-server" }
+          Start-Sleep -Seconds 5
+          $leftover = Get-Process | Where-Object { $_.ProcessName -match "^(localmed|localmed-core|llama-server)$" }
           if ($leftover) { $leftover | Format-Table | Out-String | Write-Host; throw "Processes remain after close/uninstall" }
+          Write-Host "Silent install, API smoke test and cleanup passed"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

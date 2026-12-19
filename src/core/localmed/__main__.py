@@ -2,10 +2,33 @@ from __future__ import annotations
 
 import argparse
 import os
+import threading
 
 import uvicorn
 
 from localmed.paths import data_dir, repo_root
+
+
+def _exit_when_parent_dies() -> None:
+    """En Windows, si la app de escritorio muere, el núcleo no debe quedar huérfano."""
+    if os.name != "nt":
+        return
+    parent = int(os.environ.get("LOCALMED_PARENT_PID") or os.getppid())
+    if parent <= 0:
+        return
+
+    def watch() -> None:
+        import ctypes
+
+        kernel32 = ctypes.windll.kernel32
+        synchronize = 0x00100000
+        handle = kernel32.OpenProcess(synchronize, False, parent)
+        if not handle:
+            return
+        kernel32.WaitForSingleObject(handle, 0xFFFFFFFF)
+        os._exit(0)
+
+    threading.Thread(target=watch, daemon=True).start()
 
 
 def main() -> None:
@@ -21,6 +44,7 @@ def main() -> None:
         os.environ["LOCALMED_MOCK_LLM"] = "1"
     os.environ.setdefault("LOCALMED_ROOT", str(repo_root()))
     data_dir()
+    _exit_when_parent_dies()
     uvicorn.run("localmed.api:app", host=args.host, port=args.port, reload=False, log_level="info")
 
 

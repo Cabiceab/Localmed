@@ -93,6 +93,7 @@ export const api = {
       studyId,
     };
   },
+  radiologyStudy: (studyId: string) => request(`/api/v1/radiology/studies/${studyId}`),
   amend: (studyId: string, reason: string, report_draft: unknown) =>
     request(`/api/v1/radiology/report/${studyId}/amend`, { method: "POST", body: JSON.stringify({ amendment_reason: reason, report_draft }) }),
   ingest: (files: FileList, studyId?: string) => {

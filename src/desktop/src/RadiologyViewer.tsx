@@ -33,7 +33,33 @@ function applyWindow(value: number, center: number, width: number, invert: boole
   return Math.round(scaled * 255);
 }
 
-export default function RadiologyViewer({ studyId, imageId, label }: { studyId: string; imageId: string; label: string }) {
+type Preset = { key: string; label: string; dicom: (wc0: number, ww0: number) => [number, number]; raster: [number, number] };
+
+const CHEST_PRESETS: Preset[] = [
+  { key: "1", label: "1 Estándar", dicom: (wc, ww) => [wc, ww], raster: [128, 255] },
+  { key: "2", label: "2 Parénquima", dicom: (wc, ww) => [wc - 0.12 * ww, 0.75 * ww], raster: [110, 190] },
+  { key: "3", label: "3 Mediastino", dicom: (wc, ww) => [wc + 0.18 * ww, 0.65 * ww], raster: [155, 165] },
+  { key: "4", label: "4 Óseo", dicom: (wc, ww) => [wc + 0.10 * ww, 0.55 * ww], raster: [140, 140] },
+];
+const ABDOMEN_PRESETS: Preset[] = [
+  { key: "1", label: "1 Gas intestinal", dicom: (wc, ww) => [wc, ww], raster: [128, 255] },
+  { key: "2", label: "2 Partes blandas", dicom: (wc, ww) => [wc + 0.08 * ww, 0.60 * ww], raster: [138, 155] },
+  { key: "3", label: "3 Aire libre", dicom: (wc, ww) => [wc - 0.15 * ww, 0.70 * ww], raster: [105, 180] },
+  { key: "4", label: "4 Calcificaciones", dicom: (wc, ww) => [wc + 0.20 * ww, 0.50 * ww], raster: [160, 130] },
+];
+const BONE_PRESETS: Preset[] = [
+  { key: "1", label: "1 Óseo estándar", dicom: (wc, ww) => [wc, ww], raster: [128, 255] },
+  { key: "2", label: "2 Cortical / fractura", dicom: (wc, ww) => [wc + 0.10 * ww, 0.50 * ww], raster: [142, 130] },
+  { key: "3", label: "3 Partes blandas", dicom: (wc, ww) => [wc - 0.20 * ww, 0.65 * ww], raster: [98, 165] },
+];
+
+function presetsFor(studyType?: string): Preset[] {
+  if (studyType === "RX_ABDOMEN_SIMPLE") return ABDOMEN_PRESETS;
+  if (studyType === "RX_OSEA_BASICA") return BONE_PRESETS;
+  return CHEST_PRESETS;
+}
+
+export default function RadiologyViewer({ studyId, imageId, label, studyType }: { studyId: string; imageId: string; label: string; studyType?: string }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const [payload, setPayload] = useState<PixelPayload | null>(null);
@@ -46,12 +72,18 @@ export default function RadiologyViewer({ studyId, imageId, label }: { studyId: 
   const [brightness, setBrightness] = useState(0);
   const [contrast, setContrast] = useState(1);
   const [invert, setInvert] = useState(false);
+  const [frame, setFrame] = useState(0);
   const drag = useRef<{ x: number; y: number; panX: number; panY: number } | null>(null);
+  const presets = presetsFor(studyType);
+
+  useEffect(() => {
+    setFrame(0);
+  }, [studyId, imageId]);
 
   useEffect(() => {
     let cancelled = false;
     setError("");
-    api.pixels(studyId, imageId)
+    api.pixels(studyId, imageId, frame)
       .then((data: PixelPayload) => {
         if (cancelled) return;
         const decoded = data.pixels;
@@ -72,7 +104,7 @@ export default function RadiologyViewer({ studyId, imageId, label }: { studyId: 
     return () => {
       cancelled = true;
     };
-  }, [studyId, imageId]);
+  }, [studyId, imageId, frame]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -112,27 +144,33 @@ export default function RadiologyViewer({ studyId, imageId, label }: { studyId: 
     fit();
   }
 
-  function preset(kind: "standard" | "lung" | "mediastinum" | "bone") {
+  function applyPreset(preset: Preset) {
     if (!payload || !pixels) return;
     const fallback = percentileWindow(pixels);
     const wc0 = payload.window_center ?? fallback.center;
     const ww0 = payload.window_width ?? fallback.width;
     const raster = (payload.source_type || "").toLowerCase() !== "dicom";
-    if (raster) {
-      if (kind === "lung") { setCenter(110); setWidth(190); }
-      else if (kind === "mediastinum") { setCenter(155); setWidth(165); }
-      else if (kind === "bone") { setCenter(140); setWidth(140); }
-      else { setCenter(128); setWidth(255); }
-      return;
-    }
-    if (kind === "lung") { setCenter(wc0 - 0.12 * ww0); setWidth(0.75 * ww0); }
-    else if (kind === "mediastinum") { setCenter(wc0 + 0.18 * ww0); setWidth(0.65 * ww0); }
-    else if (kind === "bone") { setCenter(wc0 + 0.10 * ww0); setWidth(0.55 * ww0); }
-    else { setCenter(wc0); setWidth(ww0); }
+    const [nextCenter, nextWidth] = raster ? preset.raster : preset.dicom(wc0, ww0);
+    setCenter(nextCenter);
+    setWidth(Math.max(nextWidth, 1));
+  }
+
+  function stepFrame(delta: number) {
+    const total = payload?.frames || 1;
+    setFrame((current) => Math.min(total - 1, Math.max(0, current + delta)));
   }
 
   return (
-    <div className="viewer">
+    <div
+      className="viewer"
+      tabIndex={0}
+      onKeyDown={(event) => {
+        if (event.key === "ArrowLeft" || event.key === "ArrowUp") { event.preventDefault(); stepFrame(-1); }
+        if (event.key === "ArrowRight" || event.key === "ArrowDown") { event.preventDefault(); stepFrame(1); }
+        const preset = presets.find((item) => item.key === event.key);
+        if (preset) applyPreset(preset);
+      }}
+    >
       <div className="viewer-toolbar">
         <strong>{label}</strong>
         <button type="button" className="secondary" onClick={() => setZoom((z) => Math.min(8, z * 1.2))}>Zoom +</button>
@@ -140,11 +178,16 @@ export default function RadiologyViewer({ studyId, imageId, label }: { studyId: 
         <button type="button" className="secondary" onClick={fit}>Ajustar</button>
         <button type="button" className="secondary" onClick={() => setInvert((v) => !v)}>Invertir</button>
         <button type="button" className="secondary" onClick={reset}>Reiniciar</button>
-        <button type="button" className="secondary" onClick={() => preset("standard")}>1 Estándar</button>
-        <button type="button" className="secondary" onClick={() => preset("lung")}>2 Parénquima</button>
-        <button type="button" className="secondary" onClick={() => preset("mediastinum")}>3 Mediastino</button>
-        <button type="button" className="secondary" onClick={() => preset("bone")}>4 Óseo</button>
-        {(payload?.frames || 1) > 1 && <span className="muted">Frames: {payload?.frames}</span>}
+        {presets.map((preset) => (
+          <button type="button" className="secondary" key={preset.key} onClick={() => applyPreset(preset)}>{preset.label}</button>
+        ))}
+        {(payload?.frames || 1) > 1 && (
+          <>
+            <button type="button" className="secondary" onClick={() => stepFrame(-1)} disabled={frame <= 0}>Frame anterior</button>
+            <span className="muted">Frame {frame + 1} / {payload?.frames}</span>
+            <button type="button" className="secondary" onClick={() => stepFrame(1)} disabled={frame >= (payload?.frames || 1) - 1}>Frame siguiente</button>
+          </>
+        )}
         {(payload?.source_type || "").toLowerCase() !== "dicom" && <span className="error">NO DICOM (8 bits)</span>}
       </div>
       {error && <p className="error">{error}</p>}

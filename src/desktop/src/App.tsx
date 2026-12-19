@@ -334,7 +334,7 @@ function RadiologyView({ onDone }: { onDone: (id: string, data: any) => void }) 
         <div>
           {ingest.images.map((img: any) => (
             <div key={img.image_id}>
-              <RadiologyViewer studyId={ingest.study_id} imageId={img.image_id} label={`${img.filename} · ${img.source_type}`} />
+              <RadiologyViewer studyId={ingest.study_id} imageId={img.image_id} studyType={form.study_type} label={`${img.filename} · ${img.source_type}`} />
               <p className="muted">{img.filename} · {img.source_type}{img.series_uid ? ` · serie ${img.series_uid}` : ""}</p>
               <ul>{(img.quality?.notes || []).map((n: string) => <li key={n}>{n}</li>)}</ul>
             </div>
@@ -368,6 +368,8 @@ function ResultView({ moduleId, caseId, result, onChange, onBack }: any) {
   const radiology = moduleId === "radiologia";
   const [ack, setAck] = useState(false);
   const [signedMsg, setSignedMsg] = useState("");
+  const [amendReason, setAmendReason] = useState("");
+  const [versions, setVersions] = useState<any[]>([]);
   const flags = result.red_flags || result.urgent_flags || [];
   const report = result.report_draft || {};
   const validated = ["validated", "validated_by_physician"].includes(result.status);
@@ -384,11 +386,29 @@ function ResultView({ moduleId, caseId, result, onChange, onBack }: any) {
       onChange(signed.edited);
     }
     setSignedMsg("Validado por el médico. El borrador original de IA se conserva en el registro.");
+    if (radiology) {
+      const study = await api.radiologyStudy(caseId);
+      setVersions(study.report_versions || []);
+    }
+  }
+  async function amend() {
+    if (!amendReason.trim()) {
+      setSignedMsg("Indique el motivo de la enmienda.");
+      return;
+    }
+    const amended = await api.amend(caseId, amendReason.trim(), result.report_draft || result);
+    onChange(amended.output || amended);
+    const study = await api.radiologyStudy(caseId);
+    setVersions(study.report_versions || []);
+    setSignedMsg(`Enmienda v${amended.version} abierta. La versión firmada anterior se conserva.`);
   }
   return (
     <div className="card">
       {validated ? <div className="banner">Documento validado por el médico</div> : (result.ai_draft_banner && <div className="banner">{result.ai_draft_banner}</div>)}
       {signedMsg && <p className="ok">{signedMsg}</p>}
+      {radiology && versions.length > 0 && (
+        <p className="muted">Versiones: {versions.map((item) => `v${item.version_number} ${item.status}`).join(" · ")}</p>
+      )}
       {result.vision_notice && <p className="error">{result.vision_notice}</p>}
       <h2>Resultado · {caseId}</h2>
       {result.case_summary && <p>{result.case_summary}</p>}
@@ -488,6 +508,12 @@ function ResultView({ moduleId, caseId, result, onChange, onBack }: any) {
       <ul>{(result.citations || []).map((c: any) => <li className="cite" key={c.chunk_id}>{c.title || c.fuente || c.doc_id || c.source_id} · {c.section || c.seccion} · {c.chunk_id}</li>)}</ul>
       <p>
         <button className="primary" onClick={validate} disabled={validated}>Validar / firmar</button>{" "}
+        {radiology && validated && (
+          <>
+            <input value={amendReason} onChange={(e) => setAmendReason(e.target.value)} placeholder="Motivo de la enmienda" />
+            <button className="secondary" onClick={amend}>Crear enmienda</button>{" "}
+          </>
+        )}
         <button className="secondary" onClick={() => exportFmt("pdf")}>Exportar PDF</button>{" "}
         <button className="secondary" onClick={() => exportFmt("docx")}>DOCX</button>{" "}
         <button className="secondary" onClick={() => exportFmt("txt")}>TXT</button>{" "}
