@@ -52,8 +52,11 @@ jobs:
         shell: bash
         run: |
           LOCALMED_MOCK_LLM=1 ./dist/localmed-core/localmed-core.exe --port 8799 &
+          core_pid=$!
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:8799/api/v1/health && break; sleep 1; done
           curl -sf http://127.0.0.1:8799/api/v1/health
+          kill "$core_pid" || true
+          taskkill //F //IM localmed-core.exe //T || true
       - name: Stage desktop resources
         shell: bash
         run: |
@@ -150,8 +153,11 @@ jobs:
       - name: Smoke test frozen core
         run: |
           LOCALMED_MOCK_LLM=1 ./dist/localmed-core/localmed-core --port 8799 &
+          core_pid=$!
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:8799/api/v1/health && break; sleep 1; done
           curl -sf http://127.0.0.1:8799/api/v1/health
+          kill "$core_pid" || true
+          pkill -f localmed-core || true
       - name: Stage desktop resources
         run: |
           python tools/stage_desktop_resources.py
