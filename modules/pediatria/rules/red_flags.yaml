@@ -1,0 +1,700 @@
+# Reglas deterministas de banderas rojas — Módulo Pediatría (Localmed)
+# Versión: 0.1.0 | Fecha: 2026-12-27 | Estado: borrador_pendiente_revision_medica
+# IMPORTANTE: estas reglas se ejecutan ANTES del modelo generativo (LLM).
+# Compatibilidad con src/core/localmed/rules.py:
+#   - Solo se usan condiciones all / any / field / keywords (no existe operador NOT).
+#   - No se usa palabras_disparadoras_opcionales: en rules.py dispara la regla aunque la condición principal no se cumpla.
+#   - Las condiciones de edad combinan campos estructurados (age, age_months, age_days) con frases
+#     del texto narrativo, porque la evaluación tipo Medicina Interna solo pasa título y texto.
+#   - Los guardas con "syndrome" dependen de SYNDROME_HINTS del motor; por eso los guardas universales
+#     no llevan syndrome. "convulsion" y "alteracion_estado_conciencia" se activan por palabras del texto.
+# Toda acción sugerida es apoyo a la decisión clínica; no constituye orden médica autónoma.
+
+schema_version: "1.0"
+module: "pediatria"
+population: "pediatrico_y_neonatal"
+disclaimer: "Borrador de apoyo a la decisión clínica pendiente de revisión médica. Validar toda alerta en evaluación presencial."
+missing_data_guards:
+  - id: "guard-ped-sin-peso"
+    required_fields:
+      - "weight_kg"
+    severity: "alta"
+    message: "Falta el peso en kg (weight_kg): NO se puede orientar ninguna dosis ponderal ni estimar requerimientos de líquidos."
+    immediate_action: "Pesar al niño y registrar el peso actual en kg antes de sugerir dosis."
+    source_ref: "ped-farmacologia-tabla-dosificacion-ponderal"
+  - id: "guard-ped-menor-1a-sin-edad-detallada"
+    when:
+      field: "age"
+      op: "<"
+      value: 1
+    required_fields:
+      - "age_days"
+    severity: "alta"
+    message: "Menor de 1 año sin edad en días (age_days): registrar edad en días o meses para aplicar umbrales neonatales y de lactante menor."
+    immediate_action: "Registrar días de vida o meses cumplidos."
+    source_ref: "ped-general-signos-vitales-tep"
+  - id: "guard-ped-sin-spo2"
+    required_fields:
+      - "spo2_pct"
+    severity: "alta"
+    message: "Falta SpO2: no se puede descartar hipoxemia."
+    immediate_action: "Medir oximetría de pulso."
+    source_ref: "ped-general-signos-vitales-tep"
+  - id: "guard-ped-sin-fr"
+    required_fields:
+      - "frecuencia_respiratoria"
+    severity: "moderada"
+    message: "Falta frecuencia respiratoria: no se puede evaluar taquipnea según la edad."
+    immediate_action: "Contar la FR durante 1 minuto con el niño tranquilo."
+    source_ref: "ped-general-signos-vitales-tep"
+  - id: "guard-ped-sin-temperatura"
+    required_fields:
+      - "temperatura_c"
+    severity: "moderada"
+    message: "Falta temperatura: no se puede descartar fiebre ni hipotermia."
+    immediate_action: "Medir temperatura con técnica adecuada a la edad."
+    source_ref: "ped-general-signos-vitales-tep"
+  - id: "guard-ped-sin-fc"
+    required_fields:
+      - "frecuencia_cardiaca"
+    severity: "moderada"
+    message: "Falta frecuencia cardíaca."
+    immediate_action: "Medir FC."
+    source_ref: "ped-general-signos-vitales-tep"
+  - id: "guard-ped-convulsion-sin-glucometria"
+    syndrome: "convulsion"
+    required_fields:
+      - "glucometria_mg_dl"
+    severity: "critica"
+    message: "Convulsión sin glucometría registrada: la hipoglucemia es una causa tratable."
+    immediate_action: "Realizar glucometría capilar inmediata."
+    source_ref: "ped-neurologia-convulsiones-estatus"
+  - id: "guard-ped-conciencia-sin-glucometria"
+    syndrome: "alteracion_estado_conciencia"
+    required_fields:
+      - "glucometria_mg_dl"
+    severity: "critica"
+    message: "Alteración de conciencia sin glucometría registrada."
+    immediate_action: "Realizar glucometría capilar inmediata."
+    source_ref: "ped-general-signos-vitales-tep"
+rules:
+  - id: "rf-ped-fiebre-neonato-28d"
+    label: "Fiebre en recién nacido ≤ 28 días: riesgo de infección bacteriana grave"
+    specialty: "neonatologia"
+    syndrome: "fiebre_neonatal"
+    severity: "critica"
+    conditions:
+      all:
+        - any:
+            - field: "temperatura_c"
+              op: ">="
+              value: 38
+            - keywords:
+                - "fiebre"
+                - "febril"
+                - "febrícula"
+                - "febricula"
+        - any:
+            - field: "age_days"
+              op: "<="
+              value: 28
+            - keywords:
+                - "recién nacido"
+                - "recien nacido"
+                - "neonato"
+                - "neonatal"
+    immediate_action: "Hospitalizar y evaluar de inmediato para infección bacteriana grave/sepsis neonatal: estabilizar ABC, glucometría, hemocultivo, parcial de orina/urocultivo y punción lumbar según protocolo antes de antibióticos si no retrasa el inicio; iniciar antibiótico empírico IV temprano. La fiebre puede estar ausente en sepsis neonatal: buscar también hipotermia y signos de peligro."
+    source_ref: "ped-neonatologia-fiebre-sepsis-neonatal"
+  - id: "rf-ped-fiebre-lactante-29-90d"
+    label: "Fiebre en lactante de 29 a 90 días: evaluación de infección bacteriana grave"
+    specialty: "neonatologia"
+    syndrome: "fiebre_lactante_menor"
+    severity: "alta"
+    conditions:
+      all:
+        - any:
+            - field: "temperatura_c"
+              op: ">="
+              value: 38
+            - keywords:
+                - "fiebre"
+                - "febril"
+                - "febrícula"
+                - "febricula"
+        - any:
+            - all:
+                - field: "age_days"
+                  op: ">="
+                  value: 29
+                - field: "age_days"
+                  op: "<="
+                  value: 90
+            - all:
+                - field: "age_months"
+                  op: ">="
+                  value: 1
+                - field: "age_months"
+                  op: "<="
+                  value: 3
+            - keywords:
+                - "lactante de 1 mes"
+                - "lactante de 2 meses"
+                - "lactante de un mes"
+                - "lactante de dos meses"
+                - "45 días"
+                - "45 dias"
+                - "50 días"
+                - "50 dias"
+                - "60 días"
+                - "60 dias"
+                - "35 días"
+                - "35 dias"
+                - "40 días"
+                - "40 dias"
+    immediate_action: "Evaluación urgente por riesgo de infección bacteriana invasiva: aspecto general, signos vitales, glucometría, estudios según protocolo institucional (hemograma, hemocultivo, orina, considerar punción lumbar) y decisión de hospitalización/antibiótico por el médico tratante."
+    source_ref: "ped-neonatologia-fiebre-sepsis-neonatal"
+  - id: "rf-ped-hipotermia-neonatal"
+    label: "Hipotermia en recién nacido o lactante menor (< 35,5 °C): signo de peligro"
+    specialty: "neonatologia"
+    syndrome: "sepsis_neonatal"
+    severity: "alta"
+    conditions:
+      all:
+        - field: "temperatura_c"
+          op: "<"
+          value: 35.5
+        - any:
+            - any:
+                - field: "age_days"
+                  op: "<="
+                  value: 28
+                - keywords:
+                    - "recién nacido"
+                    - "recien nacido"
+                    - "neonato"
+                    - "neonatal"
+            - any:
+                - all:
+                    - field: "age_days"
+                      op: ">="
+                      value: 29
+                    - field: "age_days"
+                      op: "<="
+                      value: 90
+                - all:
+                    - field: "age_months"
+                      op: ">="
+                      value: 1
+                    - field: "age_months"
+                      op: "<="
+                      value: 3
+                - keywords:
+                    - "lactante de 1 mes"
+                    - "lactante de 2 meses"
+                    - "lactante de un mes"
+                    - "lactante de dos meses"
+                    - "45 días"
+                    - "45 dias"
+                    - "50 días"
+                    - "50 dias"
+                    - "60 días"
+                    - "60 dias"
+                    - "35 días"
+                    - "35 dias"
+                    - "40 días"
+                    - "40 dias"
+    immediate_action: "Signo de peligro neonatal: estabilizar, recalentar de forma controlada, glucometría y evaluar infección bacteriana grave."
+    source_ref: "ped-neonatologia-fiebre-sepsis-neonatal"
+  - id: "rf-ped-hipoglucemia-neonatal"
+    label: "Hipoglucemia neonatal (< 45 mg/dL)"
+    specialty: "neonatologia"
+    syndrome: "hipoglucemia_neonatal"
+    severity: "critica"
+    conditions:
+      all:
+        - field: "glucometria_mg_dl"
+          op: "<"
+          value: 45
+        - any:
+            - any:
+                - field: "age_days"
+                  op: "<="
+                  value: 28
+                - keywords:
+                    - "recién nacido"
+                    - "recien nacido"
+                    - "neonato"
+                    - "neonatal"
+            - any:
+                - all:
+                    - field: "age_days"
+                      op: ">="
+                      value: 29
+                    - field: "age_days"
+                      op: "<="
+                      value: 90
+                - all:
+                    - field: "age_months"
+                      op: ">="
+                      value: 1
+                    - field: "age_months"
+                      op: "<="
+                      value: 3
+                - keywords:
+                    - "lactante de 1 mes"
+                    - "lactante de 2 meses"
+                    - "lactante de un mes"
+                    - "lactante de dos meses"
+                    - "45 días"
+                    - "45 dias"
+                    - "50 días"
+                    - "50 dias"
+                    - "60 días"
+                    - "60 dias"
+                    - "35 días"
+                    - "35 dias"
+                    - "40 días"
+                    - "40 dias"
+    immediate_action: "Corregir de inmediato según protocolo neonatal (alimentación si tolera y está asintomático; glucosa IV si es sintomática, grave o no tolera vía oral), control seriado de glucemia y búsqueda de causa. En neonato somnoliento, inconsciente o convulsionando, la OMS indica tratar si la glucemia es < 40 mg/dL."
+    source_ref: "ped-neonatologia-fiebre-sepsis-neonatal"
+  - id: "rf-ped-hipoglucemia-pediatrica"
+    label: "Hipoglucemia en niño (< 54 mg/dL) o < 70 mg/dL con alteración de conciencia"
+    specialty: "urgencias"
+    syndrome: "hipoglucemia"
+    severity: "critica"
+    conditions:
+      any:
+        - field: "glucometria_mg_dl"
+          op: "<"
+          value: 54
+        - all:
+            - field: "glucometria_mg_dl"
+              op: "<"
+              value: 70
+            - any:
+                - keywords:
+                    - "somnoliento"
+                    - "somnolencia"
+                    - "letárgico"
+                    - "letargico"
+                    - "inconsciente"
+                    - "convuls"
+    immediate_action: "Confirmar glucometría, corregir según protocolo (glucosa IV si no tolera vía oral o hay alteración de conciencia), control seriado y búsqueda de causa. En desnutrición aguda grave la OMS usa < 54 mg/dL como umbral."
+    source_ref: "ped-general-signos-vitales-tep"
+  - id: "rf-ped-hipoxemia-grave"
+    label: "Hipoxemia grave (SpO2 < 90 %)"
+    specialty: "neumologia"
+    syndrome: "dificultad_respiratoria"
+    severity: "critica"
+    conditions:
+      any:
+        - field: "spo2_pct"
+          op: "<"
+          value: 90
+        - keywords:
+            - "spo2 8"
+            - "spo2: 8"
+            - "spo2 del 8"
+            - "spo2 de 8"
+            - "saturación de 8"
+            - "saturacion de 8"
+            - "saturación del 8"
+    immediate_action: "Oxígeno suplementario inmediato, monitorización continua, evaluar vía aérea y trabajo respiratorio, y valorar soporte ventilatorio. La OMS indica oxígeno si SpO2 < 90 % o hay cianosis central."
+    source_ref: "ped-neumologia-bronquiolitis-neumonia"
+  - id: "rf-ped-cianosis-apnea"
+    label: "Cianosis central, apnea o pausas respiratorias"
+    specialty: "urgencias"
+    syndrome: "dificultad_respiratoria"
+    severity: "critica"
+    conditions:
+      keywords:
+        - "cianosis"
+        - "cianótico"
+        - "cianotico"
+        - "apnea"
+        - "apneas"
+        - "pausas respiratorias"
+        - "deja de respirar"
+    immediate_action: "Abrir vía aérea, oxígeno, monitorización y preparación para ventilación con bolsa-máscara; en neonatos la apnea es signo de peligro."
+    source_ref: "ped-general-signos-vitales-tep"
+  - id: "rf-ped-quejido-aleteo"
+    label: "Quejido espiratorio o aleteo nasal: dificultad respiratoria significativa"
+    specialty: "neumologia"
+    syndrome: "dificultad_respiratoria"
+    severity: "alta"
+    conditions:
+      keywords:
+        - "quejido"
+        - "aleteo nasal"
+    immediate_action: "Evaluar trabajo respiratorio, SpO2 y signos de fatiga; oxígeno si hay hipoxemia y vigilancia estrecha."
+    source_ref: "ped-neumologia-bronquiolitis-neumonia"
+  - id: "rf-ped-taquipnea-menor-2m"
+    label: "Taquipnea en menor de 2 meses (FR ≥ 60 rpm)"
+    specialty: "neumologia"
+    syndrome: "dificultad_respiratoria"
+    severity: "alta"
+    conditions:
+      all:
+        - field: "frecuencia_respiratoria"
+          op: ">="
+          value: 60
+        - any:
+            - field: "age_days"
+              op: "<="
+              value: 60
+            - field: "age_months"
+              op: "<"
+              value: 2
+            - keywords:
+                - "recién nacido"
+                - "recien nacido"
+                - "neonato"
+                - "lactante de 1 mes"
+    immediate_action: "Signo de peligro en neonatos y lactantes menores: evaluar dificultad respiratoria, SpO2, alimentación y signos de infección bacteriana grave."
+    source_ref: "ped-neumologia-bronquiolitis-neumonia"
+  - id: "rf-ped-bradipnea-neonatal"
+    label: "Respiración demasiado lenta en neonato (FR < 20 rpm), apnea o boqueo"
+    specialty: "neonatologia"
+    syndrome: "dificultad_respiratoria"
+    severity: "critica"
+    conditions:
+      any:
+        - all:
+            - field: "frecuencia_respiratoria"
+              op: "<"
+              value: 20
+            - any:
+                - field: "age_days"
+                  op: "<="
+                  value: 28
+                - keywords:
+                    - "recién nacido"
+                    - "recien nacido"
+                    - "neonato"
+                    - "neonatal"
+        - keywords:
+            - "boqueo"
+            - "boqueadas"
+            - "gasping"
+    immediate_action: "Estimular, abrir vía aérea y ventilar con bolsa-máscara según protocolo de reanimación neonatal; monitorizar FC y SpO2."
+    source_ref: "ped-neonatologia-fiebre-sepsis-neonatal"
+  - id: "rf-ped-bradicardia-neonatal"
+    label: "Bradicardia neonatal (FC < 100 lpm)"
+    specialty: "neonatologia"
+    syndrome: "bradicardia"
+    severity: "critica"
+    conditions:
+      all:
+        - field: "frecuencia_cardiaca"
+          op: "<"
+          value: 100
+        - any:
+            - field: "age_days"
+              op: "<="
+              value: 28
+            - keywords:
+                - "recién nacido"
+                - "recien nacido"
+                - "neonato"
+                - "neonatal"
+    immediate_action: "Evaluar ventilación y oxigenación de inmediato; si la FC es < 60 lpm pese a ventilación efectiva, seguir el algoritmo de reanimación neonatal."
+    source_ref: "ped-general-signos-vitales-tep"
+  - id: "rf-ped-choque-perfusion"
+    label: "Choque / hipoperfusión (llenado capilar > 3 s, extremidades frías, pulsos débiles, piel moteada)"
+    specialty: "urgencias"
+    syndrome: "choque"
+    severity: "critica"
+    conditions:
+      any:
+        - field: "capillary_refill_sec"
+          op: ">"
+          value: 3
+        - field: "vitals.capillary_refill_sec"
+          op: ">"
+          value: 3
+        - keywords:
+            - "llenado capilar de 4"
+            - "llenado capilar de 5"
+            - "llenado capilar de 6"
+            - "llenado capilar 4"
+            - "llenado capilar 5"
+            - "llenado capilar 6"
+            - "llenado capilar > 3"
+            - "llenado capilar mayor de 3"
+            - "llenado capilar prolongado"
+            - "extremidades frías"
+            - "extremidades frias"
+            - "piel moteada"
+            - "pulsos débiles"
+            - "pulsos debiles"
+            - "choque"
+            - "shock"
+    immediate_action: "ABC, oxígeno, acceso vascular o intraóseo, bolo de cristaloide isotónico 20 mL/kg (10–20 mL/kg en neonatos o cardiopatía, con reevaluación) salvo desnutrición aguda grave, glucometría y búsqueda de causa (séptico, hipovolémico, cardiogénico, anafiláctico). En niños la hipotensión es un signo tardío."
+    source_ref: "ped-general-signos-vitales-tep"
+  - id: "rf-ped-hipotension-lactante"
+    label: "Hipotensión en menor de 1 año (PA sistólica ≤ 60 mmHg)"
+    specialty: "urgencias"
+    syndrome: "choque"
+    severity: "critica"
+    conditions:
+      all:
+        - field: "pas_mmhg"
+          op: "<="
+          value: 60
+        - any:
+            - field: "age"
+              op: "<"
+              value: 1
+            - field: "age_months"
+              op: "<"
+              value: 12
+            - field: "age_days"
+              op: "<"
+              value: 365
+            - any:
+                - field: "age_days"
+                  op: "<="
+                  value: 28
+                - keywords:
+                    - "recién nacido"
+                    - "recien nacido"
+                    - "neonato"
+                    - "neonatal"
+                    - "lactante de"
+    immediate_action: "La hipotensión es signo tardío de choque en pediatría: reanimación inmediata, acceso vascular, líquidos según protocolo y búsqueda de causa."
+    source_ref: "ped-general-signos-vitales-tep"
+  - id: "rf-ped-hipotension-1-3a"
+    label: "Hipotensión en niño de 1 a 3 años (PA sistólica ≤ 70 mmHg)"
+    specialty: "urgencias"
+    syndrome: "choque"
+    severity: "critica"
+    conditions:
+      all:
+        - field: "pas_mmhg"
+          op: "<="
+          value: 70
+        - any:
+            - all:
+                - field: "age"
+                  op: ">="
+                  value: 1
+                - field: "age"
+                  op: "<"
+                  value: 3
+            - all:
+                - field: "age_months"
+                  op: ">="
+                  value: 12
+                - field: "age_months"
+                  op: "<"
+                  value: 36
+    immediate_action: "Reanimación inmediata del choque, acceso vascular, líquidos según protocolo y búsqueda de causa."
+    source_ref: "ped-general-signos-vitales-tep"
+  - id: "rf-ped-hipotension-mayor-3a"
+    label: "Hipotensión en niño mayor de 3 años (PA sistólica ≤ 75 mmHg)"
+    specialty: "urgencias"
+    syndrome: "choque"
+    severity: "critica"
+    conditions:
+      all:
+        - field: "pas_mmhg"
+          op: "<="
+          value: 75
+        - any:
+            - field: "age"
+              op: ">="
+              value: 3
+            - field: "age_months"
+              op: ">="
+              value: 36
+    immediate_action: "Reanimación inmediata del choque, acceso vascular, líquidos según protocolo y búsqueda de causa."
+    source_ref: "ped-general-signos-vitales-tep"
+  - id: "rf-ped-taquicardia-extrema"
+    label: "Taquicardia extrema para la edad (posible taquiarritmia o choque)"
+    specialty: "cardiologia"
+    syndrome: "taquicardia"
+    severity: "alta"
+    conditions:
+      any:
+        - all:
+            - field: "frecuencia_cardiaca"
+              op: ">"
+              value: 220
+            - any:
+                - field: "age"
+                  op: "<"
+                  value: 1
+                - field: "age_months"
+                  op: "<"
+                  value: 12
+                - field: "age_days"
+                  op: "<"
+                  value: 365
+                - any:
+                    - field: "age_days"
+                      op: "<="
+                      value: 28
+                    - keywords:
+                        - "recién nacido"
+                        - "recien nacido"
+                        - "neonato"
+                        - "neonatal"
+        - all:
+            - field: "frecuencia_cardiaca"
+              op: ">"
+              value: 180
+            - any:
+                - field: "age"
+                  op: ">="
+                  value: 1
+                - field: "age_months"
+                  op: ">="
+                  value: 12
+    immediate_action: "Monitorización, ECG de 12 derivaciones, evaluar perfusión y causas (fiebre, dolor, hipovolemia, anemia, arritmia); manejo según protocolo de taquicardia pediátrica."
+    source_ref: "ped-general-signos-vitales-tep"
+  - id: "rf-ped-estatus-epileptico"
+    label: "Convulsión activa o prolongada (≥ 5 minutos) / estatus epiléptico"
+    specialty: "neurologia"
+    syndrome: "convulsion"
+    severity: "critica"
+    conditions:
+      any:
+        - field: "convulsion_duration_min"
+          op: ">="
+          value: 5
+        - keywords:
+            - "estatus epiléptico"
+            - "estatus epileptico"
+            - "estatus epilepticus"
+            - "convulsión activa"
+            - "convulsion activa"
+            - "convulsionando"
+            - "crisis activa"
+            - "convulsión de 5 minutos"
+            - "convulsión de 6 minutos"
+            - "convulsión de 7 minutos"
+            - "convulsión de 8 minutos"
+            - "convulsión de 10 minutos"
+            - "convulsión de 15 minutos"
+            - "convulsión de 20 minutos"
+            - "convulsión de 30 minutos"
+            - "más de 5 minutos"
+            - "mas de 5 minutos"
+    immediate_action: "ABC, oxígeno, monitorización y glucometría inmediata; cronometrar. Benzodiacepina de rescate a los 5 minutos: midazolam IM 0,2 mg/kg o diazepam IV 0,2–0,3 mg/kg o rectal 0,5 mg/kg si no hay acceso IV; segunda dosis si persiste; preparar vía aérea. Ver documento de convulsiones."
+    source_ref: "ped-neurologia-convulsiones-estatus"
+  - id: "rf-ped-anafilaxia"
+    label: "Anafilaxia"
+    specialty: "alergologia"
+    syndrome: "anafilaxia"
+    severity: "critica"
+    conditions:
+      keywords:
+        - "anafilaxia"
+        - "anafiláctico"
+        - "anafilactico"
+        - "anafiláctica"
+        - "anafilactica"
+    immediate_action: "Adrenalina IM 1:1000 (1 mg/mL) 0,01 mg/kg (máximo 0,3 mg en niños; hasta 0,5 mg en adolescentes) en cara anterolateral del muslo, repetible cada 5–15 minutos; retirar el desencadenante, posición supina con piernas elevadas, oxígeno, acceso IV y bolo de cristaloide 10–20 mL/kg si hay hipotensión; observar por reacción bifásica."
+    source_ref: "ped-urgencias-anafilaxia"
+  - id: "rf-ped-deshidratacion-grave"
+    label: "Deshidratación grave"
+    specialty: "gastroenterologia"
+    syndrome: "diarrea_deshidratacion"
+    severity: "critica"
+    conditions:
+      keywords:
+        - "deshidratación grave"
+        - "deshidratacion grave"
+        - "deshidratado grave"
+        - "pliegue cutáneo muy lento"
+        - "pliegue cutaneo muy lento"
+        - "pliegue muy lento"
+        - "ojos muy hundidos"
+        - "bebé poco o nada"
+        - "bebe poco o nada"
+        - "no puede beber"
+        - "letárgico o inconsciente"
+        - "letargico o inconsciente"
+    immediate_action: "Plan C: iniciar líquidos IV de inmediato (Plan C OMS: 100 mL/kg de lactato de Ringer; < 12 meses 30 mL/kg en 1 h y luego 70 mL/kg en 5 h; 12 meses a 5 años 30 mL/kg en 30 min y luego 70 mL/kg en 2,5 h), SRO por boca en cuanto pueda beber, glucometría y reevaluación frecuente. Si hay choque, tratar el choque primero."
+    source_ref: "ped-gastro-diarrea-deshidratacion-aiepi"
+  - id: "rf-ped-meningitis-petequias"
+    label: "Sospecha de meningitis / enfermedad meningocócica (petequias, púrpura, rigidez de nuca, fontanela abombada)"
+    specialty: "infectologia"
+    syndrome: "meningitis"
+    severity: "critica"
+    conditions:
+      any:
+        - keywords:
+            - "petequias"
+            - "petequia"
+            - "púrpura"
+            - "purpura"
+            - "rigidez de nuca"
+            - "rigidez nucal"
+            - "fontanela abombada"
+            - "fontanela bombé"
+            - "meningitis"
+            - "meningococo"
+            - "meningocócica"
+            - "meningococica"
+    immediate_action: "Emergencia: ABC, acceso vascular, hemocultivo y antibiótico empírico IV inmediato sin retrasar por imágenes o punción lumbar si el paciente está inestable; aislamiento según protocolo, valorar dexametasona según guía y notificación en salud pública."
+    source_ref: "ped-neonatologia-fiebre-sepsis-neonatal"
+  - id: "rf-ped-compromiso-conciencia"
+    label: "Alteración del estado de conciencia (somnolencia, letargia, no responde, Glasgow ≤ 8)"
+    specialty: "urgencias"
+    syndrome: "alteracion_estado_conciencia"
+    severity: "critica"
+    conditions:
+      any:
+        - field: "glasgow"
+          op: "<="
+          value: 8
+        - keywords:
+            - "somnoliento"
+            - "somnolencia"
+            - "letárgico"
+            - "letargico"
+            - "letargia"
+            - "inconsciente"
+            - "no responde"
+            - "estupor"
+            - "coma"
+            - "hipotónico"
+            - "hipotonico"
+            - "flacidez"
+    immediate_action: "ABC, glucometría inmediata, valorar protección de vía aérea (Glasgow ≤ 8), buscar causas (hipoxia, choque, infección del SNC, intoxicación, trauma) y monitorizar."
+    source_ref: "ped-general-signos-vitales-tep"
+  - id: "rf-ped-obstruccion-via-aerea-alta"
+    label: "Obstrucción grave de vía aérea superior (estridor en reposo, babeo, posición en trípode)"
+    specialty: "neumologia"
+    syndrome: "estridor"
+    severity: "critica"
+    conditions:
+      keywords:
+        - "estridor en reposo"
+        - "babeo"
+        - "sialorrea"
+        - "posición de trípode"
+        - "posicion de tripode"
+        - "tripode"
+        - "no puede tragar"
+    immediate_action: "Mantener al niño tranquilo y en posición cómoda, no examinar la faringe si se sospecha epiglotitis, oxígeno si tolera, preparar vía aérea difícil con personal experto."
+    source_ref: "ped-neumologia-bronquiolitis-neumonia"
+  - id: "rf-ped-signos-peligro-neonatal"
+    label: "Signos de peligro en recién nacido o lactante menor (no come, convulsiones, movimiento solo al estimularlo)"
+    specialty: "neonatologia"
+    syndrome: "signos_peligro_neonatal"
+    severity: "alta"
+    conditions:
+      any:
+        - keywords:
+            - "no succiona"
+            - "succión débil"
+            - "succion debil"
+            - "no come bien"
+            - "deja de comer"
+            - "se mueve solo cuando"
+            - "movimiento solo cuando"
+            - "no se mueve"
+    immediate_action: "Signos de peligro OMS en neonatos y lactantes menores: estabilización, glucometría, temperatura y evaluación de infección bacteriana grave."
+    source_ref: "ped-neonatologia-fiebre-sepsis-neonatal"

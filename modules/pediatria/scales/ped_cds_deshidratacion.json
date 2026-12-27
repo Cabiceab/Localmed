@@ -1,0 +1,195 @@
+{
+  "id": "ped_cds_deshidratacion",
+  "name": "Clinical Dehydration Scale (CDS) de Friedman",
+  "kind": "sum",
+  "citation": "Friedman JN, Goldman RD, Srivastava R, Parkin PC. Development of a clinical dehydration scale for use in children between 1 and 36 months of age. J Pediatr. 2004;145(2):201-207. doi:10.1016/j.jpeds.2004.05.035. Ítems verificados en: External Validation and Comparison of Three Pediatric Clinical Dehydration Scales. PLoS ONE. 2014. PMC4008432 (CC BY). https://pmc.ncbi.nlm.nih.gov/articles/PMC4008432/",
+  "population": "Niños de 1 a 36 meses con gastroenteritis aguda",
+  "inputs": [
+    {
+      "id": "general_appearance",
+      "label": "Aspecto general",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "Normal (0)"
+        },
+        {
+          "value": "1",
+          "label": "Sediento, inquieto o letárgico, pero irritable al tocarlo (1)"
+        },
+        {
+          "value": "2",
+          "label": "Somnoliento, flácido, frío, sudoroso y/o comatoso (2)"
+        }
+      ]
+    },
+    {
+      "id": "eyes",
+      "label": "Ojos",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "Normales (0)"
+        },
+        {
+          "value": "1",
+          "label": "Levemente hundidos (1)"
+        },
+        {
+          "value": "2",
+          "label": "Muy hundidos (2)"
+        }
+      ]
+    },
+    {
+      "id": "mucous_membranes",
+      "label": "Mucosas (lengua)",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "Húmedas (0)"
+        },
+        {
+          "value": "1",
+          "label": "Pegajosas (1)"
+        },
+        {
+          "value": "2",
+          "label": "Secas (2)"
+        }
+      ]
+    },
+    {
+      "id": "tears",
+      "label": "Lágrimas",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "Lágrimas presentes (0)"
+        },
+        {
+          "value": "1",
+          "label": "Lágrimas disminuidas (1)"
+        },
+        {
+          "value": "2",
+          "label": "Lágrimas ausentes (2)"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "general_appearance_1",
+      "label": "general_appearance = 1",
+      "points": 1,
+      "when": {
+        "field": "general_appearance",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "general_appearance_2",
+      "label": "general_appearance = 2",
+      "points": 2,
+      "when": {
+        "field": "general_appearance",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "eyes_1",
+      "label": "eyes = 1",
+      "points": 1,
+      "when": {
+        "field": "eyes",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "eyes_2",
+      "label": "eyes = 2",
+      "points": 2,
+      "when": {
+        "field": "eyes",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "mucous_membranes_1",
+      "label": "mucous_membranes = 1",
+      "points": 1,
+      "when": {
+        "field": "mucous_membranes",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "mucous_membranes_2",
+      "label": "mucous_membranes = 2",
+      "points": 2,
+      "when": {
+        "field": "mucous_membranes",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "tears_1",
+      "label": "tears = 1",
+      "points": 1,
+      "when": {
+        "field": "tears",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "tears_2",
+      "label": "tears = 2",
+      "points": 2,
+      "when": {
+        "field": "tears",
+        "op": "eq",
+        "value": "2"
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 0,
+      "severity": "low",
+      "interpretation": "CDS 0: sin deshidratación (< 3 %).",
+      "action": "Plan A: líquidos adicionales, zinc y continuar alimentación; signos de alarma."
+    },
+    {
+      "min": 1,
+      "max": 4,
+      "severity": "moderate",
+      "interpretation": "CDS 1–4: alguna deshidratación.",
+      "action": "Plan B: rehidratación oral supervisada con SRO durante 4 horas y reevaluar; pasar a Plan C si aparecen signos de choque o deshidratación grave."
+    },
+    {
+      "min": 5,
+      "max": 8,
+      "severity": "high",
+      "interpretation": "CDS 5–8: deshidratación moderada/grave.",
+      "action": "Reevaluar de inmediato signos de choque y deshidratación grave (AIEPI/OMS); si se confirman, Plan C con líquidos IV y monitorización."
+    }
+  ],
+  "notes": "La CDS no sustituye la clasificación AIEPI/OMS (planes A, B y C) ni la búsqueda de choque."
+}

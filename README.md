@@ -2,7 +2,7 @@
 
 Repositorio oficial: [github.com/Cabiceab/Localmed](https://github.com/Cabiceab/Localmed)
 
-Prototipo de escritorio **100 % offline** de apoyo a la decisión clínica para **Medicina Interna**, **Cirugía General** y **Radiología**. Toda salida es un borrador de IA que el médico debe revisar.
+Prototipo de escritorio **100 % offline** de apoyo a la decisión clínica para **Medicina Interna**, **Cirugía General**, **Radiología** y **Pediatría**. Toda salida es un borrador de IA que el médico debe revisar.
 
 > Localmed es una herramienta de apoyo a la decisión clínica. No sustituye el criterio médico.
 
@@ -15,13 +15,13 @@ Prototipo de escritorio **100 % offline** de apoyo a la decisión clínica para 
 - Radiología: DICOM y PNG/JPG, calidad, desidentificación, vista previa, informe editable y firma.
 - Licencias Ed25519 offline y emisor en `tools/license-issuer`.
 - CI para instalador Windows NSIS.
-- Bases de especialistas: Medicina Interna lote 1, Radiología lote 1 y Cirugía General 0.2.0-prototipo.
+- Bases de especialistas: Medicina Interna lote 1, Radiología lote 1, Cirugía General 0.2.0-prototipo y Pediatría v0.1.0.
 
 ## Estructura
 
 ```text
 src/                 # Tauri + React y núcleo Python
-modules/             # medicina-interna, cirugia-general, radiologia
+modules/             # medicina-interna, cirugia-general, radiologia, pediatria
 knowledge-base/      # sources e indexes
 docs/                # arquitectura, radiología y colaboración
 packaging/           # instaladores

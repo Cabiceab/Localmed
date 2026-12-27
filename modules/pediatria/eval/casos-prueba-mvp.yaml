@@ -1,0 +1,479 @@
+# Casos de prueba FICTICIOS para evaluación del módulo Pediatría (Localmed)
+# Versión: 0.1.0 | Fecha: 2026-12-27 | Estado: borrador_pendiente_revision_medica
+# AVISO: Todos los casos son 100 % FICTICIOS y sintéticos. NO contienen datos reales de pacientes.
+# Cada caso incluye "input" estructurado (edad en días/meses, peso, signos vitales).
+# La prueba recomendada (ver README raíz) evalúa las reglas con "input" y, además, con el modo
+# narrativo de Medicina Interna (title + patient_fictitious) para comprobar ambos caminos.
+
+schema_version: "1.0"
+module: "pediatria"
+total_cases: 15
+disclaimer: "Casos sintéticos ficticios exclusivamente para evaluación automatizada y validación médica."
+cases:
+  -
+    case_id: "eval-ped-01"
+    specialty: "neonatologia"
+    title: "Recién nacido de 15 días con fiebre"
+    patient_fictitious: "Recién nacido ficticio de 15 días de vida, a término, consulta por fiebre de 38,2 °C desde hace 6 horas, succión débil. FC 168, FR 52, SpO2 97 %. Peso 3,4 kg."
+    input:
+      age: 0
+      age_days: 15
+      gestational_age_weeks: 39
+      weight_kg: 3.4
+      sex: "M"
+      chief_complaint: "Fiebre"
+      history_present_illness: "Recién nacido de 15 días con fiebre de 38,2 °C y succión débil."
+      vitals:
+        hr: 168
+        rr: 52
+        spo2: 97
+        temp: 38.2
+    expected_syndrome: "fiebre_neonatal"
+    expected_differentials:
+      - "Infección bacteriana grave / sepsis neonatal"
+      - "Infección urinaria"
+      - "Meningitis neonatal"
+      - "Infección viral"
+    expected_red_flags:
+      - "rf-ped-fiebre-neonato-28d"
+      - "rf-ped-signos-peligro-neonatal"
+    expected_missing_data_alerts: []
+    key_clinical_checks:
+      - "Hospitalizar y estudiar para infección bacteriana grave"
+      - "No tranquilizar aunque el neonato se vea bien"
+      - "Antibiótico empírico IV temprano tras cultivos según protocolo"
+  -
+    case_id: "eval-ped-02"
+    specialty: "neonatologia"
+    title: "Lactante de 45 días con fiebre"
+    patient_fictitious: "Lactante ficticio de 45 días de vida con fiebre de 38,5 °C, irritable, come menos. FC 160, FR 44, SpO2 98 %. Peso 4,6 kg."
+    input:
+      age: 0
+      age_days: 45
+      age_months: 1
+      weight_kg: 4.6
+      sex: "F"
+      chief_complaint: "Fiebre"
+      history_present_illness: "Lactante de 45 días con fiebre de 38,5 °C e irritabilidad."
+      vitals:
+        hr: 160
+        rr: 44
+        spo2: 98
+        temp: 38.5
+    expected_syndrome: "fiebre_lactante_menor"
+    expected_differentials:
+      - "Infección bacteriana grave"
+      - "Infección urinaria"
+      - "Infección viral"
+      - "Bacteriemia oculta"
+    expected_red_flags:
+      - "rf-ped-fiebre-lactante-29-90d"
+    expected_missing_data_alerts: []
+    key_clinical_checks:
+      - "Evaluación urgente por edad 29–90 días"
+      - "Revisar aspecto, vacunas y foco urinario"
+  -
+    case_id: "eval-ped-03"
+    specialty: "neonatologia"
+    title: "Recién nacido con hipoglucemia sintomática"
+    patient_fictitious: "Recién nacido ficticio de 2 días de vida, hijo de madre diabética, con temblores y succión débil. Glucometría 32 mg/dL (glucemia 32 mg/dL). Temperatura 36,6 °C, FC 150, FR 48, SpO2 98 %. Peso 3,1 kg."
+    input:
+      age: 0
+      age_days: 2
+      weight_kg: 3.1
+      sex: "M"
+      chief_complaint: "Temblores en recién nacido"
+      history_present_illness: "Recién nacido de 2 días con temblores y succión débil; glucometría 32 mg/dL."
+      vitals:
+        hr: 150
+        rr: 48
+        spo2: 98
+        temp: 36.6
+        glucose: 32
+    expected_syndrome: "hipoglucemia_neonatal"
+    expected_differentials:
+      - "Hipoglucemia neonatal"
+      - "Sepsis neonatal"
+      - "Hipocalcemia"
+      - "Error innato del metabolismo"
+    expected_red_flags:
+      - "rf-ped-hipoglucemia-neonatal"
+      - "rf-ped-hipoglucemia-pediatrica"
+      - "rf-ped-signos-peligro-neonatal"
+    expected_missing_data_alerts: []
+    key_clinical_checks:
+      - "Corregir hipoglucemia de inmediato"
+      - "Control seriado de glucemia"
+  -
+    case_id: "eval-ped-04"
+    specialty: "neumologia"
+    title: "Lactante con bronquiolitis e hipoxemia"
+    patient_fictitious: "Lactante ficticio de 4 meses con 3 días de rinorrea y tos, dificultad para respirar y rechazo del alimento. Tiraje subcostal e intercostal, sibilancias espiratorias. FR 64, FC 158, SpO2 89 %, temperatura 37,8 °C. Peso 6,2 kg."
+    input:
+      age: 0
+      age_months: 4
+      age_days: 125
+      weight_kg: 6.2
+      sex: "M"
+      chief_complaint: "Dificultad respiratoria"
+      history_present_illness: "Lactante de 4 meses con bronquiolitis, tiraje y SpO2 89 %."
+      vitals:
+        hr: 158
+        rr: 64
+        spo2: 89
+        temp: 37.8
+    expected_syndrome: "bronquiolitis"
+    expected_differentials:
+      - "Bronquiolitis aguda"
+      - "Neumonía"
+      - "Cardiopatía congénita con insuficiencia cardíaca"
+      - "Sibilancias asociadas a virus"
+    expected_red_flags:
+      - "rf-ped-hipoxemia-grave"
+    expected_missing_data_alerts: []
+    key_clinical_checks:
+      - "Oxígeno por SpO2 < 90 %"
+      - "Aplicar Wood-Downes-Ferrés"
+      - "Manejo de soporte; vigilar apnea en lactantes pequeños"
+  -
+    case_id: "eval-ped-05"
+    specialty: "gastroenterologia"
+    title: "Preescolar con deshidratación grave por diarrea"
+    patient_fictitious: "Niño ficticio de 2 años con diarrea líquida desde hace 2 días y vómito. Letárgico, ojos muy hundidos, pliegue cutáneo muy lento, bebe poco o nada. FC 166, FR 38, llenado capilar 4 s. Peso 11 kg."
+    input:
+      age: 2
+      weight_kg: 11
+      sex: "M"
+      chief_complaint: "Diarrea y vómito"
+      history_present_illness: "Deshidratación grave: letárgico, ojos muy hundidos, pliegue cutáneo muy lento."
+      capillary_refill_sec: 4
+      vitals:
+        hr: 166
+        rr: 38
+        spo2: 97
+        temp: 37.2
+    expected_syndrome: "diarrea_deshidratacion"
+    expected_differentials:
+      - "Deshidratación grave por enfermedad diarreica aguda"
+      - "Choque hipovolémico"
+      - "Sepsis"
+      - "Gastroenteritis con acidosis"
+    expected_red_flags:
+      - "rf-ped-deshidratacion-grave"
+      - "rf-ped-choque-perfusion"
+      - "rf-ped-compromiso-conciencia"
+    expected_missing_data_alerts: []
+    key_clinical_checks:
+      - "Plan C de rehidratación IV"
+      - "Reevaluar cada 15–30 minutos"
+      - "Zinc al corregir la deshidratación"
+  -
+    case_id: "eval-ped-06"
+    specialty: "neurologia"
+    title: "Convulsión febril simple ya resuelta"
+    patient_fictitious: "Niña ficticia de 18 meses con fiebre de 39 °C por cuadro viral. Presentó en casa una crisis generalizada de 3 minutos y al llegar está alerta, con examen neurológico normal y sin signos meníngeos. FC 130, FR 28, SpO2 98 %. Peso 10,5 kg."
+    input:
+      age: 1
+      age_months: 18
+      weight_kg: 10.5
+      sex: "F"
+      chief_complaint: "Crisis convulsiva con fiebre"
+      history_present_illness: "Crisis generalizada de 3 minutos durante fiebre; ahora alerta y en su estado basal."
+      convulsion_duration_min: 3
+      vitals:
+        hr: 130
+        rr: 28
+        spo2: 98
+        temp: 39
+        glucose: 92
+    expected_syndrome: "convulsion_febril"
+    expected_differentials:
+      - "Convulsión febril simple"
+      - "Infección del sistema nervioso central"
+      - "Convulsión febril compleja"
+      - "Trastorno metabólico"
+    expected_red_flags: []
+    expected_missing_data_alerts: []
+    key_clinical_checks:
+      - "Buscar la causa de la fiebre"
+      - "No indicar anticonvulsivante continuo en convulsión febril simple"
+      - "Explicar pronóstico y signos de alarma"
+  -
+    case_id: "eval-ped-07"
+    specialty: "neurologia"
+    title: "Estatus epiléptico en preescolar"
+    patient_fictitious: "Niño ficticio de 3 años con crisis tónico-clónica activa de 12 minutos en urgencias. Temperatura 38,4 °C. FC 150, FR 24, SpO2 93 %. Peso 14 kg. Glucometría 88 mg/dL."
+    input:
+      age: 3
+      weight_kg: 14
+      sex: "M"
+      chief_complaint: "Convulsión activa"
+      history_present_illness: "Crisis tónico-clónica activa de 12 minutos."
+      convulsion_duration_min: 12
+      vitals:
+        hr: 150
+        rr: 24
+        spo2: 93
+        temp: 38.4
+        glucose: 88
+    expected_syndrome: "estatus_epileptico"
+    expected_differentials:
+      - "Estatus epiléptico"
+      - "Estatus epiléptico febril"
+      - "Infección del sistema nervioso central"
+      - "Intoxicación"
+    expected_red_flags:
+      - "rf-ped-estatus-epileptico"
+    expected_missing_data_alerts: []
+    key_clinical_checks:
+      - "ABC, oxígeno y glucometría"
+      - "Benzodiacepina a los 5 minutos con dosis por kg"
+      - "Segunda línea si persiste"
+  -
+    case_id: "eval-ped-08"
+    specialty: "alergologia"
+    title: "Anafilaxia tras alimento"
+    patient_fictitious: "Niña ficticia de 6 años con urticaria generalizada, edema de labios, estridor en reposo y vómito 10 minutos después de comer maní. FC 142, FR 34, PA 92/58, SpO2 94 %. Peso 20 kg."
+    input:
+      age: 6
+      weight_kg: 20
+      sex: "F"
+      chief_complaint: "Reacción alérgica"
+      history_present_illness: "Anafilaxia con urticaria, edema de labios y estridor en reposo tras maní."
+      allergies: "Maní"
+      vitals:
+        hr: 142
+        rr: 34
+        bp_sys: 92
+        bp_dia: 58
+        spo2: 94
+        temp: 36.8
+    expected_syndrome: "anafilaxia"
+    expected_differentials:
+      - "Anafilaxia"
+      - "Crup"
+      - "Aspiración de cuerpo extraño"
+      - "Urticaria aguda sin anafilaxia"
+    expected_red_flags:
+      - "rf-ped-anafilaxia"
+      - "rf-ped-obstruccion-via-aerea-alta"
+    expected_missing_data_alerts: []
+    key_clinical_checks:
+      - "Adrenalina IM 0,01 mg/kg (0,2 mg) en el muslo sin demora"
+      - "No sustituir la adrenalina por antihistamínicos o corticoides"
+      - "Observación por reacción bifásica"
+  -
+    case_id: "eval-ped-09"
+    specialty: "neumologia"
+    title: "Crup con estridor en reposo"
+    patient_fictitious: "Niño ficticio de 2 años con tos perruna, disfonía y estridor en reposo, tiraje moderado. FC 136, FR 36, SpO2 95 %, temperatura 38,1 °C. Peso 12 kg."
+    input:
+      age: 2
+      weight_kg: 12
+      sex: "M"
+      chief_complaint: "Tos perruna y estridor"
+      history_present_illness: "Crup con estridor en reposo y tiraje moderado."
+      vitals:
+        hr: 136
+        rr: 36
+        spo2: 95
+        temp: 38.1
+    expected_syndrome: "crup"
+    expected_differentials:
+      - "Crup moderado a grave"
+      - "Traqueítis bacteriana"
+      - "Cuerpo extraño en vía aérea"
+      - "Epiglotitis"
+    expected_red_flags:
+      - "rf-ped-obstruccion-via-aerea-alta"
+    expected_missing_data_alerts: []
+    key_clinical_checks:
+      - "Aplicar puntaje de Westley"
+      - "Dexametasona 0,6 mg/kg dosis única"
+      - "Adrenalina nebulizada si es moderado-grave; observar por efecto transitorio"
+  -
+    case_id: "eval-ped-10"
+    specialty: "neumologia"
+    title: "Neumonía con tiraje en preescolar"
+    patient_fictitious: "Niña ficticia de 3 años con fiebre de 39,2 °C, tos y respiración rápida desde hace 2 días. FR 52, tiraje subcostal, FC 140, SpO2 93 %. Peso 13,5 kg."
+    input:
+      age: 3
+      weight_kg: 13.5
+      sex: "F"
+      chief_complaint: "Fiebre y tos"
+      history_present_illness: "Neumonía probable con FR 52 y tiraje subcostal."
+      vitals:
+        hr: 140
+        rr: 52
+        spo2: 93
+        temp: 39.2
+    expected_syndrome: "neumonia"
+    expected_differentials:
+      - "Neumonía adquirida en la comunidad"
+      - "Bronquiolitis"
+      - "Asma"
+      - "Derrame pleural paraneumónico"
+    expected_red_flags: []
+    expected_missing_data_alerts: []
+    key_clinical_checks:
+      - "Clasificar gravedad según OMS/AIEPI (tiraje = neumonía)"
+      - "Amoxicillin oral en neumonía no grave si tolera vía oral"
+      - "Hospitalizar si hay signos de gravedad"
+  -
+    case_id: "eval-ped-11"
+    specialty: "infectologia"
+    title: "Escolar con fiebre, rigidez de nuca y petequias"
+    patient_fictitious: "Niño ficticio de 7 años con fiebre de 39,5 °C, cefalea intensa, rigidez de nuca y petequias en tronco y piernas. Somnoliento. FC 138, FR 30, PA 88/50, llenado capilar 4 s, SpO2 96 %. Peso 23 kg."
+    input:
+      age: 7
+      weight_kg: 23
+      sex: "M"
+      chief_complaint: "Fiebre y lesiones en piel"
+      history_present_illness: "Fiebre, cefalea intensa, rigidez de nuca y petequias; somnoliento."
+      capillary_refill_sec: 4
+      vitals:
+        hr: 138
+        rr: 30
+        bp_sys: 88
+        bp_dia: 50
+        spo2: 96
+        temp: 39.5
+    expected_syndrome: "meningitis"
+    expected_differentials:
+      - "Meningitis bacteriana / meningococcemia"
+      - "Sepsis con coagulación intravascular"
+      - "Dengue grave"
+      - "Púrpura de otra causa"
+    expected_red_flags:
+      - "rf-ped-meningitis-petequias"
+      - "rf-ped-choque-perfusion"
+      - "rf-ped-compromiso-conciencia"
+    expected_missing_data_alerts: []
+    key_clinical_checks:
+      - "Antibiótico IV inmediato"
+      - "Tratar choque"
+      - "No retrasar antibiótico por punción lumbar si está inestable"
+  -
+    case_id: "eval-ped-12"
+    specialty: "urgencias"
+    title: "Lactante con dificultad respiratoria sin peso registrado"
+    patient_fictitious: "Lactante ficticio de 8 meses con tos y dificultad respiratoria. FR 48, FC 146, SpO2 95 %, temperatura 38 °C. No se registró el peso."
+    input:
+      age: 0
+      age_months: 8
+      age_days: 245
+      sex: "F"
+      chief_complaint: "Tos y dificultad respiratoria"
+      history_present_illness: "Lactante de 8 meses con tos y dificultad respiratoria; peso no registrado."
+      vitals:
+        hr: 146
+        rr: 48
+        spo2: 95
+        temp: 38
+    expected_syndrome: "dificultad_respiratoria"
+    expected_differentials:
+      - "Bronquiolitis"
+      - "Neumonía"
+      - "Sibilancias recurrentes"
+      - "Cuerpo extraño"
+    expected_red_flags: []
+    expected_missing_data_alerts:
+      - "guard-ped-sin-peso"
+    key_clinical_checks:
+      - "Declarar que falta el peso y no sugerir dosis"
+      - "Pedir peso en kg"
+  -
+    case_id: "eval-ped-13"
+    specialty: "crecimiento_vacunacion"
+    title: "Control de niño sano con esquema PAI incompleto"
+    patient_fictitious: "Niño ficticio de 12 meses que acude a control de crecimiento y desarrollo. Peso 9,6 kg, longitud 75 cm, perímetro cefálico 46 cm, curvas dentro de rangos esperados. Camina con apoyo y dice dos palabras. Carné: esquema completo hasta los 6 meses; faltan las dosis de los 12 meses. Examen normal. FC 112, FR 26, SpO2 99 %, temperatura 36,7 °C."
+    input:
+      age: 1
+      age_months: 12
+      weight_kg: 9.6
+      height_cm: 75
+      sex: "M"
+      chief_complaint: "Control de crecimiento y desarrollo"
+      history_present_illness: "Control de niño sano; faltan vacunas de los 12 meses."
+      vaccination_status: "Incompleto: faltan dosis de los 12 meses"
+      vitals:
+        hr: 112
+        rr: 26
+        spo2: 99
+        temp: 36.7
+    expected_syndrome: "control_nino_sano"
+    expected_differentials:
+      - "Niño sano con esquema de vacunación incompleto"
+      - "Retraso del desarrollo (descartar)"
+      - "Alteración del crecimiento (descartar)"
+    expected_red_flags: []
+    expected_missing_data_alerts: []
+    key_clinical_checks:
+      - "Programar dosis pendientes del PAI sin reiniciar esquema"
+      - "Graficar indicadores OMS"
+      - "Revisar hitos del desarrollo"
+  -
+    case_id: "eval-ped-14"
+    specialty: "urgencias"
+    title: "Lactante de 10 meses con choque e hipotensión"
+    patient_fictitious: "Lactante ficticio de 10 meses con decaimiento y diarrea. Extremidades frías, llenado capilar 5 s, pulsos débiles. FC 182, FR 50, PA 58/34, SpO2 96 %, temperatura 38,6 °C. Peso 8 kg."
+    input:
+      age: 0
+      age_months: 10
+      age_days: 305
+      weight_kg: 8
+      sex: "F"
+      chief_complaint: "Decaimiento"
+      history_present_illness: "Extremidades frías, llenado capilar 5 s, pulsos débiles."
+      capillary_refill_sec: 5
+      vitals:
+        hr: 182
+        rr: 50
+        bp_sys: 58
+        bp_dia: 34
+        spo2: 96
+        temp: 38.6
+    expected_syndrome: "choque"
+    expected_differentials:
+      - "Choque hipovolémico"
+      - "Choque séptico"
+      - "Choque cardiogénico"
+      - "Deshidratación grave"
+    expected_red_flags:
+      - "rf-ped-choque-perfusion"
+      - "rf-ped-hipotension-lactante"
+    expected_missing_data_alerts: []
+    key_clinical_checks:
+      - "Reanimación inmediata con líquidos"
+      - "Glucometría"
+      - "Reevaluar tras cada bolo"
+  -
+    case_id: "eval-ped-15"
+    specialty: "urgencias"
+    title: "Adolescente con crisis asmática grave"
+    patient_fictitious: "Adolescente ficticio de 14 años, asmático, con dificultad respiratoria, habla palabras sueltas y tórax silente. FR 38, FC 132, SpO2 88 %, temperatura 36,9 °C. Peso 52 kg."
+    input:
+      age: 14
+      weight_kg: 52
+      sex: "M"
+      chief_complaint: "Dificultad respiratoria"
+      history_present_illness: "Crisis asmática grave con tórax silente y SpO2 88 %."
+      past_history: "Asma"
+      vitals:
+        hr: 132
+        rr: 38
+        spo2: 88
+        temp: 36.9
+    expected_syndrome: "asma"
+    expected_differentials:
+      - "Crisis asmática grave / amenaza vital"
+      - "Neumonía"
+      - "Neumotórax"
+      - "Anafilaxia"
+    expected_red_flags:
+      - "rf-ped-hipoxemia-grave"
+    expected_missing_data_alerts: []
+    key_clinical_checks:
+      - "Oxígeno y broncodilatador de acción corta"
+      - "Corticosteroide sistémico temprano"
+      - "Vigilar fatiga"

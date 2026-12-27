@@ -27,7 +27,14 @@ function sanitizeCaseInput(input: any) {
   for (const [key, value] of Object.entries(input.vitals || {})) {
     vitals[key] = value === "" || value == null || Number.isNaN(Number(value)) ? null : Number(value);
   }
-  return { ...input, vitals };
+  const numericKeys = ["age", "age_days", "age_months", "weight_kg", "height_cm", "gestational_age_weeks", "capillary_refill_sec", "convulsion_duration_min"];
+  const next = { ...input, vitals };
+  for (const key of numericKeys) {
+    if (!(key in next)) continue;
+    const value = next[key];
+    next[key] = value === "" || value == null || Number.isNaN(Number(value)) ? null : Number(value);
+  }
+  return next;
 }
 
 export default function App() {
@@ -320,6 +327,24 @@ function ResultView({ moduleId, caseId, result, onChange, onBack }: any) {
         <>
           <h3>Plan sugerido</h3>
           <ul>{result.suggested_plan.map((x: any, i: number) => <li key={i}>{asText(x)}</li>)}</ul>
+        </>
+      )}
+      {result.weight_based_dosing_notes?.length > 0 && (
+        <>
+          <h3>Orientación ponderal</h3>
+          <ul>{result.weight_based_dosing_notes.map((x: any, i: number) => <li key={i}>{asText(x)}</li>)}</ul>
+        </>
+      )}
+      {result.age_vitals_interpretation?.length > 0 && (
+        <>
+          <h3>Signos vitales según la edad</h3>
+          <ul>{result.age_vitals_interpretation.map((x: any, i: number) => <li key={i}>{asText(x)}</li>)}</ul>
+        </>
+      )}
+      {result.caregiver_warning_signs?.length > 0 && (
+        <>
+          <h3>Signos de alarma para el cuidador</h3>
+          <ul>{result.caregiver_warning_signs.map((x: any, i: number) => <li key={i}>{asText(x)}</li>)}</ul>
         </>
       )}
       {result.preparacion_preoperatoria?.length > 0 && (

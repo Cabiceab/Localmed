@@ -8,6 +8,7 @@ def test_trial_license_verifies():
     path = Path(__file__).resolve().parents[3] / "tools" / "license-issuer" / "samples" / "trial.lic"
     payload = verify_license(parse_license_file(path.read_text(encoding="utf-8")))
     assert "medicina-interna" in payload["modules"]
+    assert "pediatria" in payload["modules"]
     assert payload["trial"] is True
 
 

@@ -35,6 +35,11 @@ def case_query(module_id: str, case: dict[str, Any]) -> str:
         str((case.get("clinical_context") or {}).get("clinical_suspicion") or ""),
         str(case.get("study_type") or ""),
         str(case.get("body_region") or ""),
+        str(case.get("age_days") or ""),
+        str(case.get("age_months") or ""),
+        str(case.get("weight_kg") or ""),
+        str(case.get("physical_exam") or ""),
+        str(case.get("capillary_refill_sec") or (case.get("vitals") or {}).get("capillary_refill_sec") or ""),
         json.dumps(case.get("vision_findings") or [], ensure_ascii=False),
     ]
     return " ".join(p for p in parts if p).strip() or module_id

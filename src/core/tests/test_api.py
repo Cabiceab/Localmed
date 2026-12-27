@@ -10,7 +10,7 @@ def test_health_and_modules(client):
     assert health.json()["offline"] is True
     modules = client.get("/api/v1/modules").json()["modules"]
     ids = {item["id"] for item in modules}
-    assert ids >= {"medicina-interna", "cirugia-general", "radiologia"}
+    assert ids >= {"medicina-interna", "cirugia-general", "radiologia", "pediatria"}
     assert all(item["enabled"] for item in modules)
 
 
