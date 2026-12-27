@@ -20,14 +20,17 @@ def evaluate_alerts(module_id, case, rules_doc=None, scale_results=None, checkli
     rules = evaluate_rules(rules_doc or {}, case or {})
     for flag in rules.get("red_flags") or []:
         alerts.append({"id": flag.get("id"), "severity": flag.get("severity") or "alta", "title": flag.get("label"), "reason": flag.get("reason"), "trigger": {"source": "regla", "rule_id": flag.get("rule_id")}, "action": flag.get("immediate_action"), "communication_protocol": flag.get("communication_protocol"), "source": "regla_determinista"})
-    for field, op, threshold, severity, title in VITALS:
-        try:
-            value = float(enriched.get(field))
-        except (TypeError, ValueError):
-            continue
-        hit = value < threshold if op == "lt" else value <= threshold if op == "lte" else value > threshold
-        if hit:
-            alerts.append({"id": f"vital-{field}", "severity": severity, "title": title, "reason": f"{field} = {value}", "trigger": {"field": field, "value": value, "threshold": threshold}, "action": "Reevaluar de inmediato.", "source": "umbral_vital"})
+    # Los umbrales fijos de VITALS son de adulto (PAS < 90, FR > 30). En Pediatría
+    # se omiten y se confía en rules/red_flags.yaml con umbrales por edad.
+    if module_id != "pediatria":
+        for field, op, threshold, severity, title in VITALS:
+            try:
+                value = float(enriched.get(field))
+            except (TypeError, ValueError):
+                continue
+            hit = value < threshold if op == "lt" else value <= threshold if op == "lte" else value > threshold
+            if hit:
+                alerts.append({"id": f"vital-{field}", "severity": severity, "title": title, "reason": f"{field} = {value}", "trigger": {"field": field, "value": value, "threshold": threshold}, "action": "Reevaluar de inmediato.", "source": "umbral_vital"})
     for result in scale_results or []:
         if result.get("complete") and str(result.get("severity")) in {"high", "critical"}:
             alerts.append({"id": f"scale-{result.get('scale_id')}", "severity": "critica" if result.get("severity") == "critical" else "alta", "title": f"{result.get('name')}: {result.get('score')}", "reason": result.get("interpretation"), "trigger": {"scale_id": result.get("scale_id"), "score": result.get("score")}, "action": result.get("action"), "source": "escala_determinista"})

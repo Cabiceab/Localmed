@@ -22,6 +22,10 @@ knowledge-base/indexes/**/*.jsonl
 !knowledge-base/indexes/radiologia/**
 !knowledge-base/indexes/radiologia/**/*.sqlite
 !knowledge-base/indexes/radiologia/**/*.jsonl
+!knowledge-base/indexes/pediatria/
+!knowledge-base/indexes/pediatria/**
+!knowledge-base/indexes/pediatria/**/*.sqlite
+!knowledge-base/indexes/pediatria/**/*.jsonl
 !knowledge-base/indexes/ginecologia_obstetricia/
 !knowledge-base/indexes/ginecologia_obstetricia/**
 !knowledge-base/indexes/ginecologia_obstetricia/**/*.sqlite

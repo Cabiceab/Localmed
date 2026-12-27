@@ -1,0 +1,110 @@
+{
+  "id": "ped_triangulo_evaluacion_pediatrica",
+  "name": "Triángulo de Evaluación Pediátrica (TEP) y datos mínimos en urgencias pediátricas",
+  "citation": "knowledge-base/sources/pediatria/general/signos-vitales-y-tep-por-edad.md (síntesis original; signos de peligro neonatal según OMS, Pocket book of hospital care for children, 2.ª ed., 2013).",
+  "sections": [
+    {
+      "id": "tep",
+      "title": "Triángulo de Evaluación Pediátrica (evaluación visual inicial, sin tocar al niño)",
+      "items": [
+        {
+          "id": "tep_apariencia",
+          "label": "Apariencia: tono, interacción, consolabilidad, mirada, llanto/habla",
+          "critical": true
+        },
+        {
+          "id": "tep_respiracion",
+          "label": "Trabajo respiratorio: ruidos anormales, posición, tiraje, aleteo nasal",
+          "critical": true
+        },
+        {
+          "id": "tep_circulacion",
+          "label": "Circulación cutánea: palidez, moteado, cianosis",
+          "critical": true
+        },
+        {
+          "id": "tep_impresion",
+          "label": "Impresión general registrada (estable, dificultad respiratoria, falla respiratoria, choque, disfunción del SNC, falla cardiopulmonar)",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "abcde",
+      "title": "Evaluación primaria ABCDE",
+      "items": [
+        {
+          "id": "abc_via_aerea",
+          "label": "Vía aérea permeable",
+          "critical": true
+        },
+        {
+          "id": "abc_spo2",
+          "label": "SpO2 y frecuencia respiratoria medidas",
+          "critical": true
+        },
+        {
+          "id": "abc_perfusion",
+          "label": "FC, pulsos, llenado capilar y perfusión evaluados",
+          "critical": true
+        },
+        {
+          "id": "abc_neuro",
+          "label": "Estado de conciencia / AVPU o Glasgow y pupilas",
+          "critical": true
+        },
+        {
+          "id": "abc_glucosa",
+          "label": "Glucometría capilar si hay alteración de conciencia, convulsión, neonato enfermo o mala perfusión",
+          "critical": true
+        },
+        {
+          "id": "abc_temperatura",
+          "label": "Temperatura medida",
+          "critical": true
+        },
+        {
+          "id": "abc_exposicion",
+          "label": "Exposición completa de la piel (exantemas, petequias, púrpura, lesiones)",
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "minimos",
+      "title": "Datos mínimos obligatorios",
+      "items": [
+        {
+          "id": "min_edad",
+          "label": "Edad exacta (días en neonatos y menores de 3 meses; edad gestacional si es prematuro)",
+          "critical": true
+        },
+        {
+          "id": "min_peso",
+          "label": "Peso actual en kg (necesario para cualquier dosis)",
+          "critical": true
+        },
+        {
+          "id": "min_alergias",
+          "label": "Alergias",
+          "critical": true
+        },
+        {
+          "id": "min_vacunas",
+          "label": "Estado de vacunación (PAI Colombia)",
+          "critical": false
+        },
+        {
+          "id": "min_antecedentes",
+          "label": "Antecedentes perinatales y patológicos relevantes",
+          "critical": false
+        },
+        {
+          "id": "min_cuidador",
+          "label": "Cuidador identificado y signos de alarma explicados",
+          "critical": false
+        }
+      ]
+    }
+  ]
+}

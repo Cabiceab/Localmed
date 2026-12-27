@@ -158,6 +158,8 @@ def extract_from_hits(hits: list[dict[str, Any]], syndrome: str | None = None) -
                     }
                 )
             low = _norm(line)
+            if "{{" in line or "}}" in line:
+                continue
             if any(hint in low for hint in WORKUP_HINTS) and 20 < len(line.strip()) < 280:
                 item = re.sub(r"^[\s\-\*\d\.]+", "", line).strip()
                 if item and item not in workup:
@@ -436,6 +438,197 @@ def json_safe_text(value: Any) -> str:
     if isinstance(value, dict):
         return " ".join(json_safe_text(item) for item in value.values())
     return str(value or "")
+
+
+PED_SYNDROME_HINTS = [
+    ("fiebre_neonatal", ["recien nacido", "neonato", "neonatal", "15 dias", "dias de vida"]),
+    ("fiebre_lactante_menor", ["45 dias", "lactante de 1 mes", "lactante de 2 meses", "29 a 90"]),
+    ("hipoglucemia_neonatal", ["hipoglucemia neonatal", "glucometria 32", "glucemia 32"]),
+    ("bronquiolitis", ["bronquiolitis", "sibilanc", "tiraje"]),
+    ("crup", ["crup", "tos perruna", "estridor"]),
+    ("neumonia", ["neumonia", "respiracion rapida"]),
+    ("diarrea_deshidratacion", ["diarrea", "deshidrat", "ojos muy hundidos", "pliegue"]),
+    ("convulsion_febril", ["convulsion febril", "crisis convulsiva", "crisis generalizada"]),
+    ("estatus_epileptico", ["estatus", "convulsion activa", "crisis activa", "convulsionando"]),
+    ("anafilaxia", ["anafilaxia", "mani", "urticaria"]),
+    ("meningitis", ["meningitis", "petequias", "rigidez de nuca", "purpura"]),
+    ("choque", ["choque", "llenado capilar", "extremidades frias", "pulsos debiles"]),
+    ("asma", ["asma", "torax silente", "palabras sueltas"]),
+    ("control_nino_sano", ["control de crecimiento", "nino sano", "vacun"]),
+    ("dificultad_respiratoria", ["dificultad respiratoria", "disnea"]),
+]
+
+
+def infer_ped_syndrome(case: dict[str, Any], hits: list[dict[str, Any]]) -> str:
+    text = _case_text(case)
+    for syndrome, hints in PED_SYNDROME_HINTS:
+        if any(hint in text for hint in hints):
+            return syndrome
+    for hit in hits:
+        meta = hit.get("metadata") or {}
+        if meta.get("sindrome"):
+            return str(meta["sindrome"])
+    return "consulta_pediatrica"
+
+
+def _pretty_num(value: Any) -> str:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return str(value)
+    if number.is_integer():
+        return str(int(number))
+    return str(number).rstrip("0").rstrip(".")
+
+
+def _age_label(case: dict[str, Any]) -> str:
+    days = case.get("age_days")
+    months = case.get("age_months")
+    years = case.get("age")
+    try:
+        days_n = float(days) if days not in (None, "") else None
+    except (TypeError, ValueError):
+        days_n = None
+    try:
+        months_n = float(months) if months not in (None, "") else None
+    except (TypeError, ValueError):
+        months_n = None
+    if days_n is not None and days_n <= 90:
+        return f"{_pretty_num(days_n)} días de vida"
+    if months_n is not None:
+        return f"{_pretty_num(months_n)} meses"
+    if days_n is not None:
+        return f"{_pretty_num(days_n)} días de vida"
+    if years not in (None, ""):
+        return f"{_pretty_num(years)} años"
+    return "edad no registrada"
+
+
+def _fallback_ped_differentials(syndrome: str, complaint: str, hits: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    catalog = {
+        "fiebre_neonatal": ["Infección bacteriana grave / sepsis neonatal", "Infección urinaria", "Meningitis neonatal", "Infección viral"],
+        "fiebre_lactante_menor": ["Infección bacteriana grave", "Infección urinaria", "Infección viral", "Bacteriemia oculta"],
+        "bronquiolitis": ["Bronquiolitis aguda", "Neumonía", "Cardiopatía congénita con insuficiencia cardíaca", "Sibilancias asociadas a virus"],
+        "crup": ["Crup moderado a grave", "Traqueítis bacteriana", "Cuerpo extraño en vía aérea", "Epiglotitis"],
+        "neumonia": ["Neumonía adquirida en la comunidad", "Bronquiolitis", "Asma", "Derrame pleural paraneumónico"],
+        "diarrea_deshidratacion": ["Deshidratación por enfermedad diarreica aguda", "Choque hipovolémico", "Sepsis", "Gastroenteritis con acidosis"],
+        "convulsion_febril": ["Convulsión febril simple", "Infección del sistema nervioso central", "Convulsión febril compleja", "Trastorno metabólico"],
+        "estatus_epileptico": ["Estatus epiléptico", "Estatus epiléptico febril", "Infección del sistema nervioso central", "Intoxicación"],
+        "anafilaxia": ["Anafilaxia", "Crup", "Aspiración de cuerpo extraño", "Urticaria aguda sin anafilaxia"],
+        "meningitis": ["Meningitis bacteriana / meningococcemia", "Sepsis", "Dengue grave", "Púrpura de otra causa"],
+        "choque": ["Choque hipovolémico", "Choque séptico", "Choque cardiogénico", "Deshidratación grave"],
+        "asma": ["Crisis asmática grave", "Neumonía", "Neumotórax", "Anafilaxia"],
+        "dificultad_respiratoria": ["Bronquiolitis", "Neumonía", "Sibilancias recurrentes", "Cuerpo extraño"],
+        "control_nino_sano": ["Niño sano", "Esquema de vacunación incompleto", "Retraso del desarrollo (descartar)", "Alteración del crecimiento (descartar)"],
+    }
+    names = catalog.get(syndrome) or ["Cuadro pediátrico por caracterizar", "Causa grave a descartar según la edad y el motivo"]
+    cite = hits[0]["chunk_id"] if hits else None
+    title = hits[0]["title"] if hits else complaint
+    out = []
+    for name in names:
+        supports = [f"Motivo: {complaint}", f"Síndrome de trabajo: {syndrome.replace('_', ' ')}"]
+        if cite:
+            supports.append(f"Respaldo RAG: {title} [{cite}]")
+        out.append({
+            "name": name,
+            "supports": supports,
+            "against": ["Falta confirmación con examen, estudios y revisión médica."],
+            "likelihood": "por correlacionar",
+            "reasoning": f"Diferencial pediátrico priorizado para {syndrome.replace('_', ' ')} según la base local.",
+        })
+    return out
+
+
+def draft_pediatria(case: dict[str, Any], hits: list[dict[str, Any]], rules: dict[str, Any]) -> dict[str, Any]:
+    complaint = case.get("chief_complaint") or "consulta pediátrica"
+    sex = case.get("sex", "?")
+    syndrome = infer_ped_syndrome(case, hits)
+    extracted = extract_from_hits(hits, syndrome=syndrome)
+    differentials = extracted["differentials"]
+    fallback = _fallback_ped_differentials(syndrome, complaint, hits)
+    if len(differentials) < 2:
+        differentials = fallback
+    else:
+        names = {_norm(item["name"]) for item in differentials}
+        for item in fallback:
+            if _norm(item["name"]) not in names:
+                differentials.append(item)
+        differentials = differentials[:6]
+    workup = extracted["workup"] or [
+        "Completar TEP, signos vitales por edad y examen físico dirigido",
+        "Registrar peso actual en kg antes de cualquier orientación de dosis",
+    ]
+    plan = extracted["plan"]
+    if rules.get("red_flags"):
+        plan = [f"Atender primero: {flag.get('label')} — {flag.get('reason')}" for flag in rules["red_flags"][:4]] + plan
+    missing = list(rules.get("missing_information") or [])
+    weight = case.get("weight_kg")
+    dosing_notes: list[str] = []
+    if weight in (None, ""):
+        if not any("peso" in _norm(str(item)) for item in missing):
+            missing.append("Falta el peso en kg (weight_kg): no se orienta ninguna dosis ponderal.")
+        dosing_notes.append("Sin weight_kg no se sugieren dosis. Pesar al niño y registrar kg.")
+    else:
+        dosing_notes.append(
+            f"Peso registrado: {_pretty_num(weight)} kg. Cualquier orientación de dosis debe expresarse en mg/kg, con intervalo, vía y dosis máxima, citando la tabla ponderal local."
+        )
+        workup.append("Contrastar cualquier fármaco con la tabla de dosificación ponderal referenciada.")
+    if missing:
+        plan.append("Completar los datos críticos faltantes (edad exacta, peso, SpO2) antes de tranquilizar.")
+    if not plan:
+        plan = workup[:4]
+    citations = citations_from_hits(hits)
+    vitals = case.get("vitals") or {}
+    age_vitals = [
+        f"Interpretar FC, FR y PA según el grupo de edad ({_age_label(case)}); no usar umbrales de adulto.",
+    ]
+    if vitals.get("rr") not in (None, ""):
+        age_vitals.append(f"FR registrada: {_pretty_num(vitals.get('rr'))} rpm; correlacionar con el umbral de taquipnea por edad.")
+    if vitals.get("spo2") not in (None, ""):
+        age_vitals.append(f"SpO2 registrada: {_pretty_num(vitals.get('spo2'))} %.")
+    history = str(case.get("history_present_illness") or "no detallada").rstrip(".")
+    summary = (
+        f"Paciente pediátrico {sex}, {_age_label(case)}. Motivo: {complaint}. "
+        f"Peso: {_pretty_num(weight) if weight not in (None, '') else 'no registrado'} kg. "
+        f"Enfermedad actual: {history}. "
+        f"Síndrome de trabajo inferido: {syndrome.replace('_', ' ')}. "
+        f"Banderas deterministas: {len(rules.get('red_flags') or [])}."
+    )
+    return {
+        "module": "pediatria",
+        "status": "draft",
+        "ai_draft_banner": AI_DRAFT_BANNER,
+        "case_summary": summary,
+        "syndrome": syndrome,
+        "differentials": differentials,
+        "red_flags": rules.get("red_flags") or [],
+        "suggested_workup": workup,
+        "suggested_plan": plan,
+        "suggested_questions": [
+            "¿Hay signos de peligro, hipoxemia, choque o alteración de conciencia?",
+            "¿Están registrados la edad exacta (días/meses) y el peso en kg?",
+            "¿El esquema PAI está completo para la edad?",
+        ],
+        "missing_information": missing,
+        "weight_based_dosing_notes": dosing_notes,
+        "age_vitals_interpretation": age_vitals,
+        "caregiver_warning_signs": [
+            "Dificultad para respirar, cianosis, quejido o pausas respiratorias",
+            "Somnolencia, no responde, convulsión o rechazo persistente del alimento",
+            "Llenado capilar prolongado, extremidades frías o manchas en la piel que no blanquean",
+        ],
+        "citations": citations,
+        "notes": (
+            "Borrador armado con reglas deterministas y fragmentos de la base local de Pediatría. "
+            "El médico debe revisar cada diferencial, estudio y plan. Contenido pendiente de revisión médica."
+        ),
+        "model_metadata": {
+            "model_id": "localmed-kb-draft",
+            "module_version": "0.1.0",
+            "processed_offline": True,
+            "mode": "rules_and_rag_draft",
+        },
+    }
 
 
 def _fallback_mi_differentials(syndrome: str, complaint: str, hits: list[dict[str, Any]]) -> list[dict[str, Any]]:

@@ -1,0 +1,242 @@
+{
+  "id": "ped_westley_croup",
+  "name": "Puntaje de crup de Westley",
+  "kind": "sum",
+  "citation": "Westley CR, Cotton EK, Brooks JG. Nebulized racemic epinephrine by IPPB for the treatment of croup. Am J Dis Child. 1978;132(5):484-487. Componentes y puntos verificados en: Palkamsetti S, Sutton AE, Khandhar PB. Croup (Laryngotracheobronchitis). StatPearls [Internet], actualizado 2026 (licencia CC BY-NC-ND 4.0; uso como referencia). https://www.ncbi.nlm.nih.gov/books/NBK519531/",
+  "population": "Niños con crup (laringotraqueobronquitis)",
+  "inputs": [
+    {
+      "id": "consciousness",
+      "label": "Nivel de conciencia",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "Normal, incluido sueño normal (0)"
+        },
+        {
+          "value": "5",
+          "label": "Desorientado (5)"
+        }
+      ]
+    },
+    {
+      "id": "cyanosis",
+      "label": "Cianosis",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "Ausente (0)"
+        },
+        {
+          "value": "4",
+          "label": "Con agitación (4)"
+        },
+        {
+          "value": "5",
+          "label": "En reposo (5)"
+        }
+      ]
+    },
+    {
+      "id": "stridor",
+      "label": "Estridor",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "Ausente (0)"
+        },
+        {
+          "value": "1",
+          "label": "Con agitación (1)"
+        },
+        {
+          "value": "2",
+          "label": "En reposo (2)"
+        }
+      ]
+    },
+    {
+      "id": "air_entry",
+      "label": "Entrada de aire",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "Normal (0)"
+        },
+        {
+          "value": "1",
+          "label": "Disminuida (1)"
+        },
+        {
+          "value": "2",
+          "label": "Muy disminuida (2)"
+        }
+      ]
+    },
+    {
+      "id": "retractions",
+      "label": "Tiraje / retracciones",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "Ausente (0)"
+        },
+        {
+          "value": "1",
+          "label": "Leve (1)"
+        },
+        {
+          "value": "2",
+          "label": "Moderado (2)"
+        },
+        {
+          "value": "3",
+          "label": "Grave (3)"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "consciousness_5",
+      "label": "consciousness = 5",
+      "points": 5,
+      "when": {
+        "field": "consciousness",
+        "op": "eq",
+        "value": "5"
+      }
+    },
+    {
+      "id": "cyanosis_4",
+      "label": "cyanosis = 4",
+      "points": 4,
+      "when": {
+        "field": "cyanosis",
+        "op": "eq",
+        "value": "4"
+      }
+    },
+    {
+      "id": "cyanosis_5",
+      "label": "cyanosis = 5",
+      "points": 5,
+      "when": {
+        "field": "cyanosis",
+        "op": "eq",
+        "value": "5"
+      }
+    },
+    {
+      "id": "stridor_1",
+      "label": "stridor = 1",
+      "points": 1,
+      "when": {
+        "field": "stridor",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "stridor_2",
+      "label": "stridor = 2",
+      "points": 2,
+      "when": {
+        "field": "stridor",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "air_entry_1",
+      "label": "air_entry = 1",
+      "points": 1,
+      "when": {
+        "field": "air_entry",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "air_entry_2",
+      "label": "air_entry = 2",
+      "points": 2,
+      "when": {
+        "field": "air_entry",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "retractions_1",
+      "label": "retractions = 1",
+      "points": 1,
+      "when": {
+        "field": "retractions",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "retractions_2",
+      "label": "retractions = 2",
+      "points": 2,
+      "when": {
+        "field": "retractions",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "retractions_3",
+      "label": "retractions = 3",
+      "points": 3,
+      "when": {
+        "field": "retractions",
+        "op": "eq",
+        "value": "3"
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 2,
+      "severity": "low",
+      "interpretation": "Westley 0–2: crup leve.",
+      "action": "Corticosteroide según vía institucional, medidas de soporte y educación al cuidador; la adrenalina nebulizada generalmente no es necesaria."
+    },
+    {
+      "min": 3,
+      "max": 7,
+      "severity": "moderate",
+      "interpretation": "Westley 3–7: crup moderado.",
+      "action": "Corticosteroide; adrenalina nebulizada si hay estridor en reposo persistente con tiraje significativo o empeoramiento. Reevaluar."
+    },
+    {
+      "min": 8,
+      "max": 11,
+      "severity": "high",
+      "interpretation": "Westley 8–11: crup grave.",
+      "action": "Adrenalina nebulizada y corticosteroide inmediatos, monitorización estrecha y valoración temprana por clínico con experiencia en vía aérea pediátrica."
+    },
+    {
+      "min": 12,
+      "max": 17,
+      "severity": "critical",
+      "interpretation": "Westley 12–17: falla respiratoria inminente.",
+      "action": "Reanimación, oxígeno y soporte ventilatorio según necesidad, adrenalina nebulizada como medida temporal y preparación para intubación por personal experto."
+    }
+  ],
+  "notes": "Los puntos de corte moderado/grave varían entre fuentes; usar de forma consistente la vía institucional. El puntaje no reemplaza el juicio clínico ni debe retrasar el tratamiento."
+}

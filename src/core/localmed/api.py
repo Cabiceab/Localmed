@@ -304,7 +304,7 @@ def create_app() -> FastAPI:
         case_input = body.input
         if body.module_id == "cirugia-general":
             case_input = _normalize_cg_input(case_input, case_id)
-        elif body.module_id in {"medicina-interna", "ginecologia_obstetricia"}:
+        elif body.module_id in {"medicina-interna", "pediatria", "ginecologia_obstetricia"}:
             case_input = _sanitize_vitals(case_input)
             if body.module_id == "ginecologia_obstetricia":
                 case_input = _sanitize_obgyn_numbers(case_input)
@@ -409,20 +409,10 @@ def create_app() -> FastAPI:
                     "url": src.get("url"),
                     "attribution": f"{src.get('title')} ({src.get('year')}). {src.get('license')}. {src.get('url')}",
                 })
-        mi_sources = sources_dir() / "medicina-interna" / "sources.json"
-        if mi_sources.is_file():
-            data = json.loads(mi_sources.read_text(encoding="utf-8"))
-            for src in data.get("sources") or []:
-                items.append({
-                    "module": "medicina-interna",
-                    "source_id": src.get("source_id"),
-                    "title": src.get("title"),
-                    "year": src.get("year"),
-                    "license": src.get("license"),
-                    "url": src.get("url"),
-                })
+        items.extend(_catalog_sources("medicina-interna", sources_dir() / "medicina-interna" / "catalogo-fuentes-y-licencias.md"))
+        items.extend(_catalog_sources("pediatria", sources_dir() / "pediatria" / "catalogo-fuentes-y-licencias.md"))
         return {
-            "attribution_note": "Las fuentes de Cirugía General incluidas en el RAG son CC BY 4.0 (y una CC BY 2.0 según el especialista) y requieren atribución. Radiología y Ginecología y Obstetricia usan síntesis originales; el catálogo indica qué fuentes son solo referencia.",
+            "attribution_note": "Las fuentes de Cirugía General incluidas en el RAG son CC BY 4.0 (y una CC BY 2.0 según el especialista) y requieren atribución. Radiología, Medicina Interna, Pediatría y Ginecología y Obstetricia usan síntesis originales; los catálogos indican qué fuentes son solo referencia.",
             "sources": items,
         }
 
@@ -1040,6 +1030,22 @@ def _sanitize_vitals(payload: dict[str, Any]) -> dict[str, Any]:
             except (TypeError, ValueError):
                 cleaned[key] = None
     data["vitals"] = cleaned
+    for key in ("age", "age_days", "age_months", "weight_kg", "height_cm", "gestational_age_weeks", "capillary_refill_sec", "convulsion_duration_min"):
+        if key not in data:
+            continue
+        value = data.get(key)
+        if value in ("", None):
+            data[key] = None
+        else:
+            try:
+                data[key] = float(value)
+            except (TypeError, ValueError):
+                data[key] = None
+    if data.get("capillary_refill_sec") is None and cleaned.get("capillary_refill_sec") is not None:
+        data["capillary_refill_sec"] = cleaned.get("capillary_refill_sec")
+    if cleaned.get("capillary_refill_sec") is None and data.get("capillary_refill_sec") is not None:
+        cleaned["capillary_refill_sec"] = data.get("capillary_refill_sec")
+        data["vitals"] = cleaned
     return data
 
 
@@ -1062,6 +1068,36 @@ def _sanitize_obgyn_numbers(payload: dict[str, Any]) -> dict[str, Any]:
         except (TypeError, ValueError):
             data[key] = None if key != "age" else data.get(key)
     return data
+
+
+def _catalog_sources(module_id: str, path: Path) -> list[dict[str, Any]]:
+    items: list[dict[str, Any]] = []
+    if not path.is_file():
+        return items
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.startswith("|"):
+            continue
+        cols = [col.strip() for col in line.strip().strip("|").split("|")]
+        if len(cols) < 6:
+            continue
+        source_id = cols[0]
+        if source_id in {"ID", ":---"} or set(source_id) <= {":", "-", " "}:
+            continue
+        year_raw = cols[3]
+        year = None
+        digits = "".join(ch for ch in year_raw if ch.isdigit())
+        if len(digits) >= 4:
+            year = int(digits[:4])
+        items.append({
+            "module": module_id,
+            "source_id": source_id,
+            "title": cols[1],
+            "year": year,
+            "license": cols[5],
+            "url": cols[4],
+            "attribution": f"{cols[1]} ({year_raw}). {cols[5]}. {cols[4]}",
+        })
+    return items
 
 
 def _normalize_cg_input(payload: dict[str, Any], case_id: str) -> dict[str, Any]:

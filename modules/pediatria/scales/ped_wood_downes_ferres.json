@@ -1,0 +1,310 @@
+{
+  "id": "ped_wood_downes_ferres",
+  "name": "Escala de Wood-Downes modificada por Ferrés",
+  "kind": "sum",
+  "citation": "Ferrés Mataró J, Mangues Bafalluy MA, Farré Riba R, Juliá Brugues A, Bonal de Falgàs J. Adrenalina subcutánea versus salbutamol inhalado en el tratamiento de la crisis asmática infantil. An Esp Pediatr. 1987;27(1):37-40. Tabla verificada en: Clinical Profile and Outcome of Bronchiolitis in Children With 1-24 Months of Age. 2024. PMC11488985 (CC BY 4.0). https://pmc.ncbi.nlm.nih.gov/articles/PMC11488985/",
+  "population": "Lactantes de 1 a 24 meses con bronquiolitis (también usada en crisis asmática del menor de 2 años)",
+  "inputs": [
+    {
+      "id": "wheezing",
+      "label": "Sibilancias",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "No (0)"
+        },
+        {
+          "value": "1",
+          "label": "Al final de la espiración (1)"
+        },
+        {
+          "value": "2",
+          "label": "Toda la espiración (2)"
+        },
+        {
+          "value": "3",
+          "label": "Inspiración y espiración (3)"
+        }
+      ]
+    },
+    {
+      "id": "retractions",
+      "label": "Tiraje",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "No (0)"
+        },
+        {
+          "value": "1",
+          "label": "Subcostal e intercostal (1)"
+        },
+        {
+          "value": "2",
+          "label": "Lo anterior + supraclavicular + aleteo nasal (2)"
+        },
+        {
+          "value": "3",
+          "label": "Lo anterior + supraesternal + intercostal (3)"
+        }
+      ]
+    },
+    {
+      "id": "respiratory_rate",
+      "label": "Frecuencia respiratoria (rpm)",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "< 30 (0)"
+        },
+        {
+          "value": "1",
+          "label": "31–45 (1)"
+        },
+        {
+          "value": "2",
+          "label": "46–60 (2)"
+        },
+        {
+          "value": "3",
+          "label": "> 60 (3)"
+        }
+      ]
+    },
+    {
+      "id": "heart_rate",
+      "label": "Frecuencia cardíaca (lpm)",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "< 120 (0)"
+        },
+        {
+          "value": "1",
+          "label": "> 120 (1)"
+        }
+      ]
+    },
+    {
+      "id": "air_entry",
+      "label": "Entrada de aire / murmullo inspiratorio",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "Normal (0)"
+        },
+        {
+          "value": "1",
+          "label": "Regular, simétrica (1)"
+        },
+        {
+          "value": "2",
+          "label": "Muy disminuida, simétrica (2)"
+        },
+        {
+          "value": "3",
+          "label": "Tórax silente, sin sibilancias (3)"
+        }
+      ]
+    },
+    {
+      "id": "cyanosis",
+      "label": "Cianosis",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "Ausente (0)"
+        },
+        {
+          "value": "1",
+          "label": "Presente (1)"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "wheezing_1",
+      "label": "wheezing = 1",
+      "points": 1,
+      "when": {
+        "field": "wheezing",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "wheezing_2",
+      "label": "wheezing = 2",
+      "points": 2,
+      "when": {
+        "field": "wheezing",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "wheezing_3",
+      "label": "wheezing = 3",
+      "points": 3,
+      "when": {
+        "field": "wheezing",
+        "op": "eq",
+        "value": "3"
+      }
+    },
+    {
+      "id": "retractions_1",
+      "label": "retractions = 1",
+      "points": 1,
+      "when": {
+        "field": "retractions",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "retractions_2",
+      "label": "retractions = 2",
+      "points": 2,
+      "when": {
+        "field": "retractions",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "retractions_3",
+      "label": "retractions = 3",
+      "points": 3,
+      "when": {
+        "field": "retractions",
+        "op": "eq",
+        "value": "3"
+      }
+    },
+    {
+      "id": "respiratory_rate_1",
+      "label": "respiratory_rate = 1",
+      "points": 1,
+      "when": {
+        "field": "respiratory_rate",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "respiratory_rate_2",
+      "label": "respiratory_rate = 2",
+      "points": 2,
+      "when": {
+        "field": "respiratory_rate",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "respiratory_rate_3",
+      "label": "respiratory_rate = 3",
+      "points": 3,
+      "when": {
+        "field": "respiratory_rate",
+        "op": "eq",
+        "value": "3"
+      }
+    },
+    {
+      "id": "heart_rate_1",
+      "label": "heart_rate = 1",
+      "points": 1,
+      "when": {
+        "field": "heart_rate",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "air_entry_1",
+      "label": "air_entry = 1",
+      "points": 1,
+      "when": {
+        "field": "air_entry",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "air_entry_2",
+      "label": "air_entry = 2",
+      "points": 2,
+      "when": {
+        "field": "air_entry",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "air_entry_3",
+      "label": "air_entry = 3",
+      "points": 3,
+      "when": {
+        "field": "air_entry",
+        "op": "eq",
+        "value": "3"
+      }
+    },
+    {
+      "id": "cyanosis_1",
+      "label": "cyanosis = 1",
+      "points": 1,
+      "when": {
+        "field": "cyanosis",
+        "op": "eq",
+        "value": "1"
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 0,
+      "severity": "low",
+      "interpretation": "Wood-Downes-Ferrés 0: sin hallazgos puntuables.",
+      "action": "Seguimiento clínico según contexto."
+    },
+    {
+      "min": 1,
+      "max": 3,
+      "severity": "low",
+      "interpretation": "Wood-Downes-Ferrés 1–3: bronquiolitis leve.",
+      "action": "Manejo de soporte, aspiración nasal si es necesaria, hidratación y signos de alarma al cuidador."
+    },
+    {
+      "min": 4,
+      "max": 7,
+      "severity": "moderate",
+      "interpretation": "Wood-Downes-Ferrés 4–7: bronquiolitis moderada.",
+      "action": "Observación, monitorizar SpO2 e hidratación; valorar hospitalización según edad, factores de riesgo y evolución."
+    },
+    {
+      "min": 8,
+      "max": 14,
+      "severity": "high",
+      "interpretation": "Wood-Downes-Ferrés 8–14: bronquiolitis grave.",
+      "action": "Hospitalización, oxígeno si hay hipoxemia, vigilancia de fatiga o apnea y valoración de soporte respiratorio."
+    }
+  ],
+  "notes": "La redacción exacta del tiraje grado 3 varía entre reproducciones de la escala (intercostal inferior vs. superior); confirmar con el protocolo institucional."
+}

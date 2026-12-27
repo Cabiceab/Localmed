@@ -282,6 +282,10 @@ def build_index(module_id: str, embedder: Embedder | None = None) -> dict[str, A
         for path in sorted(module_root.rglob("*.md")):
             if _skip_module_markdown(path):
                 continue
+            # Plantillas, prompts y README no son conocimiento clínico citabile;
+            # indexarlos mete placeholders {{fr}} y títulos técnicos en el borrador.
+            if path.name.lower() == "readme.md" or "templates" in path.parts or "prompts" in path.parts:
+                continue
             chunks.extend(chunk_markdown(path, module_id))
     seen = set()
     unique = []

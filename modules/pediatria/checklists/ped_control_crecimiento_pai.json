@@ -1,0 +1,121 @@
+{
+  "id": "ped_control_crecimiento_pai",
+  "name": "Control de crecimiento, desarrollo y vacunación (PAI Colombia)",
+  "citation": "knowledge-base/sources/pediatria/crecimiento-vacunacion/crecimiento-desarrollo-y-pai-colombia.md; Ministerio de Salud y Protección Social. Esquema de vacunación de Colombia (actualización julio 2026). https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/VS/PP/ET/afiche-esquema-vacunacion-col-2026.pdf; OMS. WHO child growth standards. 2006.",
+  "sections": [
+    {
+      "id": "antropometria",
+      "title": "Antropometría y crecimiento",
+      "items": [
+        {
+          "id": "cr_peso",
+          "label": "Peso registrado",
+          "critical": true
+        },
+        {
+          "id": "cr_talla",
+          "label": "Longitud/talla registrada",
+          "critical": true
+        },
+        {
+          "id": "cr_pc",
+          "label": "Perímetro cefálico (menores de 2–3 años)",
+          "critical": false
+        },
+        {
+          "id": "cr_indicadores",
+          "label": "Indicadores OMS graficados (peso/edad, talla/edad, peso/talla o IMC/edad) con puntaje Z",
+          "critical": true
+        },
+        {
+          "id": "cr_tendencia",
+          "label": "Tendencia de la curva revisada respecto a controles previos",
+          "critical": true
+        },
+        {
+          "id": "cr_edema",
+          "label": "Edema bilateral de pies descartado",
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "desarrollo",
+      "title": "Desarrollo",
+      "items": [
+        {
+          "id": "ds_hitos",
+          "label": "Hitos del desarrollo acordes a la edad revisados",
+          "critical": true
+        },
+        {
+          "id": "ds_banderas",
+          "label": "Banderas rojas del desarrollo y regresión descartadas",
+          "critical": true
+        },
+        {
+          "id": "ds_escala",
+          "label": "Escala de desarrollo aplicada según norma nacional vigente",
+          "critical": false
+        },
+        {
+          "id": "ds_audicion_vision",
+          "label": "Audición y visión interrogadas/valoradas",
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "vacunacion",
+      "title": "Vacunación PAI",
+      "items": [
+        {
+          "id": "vx_carne",
+          "label": "Carné de vacunación revisado",
+          "critical": true
+        },
+        {
+          "id": "vx_esquema",
+          "label": "Esquema completo para la edad según PAI vigente",
+          "critical": true
+        },
+        {
+          "id": "vx_pendientes",
+          "label": "Dosis pendientes identificadas y programadas (sin reiniciar esquemas)",
+          "critical": true
+        },
+        {
+          "id": "vx_eventos",
+          "label": "Eventos adversos previos o contraindicaciones interrogados",
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "integral",
+      "title": "Valoración integral",
+      "items": [
+        {
+          "id": "in_alimentacion",
+          "label": "Lactancia materna / alimentación complementaria revisada",
+          "critical": false
+        },
+        {
+          "id": "in_alarma",
+          "label": "Signos generales de peligro descartados",
+          "critical": true
+        },
+        {
+          "id": "in_maltrato",
+          "label": "Posibilidad de maltrato o negligencia considerada",
+          "critical": false
+        },
+        {
+          "id": "in_educacion",
+          "label": "Educación al cuidador y próxima cita programada",
+          "critical": false
+        }
+      ]
+    }
+  ]
+}

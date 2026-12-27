@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Entrada Pediatría",
+  "type": "object",
+  "required": [
+    "age",
+    "sex",
+    "chief_complaint"
+  ],
+  "properties": {
+    "age": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 18,
+      "description": "Edad en años cumplidos. En menores de 1 año usar además age_months o age_days."
+    },
+    "age_months": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 216,
+      "description": "Edad en meses cumplidos."
+    },
+    "age_days": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 6570,
+      "description": "Edad en días de vida (imprescindible en neonatos y lactantes menores de 3 meses)."
+    },
+    "gestational_age_weeks": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 20,
+      "maximum": 45,
+      "description": "Edad gestacional al nacer en semanas (neonatos y prematuros)."
+    },
+    "weight_kg": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0,
+      "maximum": 200,
+      "description": "Peso actual en kg. Obligatorio para cualquier orientación de dosis."
+    },
+    "height_cm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0,
+      "maximum": 220,
+      "description": "Longitud o talla en cm."
+    },
+    "sex": {
+      "type": "string"
+    },
+    "chief_complaint": {
+      "type": "string",
+      "minLength": 2
+    },
+    "history_present_illness": {
+      "type": "string"
+    },
+    "past_history": {
+      "type": "string"
+    },
+    "perinatal_history": {
+      "type": "string",
+      "description": "Antecedentes prenatales, del parto y neonatales."
+    },
+    "vaccination_status": {
+      "type": "string",
+      "description": "Estado de vacunación según esquema PAI Colombia (completo, incompleto, desconocido y detalle)."
+    },
+    "medications": {
+      "type": "string"
+    },
+    "allergies": {
+      "type": "string"
+    },
+    "physical_exam": {
+      "type": "string"
+    },
+    "labs": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "capillary_refill_sec": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "Llenado capilar en segundos (también aceptado dentro de vitals)."
+    },
+    "convulsion_duration_min": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "Duración de la crisis convulsiva en minutos."
+    },
+    "vitals": {
+      "type": "object",
+      "properties": {
+        "bp_sys": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "bp_dia": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "hr": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "rr": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "spo2": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "temp": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "glucose": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Glucometría capilar en mg/dL."
+        },
+        "gcs": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "capillary_refill_sec": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

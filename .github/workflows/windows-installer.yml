@@ -96,12 +96,13 @@ jobs:
           Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:8765/api/v1/license/activate" -Headers $headers -ContentType "application/json" -InFile $licPath
           $modules = Invoke-RestMethod "http://127.0.0.1:8765/api/v1/modules" -Headers $headers
           $ids = @($modules.modules | ForEach-Object { $_.id })
-          foreach ($need in @("medicina-interna","cirugia-general","radiologia","ginecologia_obstetricia")) {
+          foreach ($need in @("medicina-interna","cirugia-general","radiologia","pediatria","ginecologia_obstetricia")) {
             if ($ids -notcontains $need) { throw "Missing module $need" }
           }
-          $obgyn = $modules.modules | Where-Object { $_.id -eq "ginecologia_obstetricia" } | Select-Object -First 1
-          if (-not $obgyn -or -not $obgyn.enabled) { throw "ginecologia_obstetricia is not enabled after trial license" }
-          if (-not ($modules.modules | Where-Object { $_.enabled }).Count) { throw "Modules not enabled after trial license" }
+          foreach ($need in @("medicina-interna","cirugia-general","radiologia","pediatria","ginecologia_obstetricia")) {
+            $mod = $modules.modules | Where-Object { $_.id -eq $need } | Select-Object -First 1
+            if (-not $mod -or -not $mod.enabled) { throw "Module $need not enabled after trial license" }
+          }
           $log = Join-Path $env:LOCALAPPDATA "com.localmed.desktop\logs\core.log"
           if (Test-Path $log) { Copy-Item $log "core-install.log" } else { "core.log not found at $log" | Out-File "core-install.log" }
           # Cierre del árbol: la app, el núcleo PyInstaller y llama-server.

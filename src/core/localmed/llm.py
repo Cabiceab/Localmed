@@ -313,7 +313,7 @@ class MockLLM:
 
     def chat_json(self, module_id: str, case: dict[str, Any], hits: list[dict[str, Any]],
                   rules: dict[str, Any], schema_kind: str = "text") -> dict[str, Any]:
-        from localmed.drafts import draft_cirugia, draft_ginecologia, draft_internal_medicine, draft_radiology
+        from localmed.drafts import draft_cirugia, draft_ginecologia, draft_internal_medicine, draft_pediatria, draft_radiology
 
         if schema_kind == "radiology":
             return draft_radiology(case, hits, rules, vision_output=case.get("_vision_output"))
@@ -321,6 +321,8 @@ class MockLLM:
             return draft_cirugia(case, hits, rules)
         if module_id == "ginecologia_obstetricia":
             return draft_ginecologia(case, hits, rules)
+        if module_id == "pediatria":
+            return draft_pediatria(case, hits, rules)
         return draft_internal_medicine(case, hits, rules)
 
     def _text(self, module_id: str, case: dict[str, Any], hits: list[dict[str, Any]], rules: dict[str, Any]) -> dict[str, Any]:

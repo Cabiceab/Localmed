@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Salida Pediatría",
+  "type": "object",
+  "required": [
+    "module",
+    "status",
+    "ai_draft_banner",
+    "case_summary",
+    "differentials",
+    "red_flags",
+    "suggested_workup",
+    "missing_information",
+    "citations"
+  ],
+  "properties": {
+    "module": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "ai_draft_banner": {
+      "type": "string"
+    },
+    "case_summary": {
+      "type": "string"
+    },
+    "differentials": {
+      "type": "array"
+    },
+    "red_flags": {
+      "type": "array"
+    },
+    "suggested_workup": {
+      "type": "array"
+    },
+    "suggested_questions": {
+      "type": "array"
+    },
+    "missing_information": {
+      "type": "array"
+    },
+    "citations": {
+      "type": "array"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "model_metadata": {
+      "type": "object"
+    },
+    "weight_based_dosing_notes": {
+      "type": "array",
+      "description": "Orientación ponderal referenciada (mg/kg/dosis, intervalo, dosis máxima). Vacío si falta weight_kg."
+    },
+    "age_vitals_interpretation": {
+      "type": "array",
+      "description": "Interpretación de signos vitales según el grupo de edad."
+    },
+    "caregiver_warning_signs": {
+      "type": "array",
+      "description": "Signos de alarma para explicar al cuidador."
+    }
+  }
+}

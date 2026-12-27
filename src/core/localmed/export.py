@@ -75,7 +75,14 @@ def render_document(payload: dict[str, Any], banner: str, markdown: bool = False
         for key in ("indication", "technique", "comparison", "findings", "findings_text", "impression", "recommendations"):
             if report.get(key) not in (None, "", []):
                 lines += [LABELS.get(key, key), plain_text(report[key]), ""]
-    for key, title in (("suggested_plan", "Plan"), ("suggested_workup", "Plan sugerido"), ("missing_information", "Información faltante")):
+    for key, title in (
+        ("suggested_plan", "Plan"),
+        ("suggested_workup", "Plan sugerido"),
+        ("weight_based_dosing_notes", "Orientación ponderal"),
+        ("age_vitals_interpretation", "Signos vitales según la edad"),
+        ("caregiver_warning_signs", "Signos de alarma para el cuidador"),
+        ("missing_information", "Información faltante"),
+    ):
         if payload.get(key):
             lines.append(heading(title))
             for item in payload[key]:
