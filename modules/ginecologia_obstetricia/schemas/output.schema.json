@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Salida Ginecología y Obstetricia",
+  "type": "object",
+  "required": [
+    "module",
+    "status",
+    "ai_draft_banner",
+    "case_summary",
+    "differentials",
+    "red_flags",
+    "suggested_workup",
+    "missing_information",
+    "citations"
+  ],
+  "properties": {
+    "module": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "ai_draft_banner": {
+      "type": "string"
+    },
+    "case_summary": {
+      "type": "string"
+    },
+    "differentials": {
+      "type": "array"
+    },
+    "red_flags": {
+      "type": "array"
+    },
+    "suggested_workup": {
+      "type": "array"
+    },
+    "suggested_questions": {
+      "type": "array"
+    },
+    "missing_information": {
+      "type": "array"
+    },
+    "citations": {
+      "type": "array"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "model_metadata": {
+      "type": "object"
+    },
+    "obstetric_status_summary": {
+      "type": "string",
+      "description": "Resumen de estado gestacional, edad gestacional y fórmula obstétrica (o alerta si faltan)."
+    },
+    "hemodynamic_and_scales_notes": {
+      "type": "array",
+      "description": "Interpretación de signos vitales maternos, Índice de Choque Obstétrico y escalas aplicables (Bishop, preeclampsia severa, MEOWS, RMI 1)."
+    },
+    "patient_warning_signs": {
+      "type": "array",
+      "description": "Signos de alarma obstétricos o ginecológicos para explicar a la paciente."
+    }
+  }
+}

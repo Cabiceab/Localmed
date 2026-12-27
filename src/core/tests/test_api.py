@@ -10,8 +10,10 @@ def test_health_and_modules(client):
     assert health.json()["offline"] is True
     modules = client.get("/api/v1/modules").json()["modules"]
     ids = {item["id"] for item in modules}
-    assert ids >= {"medicina-interna", "cirugia-general", "radiologia", "pediatria"}
+    assert ids >= {"medicina-interna", "cirugia-general", "radiologia", "pediatria", "ginecologia_obstetricia"}
     assert all(item["enabled"] for item in modules)
+    sources = client.get("/api/v1/sources").json()["sources"]
+    assert any(item.get("module") == "ginecologia_obstetricia" for item in sources)
 
 
 def test_analyze_internal_medicine_streams_citations(client):

@@ -1,0 +1,113 @@
+{
+  "id": "obgyn_codigo_rojo_hpp",
+  "name": "Lista de verificación — Código Rojo en Hemorragia Posparto (MinSalud Colombia / FIGO 2022 / OMS)",
+  "citation": "FIGO recommendations on the management of postpartum hemorrhage (2022); WHO recommendation on tranexamic acid for PPH (2017); ACOG Practice Bulletin No. 183 (2017); MinSalud Colombia GPC Complicaciones del Embarazo, Parto y Puerperio (2013).",
+  "source_refs": [
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G07"
+  ],
+  "sections": [
+    {
+      "id": "minuto_0_activacion",
+      "title": "Minuto 0 — Activación y evaluación inicial",
+      "items": [
+        {
+          "id": "cr_activar",
+          "label": "Activar Código Rojo obstétrico y asignar roles (coordinador, asistente 1 cabecera, asistente 2 brazos, circulante)",
+          "critical": true
+        },
+        {
+          "id": "cr_shock_index",
+          "label": "Medir PA, FC, SpO2, estado de conciencia, cuantificar sangrado y calcular Índice de Choque Obstétrico (FC/PAS ≥ 0.9 alerta)",
+          "critical": true
+        },
+        {
+          "id": "cr_vias",
+          "label": "Canalizar 2 accesos venosos periféricos de grueso calibre (14–16G) y tomar muestras (hemograma, coagulación, fibrinógeno, hemoclasificación/pruebas cruzadas)",
+          "critical": true
+        },
+        {
+          "id": "cr_oxigeno_calor",
+          "label": "Oxígeno suplementario (mantener SpO2 ≥ 95 %), evitar hipotermia y elevar miembros inferiores si hay hipotensión",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "minutos_1_20_reanimacion",
+      "title": "Minutos 1–20 — Reanimación, uterotónicos y ácido tranexámico",
+      "items": [
+        {
+          "id": "cr_masaje",
+          "label": "Masaje uterino bimanual continuo y vaciamiento vesical (sonda Foley con medición horaria de diuresis)",
+          "critical": true
+        },
+        {
+          "id": "cr_oxitocina",
+          "label": "Uterotónico de primera línea: oxitocina IV según protocolo institucional",
+          "critical": true
+        },
+        {
+          "id": "cr_atx",
+          "label": "Ácido tranexámico 1 g IV lento (en 10 min) dentro de las primeras 3 horas del parto; segunda dosis de 1 g si persiste sangrado a los 30 min o recurre en 24 h (OMS 2017 / FIGO 2022)",
+          "critical": true
+        },
+        {
+          "id": "cr_segunda_linea",
+          "label": "Uterotónicos de segunda línea si persiste atonía (ergometrina/metilergonovina si NO hay hipertensión/preeclampsia, misoprostol o carboprost si NO hay asma)",
+          "critical": true
+        },
+        {
+          "id": "cr_fluidos_sangre",
+          "label": "Cristaloides balanceados en bolos guiados por respuesta (evitar sobrecarga dilucional) y activar protocolo de transfusión si choque moderado/severo o Índice de Choque ≥ 1.1",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "causas_4t",
+      "title": "Identificación y manejo de las 4T",
+      "items": [
+        {
+          "id": "cr_tono",
+          "label": "TONO (70 %): atonía uterina — masaje, uterotónicos, balón de taponamiento intrauterino (Bakri/condón) si refractaria",
+          "critical": true
+        },
+        {
+          "id": "cr_trauma",
+          "label": "TRAUMA (20 %): revisar canal del parto, cérvix, vagina, periné, hematomas, rotura o inversión uterina",
+          "critical": true
+        },
+        {
+          "id": "cr_tejido",
+          "label": "TEJIDO (10 %): revisar integridad placentaria y descartar retención de restos o acretismo placentario",
+          "critical": true
+        },
+        {
+          "id": "cr_trombina",
+          "label": "TROMBINA (1 %): coagulopatía previa o adquirida (fibrinógeno < 200 mg/dL, CID) — reposición dirigida de hemoderivados",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "minutos_20_60_escalamiento",
+      "title": "Minutos 20–60 — Escalamiento y traslado seguro",
+      "items": [
+        {
+          "id": "cr_tann_balon",
+          "label": "Si persiste sangrado: balón de taponamiento intrauterino, Traje Antichoque No Neumático (TAN/NASG) si disponible para traslado, y preparación quirúrgica",
+          "critical": true
+        },
+        {
+          "id": "cr_cirugia",
+          "label": "Intervención quirúrgica oportuna si refractaria (suturas compresivas tipo B-Lynch, ligadura vascular, embolización o histerectomía obstétrica)",
+          "critical": true
+        }
+      ]
+    }
+  ]
+}

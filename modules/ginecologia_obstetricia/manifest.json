@@ -1,0 +1,53 @@
+{
+  "id": "ginecologia_obstetricia",
+  "name": "Ginecología y Obstetricia",
+  "version": "0.1.0",
+  "description": "Apoyo a la decisión clínica 100 % offline para Ginecología, Obstetricia y subespecialidades: control prenatal, urgencias gineco-obstétricas, banderas rojas maternas, escalas determinísticas, tamizaje oncológico, endocrinología reproductiva, uroginecología, mastología, climaterio, anticoncepción OMS MEC y cirugía ginecológica.",
+  "license_feature": "module.ginecologia_obstetricia",
+  "input_schema": "schemas/input.schema.json",
+  "output_schema": "schemas/output.schema.json",
+  "modes": [
+    "consulta",
+    "diferenciales",
+    "red_flags",
+    "plan"
+  ],
+  "rag_index": "knowledge-base/indexes/ginecologia_obstetricia/ginecologia_obstetricia.sqlite",
+  "red_flag_rules": "rules/red_flags.yaml",
+  "requires_images": false,
+  "review_status": "borrador_pendiente_revision_medica",
+  "subspecialties": [
+    "obstetricia_medicina_materno_fetal",
+    "urgencias_ginecoobstetricas",
+    "ginecologia_oncologica_tracto_genital_inferior",
+    "endocrinologia_ginecologica_reproductiva",
+    "uroginecologia_piso_pelvico",
+    "mastologia",
+    "climaterio_menopausia",
+    "anticoncepcion_salud_sexual_reproductiva",
+    "cirugia_ginecologica"
+  ],
+  "artifacts": {
+    "sources_catalog_json": "../../knowledge-base/sources/ginecologia_obstetricia/sources.json",
+    "sources_catalog_md": "../../knowledge-base/sources/ginecologia_obstetricia/catalogo-fuentes-y-licencias.md",
+    "scales": [
+      "scales/obgyn_bishop.json",
+      "scales/obgyn_preeclampsia_severidad.json",
+      "scales/obgyn_meows.json",
+      "scales/obgyn_shock_index.json",
+      "scales/obgyn_rmi1.json"
+    ],
+    "checklists": [
+      "checklists/obgyn_control_prenatal_3280.json",
+      "checklists/obgyn_codigo_rojo_hpp.json",
+      "checklists/obgyn_evaluacion_ginecologica_tamizaje.json"
+    ],
+    "templates": [
+      "templates/nota_control_prenatal.md",
+      "templates/nota_consulta_ginecologia.md",
+      "templates/nota_urgencias_ginecoobstetricas.md"
+    ],
+    "eval_yaml": "eval/casos-prueba-mvp.yaml",
+    "eval_json": "eval/eval_cases.json"
+  }
+}

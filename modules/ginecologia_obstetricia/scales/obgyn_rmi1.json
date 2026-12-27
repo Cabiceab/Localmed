@@ -1,0 +1,74 @@
+{
+  "id": "obgyn_rmi1",
+  "name": "Índice de Riesgo de Malignidad ovárica (RMI 1 de Jacobs)",
+  "kind": "formula",
+  "formula": "obgyn_rmi1",
+  "formula_expression": "U * M * ca125_u_ml",
+  "citation": "Jacobs I, Oram D, Fairbanks J, et al. A risk of malignancy index incorporating CA 125, ultrasound and menopausal status for the accurate preoperative diagnosis of ovarian cancer. Br J Obstet Gynaecol. 1990;97(10):922-929. Recomendado en RCOG Green-top Guideline No. 34 (2016).",
+  "source_refs": [
+    "G16",
+    "G17"
+  ],
+  "population": "Mujeres con masa anexial sospechosa (principalmente posmenopáusicas según RCOG GTG 34)",
+  "inputs": [
+    {
+      "id": "ultrasound_features_count",
+      "label": "Número de hallazgos ecográficos sospechosos (0 a 5: multilocular, áreas sólidas, bilateralidad, ascitis, metástasis intraabdominales)",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "0 hallazgos (U = 0)"
+        },
+        {
+          "value": "1",
+          "label": "1 hallazgo (U = 1)"
+        },
+        {
+          "value": "2",
+          "label": "≥ 2 hallazgos (U = 3)"
+        }
+      ]
+    },
+    {
+      "id": "menopausal_status",
+      "label": "Estado menopáusico",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "premenopausal",
+          "label": "Premenopáusica (M = 1)"
+        },
+        {
+          "value": "postmenopausal",
+          "label": "Posmenopáusica: amenorrea > 1 año o > 50 años con histerectomía previa (M = 3)"
+        }
+      ]
+    },
+    {
+      "id": "ca125_u_ml",
+      "label": "CA-125 sérico (U/mL)",
+      "type": "number",
+      "required": true
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 199.99,
+      "severity": "low",
+      "interpretation": "RMI 1 < 200: riesgo bajo a intermedio de malignidad ovárica (en RCOG GTG 34, RMI < 200 orienta menor riesgo, pero evaluar síntomas y características ecográficas).",
+      "action": "Correlacionar con morfología ecográfica (reglas simples IOTA si están disponibles) y definir seguimiento o manejo por Ginecología."
+    },
+    {
+      "min": 200,
+      "max": 1000000,
+      "severity": "critical",
+      "interpretation": "RMI 1 ≥ 200: alto riesgo de malignidad ovárica (umbral validado de Jacobs 1990 / RCOG GTG 34).",
+      "action": "Remisión prioritaria a Ginecología Oncológica y estadificación preoperatoria con TC de abdomen y pelvis (evitar resección laparoscópica no oncológica con riesgo de ruptura)."
+    }
+  ],
+  "notes": "Reglas deterministas de RMI 1: U = 0 si 0 hallazgos ecográficos, U = 1 si 1 hallazgo, U = 3 si ≥ 2 hallazgos; M = 1 si premenopáusica, M = 3 si posmenopáusica; RMI 1 = U × M × CA-125. En premenopáusicas el CA-125 puede elevarse por causas benignas (endometriosis, EPI, miomas). Requiere registrar 'obgyn_rmi1' en FORMULAS de src/core/localmed/scales.py (ver scripts/obgyn_formulas.py)."
+}

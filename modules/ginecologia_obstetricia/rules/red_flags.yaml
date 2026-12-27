@@ -1,0 +1,722 @@
+# Reglas deterministas de banderas rojas — Módulo Ginecología y Obstetricia (Localmed)
+# Versión: 0.1.0 | Fecha: 2026-12-27 | Estado: borrador_pendiente_revision_medica
+# IMPORTANTE: estas reglas se ejecutan ANTES del modelo generativo (LLM).
+# Compatibilidad verificada con src/core/localmed/rules.py:
+#   - Solo se usan condiciones all / any / field / keywords / regex (no existe operador NOT).
+#   - No se usa trigger_keywords ni palabras_disparadoras_opcionales para evitar falsos positivos.
+#   - Todas las claves llevan prefijo único (rf-obgyn-* y guard-obgyn-*).
+# Toda acción sugerida es apoyo a la decisión clínica; no constituye orden médica autónoma.
+
+schema_version: "1.0"
+module: "ginecologia_obstetricia"
+population: "ginecologico_y_obstetrico"
+disclaimer: "Borrador de apoyo a la decisión clínica pendiente de revisión médica. Validar toda alerta en evaluación presencial."
+
+missing_data_guards:
+  - id: "guard-obgyn-sin-prueba-embarazo-edad-fertil"
+    when:
+      all:
+        - field: "age"
+          op: ">="
+          value: 10
+        - field: "age"
+          op: "<="
+          value: 55
+        - any:
+            - keywords:
+                - "dolor abdominal"
+                - "dolor pelvico"
+                - "dolor pélvico"
+                - "fosa iliaca"
+                - "fosa ilíaca"
+                - "hipogastrio"
+                - "sangrado vaginal"
+                - "metrorragia"
+                - "hemorragia vaginal"
+                - "amenorrea"
+                - "retraso menstrual"
+                - "sincope"
+                - "síncope"
+                - "teratogenico"
+                - "teratogénico"
+                - "isotretinoina"
+                - "metotrexato"
+                - "valproato"
+    required_fields:
+      - "pregnancy_test_result"
+    severity: "critica"
+    message: "Mujer en edad fértil con dolor abdomino-pélvico, sangrado, síncope o exposición a fármaco de riesgo sin prueba de embarazo (β-hCG) registrada."
+    immediate_action: "Solicitar prueba de embarazo (β-hCG en orina o suero) y documentar FUM antes de descartar embarazo ectópico o prescribir fármacos teratogénicos."
+    source_id: "G11"
+    source_ref: "obgyn-urgencias-primer-segundo-trimestre-sepsis"
+
+  - id: "guard-obgyn-gestante-sin-edad-gestacional"
+    when:
+      any:
+        - field: "pregnancy_status"
+          op: "eq"
+          value: "embarazada"
+        - keywords:
+            - "gestante"
+            - "control prenatal"
+    required_fields:
+      - "gestational_age_weeks"
+    severity: "alta"
+    message: "Paciente gestante sin edad gestacional confirmada en semanas (FUM confiable + ecografía del primer trimestre)."
+    immediate_action: "Confirmar edad gestacional con FUM confiable y ecografía del primer trimestre antes de definir conducta obstétrica."
+    source_id: "G06"
+    source_ref: "obgyn-obstetricia-control-prenatal-3280"
+
+  - id: "guard-obgyn-gestante-sin-formula-obstetrica"
+    when:
+      any:
+        - field: "pregnancy_status"
+          op: "eq"
+          value: "embarazada"
+        - field: "pregnancy_status"
+          op: "eq"
+          value: "posparto"
+    required_fields:
+      - "obstetric_formula"
+    severity: "moderada"
+    message: "Falta fórmula obstétrica (G-P-C-A-V): necesaria para estratificar riesgo de cesárea previa, preeclampsia recurrente o hemorragia posparto."
+    immediate_action: "Documentar gestas, partos, cesáreas, abortos y vivos (G-P-C-A-V)."
+    source_id: "G06"
+    source_ref: "obgyn-obstetricia-control-prenatal-3280"
+
+  - id: "guard-obgyn-sin-presion-arterial"
+    required_fields:
+      - "pas_mmhg"
+      - "pad_mmhg"
+    severity: "alta"
+    message: "Falta presión arterial (PAS/PAD): no se puede descartar crisis hipertensiva/preeclampsia ni choque hipovolémico obstétrico."
+    immediate_action: "Medir PA con brazalete adecuado y repetir a los 15 minutos si ≥ 160/110 mmHg."
+    source_id: "G01"
+    source_ref: "obgyn-obstetricia-trastornos-hipertensivos-dmg"
+
+  - id: "guard-obgyn-sin-fc"
+    required_fields:
+      - "frecuencia_cardiaca"
+    severity: "alta"
+    message: "Falta frecuencia cardíaca materna: no se puede calcular Índice de Choque Obstétrico ni detectar taquicardia compensatoria temprana."
+    immediate_action: "Medir frecuencia cardíaca materna y calcular Índice de Choque (FC / PAS)."
+    source_id: "G05"
+    source_ref: "obgyn-urgencias-hpp-codigo-rojo"
+
+  - id: "guard-obgyn-sin-spo2-o-temp"
+    required_fields:
+      - "spo2_pct"
+      - "temperatura_c"
+    severity: "moderada"
+    message: "Falta SpO2 o temperatura corporal: no se puede descartar hipoxemia, edema pulmonar ni sepsis obstétrica/corioamnionitis."
+    immediate_action: "Registrar SpO2 y temperatura corporal."
+    source_id: "G13"
+    source_ref: "obgyn-urgencias-primer-segundo-trimestre-sepsis"
+
+  - id: "guard-obgyn-sin-alergias-o-medicamentos"
+    required_fields:
+      - "allergies"
+      - "medications"
+    severity: "moderada"
+    message: "Faltan alergias o medicamentos actuales (anticoagulantes, antihipertensivos, anticonceptivos, uterotónicos previos)."
+    immediate_action: "Confirmar alergias medicamentosas y conciliación farmacológica antes de prescribir."
+    source_id: "G06"
+    source_ref: "obgyn-obstetricia-control-prenatal-3280"
+
+rules:
+  - id: "rf-obgyn-preeclampsia-severa-pa"
+    label: "Hipertensión severa del embarazo / preeclampsia con criterios de severidad (PA ≥ 160/110 mmHg)"
+    severity: "critica"
+    source_id: "G01"
+    source_ref: "obgyn-obstetricia-trastornos-hipertensivos-dmg"
+    conditions:
+      all:
+        - any:
+            - field: "pregnancy_status"
+              op: "eq"
+              value: "embarazada"
+            - field: "pregnancy_status"
+              op: "eq"
+              value: "posparto"
+            - field: "gestational_age_weeks"
+              op: ">="
+              value: 20
+            - keywords:
+                - "gestante"
+                - "puerpera"
+                - "puérpera"
+                - "posparto"
+                - "preeclampsia"
+        - any:
+            - field: "pas_mmhg"
+              op: ">="
+              value: 160
+            - field: "pad_mmhg"
+              op: ">="
+              value: 110
+    immediate_action: "Emergencia hipertensiva obstétrica: confirmar PA en ≤ 15 min, iniciar antihipertensivo IV/oral de acción rápida dentro de 30–60 min según protocolo (labetalol IV, hidralazina IV o nifedipino liberación inmediata VO), sulfato de magnesio para neuroprotección/profilaxis de eclampsia (carga 4–6 g IV en 20–30 min, mantenimiento 1–2 g/h), paraclínicos de severidad y vigilancia materno-fetal."
+
+  - id: "rf-obgyn-eclampsia"
+    label: "Sospecha de eclampsia (convulsiones o coma en gestación/puerperio)"
+    severity: "critica"
+    source_id: "G01"
+    source_ref: "obgyn-obstetricia-trastornos-hipertensivos-dmg"
+    conditions:
+      all:
+        - any:
+            - field: "pregnancy_status"
+              op: "eq"
+              value: "embarazada"
+            - field: "pregnancy_status"
+              op: "eq"
+              value: "posparto"
+            - keywords:
+                - "gestante"
+                - "puerpera"
+                - "puérpera"
+                - "posparto"
+                - "eclampsia"
+        - keywords:
+            - "eclampsia"
+            - "convulsion"
+            - "convulsión"
+            - "convulsiones"
+            - "tonico-clonica"
+            - "tónico-clónica"
+            - "crisis convulsiva"
+    immediate_action: "Activar equipo obstétrico: vía aérea y decúbito lateral izquierdo, oxígeno suplementario, sulfato de magnesio IV inmediato (4–6 g de carga en 15–20 min y mantenimiento 1–2 g/h), control de PA severa y definir estabilización materna para terminación oportuna del embarazo."
+
+  - id: "rf-obgyn-preeclampsia-sintomas-hellp"
+    label: "Preeclampsia con criterios de severidad clínicos o bioquímicos / sospecha de síndrome HELLP"
+    severity: "critica"
+    source_id: "G01"
+    source_ref: "obgyn-obstetricia-trastornos-hipertensivos-dmg"
+    conditions:
+      all:
+        - any:
+            - field: "pregnancy_status"
+              op: "eq"
+              value: "embarazada"
+            - field: "pregnancy_status"
+              op: "eq"
+              value: "posparto"
+            - keywords:
+                - "gestante"
+                - "puerpera"
+                - "puérpera"
+                - "posparto"
+                - "preeclampsia"
+                - "hellp"
+        - any:
+            - keywords:
+                - "hellp"
+                - "escotomas"
+                - "fosfenos"
+                - "vision borrosa"
+                - "visión borrosa"
+                - "epigastralgia"
+                - "dolor en hipocondrio derecho"
+                - "dolor en cuadrante superior derecho"
+                - "cefalea intensa"
+                - "cefalea refractaria"
+                - "edema pulmonar"
+                - "trombocitopenia"
+                - "hemolisis"
+                - "hemólisis"
+                - "plaquetas < 100"
+                - "plaquetas 85"
+                - "plaquetas 70"
+                - "plaquetas 60"
+                - "plaquetas 50"
+            - all:
+                - any:
+                    - field: "pas_mmhg"
+                      op: ">="
+                      value: 140
+                    - field: "pad_mmhg"
+                      op: ">="
+                      value: 90
+                - field: "spo2_pct"
+                  op: "<"
+                  value: 94
+    immediate_action: "Hospitalizar en unidad de alta complejidad obstétrica, iniciar sulfato de magnesio, solicitar hemograma completo, AST/ALT, LDH, bilirrubinas, creatinina y coagulación, y evaluar finalización del embarazo tras estabilización materna."
+
+  - id: "rf-obgyn-hpp-codigo-rojo"
+    label: "Hemorragia posparto (HPP) / activación de Código Rojo obstétrico"
+    severity: "critica"
+    source_id: "G04"
+    source_ref: "obgyn-urgencias-hpp-codigo-rojo"
+    conditions:
+      any:
+        - all:
+            - any:
+                - field: "pregnancy_status"
+                  op: "eq"
+                  value: "posparto"
+                - keywords:
+                    - "posparto"
+                    - "postparto"
+                    - "puerperio"
+                    - "puerpera"
+                    - "puérpera"
+                    - "poscesarea"
+                    - "poscesárea"
+                    - "alumbramiento"
+            - any:
+                - field: "estimated_blood_loss_ml"
+                  op: ">="
+                  value: 500
+                - keywords:
+                    - "codigo rojo"
+                    - "código rojo"
+                    - "hemorragia posparto"
+                    - "hemorragia postparto"
+                    - "atonia uterina"
+                    - "atonía uterina"
+                    - "sangrado abundante"
+                    - "sangrado masivo"
+                    - "utero blando"
+                    - "útero blando"
+        - keywords:
+            - "hemorragia posparto"
+            - "hemorragia postparto"
+            - "atonia uterina"
+            - "atonía uterina"
+    immediate_action: "Activar Código Rojo obstétrico inmediatamente: 2 accesos venosos de grueso calibre (14–16G), cristaloides balanceados guiados por respuesta, masaje uterino bimanual, oxitocina IV + uterotónicos de segunda línea según protocolo, ácido tranexámico 1 g IV en ≤ 3 horas (OMS 2017 / FIGO 2022), evaluación sistemática de las 4T (Tono, Trauma, Tejido, Trombina) y cálculo de Índice de Choque Obstétrico."
+
+  - id: "rf-obgyn-choque-inestabilidad-hemodinamica"
+    label: "Inestabilidad hemodinámica / sospecha de choque obstétrico o ginecológico"
+    severity: "critica"
+    source_id: "G05"
+    source_ref: "obgyn-urgencias-hpp-codigo-rojo"
+    conditions:
+      any:
+        - field: "pas_mmhg"
+          op: "<"
+          value: 90
+        - all:
+            - field: "frecuencia_cardiaca"
+              op: ">="
+              value: 110
+            - field: "pas_mmhg"
+              op: "<="
+              value: 100
+        - all:
+            - field: "frecuencia_cardiaca"
+              op: ">="
+              value: 120
+            - any:
+                - keywords:
+                    - "sangrado"
+                    - "hemorragia"
+                    - "hipotension"
+                    - "hipotensión"
+                    - "palidez"
+                    - "diaforesis"
+                    - "sincope"
+                    - "síncope"
+                    - "choque"
+        - field: "glasgow"
+          op: "<"
+          value: 14
+    immediate_action: "Reanimación inmediata ABCDE: dos vías venosas periféricas gruesas, oxígeno suplementario, cuantificación del Índice de Choque Obstétrico (FC/PAS ≥ 0.9 alerta, ≥ 1.1 choque severo), hemoclasificación y reserva de hemoderivados, identificación y control urgente de la fuente de sangrado o sepsis."
+
+  - id: "rf-obgyn-embarazo-ectopico-roto"
+    label: "Sospecha de embarazo ectópico complicado / roto"
+    severity: "critica"
+    source_id: "G11"
+    source_ref: "obgyn-urgencias-primer-segundo-trimestre-sepsis"
+    conditions:
+      all:
+        - any:
+            - field: "pregnancy_test_result"
+              op: "eq"
+              value: "positiva"
+            - keywords:
+                - "ectopico"
+                - "ectópico"
+                - "prueba de embarazo positiva"
+                - "bhcg positiva"
+                - "β-hcg positiva"
+                - "beta hcg positiva"
+                - "amenorrea"
+                - "retraso menstrual"
+        - any:
+            - keywords:
+                - "ectopico roto"
+                - "ectópico roto"
+                - "hemoperitoneo"
+                - "liquido libre"
+                - "líquido libre"
+                - "irritacion peritoneal"
+                - "irritación peritoneal"
+                - "rebote"
+                - "dolor en hombro"
+                - "omalgia"
+                - "sincope"
+                - "síncope"
+            - all:
+                - keywords:
+                    - "fosa iliaca"
+                    - "fosa ilíaca"
+                    - "dolor pelvico"
+                    - "dolor pélvico"
+                    - "anexial"
+                - any:
+                    - field: "pas_mmhg"
+                      op: "<"
+                      value: 95
+                    - field: "frecuencia_cardiaca"
+                      op: ">="
+                      value: 105
+    immediate_action: "Emergencia quirúrgica ginecológica: estabilización hemodinámica (2 accesos venosos, tipificación y reserva de sangre), ecografía pélvica/FAST inmediata sin retrasar cirugía si hay inestabilidad, valoración urgente por Ginecología para laparoscopia/laparotomía; contraindicado manejo expectante o metotrexato si hay inestabilidad o sospecha de ruptura."
+
+  - id: "rf-obgyn-sepsis-obstetrica-corioamnionitis"
+    label: "Sospecha de sepsis obstétrica o infección intraamniótica (corioamnionitis)"
+    severity: "critica"
+    source_id: "G13"
+    source_ref: "obgyn-urgencias-primer-segundo-trimestre-sepsis"
+    conditions:
+      all:
+        - any:
+            - field: "pregnancy_status"
+              op: "eq"
+              value: "embarazada"
+            - field: "pregnancy_status"
+              op: "eq"
+              value: "posparto"
+            - keywords:
+                - "gestante"
+                - "puerpera"
+                - "puérpera"
+                - "posparto"
+                - "corioamnionitis"
+                - "endometritis"
+                - "aborto septico"
+                - "aborto séptico"
+        - any:
+            - keywords:
+                - "corioamnionitis"
+                - "infeccion intraamniotica"
+                - "infección intraamniótica"
+                - "sepsis materna"
+                - "sepsis obstetrica"
+                - "sepsis obstétrica"
+                - "aborto septico"
+                - "aborto séptico"
+                - "liquido amniotico fetido"
+                - "líquido amniótico fétido"
+                - "loquios fetidos"
+                - "loquios fétidos"
+            - all:
+                - field: "temperatura_c"
+                  op: ">="
+                  value: 38.0
+                - any:
+                    - field: "frecuencia_cardiaca"
+                      op: ">="
+                      value: 110
+                    - field: "frecuencia_respiratoria"
+                      op: ">="
+                      value: 24
+                    - field: "fetal_heart_rate_bpm"
+                      op: ">"
+                      value: 160
+                    - keywords:
+                        - "taquicardia fetal"
+                        - "hipersensibilidad uterina"
+                        - "dolor uterino"
+                        - "escalofrios"
+                        - "escalofríos"
+    immediate_action: "Activar protocolo de sepsis materna (SMFM #67 / ACOG CO 712): hemocultivos y lactato sin retrasar antibióticos IV de amplio espectro en la primera hora, reanimación con cristaloides guiada por respuesta, antipiréticos y evaluación obstétrica urgente para control de foco / inducción o terminación del embarazo según cuadro clínico."
+
+  - id: "rf-obgyn-dppni-abrupcion"
+    label: "Sospecha de desprendimiento prematuro de placenta normoinserta (DPPNI / abrupción)"
+    severity: "critica"
+    source_id: "G07"
+    source_ref: "obgyn-urgencias-primer-segundo-trimestre-sepsis"
+    conditions:
+      all:
+        - any:
+            - field: "gestational_age_weeks"
+              op: ">="
+              value: 20
+            - field: "pregnancy_status"
+              op: "eq"
+              value: "embarazada"
+            - keywords:
+                - "gestante"
+                - "desprendimiento"
+                - "abrupcion"
+                - "abrupción"
+        - any:
+            - keywords:
+                - "desprendimiento prematuro"
+                - "dppni"
+                - "abrupcion placentaria"
+                - "abrupción placentaria"
+                - "utero lenoso"
+                - "útero leñoso"
+                - "hipertonia uterina"
+                - "hipertonía uterina"
+                - "tetania uterina"
+            - all:
+                - keywords:
+                    - "sangrado vaginal"
+                    - "sangrado oscuro"
+                    - "hemorragia"
+                - keywords:
+                    - "dolor abdominal intenso"
+                    - "dolor uterino"
+                    - "utero duro"
+                    - "útero duro"
+                    - "hipertonia"
+                    - "hipertonía"
+    immediate_action: "Emergencia obstétrica: monitorización materno-fetal continua, 2 accesos venosos gruesos, perfil de coagulación/fibrinógeno/hemograma y tipificación sanguínea (riesgo de CID), valoración obstétrica inmediata para definir vía y momento del parto según estado materno y fetal."
+
+  - id: "rf-obgyn-placenta-vasa-previa-sangrante"
+    label: "Sospecha de placenta previa o vasa previa sangrante (hemorragia de segunda mitad del embarazo)"
+    severity: "critica"
+    source_id: "G07"
+    source_ref: "obgyn-urgencias-primer-segundo-trimestre-sepsis"
+    conditions:
+      any:
+        - keywords:
+            - "placenta previa"
+            - "vasa previa"
+        - all:
+            - field: "gestational_age_weeks"
+              op: ">="
+              value: 20
+            - keywords:
+                - "sangrado rojo rutilante"
+                - "sangrado indoloro"
+                - "hemorragia indolora"
+                - "sangrado vaginal abundante"
+    immediate_action: "NO realizar tacto vaginal digital hasta descartar placenta previa por ecografía. Estabilización hemodinámica (2 accesos venosos, reserva de sangre), monitorización fetal continua y valoración obstétrica urgente (en vasa previa con sangrado o bradicardia fetal: cesárea emergente)."
+
+  - id: "rf-obgyn-rotura-uterina"
+    label: "Sospecha de rotura uterina"
+    severity: "critica"
+    source_id: "G07"
+    source_ref: "obgyn-urgencias-primer-segundo-trimestre-sepsis"
+    conditions:
+      any:
+        - keywords:
+            - "rotura uterina"
+            - "ruptura uterina"
+            - "perdida de la estacion fetal"
+            - "pérdida de la estación fetal"
+            - "partes fetales palpables"
+            - "anillo de bandl"
+        - all:
+            - keywords:
+                - "cesarea previa"
+                - "cesárea previa"
+                - "cicatriz uterina"
+            - keywords:
+                - "dolor abdominal subito"
+                - "dolor abdominal súbito"
+                - "bradicardia fetal"
+                - "cese de contracciones"
+    immediate_action: "Emergencia obstétrica quirúrgica máxima: activar quirófano para laparotomía/cesárea emergente inmediata, reanimación hemodinámica con 2 accesos gruesos y reserva de hemoderivados."
+
+  - id: "rf-obgyn-prolapso-cordon-bradicardia-fetal"
+    label: "Prolapso de cordón umbilical o bradicardia fetal sostenida (< 110 lpm)"
+    severity: "critica"
+    source_id: "G07"
+    source_ref: "obgyn-urgencias-primer-segundo-trimestre-sepsis"
+    conditions:
+      any:
+        - keywords:
+            - "prolapso de cordon"
+            - "prolapso de cordón"
+            - "cordon palpable"
+            - "cordón palpable"
+            - "bradicardia fetal"
+            - "desaceleracion prolongada"
+            - "desaceleración prolongada"
+        - all:
+            - field: "fetal_heart_rate_bpm"
+              op: ">"
+              value: 0
+            - field: "fetal_heart_rate_bpm"
+              op: "<"
+              value: 110
+    immediate_action: "Emergencia fetal: en prolapso de cordón elevar manualmente la presentación fetal sin intentar reintroducir el cordón, posición genupectoral/Trendelenburg y cesárea emergente inmediata; en bradicardia fetal realizar medidas de reanimación intrauterina (decúbito lateral izquierdo, suspender oxitocina, líquidos IV, descartar prolapso/DPPNI) y preparación para parto emergente."
+
+  - id: "rf-obgyn-torsion-anexial"
+    label: "Sospecha de torsión anexial (abdomen agudo ginecológico)"
+    severity: "alta"
+    source_id: "G17"
+    source_ref: "obgyn-urgencias-primer-segundo-trimestre-sepsis"
+    conditions:
+      any:
+        - keywords:
+            - "torsion anexial"
+            - "torsión anexial"
+            - "torsion ovarica"
+            - "torsión ovárica"
+        - all:
+            - keywords:
+                - "dolor pelvico subito"
+                - "dolor pélvico súbito"
+                - "dolor subito en fosa iliaca"
+                - "dolor súbito en fosa ilíaca"
+                - "dolor agudo unilateral"
+            - keywords:
+                - "masa anexial"
+                - "quiste ovarico"
+                - "quiste ovárico"
+                - "nauseas"
+                - "náuseas"
+                - "vomito"
+                - "vómito"
+                - "ausencia de flujo doppler"
+    immediate_action: "Urgencia quirúrgica ginecológica: descartar embarazo con β-hCG, ecografía pélvica con Doppler (recordar que un flujo Doppler presente NO excluye torsión) y valoración urgente por Ginecología para laparoscopia diagnóstica y destorsión conservadora."
+
+  - id: "rf-obgyn-epi-grave-ato"
+    label: "Enfermedad pélvica inflamatoria (EPI) grave o sospecha de absceso tubo-ovárico (ATO)"
+    severity: "alta"
+    source_id: "G21"
+    source_ref: "obgyn-anticoncepcion-oms-mec-its-epi"
+    conditions:
+      any:
+        - keywords:
+            - "absceso tubo-ovarico"
+            - "absceso tubo-ovárico"
+            - "absceso tuboovarico"
+            - "epi grave"
+            - "pelviperitonitis"
+        - all:
+            - keywords:
+                - "dolor a la movilizacion cervical"
+                - "dolor a la movilización cervical"
+                - "enfermedad pelvica inflamatoria"
+                - "enfermedad pélvica inflamatoria"
+                - "flujo purulento"
+                - "dolor anexial"
+            - any:
+                - field: "temperatura_c"
+                  op: ">="
+                  value: 38.5
+                - keywords:
+                    - "irritacion peritoneal"
+                    - "irritación peritoneal"
+                    - "rebote"
+                    - "vomitos"
+                    - "vómitos"
+                    - "gestante"
+    immediate_action: "Indicación de hospitalización y antibioticoterapia parenteral según guía CDC 2021, descartar embarazo ectópico y apendicitis, imagen pélvica para descartar absceso tubo-ovárico y valoración quirúrgica urgente si hay sospecha de ruptura de ATO."
+
+  - id: "rf-obgyn-sangrado-posmenopausico"
+    label: "Sangrado posmenopáusico — descartar neoplasia endometrial o cervical"
+    severity: "alta"
+    source_id: "G16"
+    source_ref: "obgyn-oncologia-tamizaje-sangrado-masa"
+    conditions:
+      any:
+        - keywords:
+            - "sangrado posmenopausico"
+            - "sangrado posmenopáusico"
+            - "hemorragia posmenopausica"
+            - "hemorragia posmenopáusica"
+            - "metrorragia posmenopausica"
+            - "metrorragia posmenopáusica"
+        - all:
+            - any:
+                - field: "menopause_status"
+                  op: "eq"
+                  value: "posmenopausica"
+                - field: "age"
+                  op: ">="
+                  value: 55
+            - keywords:
+                - "sangrado vaginal"
+                - "manchado vaginal"
+                - "metrorragia"
+                - "hemorragia vaginal"
+    immediate_action: "Todo sangrado posmenopáusico es cáncer de endometrio hasta demostrar lo contrario: realizar especuloscopia, ecografía transvaginal (medición de grosor endometrial) y biopsia endometrial / valoración prioritaria por Ginecología."
+
+  - id: "rf-obgyn-sospecha-oncologica-anexial-mamaria"
+    label: "Sospecha oncológica ginecológica o mamaria (BI-RADS 4–5, masa anexial compleja con ascitis/RMI ≥ 200, lesión cervical sospechosa)"
+    severity: "alta"
+    source_id: "G16"
+    source_ref: "obgyn-oncologia-tamizaje-sangrado-masa"
+    conditions:
+      any:
+        - keywords:
+            - "bi-rads 4"
+            - "bi-rads 5"
+            - "birads 4"
+            - "birads 5"
+            - "piel de naranja"
+            - "retraccion del pezon"
+            - "retracción del pezón"
+            - "lesion exofitica cervical"
+            - "lesión exofítica cervical"
+            - "cuello uterino friable"
+            - "rmi >= 200"
+            - "rmi mayor de 200"
+        - all:
+            - keywords:
+                - "masa anexial"
+                - "masa pelvica"
+                - "masa pélvica"
+                - "masa ovarica"
+                - "masa ovárica"
+            - keywords:
+                - "ascitis"
+                - "carcinomatosis"
+                - "implantes peritoneales"
+                - "ca-125 elevado"
+                - "ca 125 elevado"
+    immediate_action: "Remisión prioritaria a Ginecología Oncológica o Mastología para confirmación histopatológica (biopsia core en mama, estudio preoperatorio completo y cálculo de RMI 1 en masa anexial, biopsia dirigida/colposcopia en cuello uterino)."
+
+  - id: "rf-obgyn-hipoxemia-edema-pulmonar"
+    label: "Hipoxemia materna (SpO2 < 94 %)"
+    severity: "critica"
+    source_id: "G01"
+    source_ref: "obgyn-obstetricia-trastornos-hipertensivos-dmg"
+    conditions:
+      field: "spo2_pct"
+      op: "<"
+      value: 94
+    immediate_action: "Administrar oxígeno suplementario para mantener SpO2 ≥ 95 % en gestación, evaluar inmediatamente edema pulmonar por preeclampsia, tromboembolismo pulmonar, sepsis materna o embolia de líquido amniótico."
+
+  - id: "rf-obgyn-complicacion-postoperatoria-grave"
+    label: "Señal de alarma postoperatoria ginecológica grave (hemoperitoneo, sepsis, dehiscencia o TVP/TEP)"
+    severity: "critica"
+    source_id: "G23"
+    source_ref: "obgyn-cirugia-preoperatorio-profilaxis-alarma"
+    conditions:
+      all:
+        - keywords:
+            - "posoperatorio"
+            - "postoperatorio"
+            - "posquirurgico"
+            - "posquirúrgico"
+            - "histerectomia"
+            - "histerectomía"
+            - "laparoscopia"
+            - "cesarea"
+            - "cesárea"
+        - any:
+            - keywords:
+                - "dehiscencia"
+                - "evisceracion"
+                - "evisceración"
+                - "disnea subita"
+                - "disnea súbita"
+                - "dolor toracico"
+                - "dolor torácico"
+                - "hemoperitoneo"
+                - "anuria"
+                - "oliguria"
+            - field: "temperatura_c"
+              op: ">="
+              value: 38.5
+            - field: "pas_mmhg"
+              op: "<"
+              value: 90
+    immediate_action: "Valoración quirúrgica urgente: estabilización ABCDE, descartar hemorragia intraabdominal, lesión de vía urinaria/intestinal, infección de sitio operatorio/sepsis o tromboembolismo venoso."
