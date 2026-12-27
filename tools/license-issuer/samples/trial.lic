@@ -7,11 +7,12 @@
     "modules": [
       "medicina-interna",
       "cirugia-general",
-      "radiologia"
+      "radiologia",
+      "pediatria"
     ],
     "seats": 1,
-    "issued_at": "2026-12-19T21:56:30+00:00",
-    "expires_at": "2027-03-19T21:56:30+00:00"
+    "issued_at": "2026-12-27T21:32:22+00:00",
+    "expires_at": "2027-03-27T21:32:22+00:00"
   },
-  "signature": "yvPMiva2A0+9bHc9IhsjAZDQtEpAjF/3UzYnovKCeJriuaGmQfxeT18a9S1Ckg3k52fn7/Bd6zZ6vuMqlii3DQ=="
+  "signature": "5O8f4a0+fiLgQYEwbno/MoOWWzVbB7XBxViu7BmdJiExj5Muue1TBDGiRdYSS70IVOYpyaHe5BddA5tWzY53Cw=="
 }

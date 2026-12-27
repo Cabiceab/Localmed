@@ -33,6 +33,10 @@ FIELD_ALIASES = {
     "glasgow": ["glasgow", "vitals.gcs", "gcs"],
     "ecg_12_derivaciones": ["ecg_12_derivaciones", "ecg"],
     "potasio_meq_l": ["potasio_meq_l", "labs.potasio_meq_l"],
+    "weight_kg": ["weight_kg", "peso_kg", "peso"],
+    "age_days": ["age_days"],
+    "age_months": ["age_months"],
+    "capillary_refill_sec": ["capillary_refill_sec", "vitals.capillary_refill_sec"],
 }
 
 SYNDROME_HINTS = {
@@ -40,6 +44,7 @@ SYNDROME_HINTS = {
     "disnea": ["disnea", "dificultad respiratoria", "ahogo", "ortopnea"],
     "alteracion_estado_conciencia": ["alteracion del estado de conciencia", "alteración del estado de conciencia", "glasgow", "somnolencia", "confusion", "confusión", "estupor", "coma"],
     "crisis_hiperglucemicas_cad_ehh": ["cetoacidosis", "cad", "ehh", "hiperglucemia", "kussmaul"],
+    "convulsion": ["convulsion", "convulsión", "crisis convulsiva", "crisis tónico", "crisis tonico", "estatus epileptico", "estatus epiléptico"],
 }
 
 
@@ -99,6 +104,7 @@ def enrich_case(case: dict[str, Any]) -> dict[str, Any]:
         "temperatura_c": vitals.get("temp", case.get("temperatura_c")),
         "glucometria_mg_dl": vitals.get("glucose", case.get("glucometria_mg_dl")),
         "glasgow": vitals.get("gcs", case.get("glasgow")),
+        "capillary_refill_sec": vitals.get("capillary_refill_sec", case.get("capillary_refill_sec")),
     }
     if mapping["pas_mmhg"] is not None and mapping["pad_mmhg"] is not None and enriched.get("pam_mmhg") is None:
         try:

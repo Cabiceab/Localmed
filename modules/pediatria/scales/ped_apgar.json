@@ -1,0 +1,235 @@
+{
+  "id": "ped_apgar",
+  "name": "Puntaje de Apgar",
+  "kind": "sum",
+  "citation": "Apgar V. A proposal for a new method of evaluation of the newborn infant. Curr Res Anesth Analg. 1953;32(4):260-267. Componentes verificados en: APGAR Score. StatPearls [Internet], 2026 (licencia CC BY-NC-ND 4.0; uso como referencia). https://www.ncbi.nlm.nih.gov/books/NBK470569/",
+  "population": "Recién nacidos, al minuto y a los 5 minutos de vida",
+  "inputs": [
+    {
+      "id": "heart_rate",
+      "label": "Frecuencia cardíaca",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "Ausente (0)"
+        },
+        {
+          "value": "1",
+          "label": "< 100 lpm (1)"
+        },
+        {
+          "value": "2",
+          "label": "> 100 lpm (2)"
+        }
+      ]
+    },
+    {
+      "id": "respiration",
+      "label": "Esfuerzo respiratorio",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "No respira (0)"
+        },
+        {
+          "value": "1",
+          "label": "Lento, irregular, débil o con boqueadas (1)"
+        },
+        {
+          "value": "2",
+          "label": "Llanto vigoroso (2)"
+        }
+      ]
+    },
+    {
+      "id": "muscle_tone",
+      "label": "Tono muscular",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "Flácido (0)"
+        },
+        {
+          "value": "1",
+          "label": "Algo de tono y flexión (1)"
+        },
+        {
+          "value": "2",
+          "label": "Movimiento activo, flexión que resiste la extensión (2)"
+        }
+      ]
+    },
+    {
+      "id": "reflex",
+      "label": "Irritabilidad refleja",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "Sin reacción (0)"
+        },
+        {
+          "value": "1",
+          "label": "Mueca (1)"
+        },
+        {
+          "value": "2",
+          "label": "Llanto, tos o estornudo (2)"
+        }
+      ]
+    },
+    {
+      "id": "color",
+      "label": "Color",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "Pálido o azul (0)"
+        },
+        {
+          "value": "1",
+          "label": "Rosado con extremidades azules (1)"
+        },
+        {
+          "value": "2",
+          "label": "Completamente rosado (2)"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "heart_rate_1",
+      "label": "heart_rate = 1",
+      "points": 1,
+      "when": {
+        "field": "heart_rate",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "heart_rate_2",
+      "label": "heart_rate = 2",
+      "points": 2,
+      "when": {
+        "field": "heart_rate",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "respiration_1",
+      "label": "respiration = 1",
+      "points": 1,
+      "when": {
+        "field": "respiration",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "respiration_2",
+      "label": "respiration = 2",
+      "points": 2,
+      "when": {
+        "field": "respiration",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "muscle_tone_1",
+      "label": "muscle_tone = 1",
+      "points": 1,
+      "when": {
+        "field": "muscle_tone",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "muscle_tone_2",
+      "label": "muscle_tone = 2",
+      "points": 2,
+      "when": {
+        "field": "muscle_tone",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "reflex_1",
+      "label": "reflex = 1",
+      "points": 1,
+      "when": {
+        "field": "reflex",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "reflex_2",
+      "label": "reflex = 2",
+      "points": 2,
+      "when": {
+        "field": "reflex",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "color_1",
+      "label": "color = 1",
+      "points": 1,
+      "when": {
+        "field": "color",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "color_2",
+      "label": "color = 2",
+      "points": 2,
+      "when": {
+        "field": "color",
+        "op": "eq",
+        "value": "2"
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 3,
+      "severity": "critical",
+      "interpretation": "Apgar 0–3 a los 5 minutos: bajo en recién nacidos a término y prematuros tardíos.",
+      "action": "La reanimación se guía por respiración, frecuencia cardíaca y oxigenación, no por el Apgar. Si es < 7, seguir registrando cada 5 minutos hasta los 20 minutos."
+    },
+    {
+      "min": 4,
+      "max": 6,
+      "severity": "moderate",
+      "interpretation": "Apgar 4–6: moderadamente anormal.",
+      "action": "Continuar evaluación y soporte según respuesta; registrar cada 5 minutos hasta los 20 minutos si persiste < 7."
+    },
+    {
+      "min": 7,
+      "max": 10,
+      "severity": "low",
+      "interpretation": "Apgar 7–10: tranquilizador.",
+      "action": "Cuidados de rutina del recién nacido y vigilancia de la transición."
+    }
+  ],
+  "notes": "El Apgar no debe usarse para decidir el inicio de la reanimación. Un puntaje bajo no predice por sí solo discapacidad neurológica individual."
+}

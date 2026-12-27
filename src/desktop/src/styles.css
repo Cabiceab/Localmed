@@ -87,6 +87,12 @@ main { max-width: 1480px; }
 .cine-bar input[type="range"], .cine-bar select { width: auto; }
 .comm-log { border: 1px solid var(--danger); border-radius: 10px; padding: 10px; margin: 10px 0; background: #fff7f7; }
 .radiology-station .viewer-stage { height: 460px; }
+.weight-panel {
+  border: 2px solid var(--accent); background: #eef7f6; border-radius: 10px;
+  padding: 10px 12px; margin: 8px 0 12px;
+}
+.weight-panel label { color: var(--ink); font-weight: 700; }
+.weight-panel input { font-size: 1.15rem; font-weight: 700; }
 .muted { color: var(--muted); }
 .error { color: var(--danger); }
 .ok { color: var(--ok); }
