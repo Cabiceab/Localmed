@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { analyzeStream, api, bootstrap, downloadResponse } from "./api";
 import ConsultFlow from "./ConsultFlow";
-import RadiologyViewer from "./RadiologyViewer";
+import RadiologyStation from "./RadiologyStation";
 
 type View = "license" | "home" | "case" | "radiology" | "settings" | "result";
 
@@ -93,6 +93,7 @@ export default function App() {
               setError("");
               setModuleId(id);
               setResult(null);
+              setCaseId("");
               setView(id === "radiologia" ? "radiology" : "case");
             }}
             onCase={async (id: string) => {
@@ -100,7 +101,7 @@ export default function App() {
               setCaseId(id);
               setModuleId(data.module_id);
               setResult(data.edited || data.output);
-              setView("result");
+              setView(data.module_id === "radiologia" ? "radiology" : "result");
             }}
           />
         )}
@@ -130,11 +131,7 @@ export default function App() {
             }}
           />
         )}
-        {view === "radiology" && (
-          <RadiologyView
-            onDone={(id, data) => { setCaseId(id); setResult(data); setModuleId("radiologia"); setView("result"); }}
-          />
-        )}
+        {view === "radiology" && <RadiologyStation initialStudyId={moduleId === "radiologia" && caseId ? caseId : undefined} />}
         {view === "result" && result && (
           <ResultView
             moduleId={moduleId}
@@ -221,119 +218,6 @@ function Home({ license, modules, cases, onOpen, onCase }: any) {
         </ul>
       </div>
     </>
-  );
-}
-
-function RadiologyView({ onDone }: { onDone: (id: string, data: any) => void }) {
-  const [files, setFiles] = useState<FileList | null>(null);
-  const [ingest, setIngest] = useState<any>(null);
-  const [busy, setBusy] = useState(false);
-  const [moduleInfo, setModuleInfo] = useState<any>(null);
-  const [lists, setLists] = useState<any[]>([]);
-  const [checked, setChecked] = useState<Record<string, boolean>>({});
-  const [templateId, setTemplateId] = useState("rx_torax");
-  const [viewerFindings, setViewerFindings] = useState<any[]>([]);
-  const [form, setForm] = useState({
-    study_type: "RX_TORAX",
-    age: "",
-    sex: "M",
-    chief_complaint: "",
-    clinical_suspicion: "",
-    symptoms: "",
-    history: "",
-    prior_report: "",
-  });
-  async function upload() {
-    if (!files) return;
-    setBusy(true);
-    try { setIngest(await api.ingest(files)); }
-    finally { setBusy(false); }
-  }
-  useEffect(() => { api.module("radiologia").then(setModuleInfo).catch(() => setModuleInfo(null)); }, []);
-  useEffect(() => { api.checklists("radiologia", form.study_type).then((d) => setLists(d.checklists || [])).catch(() => setLists([])); }, [form.study_type]);
-  async function analyze() {
-    if (!ingest) return;
-    if (form.age === "") { alert("Indique la edad antes de analizar."); return; }
-    setBusy(true);
-    try {
-      await api.saveEncounter(ingest.study_id, { module_id: "radiologia", input: { study_type: form.study_type }, checklists: lists[0] ? { [lists[0].id]: checked } : {} });
-      const data = await api.analyzeRadiology({
-        study_id: ingest.study_id,
-        study_type: form.study_type,
-        prior_report: form.prior_report,
-        viewer_findings: viewerFindings,
-        template_id: templateId,
-        clinical_context: {
-          age_years: Number(form.age), sex: form.sex, chief_complaint: form.chief_complaint,
-          clinical_suspicion: form.clinical_suspicion || form.chief_complaint,
-          symptoms_duration: form.symptoms, relevant_history: form.history ? [form.history] : [],
-          prior_report_text: form.prior_report,
-        },
-      });
-      onDone(ingest.study_id, data);
-    } finally { setBusy(false); }
-  }
-  return (
-    <div className="card">
-      <h2>Radiología</h2>
-      <p className="banner">BORRADOR GENERADO POR IA — PENDIENTE DE REVISIÓN Y FIRMA MÉDICA</p>
-      <p className="muted">Cargue DICOM (.dcm) o PNG/JPG. Las imágenes no DICOM muestran advertencia de posible pérdida de rango dinámico.</p>
-      <input type="file" multiple accept=".dcm,.png,.jpg,.jpeg" onChange={(e) => setFiles(e.target.files)} />
-      <p><button className="secondary" onClick={upload} disabled={busy}>Cargar y previsualizar</button></p>
-      {ingest && (
-        <div>
-          {ingest.images.map((img: any) => (
-            <div key={img.image_id}>
-              <RadiologyViewer studyId={ingest.study_id} imageId={img.image_id} studyType={form.study_type} label={`${img.filename} · ${img.source_type}`} />
-              <p className="muted">{img.filename} · {img.source_type}{img.series_uid ? ` · serie ${img.series_uid}` : ""}</p>
-              <ul>{(img.quality?.notes || []).map((n: string) => <li key={n}>{n}</li>)}</ul>
-            </div>
-          ))}
-        </div>
-      )}
-      <label>Tipo de estudio</label>
-      <select value={form.study_type} onChange={(e) => setForm({ ...form, study_type: e.target.value })}>
-        <option value="RX_TORAX">RX de tórax</option>
-        <option value="RX_ABDOMEN_SIMPLE">RX de abdomen simple</option>
-        <option value="RX_OSEA_BASICA">RX ósea básica</option>
-      </select>
-      <div className="row">
-        <div><label>Edad</label><input type="number" value={form.age} onChange={(e) => setForm({ ...form, age: e.target.value })} /></div>
-        <div><label>Sexo</label><select value={form.sex} onChange={(e) => setForm({ ...form, sex: e.target.value })}><option>M</option><option>F</option></select></div>
-      </div>
-      <label>Motivo / síntomas</label>
-      <input value={form.chief_complaint} onChange={(e) => setForm({ ...form, chief_complaint: e.target.value })} />
-      <label>Sospecha clínica</label>
-      <input value={form.clinical_suspicion} onChange={(e) => setForm({ ...form, clinical_suspicion: e.target.value })} />
-      <label>Antecedentes</label>
-      <textarea value={form.history} onChange={(e) => setForm({ ...form, history: e.target.value })} />
-      <label>Informe previo (opcional)</label>
-      <textarea value={form.prior_report} onChange={(e) => setForm({ ...form, prior_report: e.target.value })} />
-      <label>Plantilla de informe</label>
-      <select value={templateId} onChange={(e) => setTemplateId(e.target.value)}>
-        {(moduleInfo?.templates || []).map((name: string) => <option key={name} value={name}>{name}</option>)}
-      </select>
-      {moduleInfo?.template_texts?.[templateId] && <pre className="stream">{moduleInfo.template_texts[templateId].slice(0, 600)}</pre>}
-      {moduleInfo?.lexicon?.modalities?.[form.study_type]?.one_click_normal_phrases && (
-        <div>
-          <h3>Frases normales de referencia</h3>
-          {Object.entries(moduleInfo.lexicon.modalities[form.study_type].one_click_normal_phrases).map(([key, phrase]) => (
-            <p key={key}><button type="button" className="secondary" onClick={() => setViewerFindings((prev) => [...prev, { label: key, description: phrase, origin: "medico" }])}>Insertar: {String(phrase).slice(0, 80)}</button></p>
-          ))}
-        </div>
-      )}
-      {moduleInfo?.lexicon?.modalities?.[form.study_type] && (
-        <p><button type="button" className="secondary" onClick={() => {
-          const lex = moduleInfo.lexicon.modalities[form.study_type];
-          const descriptor = (lex.descriptors || [])[0];
-          const zone = (lex.zones || [])[0];
-          if (descriptor) setViewerFindings((prev) => [...prev, { label: descriptor, location: zone, origin: "medico" }]);
-        }}>Marcar descriptor del visor</button></p>
-      )}
-      {viewerFindings.length > 0 && <ul>{viewerFindings.map((item, i) => <li key={i}>{item.label} {item.location || ""} {item.description || ""}</li>)}</ul>}
-      {lists.map((list) => <div className="checklist" key={list.id}><h3>{list.name}</h3>{(list.sections || []).flatMap((section: any) => section.items || []).map((item: any) => <label key={item.id}><input type="checkbox" checked={!!checked[item.id]} onChange={(e) => setChecked((prev) => ({ ...prev, [item.id]: e.target.checked }))} /> {item.label}</label>)}</div>)}
-      <p><button className="primary" disabled={!ingest || busy} onClick={analyze}>Analizar estudio</button></p>
-    </div>
   );
 }
 

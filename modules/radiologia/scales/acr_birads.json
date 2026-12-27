@@ -1,0 +1,34 @@
+{
+  "id": "acr_birads",
+  "name": "ACR BI-RADS (5.ª edición) — ayuda de categoría",
+  "kind": "formula",
+  "formula": "acr_birads",
+  "citation": "American College of Radiology. ACR BI-RADS Atlas, 5th Edition. Assessment categories and concordance with management. Mammography Reporting chapter, Table 6. Categorías 0–6, subcategorías 4A/4B/4C y rangos de probabilidad de malignidad según el atlas de 5.ª edición.",
+  "source_refs": ["ACR BI-RADS Atlas 5th Edition"],
+  "disclaimer": "Ayuda para recordar la definición, el manejo concordante y la probabilidad publicada de cada categoría. El médico asigna la categoría; el sistema no lee la imagen ni emite BI-RADS de forma autónoma.",
+  "notes_omitted": "No se implementó BI-RADS v2025. Esta ayuda corresponde a la 5.ª edición solicitada. No se automatiza la asignación de categoría a partir de descriptores de imagen.",
+  "inputs": [
+    {"id": "category", "label": "Categoría asignada por el médico", "type": "select", "required": true, "options": [
+      {"value": "0", "label": "0 — Incompleta"},
+      {"value": "1", "label": "1 — Negativa"},
+      {"value": "2", "label": "2 — Benigna"},
+      {"value": "3", "label": "3 — Probablemente benigna"},
+      {"value": "4A", "label": "4A — Sospecha baja"},
+      {"value": "4B", "label": "4B — Sospecha moderada"},
+      {"value": "4C", "label": "4C — Sospecha alta"},
+      {"value": "5", "label": "5 — Altamente sugestiva de malignidad"},
+      {"value": "6", "label": "6 — Malignidad conocida por biopsia"}
+    ]}
+  ],
+  "bands": [
+    {"id": "0", "severity": "info", "interpretation": "Categoría 0: incompleta. Probabilidad de malignidad: N/A.", "action": "Recuperar imágenes adicionales y/o comparar con estudios previos."},
+    {"id": "1", "severity": "low", "interpretation": "Categoría 1: negativa. Probabilidad esencialmente 0 %.", "action": "Tamizaje de rutina."},
+    {"id": "2", "severity": "low", "interpretation": "Categoría 2: benigna. Probabilidad esencialmente 0 %.", "action": "Tamizaje de rutina."},
+    {"id": "3", "severity": "info", "interpretation": "Categoría 3: probablemente benigna. Probabilidad > 0 % pero ≤ 2 %.", "action": "Seguimiento a intervalo corto (6 meses) o vigilancia continuada."},
+    {"id": "4A", "severity": "moderate", "interpretation": "Categoría 4A: sospecha baja. Probabilidad > 2 % a ≤ 10 %.", "action": "Diagnóstico tisular."},
+    {"id": "4B", "severity": "moderate", "interpretation": "Categoría 4B: sospecha moderada. Probabilidad > 10 % a ≤ 50 %.", "action": "Diagnóstico tisular."},
+    {"id": "4C", "severity": "high", "interpretation": "Categoría 4C: sospecha alta. Probabilidad > 50 % a < 95 %.", "action": "Diagnóstico tisular."},
+    {"id": "5", "severity": "high", "interpretation": "Categoría 5: altamente sugestiva de malignidad. Probabilidad ≥ 95 %.", "action": "Diagnóstico tisular."},
+    {"id": "6", "severity": "high", "interpretation": "Categoría 6: malignidad conocida confirmada por biopsia. Probabilidad N/A.", "action": "Escisión quirúrgica cuando sea clínicamente apropiado."}
+  ]
+}

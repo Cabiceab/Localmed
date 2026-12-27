@@ -102,7 +102,19 @@ export const api = {
   saveEncounter: (caseId: string, payload: unknown) => request(`/api/v1/cases/${caseId}/encounter`, { method: "PUT", body: JSON.stringify(payload) }),
   encounter: (caseId: string) => request(`/api/v1/cases/${caseId}/encounter`),
   note: (caseId: string) => request(`/api/v1/cases/${caseId}/note`),
+  radiologyStudies: (params?: { q?: string; status?: string; modality?: string }) => {
+    const search = new URLSearchParams();
+    if (params?.q) search.set("q", params.q);
+    if (params?.status) search.set("status", params.status);
+    if (params?.modality) search.set("modality", params.modality);
+    const qs = search.toString();
+    return request(`/api/v1/radiology/studies${qs ? `?${qs}` : ""}`);
+  },
   radiologyStudy: (studyId: string) => request(`/api/v1/radiology/studies/${studyId}`),
+  saveAnnotation: (studyId: string, payload: unknown) =>
+    request(`/api/v1/radiology/studies/${studyId}/annotations`, { method: "POST", body: JSON.stringify(payload) }),
+  saveCriticalCommunication: (studyId: string, payload: unknown) =>
+    request(`/api/v1/radiology/studies/${studyId}/critical-communication`, { method: "PUT", body: JSON.stringify(payload) }),
   amend: (studyId: string, reason: string, report_draft: unknown) =>
     request(`/api/v1/radiology/report/${studyId}/amend`, { method: "POST", body: JSON.stringify({ amendment_reason: reason, report_draft }) }),
   ingest: (files: FileList, studyId?: string) => {
@@ -114,10 +126,10 @@ export const api = {
   },
   analyzeRadiology: (payload: unknown) =>
     request("/api/v1/radiology/analyze", { method: "POST", body: JSON.stringify(payload) }),
-  validateRadiology: (id: string, edited: unknown, ack: boolean) =>
+  validateRadiology: (id: string, edited: unknown, ack: boolean, critical_communication_log?: unknown) =>
     request(`/api/v1/radiology/report/${id}/validate`, {
       method: "PUT",
-      body: JSON.stringify({ edited, physician_name: "Médico tratante", urgent_flags_acknowledged: ack }),
+      body: JSON.stringify({ edited, physician_name: "Médico tratante", urgent_flags_acknowledged: ack, critical_communication_log }),
     }),
   exportRadiology: async (id: string, format: string) => {
     const res = await fetch(`${API}/api/v1/radiology/export/${id}`, {

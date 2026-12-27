@@ -305,6 +305,13 @@ class Orchestrator:
             output["vision_notice"] = VISION_REQUIRED_NOTICE
             output.setdefault("model_metadata", {})["image_was_read"] = False
         output = merge_rules(output, rules, radiology=True)
+        flags = output.get("red_flags") or output.get("urgent_flags") or []
+        log = dict(output.get("critical_communication_log") or {})
+        log["required"] = any(
+            isinstance(flag, dict) and (str(flag.get("severity")) in {"critica", "critical"} or flag.get("requires_immediate_communication"))
+            for flag in flags
+        )
+        output["critical_communication_log"] = log
         output = attach_radiology_citations(output, hits)
         schema_errors = validate_against(module.output_schema, output)
         if schema_errors:

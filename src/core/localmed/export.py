@@ -81,6 +81,20 @@ def render_document(payload: dict[str, Any], banner: str, markdown: bool = False
             for item in payload[key]:
                 lines.append(f"- {plain_text(item)}")
             lines.append("")
+    comm = payload.get("critical_communication_log")
+    if isinstance(comm, dict) and (comm.get("required") or comm.get("notified_physician") or comm.get("notes")):
+        lines.append(heading("Registro de comunicación crítica"))
+        lines.append(f"Requerido: {'sí' if comm.get('required') else 'no'}")
+        if comm.get("notified_physician"):
+            lines.append(f"Médico notificado: {plain_text(comm.get('notified_physician'))}")
+        if comm.get("channel"):
+            lines.append(f"Medio: {plain_text(comm.get('channel'))}")
+        if comm.get("notified_at"):
+            lines.append(f"Hora: {plain_text(comm.get('notified_at'))}")
+        lines.append(f"Confirmación de lectura (read-back): {'sí' if comm.get('read_back_confirmed') else 'no'}")
+        if comm.get("notes"):
+            lines.append(f"Notas: {plain_text(comm.get('notes'))}")
+        lines.append("")
     if payload.get("citations"):
         lines.append(heading("Citas"))
         for cite in payload["citations"]:

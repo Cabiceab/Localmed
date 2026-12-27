@@ -5,6 +5,7 @@ import json
 import math
 from typing import Any
 
+from localmed.imaging_scales import acr_birads, acr_lung_rads, acr_tirads, bosniak_2019, ranson
 from localmed.paths import modules_dir
 
 DISCLAIMER = (
@@ -91,6 +92,12 @@ def _band(defn: dict[str, Any], score: Any) -> dict[str, Any]:
         key = score.replace(" E", "")
         if defn.get("formula") == "clavien_dindo":
             key = key.rstrip("d")
+        if defn.get("formula") == "acr_lung_rads" and key.endswith("S") and key != "S":
+            key = key[:-1]
+        if defn.get("formula") == "ranson" and str(score).startswith("ingreso"):
+            for band in defn.get("bands") or []:
+                if str(band.get("id")) == "admission":
+                    return band
         for band in defn.get("bands") or []:
             if str(band.get("id")) == key or key == str(band.get("label")):
                 return band
@@ -295,6 +302,8 @@ FORMULAS = {
     "news2": _news2, "glasgow_blatchford": _gbs, "child_pugh": _child_pugh, "meld_na": _meld_na,
     "ckd_epi_2021": _ckd_epi, "glasgow_coma": _gcs, "tg18_cholangitis": _tg18_cholangitis,
     "tg18_cholecystitis": _tg18_cholecystitis, "asa": _asa, "clavien_dindo": _clavien,
+    "acr_tirads": acr_tirads, "acr_birads": acr_birads, "acr_lung_rads": acr_lung_rads,
+    "bosniak_2019": bosniak_2019, "ranson": ranson,
 }
 
 
@@ -324,7 +333,13 @@ def compute_scale(scale_id: str, inputs: dict[str, Any] | None = None) -> dict[s
     if defn.get("formula") == "news2" and isinstance(score, (int, float)) and any(item.get("single_three") for item in details) and score < 5:
         interpretation = (interpretation + " Un parámetro aislado en 3 exige revisión urgente aunque el total sea menor de 5.").strip()
         severity = "high"
-    insert = f"{defn.get('name')}: datos incompletos. {DISCLAIMER}" if score is None else f"{defn.get('name')}: {score}. {interpretation} {action} Fuente: {defn.get('citation')}. {DISCLAIMER}"
+    extra = ""
+    if defn.get("formula") == "acr_tirads":
+        rec = next((item.get("recommendation") for item in details if item.get("recommendation")), "")
+        if rec:
+            extra = rec
+            action = rec
+    insert = f"{defn.get('name')}: datos incompletos. {DISCLAIMER}" if score is None else f"{defn.get('name')}: {score}. {interpretation} {action} {extra} Fuente: {defn.get('citation')}. {DISCLAIMER}"
     return {
         "scale_id": defn["id"], "name": defn.get("name"), "module_id": defn.get("module_id"),
         "score": score, "complete": not missing and score is not None, "missing": missing, "details": details,

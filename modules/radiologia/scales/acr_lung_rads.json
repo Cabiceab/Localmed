@@ -1,0 +1,49 @@
+{
+  "id": "acr_lung_rads",
+  "name": "ACR Lung-RADS v2022",
+  "kind": "formula",
+  "formula": "acr_lung_rads",
+  "citation": "American College of Radiology. Lung-RADS v2022. Release November 2022. Assessment categories, size thresholds (mean diameter) and management. Christensen J, Prosper AE, Wu CC, et al. ACR Lung-RADS v2022: Assessment Categories and Management Recommendations. J Am Coll Radiol. 2024;21(3):473-488.",
+  "source_refs": ["ACR Lung-RADS v2022"],
+  "disclaimer": "Clasificación de apoyo para nódulos en TC de cribado. El médico confirma el tipo de nódulo, el diámetro medio y el crecimiento (> 1,5 mm en 12 meses). No sustituye la lectura radiológica.",
+  "notes_omitted": "Los quistes pulmonares atípicos (nota 12) no se clasifican de forma automática: el documento exige distinguir pared fina, pared gruesa, multiloculado, nódulo cavitado y quiste con nódulo, y esa distinción queda a cargo del médico. El volumen en mm³ se omite; se usa diámetro medio en mm, permitido por Lung-RADS v2022.",
+  "inputs": [
+    {"id": "incomplete", "label": "Estudio incompleto o pendiente de comparación con TC previa", "type": "bool"},
+    {"id": "inflammatory_infectious", "label": "Hallazgos sugestivos de proceso inflamatorio o infeccioso", "type": "bool"},
+    {"id": "no_nodule", "label": "Sin nódulos pulmonares", "type": "bool"},
+    {"id": "benign_nodule_features", "label": "Nódulo con rasgos benignos (calcificación completa, central, en palomitas o anillos; o contenido graso)", "type": "bool"},
+    {"id": "nodule_type", "label": "Tipo de nódulo", "type": "select", "options": [
+      {"value": "solid", "label": "Sólido"},
+      {"value": "part_solid", "label": "Parcialmente sólido"},
+      {"value": "ground_glass", "label": "No sólido / vidrio deslustrado"},
+      {"value": "juxtapleural", "label": "Yuxtapleural"},
+      {"value": "airway_subsegmental", "label": "Vía aérea subsegmentaria"},
+      {"value": "airway_segmental", "label": "Vía aérea segmentaria o más proximal"}
+    ]},
+    {"id": "mean_diameter_mm", "label": "Diámetro medio (mm)", "type": "number", "unit": "mm"},
+    {"id": "solid_component_mm", "label": "Componente sólido (mm), si es parcialmente sólido", "type": "number", "unit": "mm"},
+    {"id": "nodule_status", "label": "Estado", "type": "select", "options": [
+      {"value": "baseline", "label": "Basal"},
+      {"value": "new", "label": "Nuevo"},
+      {"value": "growing", "label": "En crecimiento (> 1,5 mm en 12 meses)"},
+      {"value": "stable", "label": "Estable"}
+    ]},
+    {"id": "juxtapleural_benign_shape", "label": "Yuxtapleural: sólido, márgenes lisos y forma oval, lentiforme o triangular", "type": "bool"},
+    {"id": "slow_growing_ggn", "label": "GGN ≥ 30 mm estable o de crecimiento lento (nota 7)", "type": "bool"},
+    {"id": "slow_growing_solid_or_part_solid", "label": "Sólido o parcialmente sólido de crecimiento lento en varios cribados (nota 8)", "type": "bool"},
+    {"id": "category3_stable_6m", "label": "Categoría 3 estable o menor a los 6 meses", "type": "bool"},
+    {"id": "category4a_stable_3m", "label": "Categoría 4A estable o menor a los 3 meses", "type": "bool"},
+    {"id": "category4b_proven_benign", "label": "Categoría 4B demostrada benigna", "type": "bool"},
+    {"id": "additional_suspicious_features", "label": "Rasgos adicionales de sospecha (especulación, adenopatías, metástasis) para 4X", "type": "bool"},
+    {"id": "s_modifier", "label": "Modificador S (hallazgo significativo no relacionado con cáncer de pulmón)", "type": "bool"}
+  ],
+  "bands": [
+    {"id": "0", "severity": "info", "interpretation": "Lung-RADS 0: incompleto.", "action": "Comparar con TC previa o repetir imagen; si hay proceso inflamatorio/infeccioso, LDCT en 1–3 meses."},
+    {"id": "1", "severity": "low", "interpretation": "Lung-RADS 1: negativo.", "action": "LDCT de cribado en 12 meses."},
+    {"id": "2", "severity": "low", "interpretation": "Lung-RADS 2: benigno por imagen o comportamiento indolente.", "action": "LDCT de cribado en 12 meses."},
+    {"id": "3", "severity": "moderate", "interpretation": "Lung-RADS 3: probablemente benigno.", "action": "LDCT en 6 meses."},
+    {"id": "4A", "severity": "high", "interpretation": "Lung-RADS 4A: sospechoso.", "action": "LDCT en 3 meses; PET/TC puede considerarse si hay nódulo o componente sólido ≥ 8 mm."},
+    {"id": "4B", "severity": "high", "interpretation": "Lung-RADS 4B: muy sospechoso.", "action": "TC diagnóstica, PET/TC si componente sólido ≥ 8 mm, muestreo tisular y/o valoración clínica."},
+    {"id": "4X", "severity": "critical", "interpretation": "Lung-RADS 4X: categoría 3 o 4 con rasgos que aumentan la sospecha.", "action": "Manejo según la sospecha incrementada; 4X es categoría propia, no un modificador."}
+  ]
+}
