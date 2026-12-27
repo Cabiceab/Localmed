@@ -1,0 +1,233 @@
+{
+  "id": "air",
+  "name": "AIR",
+  "kind": "sum",
+  "citation": "Andersson M, Andersson RE. World J Surg. 2008;32:1843-1849. Tabla en WSES 2021 PMC8467193. Cortes 0–4, 5–8, 9–12.",
+  "inputs": [
+    {
+      "id": "rlq",
+      "label": "Dolor en FID",
+      "type": "bool"
+    },
+    {
+      "id": "vomiting",
+      "label": "Vómito",
+      "type": "bool"
+    },
+    {
+      "id": "rebound",
+      "label": "Rebote",
+      "type": "select",
+      "options": [
+        {
+          "value": "none",
+          "label": "Ausente"
+        },
+        {
+          "value": "light",
+          "label": "Leve"
+        },
+        {
+          "value": "moderate",
+          "label": "Moderado"
+        },
+        {
+          "value": "severe",
+          "label": "Intenso"
+        }
+      ]
+    },
+    {
+      "id": "wbc",
+      "label": "Leucocitos",
+      "type": "number",
+      "unit": "×10⁹/L"
+    },
+    {
+      "id": "neutrophils_pct",
+      "label": "Neutrófilos",
+      "type": "number",
+      "unit": "%"
+    },
+    {
+      "id": "crp",
+      "label": "PCR",
+      "type": "number",
+      "unit": "mg/L"
+    },
+    {
+      "id": "fever_385",
+      "label": "Temperatura ≥ 38,5 °C",
+      "type": "bool"
+    }
+  ],
+  "rules": [
+    {
+      "id": "rlq",
+      "label": "FID",
+      "points": 1,
+      "when": {
+        "field": "rlq",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "v",
+      "label": "Vómito",
+      "points": 1,
+      "when": {
+        "field": "vomiting",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "r1",
+      "label": "Rebote leve",
+      "points": 1,
+      "when": {
+        "field": "rebound",
+        "op": "eq",
+        "value": "light"
+      }
+    },
+    {
+      "id": "r2",
+      "label": "Rebote moderado",
+      "points": 2,
+      "when": {
+        "field": "rebound",
+        "op": "eq",
+        "value": "moderate"
+      }
+    },
+    {
+      "id": "r3",
+      "label": "Rebote intenso",
+      "points": 3,
+      "when": {
+        "field": "rebound",
+        "op": "eq",
+        "value": "severe"
+      }
+    },
+    {
+      "id": "w1",
+      "label": "WBC 10-14.9",
+      "points": 1,
+      "when": {
+        "all": [
+          {
+            "field": "wbc",
+            "op": "gte",
+            "value": 10
+          },
+          {
+            "field": "wbc",
+            "op": "lt",
+            "value": 15
+          }
+        ]
+      }
+    },
+    {
+      "id": "w2",
+      "label": "WBC ≥ 15",
+      "points": 2,
+      "when": {
+        "field": "wbc",
+        "op": "gte",
+        "value": 15
+      }
+    },
+    {
+      "id": "n1",
+      "label": "PMN 70-84",
+      "points": 1,
+      "when": {
+        "all": [
+          {
+            "field": "neutrophils_pct",
+            "op": "gte",
+            "value": 70
+          },
+          {
+            "field": "neutrophils_pct",
+            "op": "lt",
+            "value": 85
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "label": "PMN ≥ 85",
+      "points": 2,
+      "when": {
+        "field": "neutrophils_pct",
+        "op": "gte",
+        "value": 85
+      }
+    },
+    {
+      "id": "c1",
+      "label": "PCR 10-49",
+      "points": 1,
+      "when": {
+        "all": [
+          {
+            "field": "crp",
+            "op": "gte",
+            "value": 10
+          },
+          {
+            "field": "crp",
+            "op": "lt",
+            "value": 50
+          }
+        ]
+      }
+    },
+    {
+      "id": "c2",
+      "label": "PCR ≥ 50",
+      "points": 2,
+      "when": {
+        "field": "crp",
+        "op": "gte",
+        "value": 50
+      }
+    },
+    {
+      "id": "f",
+      "label": "Fiebre",
+      "points": 1,
+      "when": {
+        "field": "fever_385",
+        "op": "truthy"
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 4,
+      "severity": "low",
+      "interpretation": "AIR 0–4.",
+      "action": "Observación."
+    },
+    {
+      "min": 5,
+      "max": 8,
+      "severity": "moderate",
+      "interpretation": "AIR 5–8.",
+      "action": "Imagen escalonada."
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "severity": "high",
+      "interpretation": "AIR 9–12.",
+      "action": "Valoración quirúrgica."
+    }
+  ]
+}

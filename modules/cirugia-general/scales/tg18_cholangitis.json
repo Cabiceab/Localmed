@@ -1,0 +1,84 @@
+{
+  "id": "tg18_cholangitis",
+  "name": "TG18 gravedad de colangitis",
+  "kind": "formula",
+  "formula": "tg18_cholangitis",
+  "citation": "Criterios de grado en knowledge-base chunks cg_colang_002, cholangitis_tg18_ed_2024, CC BY 4.0. Grado III: disfunción orgánica. Grado II: al menos dos factores de riesgo.",
+  "inputs": [
+    {
+      "id": "vasopressors",
+      "label": "vasopressors",
+      "type": "bool"
+    },
+    {
+      "id": "altered_consciousness",
+      "label": "altered_consciousness",
+      "type": "bool"
+    },
+    {
+      "id": "respiratory_dysfunction",
+      "label": "respiratory_dysfunction",
+      "type": "bool"
+    },
+    {
+      "id": "creatinine_gt_2",
+      "label": "creatinine_gt_2",
+      "type": "bool"
+    },
+    {
+      "id": "inr_gt_1_5",
+      "label": "inr_gt_1_5",
+      "type": "bool"
+    },
+    {
+      "id": "platelets_lt_100k",
+      "label": "platelets_lt_100k",
+      "type": "bool"
+    },
+    {
+      "id": "wbc_abnormal",
+      "label": "wbc_abnormal",
+      "type": "bool"
+    },
+    {
+      "id": "fever_ge_39",
+      "label": "fever_ge_39",
+      "type": "bool"
+    },
+    {
+      "id": "age_ge_75",
+      "label": "age_ge_75",
+      "type": "bool"
+    },
+    {
+      "id": "bilirubin_ge_5",
+      "label": "bilirubin_ge_5",
+      "type": "bool"
+    },
+    {
+      "id": "hypoalbuminemia",
+      "label": "hypoalbuminemia",
+      "type": "bool"
+    }
+  ],
+  "bands": [
+    {
+      "id": "I",
+      "severity": "moderate",
+      "interpretation": "Grado I.",
+      "action": "Antibióticos y drenaje si no responde en 24 h."
+    },
+    {
+      "id": "II",
+      "severity": "high",
+      "interpretation": "Grado II.",
+      "action": "Drenaje biliar temprano."
+    },
+    {
+      "id": "III",
+      "severity": "critical",
+      "interpretation": "Grado III.",
+      "action": "Drenaje biliar urgente."
+    }
+  ]
+}

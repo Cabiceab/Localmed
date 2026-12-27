@@ -1,0 +1,13 @@
+{
+  "id": "rx_abdomen",
+  "study_types": ["RX_ABDOMEN_SIMPLE"],
+  "name": "Lectura sistemática de RX de abdomen",
+  "citation": "knowledge-base/sources/radiologia/04_rx_abdomen_simple_obstruccion_ileo_neumoperitoneo.md",
+  "sections": [{"id": "lectura", "title": "Orden", "items": [
+    {"id": "rx_a_calidad", "label": "Proyección y cobertura", "critical": true},
+    {"id": "rx_a_gas", "label": "Patrón de gas intestinal", "critical": true},
+    {"id": "rx_a_libre", "label": "Gas extraluminal", "critical": true},
+    {"id": "rx_a_organos", "label": "Órganos y psoas", "critical": true},
+    {"id": "rx_a_calcio", "label": "Calcificaciones y cuerpos extraños", "critical": true}
+  ]}]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "tc_craneo",
+  "study_types": ["TC_CRANEO_SIMPLE"],
+  "name": "Lectura sistemática de TC de cráneo",
+  "citation": "knowledge-base/sources/radiologia/07_tc_craneo_urgencias_hemorragia_acv_trauma.md. La TC no se procesa como imagen en el MVP.",
+  "sections": [{"id": "lectura", "title": "Compartimentos", "items": [
+    {"id": "tc_sangre", "label": "Sangre", "critical": true},
+    {"id": "tc_cisternas", "label": "Cisternas", "critical": true},
+    {"id": "tc_parenquima", "label": "Parénquima", "critical": true},
+    {"id": "tc_ventriculos", "label": "Ventrículos y línea media", "critical": true},
+    {"id": "tc_hueso", "label": "Hueso", "critical": true}
+  ]}]
+}

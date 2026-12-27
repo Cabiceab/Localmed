@@ -12,7 +12,7 @@ import numpy as np
 import yaml
 
 from localmed.embeddings import EMBED_DIM, Embedder
-from localmed.paths import bundled_indexes_dir, indexes_dir, sources_dir
+from localmed.paths import bundled_indexes_dir, indexes_dir, modules_dir, sources_dir
 
 FRONT_MATTER = re.compile(r"^---\n(.*?)\n---\n(.*)$", re.DOTALL)
 HEADING = re.compile(r"^(#{1,3})\s+(.*)$")
@@ -237,6 +237,25 @@ def _connect_index(path: Path) -> sqlite3.Connection:
     return conn
 
 
+SKIP_MD = {"rag_schema.md", "readme.md", "catalogo-fuentes-y-licencias.md", "sources_catalog.md", "sources.md"}
+
+
+def source_fingerprint(module_id: str) -> str:
+    digest = hashlib.sha256()
+    roots = [module_source_dir(module_id), modules_dir() / module_id, bundled_indexes_dir() / module_id]
+    for root in roots:
+        if not root.exists():
+            continue
+        for path in sorted(root.rglob("*")):
+            if not path.is_file() or path.suffix.lower() not in {".md", ".json", ".jsonl", ".yaml", ".yml"}:
+                continue
+            if "raw" in path.parts or "eval" in path.parts or path.parent.name == "tools":
+                continue
+            digest.update(str(path).encode())
+            digest.update(path.read_bytes())
+    return digest.hexdigest()
+
+
 def build_index(module_id: str, embedder: Embedder | None = None) -> dict[str, Any]:
     source = module_source_dir(module_id)
     chunks: list[dict[str, Any]] = []
@@ -246,13 +265,25 @@ def build_index(module_id: str, embedder: Embedder | None = None) -> dict[str, A
         chunks.extend(_chunks_from_jsonl(jsonl, module_id))
     elif module_id == "radiologia" and specialist_jsonl.is_file():
         chunks.extend(_chunks_from_radiology_jsonl(specialist_jsonl))
-    elif source.is_dir():
+    if source.is_dir():
         for path in sorted(source.rglob("*.md")):
-            if path.name.lower() in {"rag_schema.md", "readme.md", "catalogo-fuentes-y-licencias.md", "sources_catalog.md"}:
-                continue
-            if path.parent.name == "tools":
+            if path.name.lower() in SKIP_MD or path.parent.name == "tools" or "raw" in path.parts:
                 continue
             chunks.extend(chunk_markdown(path, module_id))
+    module_root = modules_dir() / module_id
+    if module_root.is_dir() and module_id != "radiologia":
+        for path in sorted(module_root.rglob("*.md")):
+            if "eval" in path.parts or "prototype" in path.parts:
+                continue
+            chunks.extend(chunk_markdown(path, module_id))
+    seen = set()
+    unique = []
+    for chunk in chunks:
+        if chunk["chunk_id"] in seen:
+            continue
+        seen.add(chunk["chunk_id"])
+        unique.append(chunk)
+    chunks = unique
     embedder = embedder or Embedder()
     db_path = index_path(module_id)
     if db_path.exists():
@@ -320,6 +351,7 @@ def build_index(module_id: str, embedder: Embedder | None = None) -> dict[str, A
         "embedding_backend": embedder.backend,
         "sqlite_vec": "1" if vec_ok else "0",
         "sha256": digest,
+        "source_fingerprint": source_fingerprint(module_id),
     }
     for key, value in meta.items():
         conn.execute("INSERT INTO index_metadata (key, value) VALUES (?, ?)", (key, value))
@@ -341,17 +373,17 @@ def _write_jsonl(module_id: str, chunks: list[dict[str, Any]]) -> None:
 
 def ensure_index(module_id: str, embedder: Embedder | None = None) -> dict[str, Any]:
     path = index_path(module_id)
-    source = module_source_dir(module_id)
-    newest_source = 0.0
-    if source.is_dir():
-        for file in source.rglob("*"):
-            if file.is_file() and file.suffix.lower() in {".md", ".jsonl", ".json"}:
-                newest_source = max(newest_source, file.stat().st_mtime)
-    if path.is_file() and path.stat().st_mtime >= newest_source:
+    fingerprint = source_fingerprint(module_id)
+    if path.is_file():
         conn = sqlite3.connect(str(path))
-        count = conn.execute("SELECT COUNT(*) FROM chunks").fetchone()[0]
+        try:
+            row = conn.execute("SELECT value FROM index_metadata WHERE key = 'source_fingerprint'").fetchone()
+            count = conn.execute("SELECT COUNT(*) FROM chunks").fetchone()[0]
+        except sqlite3.Error:
+            row, count = None, 0
         conn.close()
-        return {"module_id": module_id, "chunk_count": count, "path": str(path), "rebuilt": False}
+        if row and row[0] == fingerprint:
+            return {"module_id": module_id, "chunk_count": count, "path": str(path), "rebuilt": False}
     result = build_index(module_id, embedder=embedder)
     result["rebuilt"] = True
     return result

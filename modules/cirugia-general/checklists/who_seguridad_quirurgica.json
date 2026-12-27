@@ -1,0 +1,27 @@
+{
+  "id": "who_seguridad_quirurgica",
+  "name": "Lista de seguridad quirúrgica",
+  "citation": "Ítems parafraseados de cg_seg_001 (who_checklist_el_2019, Patient Saf Surg 2019, CC BY 4.0). El texto oficial OMS no se redistribuye.",
+  "sections": [
+    {"id": "sign_in", "title": "Entrada", "items": [
+      {"id": "si_identidad", "label": "Identidad confirmada", "critical": true},
+      {"id": "si_sitio", "label": "Sitio y procedimiento confirmados", "critical": true},
+      {"id": "si_consentimiento", "label": "Consentimiento confirmado", "critical": true},
+      {"id": "si_alergias", "label": "Alergias revisadas", "critical": true},
+      {"id": "si_via_aerea", "label": "Riesgo de vía aérea evaluado", "critical": true},
+      {"id": "si_sangrado", "label": "Riesgo de sangrado y hemoderivados previstos", "critical": true}
+    ]},
+    {"id": "time_out", "title": "Pausa quirúrgica", "items": [
+      {"id": "to_equipo", "label": "Presentación del equipo", "critical": true},
+      {"id": "to_paciente", "label": "Confirmación verbal de paciente, sitio y procedimiento", "critical": true},
+      {"id": "to_antibiotico", "label": "Profilaxis antibiótica en los últimos 60 minutos si aplica", "critical": true},
+      {"id": "to_imagenes", "label": "Imágenes esenciales disponibles", "critical": true}
+    ]},
+    {"id": "sign_out", "title": "Salida", "items": [
+      {"id": "so_procedimiento", "label": "Procedimiento realizado confirmado", "critical": true},
+      {"id": "so_recuento", "label": "Recuento de gasas e instrumental completo", "critical": true},
+      {"id": "so_muestras", "label": "Muestras etiquetadas", "critical": true},
+      {"id": "so_plan", "label": "Plan de recuperación acordado", "critical": true}
+    ]}
+  ]
+}

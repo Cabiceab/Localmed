@@ -1,0 +1,176 @@
+{
+  "id": "cha2ds2_vasc",
+  "name": "CHA2DS2-VASc",
+  "kind": "sum",
+  "citation": "Lip GY et al. Chest. 2010;137:263-272. Criterios en knowledge-base sincope-y-palpitaciones.md. CHA2DS2-VA omite el punto por sexo.",
+  "inputs": [
+    {
+      "id": "heart_failure",
+      "label": "Insuficiencia cardíaca",
+      "type": "bool"
+    },
+    {
+      "id": "hypertension",
+      "label": "Hipertensión",
+      "type": "bool"
+    },
+    {
+      "id": "age",
+      "label": "Edad",
+      "type": "number",
+      "unit": "años"
+    },
+    {
+      "id": "diabetes",
+      "label": "Diabetes",
+      "type": "bool"
+    },
+    {
+      "id": "stroke_tia_te",
+      "label": "ACV/AIT/TE previa",
+      "type": "bool"
+    },
+    {
+      "id": "vascular_disease",
+      "label": "Enfermedad vascular",
+      "type": "bool"
+    },
+    {
+      "id": "sex",
+      "label": "Sexo",
+      "type": "select",
+      "options": [
+        {
+          "value": "M",
+          "label": "Masculino"
+        },
+        {
+          "value": "F",
+          "label": "Femenino"
+        }
+      ]
+    },
+    {
+      "id": "use_va",
+      "label": "Calcular CHA2DS2-VA sin punto por sexo",
+      "type": "bool"
+    }
+  ],
+  "rules": [
+    {
+      "id": "hf",
+      "label": "IC",
+      "points": 1,
+      "when": {
+        "field": "heart_failure",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "htn",
+      "label": "HTA",
+      "points": 1,
+      "when": {
+        "field": "hypertension",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "a75",
+      "label": "Edad ≥ 75",
+      "points": 2,
+      "when": {
+        "field": "age",
+        "op": "gte",
+        "value": 75
+      }
+    },
+    {
+      "id": "dm",
+      "label": "DM",
+      "points": 1,
+      "when": {
+        "field": "diabetes",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "st",
+      "label": "ACV",
+      "points": 2,
+      "when": {
+        "field": "stroke_tia_te",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "va",
+      "label": "Vascular",
+      "points": 1,
+      "when": {
+        "field": "vascular_disease",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "a65",
+      "label": "Edad 65-74",
+      "points": 1,
+      "when": {
+        "all": [
+          {
+            "field": "age",
+            "op": "gte",
+            "value": 65
+          },
+          {
+            "field": "age",
+            "op": "lt",
+            "value": 75
+          }
+        ]
+      }
+    },
+    {
+      "id": "f",
+      "label": "Sexo femenino VASc",
+      "points": 1,
+      "when": {
+        "all": [
+          {
+            "field": "sex",
+            "op": "eq",
+            "value": "F"
+          },
+          {
+            "field": "use_va",
+            "op": "not_true"
+          }
+        ]
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 0,
+      "severity": "low",
+      "interpretation": "Puntaje 0.",
+      "action": "No suele requerir anticoagulación crónica."
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "severity": "moderate",
+      "interpretation": "Puntaje 1.",
+      "action": "Considerar anticoagulación individualizada."
+    },
+    {
+      "min": 2,
+      "max": 9,
+      "severity": "high",
+      "interpretation": "Puntaje ≥ 2.",
+      "action": "Anticoagulación recomendada si no hay contraindicación."
+    }
+  ]
+}

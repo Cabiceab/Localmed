@@ -1,0 +1,96 @@
+{
+  "id": "bisap",
+  "name": "BISAP",
+  "kind": "sum",
+  "citation": "Wu BU et al. Gut. 2008;57:1698-1703. BUN > 25, alteración mental, SIRS, edad > 60, derrame pleural. WSES 2019 menciona BISAP.",
+  "inputs": [
+    {
+      "id": "bun_gt_25",
+      "label": "BUN > 25",
+      "type": "bool"
+    },
+    {
+      "id": "impaired_mental_status",
+      "label": "Alteración mental",
+      "type": "bool"
+    },
+    {
+      "id": "sirs",
+      "label": "SIRS",
+      "type": "bool"
+    },
+    {
+      "id": "age_gt_60",
+      "label": "Edad > 60",
+      "type": "bool"
+    },
+    {
+      "id": "pleural_effusion",
+      "label": "Derrame pleural",
+      "type": "bool"
+    }
+  ],
+  "rules": [
+    {
+      "id": "bun_gt_25",
+      "label": "bun_gt_25",
+      "points": 1,
+      "when": {
+        "field": "bun_gt_25",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "impaired_mental_status",
+      "label": "impaired_mental_status",
+      "points": 1,
+      "when": {
+        "field": "impaired_mental_status",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "sirs",
+      "label": "sirs",
+      "points": 1,
+      "when": {
+        "field": "sirs",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "age_gt_60",
+      "label": "age_gt_60",
+      "points": 1,
+      "when": {
+        "field": "age_gt_60",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "pleural_effusion",
+      "label": "pleural_effusion",
+      "points": 1,
+      "when": {
+        "field": "pleural_effusion",
+        "op": "truthy"
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 2,
+      "severity": "low",
+      "interpretation": "BISAP 0–2.",
+      "action": "Vigilar falla orgánica."
+    },
+    {
+      "min": 3,
+      "max": 5,
+      "severity": "high",
+      "interpretation": "BISAP ≥ 3.",
+      "action": "Vigilancia estrecha."
+    }
+  ]
+}

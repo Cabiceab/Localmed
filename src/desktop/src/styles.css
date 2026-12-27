@@ -67,6 +67,11 @@ textarea { min-height: 80px; }
   display: flex; align-items: center; justify-content: center; cursor: grab;
 }
 .viewer-stage canvas { transform-origin: center center; max-width: none; image-rendering: pixelated; }
+.steps { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.scale-card, .checklist { border: 1px solid var(--line); border-radius: 10px; padding: 10px; margin: 8px 0; background: white; }
+.ok-banner { background: #e5f6ec; border-color: #2d6a4f; color: #1d4d38; }
+.checklist label, .scale-card label { display: flex; gap: 8px; align-items: flex-start; }
+.checklist input, .scale-card input[type="checkbox"] { width: auto; }
 main { max-width: 1280px; }
 .muted { color: var(--muted); }
 .error { color: var(--danger); }

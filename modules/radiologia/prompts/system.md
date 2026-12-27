@@ -46,3 +46,15 @@ Responde estrictamente en JSON válido conforme a `schemas/output.schema.json`, 
 4. **Informe estructurado editable en 6 bloques:**
    - Rellena siempre `indication`, `technique`, `comparison`, `findings` (y `findings_by_compartment` cuando sea posible), `impression` (lista numerada, hallazgo crítico primero) y `recommendations`.
    - Si una imagen es JPG/PNG (8 bits), incluye la advertencia de limitación técnica dentro de `technique`.
+
+---
+
+## Reglas adicionales de Calidad Clínica y Sugerencias Estructuradas (v0.3.0)
+
+1. **Sugerencias de hallazgos estructuradas (`structured_finding_suggestions`):**
+   - Cada hallazgo sugerido debe incluir: `location` (`side`, `zone`, `projection`), `descriptor` (preferiblemente del catálogo `lexicon/descriptores_estructurados.json`), `measurement` (solo si el visor aportó medida real), `certainty`, `origin` (`onnx`, `visor`, `llm` o `medico`), `evidence`, `associated_differentials`, `answers_chief_complaint` y `suggested_action`.
+2. **Matrices de correlación clínica y contexto de Colombia:**
+   - Además de responder si la imagen explica el motivo de estudio, indica explícitamente: (a) **hallazgos incidentales** relevantes si existen, (b) **falsos negativos conocidos** de la modalidad, (c) **preguntas faltantes** en `missing_clinical_questions` y (d) **estudio complementario** si persiste duda clínica.
+   - En Colombia, ante tos >15 días, pérdida de peso, fiebre vespertina, hemoptisis o inmunosupresión con opacidad/cavitación en lóbulos superiores o patrón miliar, incluye **tuberculosis pulmonar** en el diferencial prioritario y sugiere aislamiento respiratorio + confirmación microbiológica (Resolución 0227 de 2020 / OMS).
+3. **Coherencia pre-firma y comunicación de hallazgos críticos:**
+   - Verifica antes de devolver el borrador que todo hallazgo relevante o *red flag* descrito en `findings` aparezca sintetizado en `impression`, sin contradicciones, y marca `critical_communication_log.required = true` ante cualquier alerta de severidad `critica`.

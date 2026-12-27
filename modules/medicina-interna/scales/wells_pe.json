@@ -1,0 +1,124 @@
+{
+  "id": "wells_pe",
+  "name": "Wells para TEP",
+  "kind": "sum",
+  "citation": "Wells PS et al. Thromb Haemost. 2000;83:416-420. Tabla en knowledge-base tromboembolismo-pulmonar-y-hemoptisis.md.",
+  "inputs": [
+    {
+      "id": "dvt_signs",
+      "label": "Signos de TVP",
+      "type": "bool"
+    },
+    {
+      "id": "pe_most_likely",
+      "label": "TEP más probable que alternativa",
+      "type": "bool"
+    },
+    {
+      "id": "hr_gt_100",
+      "label": "FC > 100",
+      "type": "bool"
+    },
+    {
+      "id": "immobilization_or_surgery",
+      "label": "Inmovilización o cirugía en 4 semanas",
+      "type": "bool"
+    },
+    {
+      "id": "prior_vte",
+      "label": "TVP/TEP previo",
+      "type": "bool"
+    },
+    {
+      "id": "hemoptysis",
+      "label": "Hemoptisis",
+      "type": "bool"
+    },
+    {
+      "id": "cancer",
+      "label": "Cáncer activo",
+      "type": "bool"
+    }
+  ],
+  "rules": [
+    {
+      "id": "d",
+      "label": "TVP",
+      "points": 3,
+      "when": {
+        "field": "dvt_signs",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "a",
+      "label": "TEP más probable",
+      "points": 3,
+      "when": {
+        "field": "pe_most_likely",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "h",
+      "label": "FC",
+      "points": 1.5,
+      "when": {
+        "field": "hr_gt_100",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "i",
+      "label": "Inmovilización",
+      "points": 1.5,
+      "when": {
+        "field": "immobilization_or_surgery",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "p",
+      "label": "Previo",
+      "points": 1.5,
+      "when": {
+        "field": "prior_vte",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "e",
+      "label": "Hemoptisis",
+      "points": 1,
+      "when": {
+        "field": "hemoptysis",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "c",
+      "label": "Cáncer",
+      "points": 1,
+      "when": {
+        "field": "cancer",
+        "op": "truthy"
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 4,
+      "severity": "low",
+      "interpretation": "Wells ≤ 4: TEP improbable.",
+      "action": "Valorar PERC o dímero D."
+    },
+    {
+      "min": 4.5,
+      "max": 20,
+      "severity": "high",
+      "interpretation": "Wells > 4: TEP probable.",
+      "action": "Angio-TC pulmonar si es seguro."
+    }
+  ]
+}

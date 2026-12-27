@@ -66,6 +66,12 @@ export default function RadiologyViewer({ studyId, imageId, label, studyType }: 
   const [pixels, setPixels] = useState<Float32Array | null>(null);
   const [error, setError] = useState("");
   const [zoom, setZoom] = useState(1);
+  const [fitScale, setFitScale] = useState(1);
+  const [rotation, setRotation] = useState(0);
+  const [flipH, setFlipH] = useState(false);
+  const [measureMode, setMeasureMode] = useState(false);
+  const [measure, setMeasure] = useState("");
+  const measureStart = useRef<{ x: number; y: number } | null>(null);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [center, setCenter] = useState(128);
   const [width, setWidth] = useState(256);
@@ -128,9 +134,17 @@ export default function RadiologyViewer({ studyId, imageId, label, studyType }: 
   }, [payload, pixels, center, width, invert, brightness, contrast]);
 
   function fit() {
+    const stage = wrapRef.current;
+    if (!stage || !payload) return;
+    const rotated = rotation % 180 !== 0;
+    const imgW = rotated ? payload.rows : payload.columns;
+    const imgH = rotated ? payload.columns : payload.rows;
+    setFitScale(Math.min(stage.clientWidth / Math.max(imgW, 1), stage.clientHeight / Math.max(imgH, 1)));
     setZoom(1);
     setPan({ x: 0, y: 0 });
   }
+
+  useEffect(() => { fit(); }, [payload, rotation]);
 
   function reset() {
     if (!payload) return;
@@ -167,6 +181,12 @@ export default function RadiologyViewer({ studyId, imageId, label, studyType }: 
       onKeyDown={(event) => {
         if (event.key === "ArrowLeft" || event.key === "ArrowUp") { event.preventDefault(); stepFrame(-1); }
         if (event.key === "ArrowRight" || event.key === "ArrowDown") { event.preventDefault(); stepFrame(1); }
+        if (event.key === "r" || event.key === "R") setRotation((v) => (v + 90) % 360);
+        if (event.key === "h" || event.key === "H") setFlipH((v) => !v);
+        if (event.key === "i" || event.key === "I") setInvert((v) => !v);
+        if (event.key === "f" || event.key === "F") fit();
+        if (event.key === "0") { setFitScale(1); setZoom(1); }
+        if (event.key === "m" || event.key === "M") setMeasureMode((v) => !v);
         const preset = presets.find((item) => item.key === event.key);
         if (preset) applyPreset(preset);
       }}
@@ -176,7 +196,12 @@ export default function RadiologyViewer({ studyId, imageId, label, studyType }: 
         <button type="button" className="secondary" onClick={() => setZoom((z) => Math.min(8, z * 1.2))}>Zoom +</button>
         <button type="button" className="secondary" onClick={() => setZoom((z) => Math.max(0.2, z / 1.2))}>Zoom −</button>
         <button type="button" className="secondary" onClick={fit}>Ajustar</button>
+        <button type="button" className="secondary" onClick={() => { setFitScale(1); setZoom(1); setPan({ x: 0, y: 0 }); }}>1:1</button>
+        <button type="button" className="secondary" onClick={() => setRotation((v) => (v + 90) % 360)}>Rotar</button>
+        <button type="button" className="secondary" onClick={() => setFlipH((v) => !v)}>Voltear</button>
         <button type="button" className="secondary" onClick={() => setInvert((v) => !v)}>Invertir</button>
+        <button type="button" className="secondary" onClick={() => setMeasureMode((v) => !v)}>{measureMode ? "Midiendo" : "Medir"}</button>
+        {measure && <span className="ok">{measure}</span>}
         <button type="button" className="secondary" onClick={reset}>Reiniciar</button>
         {presets.map((preset) => (
           <button type="button" className="secondary" key={preset.key} onClick={() => applyPreset(preset)}>{preset.label}</button>
@@ -199,6 +224,13 @@ export default function RadiologyViewer({ studyId, imageId, label, studyType }: 
           setZoom((z) => Math.min(8, Math.max(0.2, z * (event.deltaY < 0 ? 1.1 : 0.9))));
         }}
         onMouseDown={(event) => {
+          if (measureMode) {
+            const canvas = canvasRef.current;
+            if (!canvas) return;
+            const rect = canvas.getBoundingClientRect();
+            measureStart.current = { x: ((event.clientX - rect.left) / rect.width) * canvas.width, y: ((event.clientY - rect.top) / rect.height) * canvas.height };
+            return;
+          }
           drag.current = { x: event.clientX, y: event.clientY, panX: pan.x, panY: pan.y };
         }}
         onMouseMove={(event) => {
@@ -208,12 +240,29 @@ export default function RadiologyViewer({ studyId, imageId, label, studyType }: 
             y: drag.current.panY + (event.clientY - drag.current.y),
           });
         }}
-        onMouseUp={() => { drag.current = null; }}
+        onMouseUp={(event) => {
+          if (measureMode && measureStart.current && canvasRef.current && payload) {
+            const rect = canvasRef.current.getBoundingClientRect();
+            const x = ((event.clientX - rect.left) / rect.width) * canvasRef.current.width;
+            const y = ((event.clientY - rect.top) / rect.height) * canvasRef.current.height;
+            const dx = x - measureStart.current.x;
+            const dy = y - measureStart.current.y;
+            const row = (payload as any).pixel_spacing_row;
+            const col = (payload as any).pixel_spacing_col;
+            setMeasure(row && col ? `${Math.hypot(dx * col, dy * row).toFixed(1)} mm` : `${Math.hypot(dx, dy).toFixed(1)} px`);
+          }
+          drag.current = null;
+          measureStart.current = null;
+        }}
         onMouseLeave={() => { drag.current = null; }}
       >
         <canvas
           ref={canvasRef}
-          style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})` }}
+          style={{
+            width: payload ? payload.columns * fitScale * zoom : undefined,
+            height: payload ? payload.rows * fitScale * zoom : undefined,
+            transform: `translate(${pan.x}px, ${pan.y}px) rotate(${rotation}deg) scaleX(${flipH ? -1 : 1})`,
+          }}
         />
       </div>
       <div className="row">

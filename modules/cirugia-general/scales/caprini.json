@@ -1,0 +1,172 @@
+{
+  "id": "caprini",
+  "name": "Caprini 2005",
+  "kind": "sum",
+  "citation": "Caprini JA. Dis Mon. 2005;51:70-78. Edad 41–60=1, 61–74=2, ≥75=3. ≥5 riesgo alto.",
+  "inputs": [
+    {
+      "id": "age",
+      "label": "Edad",
+      "type": "number",
+      "unit": "años"
+    },
+    {
+      "id": "sex",
+      "label": "Sexo",
+      "type": "select",
+      "options": [
+        {
+          "value": "M",
+          "label": "M"
+        },
+        {
+          "value": "F",
+          "label": "F"
+        }
+      ]
+    },
+    {
+      "id": "minor_surgery",
+      "label": "minor_surgery",
+      "type": "bool"
+    },
+    {
+      "id": "major_surgery",
+      "label": "major_surgery",
+      "type": "bool"
+    },
+    {
+      "id": "malignancy",
+      "label": "malignancy",
+      "type": "bool"
+    },
+    {
+      "id": "prior_vte",
+      "label": "prior_vte",
+      "type": "bool"
+    },
+    {
+      "id": "bmi_gt_25",
+      "label": "bmi_gt_25",
+      "type": "bool"
+    }
+  ],
+  "rules": [
+    {
+      "id": "a1",
+      "label": "41-60",
+      "points": 1,
+      "when": {
+        "all": [
+          {
+            "field": "age",
+            "op": "gte",
+            "value": 41
+          },
+          {
+            "field": "age",
+            "op": "lte",
+            "value": 60
+          }
+        ]
+      }
+    },
+    {
+      "id": "a2",
+      "label": "61-74",
+      "points": 2,
+      "when": {
+        "all": [
+          {
+            "field": "age",
+            "op": "gte",
+            "value": 61
+          },
+          {
+            "field": "age",
+            "op": "lte",
+            "value": 74
+          }
+        ]
+      }
+    },
+    {
+      "id": "a3",
+      "label": ">=75",
+      "points": 3,
+      "when": {
+        "field": "age",
+        "op": "gte",
+        "value": 75
+      }
+    },
+    {
+      "id": "min",
+      "label": "Cirugía menor",
+      "points": 1,
+      "when": {
+        "field": "minor_surgery",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "maj",
+      "label": "Cirugía mayor",
+      "points": 2,
+      "when": {
+        "field": "major_surgery",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "ca",
+      "label": "Cáncer",
+      "points": 2,
+      "when": {
+        "field": "malignancy",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "vte",
+      "label": "TVP/TEP",
+      "points": 3,
+      "when": {
+        "field": "prior_vte",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "bmi",
+      "label": "IMC>25",
+      "points": 1,
+      "when": {
+        "field": "bmi_gt_25",
+        "op": "truthy"
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 2,
+      "severity": "low",
+      "interpretation": "Caprini 0–2.",
+      "action": "Profilaxis según protocolo."
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "severity": "moderate",
+      "interpretation": "Caprini 3–4.",
+      "action": "Profilaxis farmacológica y/o mecánica."
+    },
+    {
+      "min": 5,
+      "max": 40,
+      "severity": "high",
+      "interpretation": "Caprini ≥ 5.",
+      "action": "Profilaxis farmacológica y mecánica si no hay contraindicación."
+    }
+  ]
+}

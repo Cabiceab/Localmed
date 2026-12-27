@@ -1,0 +1,83 @@
+{
+  "id": "asa",
+  "name": "Estado físico ASA",
+  "kind": "formula",
+  "formula": "asa",
+  "citation": "American Society of Anesthesiologists. ASA Physical Status Classification System. La clase la asigna el médico.",
+  "inputs": [
+    {
+      "id": "asa_class",
+      "label": "Clase ASA",
+      "type": "select",
+      "options": [
+        {
+          "value": "I",
+          "label": "ASA I"
+        },
+        {
+          "value": "II",
+          "label": "ASA II"
+        },
+        {
+          "value": "III",
+          "label": "ASA III"
+        },
+        {
+          "value": "IV",
+          "label": "ASA IV"
+        },
+        {
+          "value": "V",
+          "label": "ASA V"
+        },
+        {
+          "value": "VI",
+          "label": "ASA VI"
+        }
+      ]
+    },
+    {
+      "id": "emergency",
+      "label": "Cirugía de emergencia",
+      "type": "bool"
+    }
+  ],
+  "bands": [
+    {
+      "id": "ASA I",
+      "severity": "low",
+      "interpretation": "ASA I.",
+      "action": "Dato clínico registrado."
+    },
+    {
+      "id": "ASA II",
+      "severity": "low",
+      "interpretation": "ASA II.",
+      "action": "Dato clínico registrado."
+    },
+    {
+      "id": "ASA III",
+      "severity": "moderate",
+      "interpretation": "ASA III.",
+      "action": "Mayor evaluación preanestésica."
+    },
+    {
+      "id": "ASA IV",
+      "severity": "high",
+      "interpretation": "ASA IV.",
+      "action": "Riesgo perioperatorio alto."
+    },
+    {
+      "id": "ASA V",
+      "severity": "critical",
+      "interpretation": "ASA V.",
+      "action": "Paciente moribundo."
+    },
+    {
+      "id": "ASA VI",
+      "severity": "info",
+      "interpretation": "ASA VI.",
+      "action": "Donación de órganos."
+    }
+  ]
+}

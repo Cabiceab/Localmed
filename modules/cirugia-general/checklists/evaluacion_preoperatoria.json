@@ -1,0 +1,12 @@
+{
+  "id": "evaluacion_preoperatoria",
+  "name": "Evaluación preoperatoria",
+  "citation": "Datos críticos del módulo de Cirugía General y ERAS laparotomía de urgencia parte 1 (cg_pre_001).",
+  "sections": [{"id": "preop", "title": "Antes de quirófano", "items": [
+    {"id": "po_alergias", "label": "Alergias documentadas", "critical": true},
+    {"id": "po_vitales", "label": "Signos vitales registrados", "critical": true},
+    {"id": "po_asa", "label": "ASA documentado", "critical": true},
+    {"id": "po_consentimiento", "label": "Consentimiento verificado", "critical": true},
+    {"id": "po_vte", "label": "Riesgo de tromboembolismo valorado", "critical": false}
+  ]}]
+}

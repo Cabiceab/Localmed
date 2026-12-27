@@ -1,0 +1,166 @@
+{
+  "id": "wells_dvt",
+  "name": "Wells para TVP",
+  "kind": "sum",
+  "citation": "Wells PS et al. N Engl J Med. 2003;349:1227-1235. Tabla en knowledge-base trombosis-venosa-profunda.md.",
+  "inputs": [
+    {
+      "id": "cancer",
+      "label": "Cáncer activo",
+      "type": "bool"
+    },
+    {
+      "id": "paralysis_or_cast",
+      "label": "Parálisis o yeso",
+      "type": "bool"
+    },
+    {
+      "id": "bedridden_or_surgery",
+      "label": "Encamamiento o cirugía",
+      "type": "bool"
+    },
+    {
+      "id": "deep_vein_tenderness",
+      "label": "Dolor en trayecto venoso",
+      "type": "bool"
+    },
+    {
+      "id": "entire_leg_swollen",
+      "label": "Edema de toda la pierna",
+      "type": "bool"
+    },
+    {
+      "id": "calf_swelling_gt_3cm",
+      "label": "Pantorrilla > 3 cm",
+      "type": "bool"
+    },
+    {
+      "id": "pitting_edema",
+      "label": "Edema con fóvea",
+      "type": "bool"
+    },
+    {
+      "id": "collateral_veins",
+      "label": "Colaterales",
+      "type": "bool"
+    },
+    {
+      "id": "prior_dvt",
+      "label": "TVP previa",
+      "type": "bool"
+    },
+    {
+      "id": "alternative_as_likely",
+      "label": "Alternativa igual de probable",
+      "type": "bool"
+    }
+  ],
+  "rules": [
+    {
+      "id": "cancer",
+      "label": "cancer",
+      "points": 1,
+      "when": {
+        "field": "cancer",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "paralysis_or_cast",
+      "label": "paralysis_or_cast",
+      "points": 1,
+      "when": {
+        "field": "paralysis_or_cast",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "bedridden_or_surgery",
+      "label": "bedridden_or_surgery",
+      "points": 1,
+      "when": {
+        "field": "bedridden_or_surgery",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "deep_vein_tenderness",
+      "label": "deep_vein_tenderness",
+      "points": 1,
+      "when": {
+        "field": "deep_vein_tenderness",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "entire_leg_swollen",
+      "label": "entire_leg_swollen",
+      "points": 1,
+      "when": {
+        "field": "entire_leg_swollen",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "calf_swelling_gt_3cm",
+      "label": "calf_swelling_gt_3cm",
+      "points": 1,
+      "when": {
+        "field": "calf_swelling_gt_3cm",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "pitting_edema",
+      "label": "pitting_edema",
+      "points": 1,
+      "when": {
+        "field": "pitting_edema",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "collateral_veins",
+      "label": "collateral_veins",
+      "points": 1,
+      "when": {
+        "field": "collateral_veins",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "prior_dvt",
+      "label": "prior_dvt",
+      "points": 1,
+      "when": {
+        "field": "prior_dvt",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "alt",
+      "label": "Alternativa",
+      "points": -2,
+      "when": {
+        "field": "alternative_as_likely",
+        "op": "truthy"
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": -2,
+      "max": 1,
+      "severity": "low",
+      "interpretation": "Wells < 2: TVP improbable.",
+      "action": "Dímero D; si positivo, Doppler."
+    },
+    {
+      "min": 2,
+      "max": 9,
+      "severity": "high",
+      "interpretation": "Wells ≥ 2: TVP probable.",
+      "action": "Ecografía Doppler con compresión."
+    }
+  ]
+}

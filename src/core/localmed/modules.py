@@ -19,6 +19,7 @@ class ClinicalModule:
     prompts: dict[str, str] = field(default_factory=dict)
     rules: dict[str, Any] = field(default_factory=dict)
     templates: dict[str, str] = field(default_factory=dict)
+    lexicon: dict[str, Any] = field(default_factory=dict)
 
     @property
     def id(self) -> str:
@@ -66,6 +67,10 @@ def load_module(folder: Path) -> ClinicalModule:
         for path in sorted(templates_dir.glob("*")):
             if path.is_file():
                 templates[path.stem] = path.read_text(encoding="utf-8")
+    lexicon: dict[str, Any] = {}
+    lexicon_path = folder / "lexicon" / "descriptores_estructurados.json"
+    if lexicon_path.is_file():
+        lexicon = _read_json(lexicon_path)
     return ClinicalModule(
         folder=folder,
         manifest=manifest,
@@ -74,6 +79,7 @@ def load_module(folder: Path) -> ClinicalModule:
         prompts=prompts,
         rules=rules,
         templates=templates,
+        lexicon=lexicon,
     )
 
 

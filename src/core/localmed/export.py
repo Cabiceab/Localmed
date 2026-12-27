@@ -1,11 +1,15 @@
 from __future__ import annotations
 
+import html
 import json
+import re
 from pathlib import Path
 from typing import Any
 
 from localmed.constants import AI_DRAFT_BANNER, RADIOLOGY_DRAFT_BANNER
 from localmed.paths import data_dir
+
+LABELS = {"indication": "Indicación", "technique": "Técnica", "comparison": "Comparación", "findings": "Hallazgos", "findings_text": "Hallazgos", "impression": "Impresión", "recommendations": "Recomendaciones"}
 
 
 def export_dir() -> Path:
@@ -14,63 +18,79 @@ def export_dir() -> Path:
     return path
 
 
-def render_text(payload: dict[str, Any], banner: str) -> str:
+def plain_text(value: Any) -> str:
+    if value is None:
+        return ""
+    if isinstance(value, list):
+        return "\n".join(plain_text(item) for item in value if plain_text(item))
+    if isinstance(value, dict):
+        for key in ("diagnostico", "name", "title", "label", "finding", "reason", "description"):
+            if value.get(key):
+                return plain_text(value.get(key))
+        return "; ".join(f"{k}: {plain_text(v)}" for k, v in value.items() if plain_text(v))
+    text = str(value)
+    text = re.sub(r"\*\*(.+?)\*\*", r"\1", text)
+    text = re.sub(r"`([^`]+)`", r"\1", text)
+    text = re.sub(r"^#{1,6}\s*", "", text, flags=re.MULTILINE)
+    return text.strip()
+
+
+def render_document(payload: dict[str, Any], banner: str, markdown: bool = False) -> str:
+    def heading(text: str) -> str:
+        return f"## {text}" if markdown else text
     lines = [banner, ""]
     if payload.get("case_summary"):
-        lines += ["Resumen", payload["case_summary"], ""]
+        lines += [heading("Resumen"), plain_text(payload["case_summary"]), ""]
     if payload.get("differentials"):
-        lines.append("Diagnósticos diferenciales")
-        for idx, item in enumerate(payload["differentials"], start=1):
-            if isinstance(item, dict):
-                name = item.get("diagnostico") or item.get("name") or item.get("title") or str(item)
-            else:
-                name = str(item)
-            lines.append(f"{idx}. {name}")
+        lines.append(heading("Diagnósticos diferenciales"))
+        for i, item in enumerate(payload["differentials"], 1):
+            lines.append(f"{i}. {plain_text(item)}")
         lines.append("")
-    if payload.get("red_flags") or payload.get("urgent_flags"):
-        lines.append("Banderas / alertas")
-        for flag in payload.get("red_flags") or payload.get("urgent_flags") or []:
-            label = flag.get("label") if isinstance(flag, dict) else str(flag)
-            reason = (flag.get("reason") or flag.get("immediate_action") or "") if isinstance(flag, dict) else ""
-            lines.append(f"- {label}: {reason}")
+    flags = payload.get("alerts") or payload.get("red_flags") or payload.get("urgent_flags") or []
+    if flags:
+        lines.append(heading("Alertas"))
+        for flag in flags:
+            if isinstance(flag, dict):
+                lines.append(f"- [{flag.get('severity')}] {plain_text(flag.get('title') or flag.get('label'))}: {plain_text(flag.get('reason'))}")
+                if flag.get("communication_protocol"):
+                    lines.append(f"  Comunicación: {plain_text(flag.get('communication_protocol'))}")
+            else:
+                lines.append(f"- {plain_text(flag)}")
+        lines.append("")
+    if payload.get("scale_results"):
+        lines.append(heading("Escalas"))
+        for item in payload["scale_results"]:
+            lines.append(f"- {item.get('name')}: {item.get('score')}. {plain_text(item.get('interpretation'))}")
+            if item.get("citation"):
+                lines.append(f"  Fuente: {plain_text(item.get('citation'))}")
+        lines.append("")
+    if payload.get("checklist_results"):
+        lines.append(heading("Listas de verificación"))
+        for item in payload["checklist_results"]:
+            lines.append(f"- {item.get('name')}: {item.get('done')}/{item.get('total')}")
         lines.append("")
     report = payload.get("report_draft")
     if isinstance(report, dict):
-        lines.append("Informe")
+        lines.append(heading("Informe"))
         for key in ("indication", "technique", "comparison", "findings", "findings_text", "impression", "recommendations"):
-            if report.get(key):
-                value = report[key]
-                if isinstance(value, list):
-                    value = "\n".join(str(item) for item in value)
-                lines += [key, str(value), ""]
-    if payload.get("suggested_plan"):
-        lines.append("Plan")
-        for item in payload["suggested_plan"]:
-            lines.append(f"- {item}")
-        lines.append("")
-    if payload.get("suggested_workup"):
-        lines.append("Plan sugerido")
-        for item in payload["suggested_workup"]:
-            if isinstance(item, dict):
-                lines.append(f"- {item.get('title') or item.get('description') or item}")
-            else:
-                lines.append(f"- {item}")
-        lines.append("")
-    if payload.get("missing_information"):
-        lines.append("Información faltante")
-        for item in payload["missing_information"]:
-            if isinstance(item, dict):
-                lines.append(f"- {item.get('reason') or item.get('field')}")
-            else:
-                lines.append(f"- {item}")
-        lines.append("")
+            if report.get(key) not in (None, "", []):
+                lines += [LABELS.get(key, key), plain_text(report[key]), ""]
+    for key, title in (("suggested_plan", "Plan"), ("suggested_workup", "Plan sugerido"), ("missing_information", "Información faltante")):
+        if payload.get(key):
+            lines.append(heading(title))
+            for item in payload[key]:
+                lines.append(f"- {plain_text(item)}")
+            lines.append("")
     if payload.get("citations"):
-        lines.append("Citas")
+        lines.append(heading("Citas"))
         for cite in payload["citations"]:
-            title = cite.get("title") or cite.get("fuente") or cite.get("doc_id") or cite.get("source_id")
-            section = cite.get("section") or cite.get("seccion")
-            lines.append(f"- {title} / {section} [{cite.get('chunk_id')}]")
+            lines.append(f"- {plain_text(cite.get('title') or cite.get('fuente') or cite.get('doc_id') or cite.get('source_id'))} / {plain_text(cite.get('section') or cite.get('seccion'))} [{cite.get('chunk_id')}]")
+    lines.append("Documento de apoyo. El médico tratante debe revisar y firmar el contenido clínico.")
     return "\n".join(lines).strip() + "\n"
+
+
+def render_text(payload, banner):
+    return render_document(payload, banner, False)
 
 
 def export_result(entity_id: str, payload: dict[str, Any], fmt: str, radiology: bool = False) -> Path:
@@ -79,42 +99,50 @@ def export_result(entity_id: str, payload: dict[str, Any], fmt: str, radiology: 
     if payload.get("status") in {"validated", "validated_by_physician"}:
         banner = "Documento validado por el médico — conservar trazabilidad del borrador IA original"
     text = render_text(payload, banner)
-    dest_base = export_dir() / entity_id
+    dest = export_dir() / entity_id
     if fmt == "json":
-        path = dest_base.with_suffix(".json")
+        path = dest.with_suffix(".json")
         path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
         return path
     if fmt == "txt":
-        path = dest_base.with_suffix(".txt")
+        path = dest.with_suffix(".txt")
         path.write_text(text, encoding="utf-8")
+        return path
+    if fmt in {"md", "markdown"}:
+        path = dest.with_suffix(".md")
+        path.write_text(render_document(payload, banner, True), encoding="utf-8")
+        return path
+    if fmt in {"html", "htm"}:
+        path = dest.with_suffix(".html")
+        path.write_text("<!doctype html><html lang='es'><meta charset='utf-8'><body style='white-space:pre-wrap;font-family:sans-serif'>" + html.escape(text) + "</body></html>", encoding="utf-8")
         return path
     if fmt == "docx":
         from docx import Document
-
-        document = Document()
-        document.add_heading("Localmed", level=1)
+        doc = Document()
+        doc.add_heading("Localmed", 1)
         for line in text.splitlines():
-            document.add_paragraph(line)
-        path = dest_base.with_suffix(".docx")
-        document.save(str(path))
+            doc.add_paragraph(line)
+        path = dest.with_suffix(".docx")
+        doc.save(str(path))
         return path
     if fmt == "pdf":
         from reportlab.lib.pagesizes import letter
         from reportlab.pdfgen import canvas
-
-        path = dest_base.with_suffix(".pdf")
+        path = dest.with_suffix(".pdf")
         pdf = canvas.Canvas(str(path), pagesize=letter)
-        width, height = letter
+        _, height = letter
         y = height - 50
-        pdf.setFont("Times-Bold", 11)
-        for line in text.splitlines():
-            if y < 50:
-                pdf.showPage()
-                pdf.setFont("Times-Roman", 10)
-                y = height - 50
-            pdf.drawString(40, y, line[:110])
-            y -= 14
-            pdf.setFont("Times-Roman", 10)
+        pdf.setFont("Times-Roman", 10)
+        for raw in text.splitlines():
+            line = raw
+            while line:
+                chunk, line = line[:110], line[110:]
+                if y < 50:
+                    pdf.showPage()
+                    pdf.setFont("Times-Roman", 10)
+                    y = height - 50
+                pdf.drawString(40, y, chunk)
+                y -= 14
         pdf.save()
         return path
     raise ValueError(f"Formato no soportado: {fmt}")

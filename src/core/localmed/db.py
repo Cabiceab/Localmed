@@ -107,6 +107,11 @@ def connect(db_path: Path | None = None) -> sqlite3.Connection:
     conn.execute("PRAGMA journal_mode=WAL")
     conn.execute("PRAGMA foreign_keys=ON")
     conn.executescript(SCHEMA)
+    for table in ("cases", "studies"):
+        cols = {row[1] for row in conn.execute(f"PRAGMA table_info({table})")}
+        if "encounter_json" not in cols:
+            conn.execute(f"ALTER TABLE {table} ADD COLUMN encounter_json TEXT")
+    conn.commit()
     return conn
 
 

@@ -1,0 +1,11 @@
+{
+  "id": "seguimiento_postoperatorio",
+  "name": "Seguimiento postoperatorio",
+  "citation": "Lista operativa del flujo postoperatorio del módulo. Las complicaciones se clasifican aparte con Clavien-Dindo.",
+  "sections": [{"id": "postop", "title": "Control", "items": [
+    {"id": "fu_vitales", "label": "Signos vitales y dolor reevaluados", "critical": true},
+    {"id": "fu_herida", "label": "Herida revisada", "critical": true},
+    {"id": "fu_sangrado", "label": "Sangrado o inestabilidad buscados", "critical": true},
+    {"id": "fu_plan", "label": "Plan de alta o control documentado", "critical": true}
+  ]}]
+}

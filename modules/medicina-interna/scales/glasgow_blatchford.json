@@ -1,0 +1,84 @@
+{
+  "id": "glasgow_blatchford",
+  "name": "Glasgow-Blatchford",
+  "kind": "formula",
+  "formula": "glasgow_blatchford",
+  "citation": "Blatchford O et al. Lancet. 2000;356:1318-1321. La base local indica GBS 0–1 como muy bajo riesgo.",
+  "inputs": [
+    {
+      "id": "bun_mg_dl",
+      "label": "BUN",
+      "type": "number",
+      "unit": "mg/dL"
+    },
+    {
+      "id": "hemoglobin_g_dl",
+      "label": "Hemoglobina",
+      "type": "number",
+      "unit": "g/dL"
+    },
+    {
+      "id": "sex",
+      "label": "Sexo",
+      "type": "select",
+      "options": [
+        {
+          "value": "M",
+          "label": "M"
+        },
+        {
+          "value": "F",
+          "label": "F"
+        }
+      ]
+    },
+    {
+      "id": "systolic_bp",
+      "label": "PAS",
+      "type": "number",
+      "unit": "mmHg"
+    },
+    {
+      "id": "pulse",
+      "label": "Pulso",
+      "type": "number",
+      "unit": "lpm"
+    },
+    {
+      "id": "melena",
+      "label": "Melena",
+      "type": "bool"
+    },
+    {
+      "id": "syncope",
+      "label": "Síncope",
+      "type": "bool"
+    },
+    {
+      "id": "liver_disease",
+      "label": "Hepatopatía",
+      "type": "bool"
+    },
+    {
+      "id": "heart_failure",
+      "label": "Insuficiencia cardíaca",
+      "type": "bool"
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 1,
+      "severity": "low",
+      "interpretation": "GBS 0–1: muy bajo riesgo.",
+      "action": "Valorar manejo ambulatorio si el resto lo permite."
+    },
+    {
+      "min": 2,
+      "max": 23,
+      "severity": "high",
+      "interpretation": "GBS ≥ 2.",
+      "action": "Manejo hospitalario y endoscopia temprana."
+    }
+  ]
+}

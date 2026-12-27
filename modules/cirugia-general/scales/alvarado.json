@@ -1,0 +1,145 @@
+{
+  "id": "alvarado",
+  "name": "Alvarado",
+  "kind": "sum",
+  "citation": "Alvarado A. Ann Emerg Med. 1986;15:557-564. Puntaje original de 10: rebote 1. WSES 2020: < 5 ayuda a descartar, no confirma.",
+  "inputs": [
+    {
+      "id": "migration",
+      "label": "Migración a FID",
+      "type": "bool"
+    },
+    {
+      "id": "anorexia",
+      "label": "Anorexia",
+      "type": "bool"
+    },
+    {
+      "id": "nausea_vomiting",
+      "label": "Náuseas o vómito",
+      "type": "bool"
+    },
+    {
+      "id": "rlq_tenderness",
+      "label": "Dolor en FID",
+      "type": "bool"
+    },
+    {
+      "id": "rebound",
+      "label": "Rebote",
+      "type": "bool"
+    },
+    {
+      "id": "fever",
+      "label": "Temperatura ≥ 37,3 °C",
+      "type": "bool"
+    },
+    {
+      "id": "leukocytosis",
+      "label": "Leucocitos > 10",
+      "type": "bool"
+    },
+    {
+      "id": "left_shift",
+      "label": "Desviación izquierda",
+      "type": "bool"
+    }
+  ],
+  "rules": [
+    {
+      "id": "m",
+      "label": "Migración",
+      "points": 1,
+      "when": {
+        "field": "migration",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "a",
+      "label": "Anorexia",
+      "points": 1,
+      "when": {
+        "field": "anorexia",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "n",
+      "label": "Náuseas",
+      "points": 1,
+      "when": {
+        "field": "nausea_vomiting",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "t",
+      "label": "FID",
+      "points": 2,
+      "when": {
+        "field": "rlq_tenderness",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "r",
+      "label": "Rebote",
+      "points": 1,
+      "when": {
+        "field": "rebound",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "f",
+      "label": "Fiebre",
+      "points": 1,
+      "when": {
+        "field": "fever",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "l",
+      "label": "Leucocitosis",
+      "points": 2,
+      "when": {
+        "field": "leukocytosis",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "s",
+      "label": "Desviación",
+      "points": 1,
+      "when": {
+        "field": "left_shift",
+        "op": "truthy"
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 4,
+      "severity": "low",
+      "interpretation": "Alvarado 0–4.",
+      "action": "Reevaluar si la sospecha persiste."
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "severity": "moderate",
+      "interpretation": "Alvarado 5–6.",
+      "action": "Observación e imagen."
+    },
+    {
+      "min": 7,
+      "max": 10,
+      "severity": "high",
+      "interpretation": "Alvarado ≥ 7.",
+      "action": "Valoración quirúrgica; no confirma sola."
+    }
+  ]
+}

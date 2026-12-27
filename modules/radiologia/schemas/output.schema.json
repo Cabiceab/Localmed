@@ -414,6 +414,157 @@
           }
         }
       }
+    },
+    "structured_finding_suggestions": {
+      "type": "array",
+      "description": "Sugerencias de hallazgos altamente estructuradas para revisión y aceptación en 1 clic por el médico.",
+      "items": {
+        "type": "object",
+        "required": [
+          "descriptor",
+          "certainty",
+          "origin"
+        ],
+        "properties": {
+          "location": {
+            "type": "object",
+            "properties": {
+              "side": {
+                "type": "string",
+                "enum": [
+                  "derecho",
+                  "izquierdo",
+                  "bilateral",
+                  "linea_media",
+                  "no_aplica"
+                ]
+              },
+              "zone": {
+                "type": "string"
+              },
+              "projection": {
+                "type": "string"
+              }
+            }
+          },
+          "descriptor": {
+            "type": "string"
+          },
+          "measurement": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "number"
+              },
+              "unit": {
+                "type": "string",
+                "enum": [
+                  "mm",
+                  "cm",
+                  "px",
+                  "deg",
+                  "ratio"
+                ]
+              }
+            }
+          },
+          "certainty": {
+            "type": "string",
+            "enum": [
+              "definitivo",
+              "probable",
+              "posible",
+              "indeterminado",
+              "ausente_negativo_pertinente"
+            ]
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "onnx",
+              "visor",
+              "llm",
+              "medico"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "associated_differentials": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "answers_chief_complaint": {
+            "type": "boolean"
+          },
+          "suggested_action": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "missing_clinical_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Preguntas clínicas clave que faltan en el contexto para afinar la correlación."
+    },
+    "pre_sign_quality_check": {
+      "type": "object",
+      "description": "Control de calidad automático previo a firma médica.",
+      "properties": {
+        "findings_impression_coherent": {
+          "type": "boolean"
+        },
+        "coherence_warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "chief_complaint_addressed": {
+          "type": "boolean"
+        },
+        "pertinent_negatives_present": {
+          "type": "boolean"
+        },
+        "red_flags_acknowledged": {
+          "type": "boolean"
+        }
+      }
+    },
+    "critical_communication_log": {
+      "type": "object",
+      "description": "Registro cerrado (closed-loop) de comunicación de hallazgos críticos.",
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "notified_physician": {
+          "type": "string"
+        },
+        "channel": {
+          "type": "string",
+          "enum": [
+            "telefono",
+            "presencial",
+            "mensajeria_interna",
+            "no_aplica"
+          ]
+        },
+        "notified_at": {
+          "type": "string"
+        },
+        "read_back_confirmed": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
     }
   }
 }

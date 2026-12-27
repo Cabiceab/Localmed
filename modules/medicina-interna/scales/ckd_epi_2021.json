@@ -1,0 +1,59 @@
+{
+  "id": "ckd_epi_2021",
+  "name": "TFGe CKD-EPI 2021",
+  "kind": "formula",
+  "formula": "ckd_epi_2021",
+  "citation": "Inker LA et al. N Engl J Med. 2021;385:1737-1749. Ecuación sin raza, creatinina en mg/dL.",
+  "inputs": [
+    {
+      "id": "creatinine_mg_dl",
+      "label": "Creatinina",
+      "type": "number",
+      "unit": "mg/dL"
+    },
+    {
+      "id": "age",
+      "label": "Edad",
+      "type": "number",
+      "unit": "años"
+    },
+    {
+      "id": "sex",
+      "label": "Sexo",
+      "type": "select",
+      "options": [
+        {
+          "value": "M",
+          "label": "M"
+        },
+        {
+          "value": "F",
+          "label": "F"
+        }
+      ]
+    }
+  ],
+  "bands": [
+    {
+      "min": 60,
+      "max": 200,
+      "severity": "low",
+      "interpretation": "TFGe ≥ 60.",
+      "action": "No diagnostica ERC por sí sola."
+    },
+    {
+      "min": 30,
+      "max": 59.9,
+      "severity": "moderate",
+      "interpretation": "TFGe 30–59.",
+      "action": "Revisar fármacos y causas."
+    },
+    {
+      "min": 0,
+      "max": 29.9,
+      "severity": "high",
+      "interpretation": "TFGe < 30.",
+      "action": "Función renal gravemente disminuida."
+    }
+  ]
+}

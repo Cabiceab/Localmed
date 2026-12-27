@@ -1,0 +1,157 @@
+{
+  "id": "curb65",
+  "name": "CURB-65",
+  "kind": "sum",
+  "citation": "Lim WS et al. Thorax. 2003;58:377-382. Criterios en knowledge-base/sources/medicina-interna/neumologia/neumonia-adquirida-comunidad.md.",
+  "inputs": [
+    {
+      "id": "confusion",
+      "label": "Confusión aguda de nueva aparición",
+      "type": "bool"
+    },
+    {
+      "id": "urea_mg_dl",
+      "label": "Urea",
+      "type": "number",
+      "unit": "mg/dL"
+    },
+    {
+      "id": "bun_mg_dl",
+      "label": "BUN",
+      "type": "number",
+      "unit": "mg/dL"
+    },
+    {
+      "id": "respiratory_rate",
+      "label": "Frecuencia respiratoria",
+      "type": "number",
+      "unit": "rpm"
+    },
+    {
+      "id": "systolic_bp",
+      "label": "PA sistólica",
+      "type": "number",
+      "unit": "mmHg"
+    },
+    {
+      "id": "diastolic_bp",
+      "label": "PA diastólica",
+      "type": "number",
+      "unit": "mmHg"
+    },
+    {
+      "id": "age",
+      "label": "Edad",
+      "type": "number",
+      "unit": "años"
+    }
+  ],
+  "required_any": [
+    {
+      "label": "Urea o BUN",
+      "fields": [
+        "urea_mg_dl",
+        "bun_mg_dl"
+      ]
+    },
+    {
+      "label": "PA sistólica o diastólica",
+      "fields": [
+        "systolic_bp",
+        "diastolic_bp"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "c",
+      "label": "Confusión",
+      "points": 1,
+      "when": {
+        "field": "confusion",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "u",
+      "label": "Urea > 42 o BUN > 19",
+      "points": 1,
+      "when": {
+        "any": [
+          {
+            "field": "urea_mg_dl",
+            "op": "gt",
+            "value": 42
+          },
+          {
+            "field": "bun_mg_dl",
+            "op": "gt",
+            "value": 19
+          }
+        ]
+      }
+    },
+    {
+      "id": "r",
+      "label": "FR ≥ 30",
+      "points": 1,
+      "when": {
+        "field": "respiratory_rate",
+        "op": "gte",
+        "value": 30
+      }
+    },
+    {
+      "id": "b",
+      "label": "PAS < 90 o PAD ≤ 60",
+      "points": 1,
+      "when": {
+        "any": [
+          {
+            "field": "systolic_bp",
+            "op": "lt",
+            "value": 90
+          },
+          {
+            "field": "diastolic_bp",
+            "op": "lte",
+            "value": 60
+          }
+        ]
+      }
+    },
+    {
+      "id": "65",
+      "label": "Edad ≥ 65",
+      "points": 1,
+      "when": {
+        "field": "age",
+        "op": "gte",
+        "value": 65
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 1,
+      "severity": "low",
+      "interpretation": "0–1: bajo riesgo.",
+      "action": "Ambulatorio solo si SpO2 adecuada y tolera vía oral."
+    },
+    {
+      "min": 2,
+      "max": 2,
+      "severity": "moderate",
+      "interpretation": "2: riesgo intermedio.",
+      "action": "Considerar hospitalización."
+    },
+    {
+      "min": 3,
+      "max": 5,
+      "severity": "high",
+      "interpretation": "3–5: alto riesgo.",
+      "action": "Hospitalización y valorar UCI."
+    }
+  ]
+}

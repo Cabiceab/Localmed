@@ -1,0 +1,15 @@
+{
+  "id": "rx_torax",
+  "study_types": ["RX_TORAX"],
+  "name": "Lectura sistemática de RX de tórax",
+  "citation": "knowledge-base/sources/radiologia/01_rx_torax_lectura_sistematica_y_calidad.md y plantillas de tórax.",
+  "sections": [{"id": "lectura", "title": "Compartimentos", "items": [
+    {"id": "rx_t_calidad", "label": "Calidad, proyección, rotación e inspiración", "critical": true},
+    {"id": "rx_t_dispositivos", "label": "Dispositivos", "critical": true},
+    {"id": "rx_t_via", "label": "Vía aérea", "critical": true},
+    {"id": "rx_t_pulmon", "label": "Pulmones y pleura", "critical": true},
+    {"id": "rx_t_mediastino", "label": "Silueta cardiomediastínica", "critical": true},
+    {"id": "rx_t_diafragma", "label": "Diafragma", "critical": true},
+    {"id": "rx_t_hueso", "label": "Huesos y tejidos blandos", "critical": true}
+  ]}]
+}

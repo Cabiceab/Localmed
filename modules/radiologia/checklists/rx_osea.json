@@ -1,0 +1,12 @@
+{
+  "id": "rx_osea",
+  "study_types": ["RX_OSEA_BASICA"],
+  "name": "Lectura sistemática de RX ósea",
+  "citation": "knowledge-base/sources/radiologia/06_rx_osea_fracturas_luxaciones_pediatria_columna.md y 16_radiografia_osea_regional_y_reglas_decision_clinica.md",
+  "sections": [{"id": "lectura", "title": "Descripción", "items": [
+    {"id": "rx_o_proy", "label": "Dos proyecciones y lateralidad", "critical": true},
+    {"id": "rx_o_alin", "label": "Alineación articular", "critical": true},
+    {"id": "rx_o_cortical", "label": "Corticales y fractura", "critical": true},
+    {"id": "rx_o_blandos", "label": "Partes blandas y gas", "critical": true}
+  ]}]
+}

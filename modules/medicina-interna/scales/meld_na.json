@@ -1,0 +1,54 @@
+{
+  "id": "meld_na",
+  "name": "MELD-Na",
+  "kind": "formula",
+  "formula": "meld_na",
+  "citation": "OPTN/UNOS MELD-Na, enero 2016. Kim WR et al. N Engl J Med. 2008;359:1018-1026.",
+  "inputs": [
+    {
+      "id": "bilirubin_mg_dl",
+      "label": "Bilirrubina",
+      "type": "number",
+      "unit": "mg/dL"
+    },
+    {
+      "id": "inr",
+      "label": "INR",
+      "type": "number",
+      "unit": ""
+    },
+    {
+      "id": "creatinine_mg_dl",
+      "label": "Creatinina",
+      "type": "number",
+      "unit": "mg/dL"
+    },
+    {
+      "id": "sodium_meq_l",
+      "label": "Sodio",
+      "type": "number",
+      "unit": "mEq/L"
+    },
+    {
+      "id": "dialysis_twice_week",
+      "label": "Diálisis ≥ 2 veces en la última semana",
+      "type": "bool"
+    }
+  ],
+  "bands": [
+    {
+      "min": 6,
+      "max": 19,
+      "severity": "moderate",
+      "interpretation": "MELD-Na < 20.",
+      "action": "Correlacionar con la clínica."
+    },
+    {
+      "min": 20,
+      "max": 40,
+      "severity": "high",
+      "interpretation": "MELD-Na ≥ 20.",
+      "action": "Riesgo elevado a corto plazo."
+    }
+  ]
+}

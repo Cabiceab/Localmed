@@ -42,7 +42,11 @@ from localmed.radiology import (
     to_preview_png,
 )
 from localmed.vision_onnx import classify_chest, find_chest_onnx
+from localmed.alerts import evaluate_alerts
+from localmed.checklists import checklist_status, get_checklist, load_checklists
+from localmed.export import render_text
 from localmed.rag import build_index, ensure_index
+from localmed.scales import compute_scale, load_scale_defs, public_scale
 
 
 class AnalyzeBody(BaseModel):
@@ -53,6 +57,27 @@ class AnalyzeBody(BaseModel):
 
 class ExportBody(BaseModel):
     format: str = "pdf"
+
+
+class ScaleComputeBody(BaseModel):
+    scale_id: str
+    inputs: dict[str, Any] = Field(default_factory=dict)
+
+
+class EncounterBody(BaseModel):
+    module_id: str | None = None
+    input: dict[str, Any] | None = None
+    step: str | None = None
+    scales: dict[str, Any] = Field(default_factory=dict)
+    checklists: dict[str, Any] = Field(default_factory=dict)
+    inserted_notes: list[str] = Field(default_factory=list)
+
+
+class AlertBody(BaseModel):
+    module_id: str
+    input: dict[str, Any] = Field(default_factory=dict)
+    scales: dict[str, Any] = Field(default_factory=dict)
+    checklists: dict[str, Any] = Field(default_factory=dict)
 
 
 class ValidateBody(BaseModel):
@@ -236,6 +261,8 @@ def create_app() -> FastAPI:
             "input_schema": module.input_schema,
             "output_schema": module.output_schema,
             "templates": list(module.templates),
+            "template_texts": module.templates,
+            "lexicon": module.lexicon,
         }
 
     @app.post(f"{API_PREFIX}/cases")
@@ -314,9 +341,17 @@ def create_app() -> FastAPI:
         row = get_state().conn.execute("SELECT * FROM cases WHERE id = ?", (case_id,)).fetchone()
         if not row:
             raise HTTPException(404, "Caso no encontrado")
-        payload = json.loads(row["edited_json"] or row["output_json"] or "{}")
+        payload = _with_encounter(json.loads(row["edited_json"] or row["output_json"] or "{}"), row)
         path = export_result(case_id, payload, body.format, radiology=row["module_id"] == "radiologia")
         return FileResponse(path, filename=path.name)
+
+    @app.get(f"{API_PREFIX}/cases/{{case_id}}/note")
+    def case_note(case_id: str) -> dict[str, Any]:
+        row = get_state().conn.execute("SELECT * FROM cases WHERE id = ?", (case_id,)).fetchone()
+        if not row:
+            raise HTTPException(404, "Caso no encontrado")
+        payload = _with_encounter(json.loads(row["edited_json"] or row["output_json"] or "{}"), row)
+        return {"case_id": case_id, "text": render_text(payload, "BORRADOR GENERADO POR IA — PENDIENTE DE REVISIÓN MÉDICA")}
 
     @app.get(f"{API_PREFIX}/sources")
     def sources() -> dict[str, Any]:
@@ -497,6 +532,8 @@ def create_app() -> FastAPI:
             "X-Frames": str(frames),
             "X-Frame": str(frame),
             "X-Source-Type": row["source_type"],
+            "X-Pixel-Spacing-Row": str((meta.get("pixel_spacing") or [None, None])[0] or ""),
+            "X-Pixel-Spacing-Col": str((meta.get("pixel_spacing") or [None, None])[1] or ""),
         }
         return Response(content=raw, media_type="application/octet-stream", headers=headers)
 
@@ -766,8 +803,78 @@ def create_app() -> FastAPI:
         if not row:
             raise HTTPException(404, "Estudio no encontrado")
         payload = json.loads(row["validated_json"] or row["output_json"] or "{}")
+        if "encounter_json" in row.keys() and row["encounter_json"]:
+            enc = json.loads(row["encounter_json"])
+            payload["scale_results"] = enc.get("scale_results") or []
+            payload["checklist_results"] = enc.get("checklist_results") or []
+            payload["alerts"] = enc.get("alerts") or payload.get("red_flags")
         path = export_result(study_id, payload, body.format, radiology=True)
         return FileResponse(path, filename=path.name)
+
+    @app.get(f"{API_PREFIX}/modules/{{module_id}}/scales")
+    def module_scales(module_id: str) -> dict[str, Any]:
+        _module(module_id)
+        return {"scales": [public_scale(item) for item in load_scale_defs(module_id)]}
+
+    @app.post(f"{API_PREFIX}/scales/compute")
+    def scales_compute(body: ScaleComputeBody) -> dict[str, Any]:
+        try:
+            return compute_scale(body.scale_id, body.inputs)
+        except KeyError as exc:
+            raise HTTPException(404, str(exc)) from exc
+
+    @app.get(f"{API_PREFIX}/modules/{{module_id}}/checklists")
+    def module_checklists(module_id: str, study_type: str | None = None) -> dict[str, Any]:
+        _module(module_id)
+        items = load_checklists(module_id)
+        if study_type:
+            items = [item for item in items if not item.get("study_types") or study_type in item.get("study_types")]
+        return {"checklists": items}
+
+    @app.post(f"{API_PREFIX}/alerts/evaluate")
+    def alerts_evaluate(body: AlertBody) -> dict[str, Any]:
+        module = _module(body.module_id)
+        results = []
+        for scale_id, inputs in (body.scales or {}).items():
+            try:
+                results.append(compute_scale(scale_id, inputs if isinstance(inputs, dict) else {}))
+            except KeyError:
+                continue
+        return evaluate_alerts(body.module_id, body.input, module.rules, results, body.checklists)
+
+    @app.put(f"{API_PREFIX}/cases/{{case_id}}/encounter")
+    def save_encounter(case_id: str, body: EncounterBody) -> dict[str, Any]:
+        module_id = body.module_id or "medicina-interna"
+        _require_module(module_id)
+        module = get_state().modules[module_id]
+        scale_results = []
+        for scale_id, inputs in (body.scales or {}).items():
+            try:
+                scale_results.append(compute_scale(scale_id, inputs if isinstance(inputs, dict) else {}))
+            except KeyError:
+                continue
+        checklist_results = []
+        for checklist_id, checked in (body.checklists or {}).items():
+            defn = get_checklist(checklist_id)
+            if defn:
+                checklist_results.append(checklist_status(defn, checked if isinstance(checked, dict) else {}))
+        alert_data = evaluate_alerts(module_id, body.input or {}, module.rules, scale_results, body.checklists)
+        encounter = {"module_id": module_id, "step": body.step, "scales": body.scales, "checklists": body.checklists, "inserted_notes": body.inserted_notes, "scale_results": scale_results, "checklist_results": checklist_results, "alerts": alert_data["alerts"]}
+        row = get_state().conn.execute("SELECT id FROM cases WHERE id = ?", (case_id,)).fetchone()
+        if not row:
+            persist_case(get_state().conn, case_id, module_id, body.input or {}, None, "created")
+        get_state().conn.execute("UPDATE cases SET encounter_json=?, updated_at=? WHERE id=?", (json.dumps(encounter, ensure_ascii=False), utcnow(), case_id))
+        if module_id == "radiologia":
+            get_state().conn.execute("UPDATE studies SET encounter_json=?, updated_at=? WHERE id=?", (json.dumps(encounter, ensure_ascii=False), utcnow(), case_id))
+        get_state().conn.commit()
+        return encounter
+
+    @app.get(f"{API_PREFIX}/cases/{{case_id}}/encounter")
+    def get_encounter(case_id: str) -> dict[str, Any]:
+        row = get_state().conn.execute("SELECT encounter_json FROM cases WHERE id = ?", (case_id,)).fetchone()
+        if not row:
+            raise HTTPException(404, "Caso no encontrado")
+        return json.loads(row["encounter_json"]) if row["encounter_json"] else {"scale_results": [], "checklist_results": [], "alerts": []}
 
     @app.get(f"{API_PREFIX}/audit/export")
     def audit_export() -> dict[str, Any]:
@@ -937,6 +1044,21 @@ def _save_report_version(
         ),
     )
     get_state().conn.commit()
+
+
+def _with_encounter(payload: dict[str, Any], row: Any) -> dict[str, Any]:
+    data = dict(payload or {})
+    raw = row["encounter_json"] if "encounter_json" in row.keys() else None
+    if not raw:
+        return data
+    enc = json.loads(raw)
+    data["scale_results"] = enc.get("scale_results") or []
+    data["checklist_results"] = enc.get("checklist_results") or []
+    if enc.get("alerts"):
+        data["alerts"] = enc["alerts"]
+    if enc.get("inserted_notes"):
+        data["suggested_plan"] = list(data.get("suggested_plan") or []) + list(enc["inserted_notes"])
+    return data
 
 
 def _module(module_id: str):

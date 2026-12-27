@@ -1,0 +1,88 @@
+{
+  "id": "child_pugh",
+  "name": "Child-Pugh",
+  "kind": "formula",
+  "formula": "child_pugh",
+  "citation": "Pugh RN et al. Br J Surg. 1973;60:646-649. Clase A 5–6, B 7–9, C 10–15.",
+  "inputs": [
+    {
+      "id": "bilirubin_mg_dl",
+      "label": "Bilirrubina",
+      "type": "number",
+      "unit": "mg/dL"
+    },
+    {
+      "id": "albumin_g_dl",
+      "label": "Albúmina",
+      "type": "number",
+      "unit": "g/dL"
+    },
+    {
+      "id": "inr",
+      "label": "INR",
+      "type": "number",
+      "unit": ""
+    },
+    {
+      "id": "ascites",
+      "label": "Ascitis",
+      "type": "select",
+      "options": [
+        {
+          "value": "none",
+          "label": "Ausente"
+        },
+        {
+          "value": "mild",
+          "label": "Leve"
+        },
+        {
+          "value": "moderate",
+          "label": "Moderada"
+        }
+      ]
+    },
+    {
+      "id": "encephalopathy",
+      "label": "Encefalopatía",
+      "type": "select",
+      "options": [
+        {
+          "value": "none",
+          "label": "Ausente"
+        },
+        {
+          "value": "1-2",
+          "label": "Grado 1–2"
+        },
+        {
+          "value": "3-4",
+          "label": "Grado 3–4"
+        }
+      ]
+    }
+  ],
+  "bands": [
+    {
+      "min": 5,
+      "max": 6,
+      "severity": "low",
+      "interpretation": "Child-Pugh A.",
+      "action": "Integrar con MELD."
+    },
+    {
+      "min": 7,
+      "max": 9,
+      "severity": "moderate",
+      "interpretation": "Child-Pugh B.",
+      "action": "Compromiso funcional significativo."
+    },
+    {
+      "min": 10,
+      "max": 15,
+      "severity": "high",
+      "interpretation": "Child-Pugh C.",
+      "action": "Enfermedad descompensada."
+    }
+  ]
+}

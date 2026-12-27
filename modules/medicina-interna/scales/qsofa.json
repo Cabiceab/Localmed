@@ -1,0 +1,75 @@
+{
+  "id": "qsofa",
+  "name": "qSOFA",
+  "kind": "sum",
+  "citation": "Singer M et al. Sepsis-3. JAMA. 2016;315:801-810. Criterios en knowledge-base sepsis-y-choque-septico.md. No usar como único tamizaje.",
+  "inputs": [
+    {
+      "id": "systolic_bp",
+      "label": "PA sistólica",
+      "type": "number",
+      "unit": "mmHg"
+    },
+    {
+      "id": "respiratory_rate",
+      "label": "FR",
+      "type": "number",
+      "unit": "rpm"
+    },
+    {
+      "id": "glasgow",
+      "label": "Glasgow",
+      "type": "number",
+      "unit": ""
+    }
+  ],
+  "required_any": [],
+  "rules": [
+    {
+      "id": "s",
+      "label": "PAS ≤ 100",
+      "points": 1,
+      "when": {
+        "field": "systolic_bp",
+        "op": "lte",
+        "value": 100
+      }
+    },
+    {
+      "id": "r",
+      "label": "FR ≥ 22",
+      "points": 1,
+      "when": {
+        "field": "respiratory_rate",
+        "op": "gte",
+        "value": 22
+      }
+    },
+    {
+      "id": "g",
+      "label": "Glasgow < 15",
+      "points": 1,
+      "when": {
+        "field": "glasgow",
+        "op": "lt",
+        "value": 15
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 1,
+      "severity": "low",
+      "interpretation": "qSOFA 0–1. Un valor bajo no descarta sepsis.",
+      "action": "Complementar con NEWS2 y juicio clínico."
+    },
+    {
+      "min": 2,
+      "max": 3,
+      "severity": "high",
+      "interpretation": "qSOFA ≥ 2: mayor riesgo de deterioro.",
+      "action": "Reevaluar de inmediato y buscar disfunción orgánica."
+    }
+  ]
+}

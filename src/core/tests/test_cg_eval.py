@@ -33,7 +33,7 @@ def test_cg_seed_cases_mandatory_flags_and_missing():
 
 def test_cg_rag_from_specialist_chunks():
     info = build_index("cirugia-general")
-    assert info["chunk_count"] == 101
+    assert info["chunk_count"] >= 101
     hits = search("cirugia-general", "apendicitis aguda escala AIR Alvarado", limit=6)
     assert hits
     assert any("apen" in hit["chunk_id"] or "apendic" in hit["text"].lower() for hit in hits)

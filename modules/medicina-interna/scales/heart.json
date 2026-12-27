@@ -1,0 +1,224 @@
+{
+  "id": "heart",
+  "name": "HEART",
+  "kind": "sum",
+  "citation": "Six AJ et al. Neth Heart J. 2008;16:191-196. Cortes en knowledge-base dolor-toracico-abordaje-y-diferenciales.md.",
+  "inputs": [
+    {
+      "id": "history",
+      "label": "Historia 0-2",
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": "0"
+        },
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ]
+    },
+    {
+      "id": "ecg",
+      "label": "ECG 0-2",
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": "0"
+        },
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ]
+    },
+    {
+      "id": "age",
+      "label": "Edad",
+      "type": "number",
+      "unit": "años"
+    },
+    {
+      "id": "risk_factors",
+      "label": "Factores de riesgo 0-2",
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": "0"
+        },
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ]
+    },
+    {
+      "id": "troponin",
+      "label": "Troponina 0-2",
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": "0"
+        },
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "h1",
+      "label": "H1",
+      "points": 1,
+      "when": {
+        "field": "history",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "h2",
+      "label": "H2",
+      "points": 2,
+      "when": {
+        "field": "history",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "e1",
+      "label": "E1",
+      "points": 1,
+      "when": {
+        "field": "ecg",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "e2",
+      "label": "E2",
+      "points": 2,
+      "when": {
+        "field": "ecg",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "a1",
+      "label": "45-64",
+      "points": 1,
+      "when": {
+        "all": [
+          {
+            "field": "age",
+            "op": "gte",
+            "value": 45
+          },
+          {
+            "field": "age",
+            "op": "lt",
+            "value": 65
+          }
+        ]
+      }
+    },
+    {
+      "id": "a2",
+      "label": ">=65",
+      "points": 2,
+      "when": {
+        "field": "age",
+        "op": "gte",
+        "value": 65
+      }
+    },
+    {
+      "id": "r1",
+      "label": "R1",
+      "points": 1,
+      "when": {
+        "field": "risk_factors",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "r2",
+      "label": "R2",
+      "points": 2,
+      "when": {
+        "field": "risk_factors",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "t1",
+      "label": "T1",
+      "points": 1,
+      "when": {
+        "field": "troponin",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "t2",
+      "label": "T2",
+      "points": 2,
+      "when": {
+        "field": "troponin",
+        "op": "eq",
+        "value": "2"
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 3,
+      "severity": "low",
+      "interpretation": "HEART 0–3.",
+      "action": "Según protocolo y troponina seriada."
+    },
+    {
+      "min": 4,
+      "max": 6,
+      "severity": "moderate",
+      "interpretation": "HEART 4–6.",
+      "action": "Observación y troponinas seriadas."
+    },
+    {
+      "min": 7,
+      "max": 10,
+      "severity": "high",
+      "interpretation": "HEART 7–10.",
+      "action": "Manejo hospitalario y Cardiología."
+    }
+  ]
+}

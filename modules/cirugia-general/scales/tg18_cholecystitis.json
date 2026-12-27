@@ -1,0 +1,79 @@
+{
+  "id": "tg18_cholecystitis",
+  "name": "TG18 gravedad de colecistitis",
+  "kind": "formula",
+  "formula": "tg18_cholecystitis",
+  "citation": "Yokoe M et al. J Hepatobiliary Pancreat Sci. 2018;25:41-54. Grado III: disfunción orgánica. Grado II: leucocitos > 18000, masa en HD, > 72 h o inflamación local marcada.",
+  "inputs": [
+    {
+      "id": "cv_dysfunction",
+      "label": "cv_dysfunction",
+      "type": "bool"
+    },
+    {
+      "id": "neuro_dysfunction",
+      "label": "neuro_dysfunction",
+      "type": "bool"
+    },
+    {
+      "id": "resp_dysfunction",
+      "label": "resp_dysfunction",
+      "type": "bool"
+    },
+    {
+      "id": "renal_dysfunction",
+      "label": "renal_dysfunction",
+      "type": "bool"
+    },
+    {
+      "id": "hepatic_dysfunction",
+      "label": "hepatic_dysfunction",
+      "type": "bool"
+    },
+    {
+      "id": "heme_dysfunction",
+      "label": "heme_dysfunction",
+      "type": "bool"
+    },
+    {
+      "id": "wbc_gt_18k",
+      "label": "wbc_gt_18k",
+      "type": "bool"
+    },
+    {
+      "id": "ruq_mass",
+      "label": "ruq_mass",
+      "type": "bool"
+    },
+    {
+      "id": "duration_gt_72h",
+      "label": "duration_gt_72h",
+      "type": "bool"
+    },
+    {
+      "id": "marked_local_inflammation",
+      "label": "marked_local_inflammation",
+      "type": "bool"
+    }
+  ],
+  "bands": [
+    {
+      "id": "I",
+      "severity": "low",
+      "interpretation": "Grado I.",
+      "action": "Colecistectomía temprana si el riesgo lo permite."
+    },
+    {
+      "id": "II",
+      "severity": "high",
+      "interpretation": "Grado II.",
+      "action": "Cirugía temprana o drenaje según riesgo."
+    },
+    {
+      "id": "III",
+      "severity": "critical",
+      "interpretation": "Grado III.",
+      "action": "Reanimación y control del foco."
+    }
+  ]
+}

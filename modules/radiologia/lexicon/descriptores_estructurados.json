@@ -1,0 +1,180 @@
+{
+  "version": "1.0.0",
+  "language": "es-CO",
+  "review_status": "pendiente_revision_radiologo",
+  "note": "Catálogo original en español de descriptores radiológicos estructurados para MedLocal (referencia conceptual de taxonomía estándar; sin copiar léxicos propietarios).",
+  "common": {
+    "sides": [
+      "derecho",
+      "izquierdo",
+      "bilateral",
+      "linea_media",
+      "no_aplica"
+    ],
+    "certainty_levels": [
+      "definitivo",
+      "probable",
+      "posible",
+      "indeterminado",
+      "ausente_negativo_pertinente"
+    ],
+    "origins": [
+      "onnx",
+      "visor",
+      "llm",
+      "medico"
+    ]
+  },
+  "modalities": {
+    "RX_TORAX": {
+      "zones": [
+        "apice",
+        "lobulo_superior",
+        "campo_medio",
+        "lobulo_medio_lingula",
+        "lobulo_inferior_base",
+        "perihiliar",
+        "retrocardiaco",
+        "pleura_apical",
+        "angulo_costofrenico",
+        "mediastino_superior",
+        "hilio",
+        "subdiafragmatico",
+        "pared_toracica"
+      ],
+      "projections": [
+        "PA",
+        "AP_portatil",
+        "lateral",
+        "decubito_lateral"
+      ],
+      "descriptors": [
+        "consolidacion_alveolar",
+        "broncograma_aereo",
+        "opacidad_vidrio_esmerilado",
+        "patron_intersticial_reticular",
+        "patron_miliar",
+        "nodulo_pulmonar",
+        "masa_pulmonar",
+        "cavitacion",
+        "atelectasia_laminar_o_lobar",
+        "derrame_pleural",
+        "linea_pleural_visceral_neumotorax",
+        "signo_surco_profundo",
+        "neumomediastino",
+        "edema_pulmonar_alas_mariposa",
+        "ensanchamiento_mediastinal",
+        "cardiomegalia_pa",
+        "hiperinsuflacion",
+        "atrapamiento_aereo_unilateral",
+        "mala_posicion_dispositivo",
+        "aire_libre_subdiafragmatico"
+      ],
+      "one_click_normal_phrases": {
+        "dispositivos_soporte": "Sin dispositivos médicos visibles.",
+        "via_aerea": "Tráquea central y de calibre conservado.",
+        "parenquima_pulmonar": "Campos pulmonares adecuadamente expandidos y radiolúcidos, sin consolidaciones, nódulos ni patrón intersticial agudo.",
+        "pleura": "Ángulos costofrénicos y cardiofrénicos libres; sin evidencia de derrame pleural ni neumotórax.",
+        "silueta_cardiomediastinica_hilios": "Silueta cardiomediastínica e hilios de configuración habitual para la proyección.",
+        "diafragma_abdomen_superior": "Hemidiafragmas de contorno regular; sin aire libre subdiafragmático evidente.",
+        "pared_toracica_oseo": "Estructuras óseas y tejidos blandos visibles sin lesiones agudas evidentes."
+      }
+    },
+    "RX_ABDOMEN_SIMPLE": {
+      "zones": [
+        "cuadrante_superior_derecho",
+        "cuadrante_superior_izquierdo",
+        "epigastrio",
+        "mesogastrio_central",
+        "flanco_derecho",
+        "flanco_izquierdo",
+        "fosa_iliaca_derecha",
+        "fosa_iliaca_izquierda",
+        "hipogastrio_pelvis",
+        "subdiafragmatico",
+        "retroperitoneo"
+      ],
+      "projections": [
+        "supino",
+        "bipedestacion",
+        "decubito_lateral_izquierdo"
+      ],
+      "descriptors": [
+        "dilatacion_intestino_delgado_gt3cm",
+        "niveles_hidroaereos_escalonados",
+        "dilatacion_colon_gt6cm",
+        "dilatacion_cecal_gt9cm",
+        "signo_grano_cafe_volvulo",
+        "ausencia_gas_rectal",
+        "neumoperitoneo_subdiafragmatico",
+        "signo_rigler",
+        "neumatosis_intestinal",
+        "gas_venoso_portal",
+        "retroneumoperitoneo",
+        "gas_perirrenal",
+        "aerobilia",
+        "litiasis_radiopaca",
+        "cuerpo_extrano_radiopaco",
+        "bateria_de_boton_doble_halo"
+      ],
+      "one_click_normal_phrases": {
+        "patron_gas_intestinal": "Patrón de distribución de gas intestinal habitual, sin dilatación patológica de asas ni niveles hidroaéreos patológicos; gas presente en colon distal.",
+        "gas_extraluminal": "Sin evidencia de neumoperitoneo, signo de Rigler, neumatosis intestinal ni retroneumoperitoneo.",
+        "organos_solidos_psoas": "Siluetas de órganos sólidos y líneas del psoas conservadas, sin efecto de masa aparente.",
+        "calcificaciones_cuerpos_extranos": "Sin calcificaciones patológicas evidentes en trayectos urinarios ni cuerpos extraños radiopacos.",
+        "oseo_y_bases_pulmonares": "Estructuras óseas visibles y bases pulmonares sin alteraciones agudas evidentes."
+      }
+    },
+    "RX_OSEA_BASICA": {
+      "zones": [
+        "muneca_mano",
+        "codo",
+        "hombro_clavicula",
+        "pelvis_cadera",
+        "rodilla",
+        "tobillo_pie",
+        "columna_cervical",
+        "columna_dorsolumbar",
+        "epifisis",
+        "fisis",
+        "metafisis",
+        "diafisis",
+        "intraarticular"
+      ],
+      "projections": [
+        "AP",
+        "PA",
+        "lateral",
+        "oblicua",
+        "mortaja",
+        "Y_escapular",
+        "axilar",
+        "escafoides"
+      ],
+      "descriptors": [
+        "trazo_fractura_transverso",
+        "trazo_fractura_oblicuo_espiroideo",
+        "fractura_conminuta",
+        "fractura_intraarticular",
+        "fractura_salter_harris",
+        "luxacion_articular",
+        "subluxacion",
+        "signo_almohadilla_grasa_posterior",
+        "lipohemartrosis",
+        "diastasis_sinfisis_libro_abierto",
+        "diastasis_sindesmal",
+        "interrupcion_arcos_gilula",
+        "interrupcion_linea_shenton",
+        "gas_en_tejidos_blandos",
+        "edema_partes_blandas",
+        "cuerpo_extrano_radiopaco"
+      ],
+      "one_click_normal_phrases": {
+        "alineacion_articulaciones": "Relaciones articulares congruentes, sin signos de luxación ni subluxación.",
+        "estructuras_oseas_corticales": "Estructuras óseas y corticales visibles íntegras, sin trazos de fractura agudos evidentes.",
+        "signos_indirectos_partes_blandas": "Sin derrame articular significativo, elevación patológica de almohadillas grasas, gas en partes blandas ni cuerpos extraños radiopacos.",
+        "mineralizacion_osea": "Mineralización ósea conservada para la edad."
+      }
+    }
+  }
+}

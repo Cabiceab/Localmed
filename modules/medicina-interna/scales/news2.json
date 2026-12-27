@@ -1,0 +1,87 @@
+{
+  "id": "news2",
+  "name": "NEWS2",
+  "kind": "formula",
+  "formula": "news2",
+  "citation": "Royal College of Physicians. National Early Warning Score (NEWS) 2. London: RCP, 2017.",
+  "inputs": [
+    {
+      "id": "respiratory_rate",
+      "label": "FR",
+      "type": "number",
+      "unit": "rpm"
+    },
+    {
+      "id": "spo2",
+      "label": "SpO2",
+      "type": "number",
+      "unit": "%"
+    },
+    {
+      "id": "spo2_scale2",
+      "label": "Escala 2 de SpO2 solo si hipercapnia confirmada",
+      "type": "bool"
+    },
+    {
+      "id": "on_oxygen",
+      "label": "Oxígeno suplementario",
+      "type": "bool"
+    },
+    {
+      "id": "systolic_bp",
+      "label": "PA sistólica",
+      "type": "number",
+      "unit": "mmHg"
+    },
+    {
+      "id": "pulse",
+      "label": "Pulso",
+      "type": "number",
+      "unit": "lpm"
+    },
+    {
+      "id": "consciousness",
+      "label": "Conciencia",
+      "type": "select",
+      "options": [
+        {
+          "value": "alerta",
+          "label": "Alerta"
+        },
+        {
+          "value": "cvpu",
+          "label": "Confusión nueva o CVPU"
+        }
+      ]
+    },
+    {
+      "id": "temperature_c",
+      "label": "Temperatura",
+      "type": "number",
+      "unit": "°C"
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 4,
+      "severity": "moderate",
+      "interpretation": "NEWS2 0–4.",
+      "action": "Vigilancia según protocolo."
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "severity": "high",
+      "interpretation": "NEWS2 ≥ 5: revisión urgente.",
+      "action": "Revisión clínica urgente."
+    },
+    {
+      "min": 7,
+      "max": 20,
+      "severity": "critical",
+      "interpretation": "NEWS2 ≥ 7: respuesta de emergencia.",
+      "action": "Activar respuesta de emergencia."
+    }
+  ]
+}

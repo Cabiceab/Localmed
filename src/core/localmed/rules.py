@@ -322,7 +322,9 @@ def evaluate_rules(rules_doc: dict[str, Any], case: dict[str, Any]) -> dict[str,
         elif "any" in rule or "all" in rule or "keywords" in rule or "field" in rule:
             matched = _match_clause(rule, enriched, flat, text)
         if not matched and rule.get("trigger_keywords"):
-            haystack = _normalize_text(text + " " + json_dumps_safe(enriched.get("vision_findings")))
+            haystack = _normalize_text(
+                text + " " + json_dumps_safe(enriched.get("vision_findings")) + " " + json_dumps_safe(enriched.get("viewer_findings"))
+            )
             matched = any(_normalize_text(str(word)) in haystack for word in rule["trigger_keywords"])
         if matched and rule.get("clinical_phase") == "fase_posterior_post_mvp":
             study_type = str(enriched.get("study_type") or "")
@@ -342,6 +344,7 @@ def evaluate_rules(rules_doc: dict[str, Any], case: dict[str, Any]) -> dict[str,
                     "immediate_action": rule.get("suggested_immediate_action") or rule.get("recommended_action") or rule.get("immediate_action") or rule.get("label"),
                     "requires_immediate_communication": bool(rule.get("requires_immediate_communication", rule.get("severity") in {"critica", "critical", "emergente"})),
                     "suggested_action": rule.get("suggested_immediate_action") or rule.get("recommended_action") or rule.get("immediate_action"),
+                    "communication_protocol": rule.get("communication_protocol"),
                 }
             )
         for field in rule.get("required_fields") or []:

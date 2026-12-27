@@ -48,6 +48,12 @@ DEFAULT_EVAL_QUERIES = [
     ("disnea aguda RX tórax falsos negativos TEP", "GENERAL", "general"),
     ("flujo validación firma enmienda borrador IA", "GENERAL", "general"),
     ("descripción hallazgos localización morfología informe", "GENERAL", "general"),
+    ("tuberculosis pulmonar Colombia cavitación apical aislamiento", "RX", "torax"),
+    ("sombra tímica pediátrica cuerpo extraño vía aérea", "RX", "torax"),
+    ("escafoides arcos de Gilula almohadilla grasa posterior codo", "RX", "musculoesqueletico"),
+    ("reglas de Ottawa tobillo Lisfranc Maisonneuve", "RX", "musculoesqueletico"),
+    ("columna cervical C7 T1 NEXUS Canadian C-Spine", "RX", "musculoesqueletico"),
+    ("comunicación hallazgos críticos closed-loop coherencia impresión", "GENERAL", "general"),
 ]
 
 

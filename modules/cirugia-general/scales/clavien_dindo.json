@@ -1,0 +1,93 @@
+{
+  "id": "clavien_dindo",
+  "name": "Clavien-Dindo",
+  "kind": "formula",
+  "formula": "clavien_dindo",
+  "citation": "Dindo D, Demartines N, Clavien PA. Ann Surg. 2004;240:205-213.",
+  "inputs": [
+    {
+      "id": "grade",
+      "label": "Grado",
+      "type": "select",
+      "options": [
+        {
+          "value": "I",
+          "label": "I"
+        },
+        {
+          "value": "II",
+          "label": "II"
+        },
+        {
+          "value": "IIIA",
+          "label": "IIIA"
+        },
+        {
+          "value": "IIIB",
+          "label": "IIIB"
+        },
+        {
+          "value": "IVA",
+          "label": "IVA"
+        },
+        {
+          "value": "IVB",
+          "label": "IVB"
+        },
+        {
+          "value": "V",
+          "label": "V"
+        }
+      ]
+    },
+    {
+      "id": "disability_at_discharge",
+      "label": "Discapacidad al alta",
+      "type": "bool"
+    }
+  ],
+  "bands": [
+    {
+      "id": "I",
+      "severity": "moderate",
+      "interpretation": "Clavien-Dindo I.",
+      "action": "Registrar el tratamiento requerido."
+    },
+    {
+      "id": "II",
+      "severity": "moderate",
+      "interpretation": "Clavien-Dindo II.",
+      "action": "Registrar el tratamiento requerido."
+    },
+    {
+      "id": "IIIA",
+      "severity": "high",
+      "interpretation": "Clavien-Dindo IIIA.",
+      "action": "Registrar el tratamiento requerido."
+    },
+    {
+      "id": "IIIB",
+      "severity": "high",
+      "interpretation": "Clavien-Dindo IIIB.",
+      "action": "Registrar el tratamiento requerido."
+    },
+    {
+      "id": "IVA",
+      "severity": "high",
+      "interpretation": "Clavien-Dindo IVA.",
+      "action": "Registrar el tratamiento requerido."
+    },
+    {
+      "id": "IVB",
+      "severity": "high",
+      "interpretation": "Clavien-Dindo IVB.",
+      "action": "Registrar el tratamiento requerido."
+    },
+    {
+      "id": "V",
+      "severity": "high",
+      "interpretation": "Clavien-Dindo V.",
+      "action": "Registrar el tratamiento requerido."
+    }
+  ]
+}

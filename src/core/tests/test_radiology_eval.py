@@ -10,7 +10,7 @@ def test_radiology_eval_red_flags():
     module = load_module(modules_dir() / "radiologia")
     path = modules_dir() / "radiologia" / "eval" / "casos_prueba.jsonl"
     cases = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
-    assert len(cases) == 8
+    assert len(cases) >= 14
     failures = []
     for case in cases:
         result = evaluate_rules(module.rules, case["input"])

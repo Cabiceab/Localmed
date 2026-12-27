@@ -1,7 +1,7 @@
 {
   "id": "radiologia",
   "name": "Radiología",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "clinical_status": "borrador_pendiente_revision_radiologo",
   "disclaimer": "Herramienta de apoyo a la interpretación preliminar, correlación clínica y redacción de borradores. No es un dispositivo médico diagnóstico autónomo.",
   "license_feature": "module.radiologia",
@@ -45,7 +45,7 @@
     "GET /api/v1/radiology/studies/{study_id}",
     "POST /api/v1/radiology/export/{study_id}"
   ],
-  "description": "Módulo de Radiología funcional offline: visor DICOM/JPG-PNG interactivo, clasificador ONNX opcional para RX de tórax, correlación con motivo de estudio, red flags deterministas y borrador estructurado editable/versionado.",
+  "description": "Módulo de Radiología v3 offline: 15 plantillas especializadas, 26 reglas de red flags, catálogo estructurado de descriptores, matrices de correlación clínica (incluyendo TB Colombia), visor avanzado y control de calidad pre-firma.",
   "workstation_capabilities": {
     "viewer": {
       "formats": [
@@ -97,5 +97,11 @@
       "immutable_validated_versions": true,
       "requires_red_flag_ack_before_sign": true
     }
+  },
+  "assets": {
+    "templates_count": 15,
+    "red_flags_count": 26,
+    "lexicon": "lexicon/descriptores_estructurados.json",
+    "eval_cases": "eval/casos_prueba.jsonl"
   }
 }

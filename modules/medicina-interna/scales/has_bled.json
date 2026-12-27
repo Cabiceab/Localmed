@@ -1,0 +1,154 @@
+{
+  "id": "has_bled",
+  "name": "HAS-BLED",
+  "kind": "sum",
+  "citation": "Pisters R et al. Chest. 2010;138:1093-1100. PAS > 160; edad > 65; ≥ 3 riesgo hemorrágico alto.",
+  "inputs": [
+    {
+      "id": "hypertension",
+      "label": "PAS > 160",
+      "type": "bool"
+    },
+    {
+      "id": "renal",
+      "label": "Función renal anormal",
+      "type": "bool"
+    },
+    {
+      "id": "liver",
+      "label": "Función hepática anormal",
+      "type": "bool"
+    },
+    {
+      "id": "stroke",
+      "label": "ACV previo",
+      "type": "bool"
+    },
+    {
+      "id": "bleeding",
+      "label": "Sangrado previo",
+      "type": "bool"
+    },
+    {
+      "id": "labile_inr",
+      "label": "INR lábil",
+      "type": "bool"
+    },
+    {
+      "id": "age",
+      "label": "Edad",
+      "type": "number",
+      "unit": "años"
+    },
+    {
+      "id": "drugs",
+      "label": "Antiagregantes o AINE",
+      "type": "bool"
+    },
+    {
+      "id": "alcohol",
+      "label": "Alcohol excesivo",
+      "type": "bool"
+    }
+  ],
+  "rules": [
+    {
+      "id": "hypertension",
+      "label": "hypertension",
+      "points": 1,
+      "when": {
+        "field": "hypertension",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "renal",
+      "label": "renal",
+      "points": 1,
+      "when": {
+        "field": "renal",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "liver",
+      "label": "liver",
+      "points": 1,
+      "when": {
+        "field": "liver",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "stroke",
+      "label": "stroke",
+      "points": 1,
+      "when": {
+        "field": "stroke",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "bleeding",
+      "label": "bleeding",
+      "points": 1,
+      "when": {
+        "field": "bleeding",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "labile_inr",
+      "label": "labile_inr",
+      "points": 1,
+      "when": {
+        "field": "labile_inr",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "drugs",
+      "label": "drugs",
+      "points": 1,
+      "when": {
+        "field": "drugs",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "alcohol",
+      "label": "alcohol",
+      "points": 1,
+      "when": {
+        "field": "alcohol",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "e",
+      "label": "Edad > 65",
+      "points": 1,
+      "when": {
+        "field": "age",
+        "op": "gt",
+        "value": 65
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 2,
+      "severity": "low",
+      "interpretation": "HAS-BLED 0–2.",
+      "action": "Identificar factores modificables."
+    },
+    {
+      "min": 3,
+      "max": 9,
+      "severity": "high",
+      "interpretation": "HAS-BLED ≥ 3.",
+      "action": "Corregir factores modificables; no contraindica por sí solo la anticoagulación."
+    }
+  ]
+}

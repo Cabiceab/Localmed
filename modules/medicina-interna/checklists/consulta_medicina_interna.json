@@ -1,0 +1,11 @@
+{
+  "id": "consulta_medicina_interna",
+  "name": "Datos mínimos de Medicina Interna",
+  "citation": "knowledge-base/sources/medicina-interna/medicina-general/flujo-consulta-medicina-interna.md",
+  "sections": [{"id": "minimos", "title": "Captura inicial", "items": [
+    {"id": "mi_motivo", "label": "Motivo de consulta", "critical": true},
+    {"id": "mi_alergias", "label": "Alergias", "critical": true},
+    {"id": "mi_vitales", "label": "Signos vitales completos", "critical": true},
+    {"id": "mi_antecedentes", "label": "Antecedentes revisados", "critical": false}
+  ]}]
+}
