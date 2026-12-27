@@ -28,7 +28,7 @@ function sanitizeCaseInput(input: any) {
   for (const [key, value] of Object.entries(input.vitals || {})) {
     vitals[key] = value === "" || value == null || Number.isNaN(Number(value)) ? null : Number(value);
   }
-  const numericKeys = ["age", "age_days", "age_months", "weight_kg", "height_cm", "gestational_age_weeks", "capillary_refill_sec", "convulsion_duration_min"];
+  const numericKeys = ["age", "age_days", "age_months", "weight_kg", "height_cm", "gestational_age_weeks", "capillary_refill_sec", "convulsion_duration_min", "postpartum_days", "estimated_blood_loss_ml", "fetal_heart_rate_bpm"];
   const next = { ...input, vitals };
   for (const key of numericKeys) {
     if (!(key in next)) continue;

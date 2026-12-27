@@ -6,6 +6,7 @@ import math
 from typing import Any
 
 from localmed.imaging_scales import acr_birads, acr_lung_rads, acr_tirads, bosniak_2019, ranson
+from localmed.obgyn_formulas import OBGYN_FORMULAS
 from localmed.paths import modules_dir
 
 DISCLAIMER = (
@@ -305,6 +306,7 @@ FORMULAS = {
     "acr_tirads": acr_tirads, "acr_birads": acr_birads, "acr_lung_rads": acr_lung_rads,
     "bosniak_2019": bosniak_2019, "ranson": ranson,
 }
+FORMULAS.update(OBGYN_FORMULAS)
 
 
 def compute_scale(scale_id: str, inputs: dict[str, Any] | None = None) -> dict[str, Any]:

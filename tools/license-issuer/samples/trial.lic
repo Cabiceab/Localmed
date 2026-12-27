@@ -8,11 +8,12 @@
       "medicina-interna",
       "cirugia-general",
       "radiologia",
-      "pediatria"
+      "pediatria",
+      "ginecologia_obstetricia"
     ],
     "seats": 1,
-    "issued_at": "2026-12-27T21:32:22+00:00",
-    "expires_at": "2027-03-27T21:32:22+00:00"
+    "issued_at": "2026-12-27T22:07:23+00:00",
+    "expires_at": "2027-03-27T22:07:23+00:00"
   },
-  "signature": "5O8f4a0+fiLgQYEwbno/MoOWWzVbB7XBxViu7BmdJiExj5Muue1TBDGiRdYSS70IVOYpyaHe5BddA5tWzY53Cw=="
+  "signature": "RaQ2EIakclKiHEVavQ7aUvBu89ZcbBkBmLoGy6WtKbrp/KsK3dMbFgQUWJ/gd3xbkp6mQdDtPdMB1VhKZZQDCA=="
 }

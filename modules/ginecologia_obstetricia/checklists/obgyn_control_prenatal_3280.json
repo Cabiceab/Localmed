@@ -1,0 +1,112 @@
+{
+  "id": "obgyn_control_prenatal_3280",
+  "name": "Lista de verificación — Control Prenatal (Resolución 3280 de 2018 Colombia / OMS)",
+  "citation": "Ministerio de Salud y Protección Social de Colombia. Resolución 3280 de 2018 (RIAS Materno Perinatal); OMS Recommendations on Antenatal Care for a Positive Pregnancy Experience (2016).",
+  "source_refs": [
+    "G06",
+    "G07",
+    "G08",
+    "G10"
+  ],
+  "sections": [
+    {
+      "id": "identificacion_eg",
+      "title": "1. Edad gestacional, fórmula obstétrica y riesgo biopsicosocial",
+      "items": [
+        {
+          "id": "cpn_eg",
+          "label": "Edad gestacional confirmada (FUM confiable + ecografía del primer trimestre 11–13+6 sem)",
+          "critical": true
+        },
+        {
+          "id": "cpn_formula",
+          "label": "Fórmula obstétrica completa (G-P-C-A-V) y desenlaces obstétricos previos",
+          "critical": true
+        },
+        {
+          "id": "cpn_riesgo",
+          "label": "Clasificación de riesgo obstétrico y biopsicosocial (escala de Herrera y Hurtado / factores de riesgo de preeclampsia)",
+          "critical": true
+        },
+        {
+          "id": "cpn_violencia",
+          "label": "Tamizaje de violencia basada en género y salud mental perinatal (depresión/ansiedad)",
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "examen_fisico",
+      "title": "2. Examen físico y bienestar materno-fetal",
+      "items": [
+        {
+          "id": "cpn_pa",
+          "label": "Presión arterial con técnica correcta (descartar ≥ 140/90 o ≥ 160/110 mmHg)",
+          "critical": true
+        },
+        {
+          "id": "cpn_peso_imc",
+          "label": "Peso actual, IMC pregestacional y curva de ganancia ponderal",
+          "critical": false
+        },
+        {
+          "id": "cpn_au_fcf",
+          "label": "Altura uterina (≥ 20 sem), maniobras de Leopold (≥ 28 sem), FCF y movimientos fetales",
+          "critical": true
+        },
+        {
+          "id": "cpn_edemas_alarma",
+          "label": "Búsqueda activa de signos de alarma (cefalea, fosfenos, epigastralgia, sangrado, amniorrea, contracciones, disuria)",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "tamizajes_laboratorio",
+      "title": "3. Tamizajes e inmunizaciones clave (RIAS Materno Perinatal)",
+      "items": [
+        {
+          "id": "cpn_labs_basales",
+          "label": "Hemograma, hemoclasificación/Rh (Coombs indirecto si Rh negativo), urocultivo, glicemia, VIH, sífilis (prueba rápida/treponémica), HBsAg, toxoplasma IgG/IgM según trimestre",
+          "critical": true
+        },
+        {
+          "id": "cpn_ptog",
+          "label": "Tamizaje de diabetes gestacional (PTOG 75 g entre semanas 24–28)",
+          "critical": true
+        },
+        {
+          "id": "cpn_egb",
+          "label": "Tamizaje de Estreptococo del grupo B (cultivo rectovaginal semanas 35–37)",
+          "critical": false
+        },
+        {
+          "id": "cpn_vacunas",
+          "label": "Vacunación materna al día (Tdap desde semana 26 en cada gestación, influenza estacional, COVID-19 según lineamiento vigente)",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "suplementacion_prevencion",
+      "title": "4. Suplementación, profilaxis y plan de parto",
+      "items": [
+        {
+          "id": "cpn_micronutrientes",
+          "label": "Ácido fólico, hierro y carbonato de calcio (desde semana 14 en poblaciones con baja ingesta, según Res. 3280 / OMS)",
+          "critical": true
+        },
+        {
+          "id": "cpn_asa",
+          "label": "Evaluar indicación de ácido acetilsalicílico (AAS) en dosis bajas desde semana 12–16 si alto riesgo de preeclampsia (ACOG PB 222 / Res. 3280)",
+          "critical": true
+        },
+        {
+          "id": "cpn_plan_parto",
+          "label": "Plan de parto, consejería en lactancia materna, anticoncepción posparto y signos de alarma escritos",
+          "critical": false
+        }
+      ]
+    }
+  ]
+}

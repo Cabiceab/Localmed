@@ -36,6 +36,7 @@ a = Analysis(
         "localmed.checklists",
         "localmed.alerts",
         "localmed.drafts",
+        "localmed.obgyn_formulas",
         "localmed.vision_onnx",
         "localmed.catalog",
         "localmed.crypto",

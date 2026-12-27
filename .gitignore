@@ -26,6 +26,10 @@ knowledge-base/indexes/**/*.jsonl
 !knowledge-base/indexes/pediatria/**
 !knowledge-base/indexes/pediatria/**/*.sqlite
 !knowledge-base/indexes/pediatria/**/*.jsonl
+!knowledge-base/indexes/ginecologia_obstetricia/
+!knowledge-base/indexes/ginecologia_obstetricia/**
+!knowledge-base/indexes/ginecologia_obstetricia/**/*.sqlite
+!knowledge-base/indexes/ginecologia_obstetricia/**/*.jsonl
 modules/cirugia-general/prototype/*.sqlite
 
 # Python

@@ -1,0 +1,360 @@
+{
+  "id": "obgyn_meows",
+  "name": "MEOWS — Sistema Modificado de Alerta Obstétrica Temprana",
+  "kind": "sum",
+  "citation": "CEMACH / Singh S et al. Validation of the Modified Early Obstetric Warning System (MEOWS). Anaesthesia. 2012;67(1):12-18; referenciado en SMFM Consult Series #67 (Maternal Sepsis, 2023).",
+  "source_refs": [
+    "G13",
+    "G01"
+  ],
+  "population": "Gestantes y puérperas hospitalizadas o en urgencias obstétricas",
+  "inputs": [
+    {
+      "id": "rr",
+      "label": "Frecuencia respiratoria (rpm)",
+      "type": "number",
+      "required": true
+    },
+    {
+      "id": "spo2",
+      "label": "SpO2 (%)",
+      "type": "number",
+      "required": true
+    },
+    {
+      "id": "temp",
+      "label": "Temperatura (°C)",
+      "type": "number",
+      "required": true
+    },
+    {
+      "id": "hr",
+      "label": "Frecuencia cardíaca materna (lpm)",
+      "type": "number",
+      "required": true
+    },
+    {
+      "id": "bp_sys",
+      "label": "Presión arterial sistólica (mmHg)",
+      "type": "number",
+      "required": true
+    },
+    {
+      "id": "bp_dia",
+      "label": "Presión arterial diastólica (mmHg)",
+      "type": "number",
+      "required": true
+    },
+    {
+      "id": "neuro",
+      "label": "Estado neurológico (AVPU)",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "alert",
+          "label": "Alerta (Normal = 0)"
+        },
+        {
+          "value": "voice",
+          "label": "Responde a la voz (Amarillo = 1)"
+        },
+        {
+          "value": "pain_unresponsive",
+          "label": "Responde al dolor o no responde (Rojo = 2)"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "meows_rr_red",
+      "label": "FR roja (< 10 o > 30 rpm)",
+      "points": 2,
+      "when": {
+        "any": [
+          {
+            "field": "rr",
+            "op": "lt",
+            "value": 10
+          },
+          {
+            "field": "rr",
+            "op": "gt",
+            "value": 30
+          }
+        ]
+      }
+    },
+    {
+      "id": "meows_rr_yellow",
+      "label": "FR amarilla (21–30 rpm)",
+      "points": 1,
+      "when": {
+        "all": [
+          {
+            "field": "rr",
+            "op": "gte",
+            "value": 21
+          },
+          {
+            "field": "rr",
+            "op": "lte",
+            "value": 30
+          }
+        ]
+      }
+    },
+    {
+      "id": "meows_spo2_red",
+      "label": "SpO2 roja (< 95 %)",
+      "points": 2,
+      "when": {
+        "field": "spo2",
+        "op": "lt",
+        "value": 95
+      }
+    },
+    {
+      "id": "meows_temp_red",
+      "label": "Temperatura roja (< 35.0 o > 38.0 °C)",
+      "points": 2,
+      "when": {
+        "any": [
+          {
+            "field": "temp",
+            "op": "lt",
+            "value": 35
+          },
+          {
+            "field": "temp",
+            "op": "gt",
+            "value": 38
+          }
+        ]
+      }
+    },
+    {
+      "id": "meows_temp_yellow",
+      "label": "Temperatura amarilla (35.0–35.9 o 37.5–38.0 °C)",
+      "points": 1,
+      "when": {
+        "any": [
+          {
+            "all": [
+              {
+                "field": "temp",
+                "op": "gte",
+                "value": 35
+              },
+              {
+                "field": "temp",
+                "op": "lt",
+                "value": 36
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "field": "temp",
+                "op": "gte",
+                "value": 37.5
+              },
+              {
+                "field": "temp",
+                "op": "lte",
+                "value": 38
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "meows_hr_red",
+      "label": "FC roja (< 40 o > 120 lpm)",
+      "points": 2,
+      "when": {
+        "any": [
+          {
+            "field": "hr",
+            "op": "lt",
+            "value": 40
+          },
+          {
+            "field": "hr",
+            "op": "gt",
+            "value": 120
+          }
+        ]
+      }
+    },
+    {
+      "id": "meows_hr_yellow",
+      "label": "FC amarilla (40–49 o 101–120 lpm)",
+      "points": 1,
+      "when": {
+        "any": [
+          {
+            "all": [
+              {
+                "field": "hr",
+                "op": "gte",
+                "value": 40
+              },
+              {
+                "field": "hr",
+                "op": "lte",
+                "value": 49
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "field": "hr",
+                "op": "gte",
+                "value": 101
+              },
+              {
+                "field": "hr",
+                "op": "lte",
+                "value": 120
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "meows_sbp_red",
+      "label": "PAS roja (< 90 o ≥ 160 mmHg)",
+      "points": 2,
+      "when": {
+        "any": [
+          {
+            "field": "bp_sys",
+            "op": "lt",
+            "value": 90
+          },
+          {
+            "field": "bp_sys",
+            "op": "gte",
+            "value": 160
+          }
+        ]
+      }
+    },
+    {
+      "id": "meows_sbp_yellow",
+      "label": "PAS amarilla (90–99 o 150–159 mmHg)",
+      "points": 1,
+      "when": {
+        "any": [
+          {
+            "all": [
+              {
+                "field": "bp_sys",
+                "op": "gte",
+                "value": 90
+              },
+              {
+                "field": "bp_sys",
+                "op": "lte",
+                "value": 99
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "field": "bp_sys",
+                "op": "gte",
+                "value": 150
+              },
+              {
+                "field": "bp_sys",
+                "op": "lte",
+                "value": 159
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "meows_dbp_red",
+      "label": "PAD roja (≥ 100 mmHg)",
+      "points": 2,
+      "when": {
+        "field": "bp_dia",
+        "op": "gte",
+        "value": 100
+      }
+    },
+    {
+      "id": "meows_dbp_yellow",
+      "label": "PAD amarilla (90–99 mmHg)",
+      "points": 1,
+      "when": {
+        "all": [
+          {
+            "field": "bp_dia",
+            "op": "gte",
+            "value": 90
+          },
+          {
+            "field": "bp_dia",
+            "op": "lte",
+            "value": 99
+          }
+        ]
+      }
+    },
+    {
+      "id": "meows_neuro_yellow",
+      "label": "Neurología amarilla (responde a voz)",
+      "points": 1,
+      "when": {
+        "field": "neuro",
+        "op": "eq",
+        "value": "voice"
+      }
+    },
+    {
+      "id": "meows_neuro_red",
+      "label": "Neurología roja (dolor o no responde)",
+      "points": 2,
+      "when": {
+        "field": "neuro",
+        "op": "eq",
+        "value": "pain_unresponsive"
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 0,
+      "severity": "low",
+      "interpretation": "MEOWS 0: parámetros maternos dentro de rangos normales.",
+      "action": "Continuar vigilancia obstétrica de rutina."
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "severity": "moderate",
+      "interpretation": "MEOWS 1 (un parámetro amarillo): vigilancia estrecha.",
+      "action": "Repetir signos vitales en 30 minutos y evaluar causa clínica subyacente."
+    },
+    {
+      "min": 2,
+      "max": 14,
+      "severity": "critical",
+      "interpretation": "MEOWS ≥ 2 (≥ 1 parámetro rojo o ≥ 2 parámetros amarillos): alerta obstétrica temprana positiva.",
+      "action": "Evaluación médica inmediata a pie de cama para descartar sepsis materna, hemorragia obstétrica, preeclampsia severa o embolia pulmonar."
+    }
+  ],
+  "notes": "Ponderación determinista: cada parámetro amarillo suma 1 punto y cada parámetro rojo suma 2 puntos, de modo que cualquier disparo rojo (2 pts) o dos amarillos (2 pts) activan la alerta crítica (≥ 2)."
+}

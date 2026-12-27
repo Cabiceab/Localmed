@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Entrada Ginecología y Obstetricia",
+  "type": "object",
+  "required": [
+    "age",
+    "sex",
+    "chief_complaint"
+  ],
+  "properties": {
+    "age": {
+      "type": "number",
+      "minimum": 10,
+      "maximum": 110,
+      "description": "Edad de la paciente en años cumplidos."
+    },
+    "sex": {
+      "type": "string",
+      "description": "Sexo biológico / asignado al nacer (F u otra especificación clínica)."
+    },
+    "chief_complaint": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Motivo de consulta principal."
+    },
+    "pregnancy_status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "embarazada",
+        "posparto",
+        "no_embarazada",
+        "desconocido",
+        null
+      ],
+      "description": "Estado gestacional actual. Obligatorio indagar en toda mujer en edad fértil."
+    },
+    "pregnancy_test_result": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "positiva",
+        "negativa",
+        "pendiente",
+        "no_realizada",
+        null
+      ],
+      "description": "Resultado de prueba de embarazo (β-hCG en orina o suero)."
+    },
+    "gestational_age_weeks": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 45,
+      "description": "Edad gestacional en semanas (FUM confiable confirmada por ecografía del primer trimestre)."
+    },
+    "lmp_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Fecha de última menstruación (FUM) en formato YYYY-MM-DD o descripción clínica."
+    },
+    "obstetric_formula": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Fórmula obstétrica G-P-C-A-V (Gestas, Partos, Cesáreas, Abortos, Vivos)."
+    },
+    "postpartum_days": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 365,
+      "description": "Días posparto o poscesárea si aplica."
+    },
+    "menopause_status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "premenopausica",
+        "perimenopausica",
+        "posmenopausica",
+        "desconocido",
+        null
+      ],
+      "description": "Estado menopáusico (amenorrea ≥ 12 meses sin otra causa = posmenopáusica)."
+    },
+    "estimated_blood_loss_ml": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "Pérdida sanguínea estimada o cuantificada en mL."
+    },
+    "fetal_heart_rate_bpm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 260,
+      "description": "Frecuencia cardíaca fetal (FCF) en latidos por minuto."
+    },
+    "history_present_illness": {
+      "type": "string"
+    },
+    "past_history": {
+      "type": "string"
+    },
+    "gynecologic_obstetric_history": {
+      "type": "string",
+      "description": "Menarquia, ciclos, tamizaje cervical/mamario previo, cirugías ginecológicas, cesáreas previas, complicaciones obstétricas previas."
+    },
+    "contraception_method": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Método anticonceptivo actual o solicitado."
+    },
+    "medications": {
+      "type": "string"
+    },
+    "allergies": {
+      "type": "string"
+    },
+    "physical_exam": {
+      "type": "string"
+    },
+    "labs": {
+      "type": "string"
+    },
+    "imaging": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "vitals": {
+      "type": "object",
+      "properties": {
+        "bp_sys": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Presión arterial sistólica en mmHg."
+        },
+        "bp_dia": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Presión arterial diastólica en mmHg."
+        },
+        "hr": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Frecuencia cardíaca materna en lpm."
+        },
+        "rr": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Frecuencia respiratoria en rpm."
+        },
+        "spo2": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Saturación de oxígeno (%)."
+        },
+        "temp": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Temperatura corporal en °C."
+        },
+        "gcs": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Escala de Coma de Glasgow (3–15)."
+        },
+        "glucose": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Glucometría capilar en mg/dL."
+        }
+      }
+    }
+  }
+}

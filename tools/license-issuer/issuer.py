@@ -82,7 +82,7 @@ def main() -> None:
     sign.add_argument("--holder", default="Médico de prueba")
     sign.add_argument("--license-id", default="LIC-TRIAL-001")
     sign.add_argument("--plan", default="trial", choices=["trial", "subscription", "perpetual"])
-    sign.add_argument("--modules", default="medicina-interna,cirugia-general,radiologia,pediatria")
+    sign.add_argument("--modules", default="medicina-interna,cirugia-general,radiologia,pediatria,ginecologia_obstetricia")
     sign.add_argument("--days", type=int, default=30)
     sign.add_argument("--seats", type=int, default=1)
     sign.add_argument("--trial", action="store_true")

@@ -7,4 +7,4 @@ python tools/license-issuer/issuer.py sign --key tools/license-issuer/keys/priva
 
 - `private.pem` no se commitea ni se distribuye.
 - La app solo incluye `src/core/localmed/keys/public.pem`.
-- `samples/trial.lic` es una licencia de prueba firmada para el prototipo (90 días, cuatro módulos: Medicina Interna, Cirugía General, Radiología y Pediatría).
+- `samples/trial.lic` es una licencia de prueba firmada para el prototipo (90 días, módulos de Medicina Interna, Cirugía General, Radiología, Pediatría y Ginecología y Obstetricia).

@@ -130,10 +130,10 @@ jobs:
           Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:8765/api/v1/license/activate" -Headers $headers -ContentType "application/json" -InFile $licPath
           $modules = Invoke-RestMethod "http://127.0.0.1:8765/api/v1/modules" -Headers $headers
           $ids = @($modules.modules | ForEach-Object { $_.id })
-          foreach ($need in @("medicina-interna","cirugia-general","radiologia","pediatria")) {
+          foreach ($need in @("medicina-interna","cirugia-general","radiologia","pediatria","ginecologia_obstetricia")) {
             if ($ids -notcontains $need) { throw "Missing module $need" }
           }
-          foreach ($need in @("medicina-interna","cirugia-general","radiologia","pediatria")) {
+          foreach ($need in @("medicina-interna","cirugia-general","radiologia","pediatria","ginecologia_obstetricia")) {
             $mod = $modules.modules | Where-Object { $_.id -eq $need } | Select-Object -First 1
             if (-not $mod -or -not $mod.enabled) { throw "Module $need not enabled after trial license" }
           }

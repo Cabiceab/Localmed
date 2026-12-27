@@ -5,6 +5,7 @@ def test_catalogs():
     assert {"curb65", "qsofa", "news2", "heart", "meld_na"} <= {i["id"] for i in load_scale_defs("medicina-interna")}
     assert {"alvarado", "air", "caprini", "bisap", "ranson"} <= {i["id"] for i in load_scale_defs("cirugia-general")}
     assert {"acr_tirads", "acr_birads", "acr_lung_rads", "bosniak_2019"} <= {i["id"] for i in load_scale_defs("radiologia")}
+    assert {"obgyn_bishop", "obgyn_preeclampsia_severidad", "obgyn_meows", "obgyn_shock_index", "obgyn_rmi1"} <= {i["id"] for i in load_scale_defs("ginecologia_obstetricia")}
 
 
 def test_curb65_and_incomplete():

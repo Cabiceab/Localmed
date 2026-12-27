@@ -1,0 +1,281 @@
+{
+  "id": "obgyn_bishop",
+  "name": "Puntaje de Bishop (maduración cervical para inducción del trabajo de parto)",
+  "kind": "sum",
+  "citation": "Bishop EH. Pelvic scoring for elective induction. Obstet Gynecol. 1964;24:266-268 (PMID 14199536). Versión original de 5 parámetros (0–13 puntos).",
+  "source_refs": [
+    "G09",
+    "G07"
+  ],
+  "population": "Gestantes candidatas a inducción del trabajo de parto con presentación cefálica",
+  "inputs": [
+    {
+      "id": "dilation",
+      "label": "Dilatación cervical (cm)",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "Cerrado (0)"
+        },
+        {
+          "value": "1",
+          "label": "1–2 cm (1)"
+        },
+        {
+          "value": "2",
+          "label": "3–4 cm (2)"
+        },
+        {
+          "value": "3",
+          "label": "≥ 5 cm (3)"
+        }
+      ]
+    },
+    {
+      "id": "effacement",
+      "label": "Borramiento cervical (%)",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "0–30 % (0)"
+        },
+        {
+          "value": "1",
+          "label": "40–50 % (1)"
+        },
+        {
+          "value": "2",
+          "label": "60–70 % (2)"
+        },
+        {
+          "value": "3",
+          "label": "≥ 80 % (3)"
+        }
+      ]
+    },
+    {
+      "id": "station",
+      "label": "Estación fetal (escala -3 a +2)",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "-3 (0)"
+        },
+        {
+          "value": "1",
+          "label": "-2 (1)"
+        },
+        {
+          "value": "2",
+          "label": "-1 o 0 (2)"
+        },
+        {
+          "value": "3",
+          "label": "+1 o +2 (3)"
+        }
+      ]
+    },
+    {
+      "id": "consistency",
+      "label": "Consistencia cervical",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "Firme (0)"
+        },
+        {
+          "value": "1",
+          "label": "Intermedia (1)"
+        },
+        {
+          "value": "2",
+          "label": "Blanda (2)"
+        }
+      ]
+    },
+    {
+      "id": "position",
+      "label": "Posición cervical",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "Posterior (0)"
+        },
+        {
+          "value": "1",
+          "label": "Intermedia / central (1)"
+        },
+        {
+          "value": "2",
+          "label": "Anterior (2)"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "dil_1",
+      "label": "Dilatación 1–2 cm",
+      "points": 1,
+      "when": {
+        "field": "dilation",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "dil_2",
+      "label": "Dilatación 3–4 cm",
+      "points": 2,
+      "when": {
+        "field": "dilation",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "dil_3",
+      "label": "Dilatación ≥ 5 cm",
+      "points": 3,
+      "when": {
+        "field": "dilation",
+        "op": "eq",
+        "value": "3"
+      }
+    },
+    {
+      "id": "eff_1",
+      "label": "Borramiento 40–50 %",
+      "points": 1,
+      "when": {
+        "field": "effacement",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "eff_2",
+      "label": "Borramiento 60–70 %",
+      "points": 2,
+      "when": {
+        "field": "effacement",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "eff_3",
+      "label": "Borramiento ≥ 80 %",
+      "points": 3,
+      "when": {
+        "field": "effacement",
+        "op": "eq",
+        "value": "3"
+      }
+    },
+    {
+      "id": "sta_1",
+      "label": "Estación -2",
+      "points": 1,
+      "when": {
+        "field": "station",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "sta_2",
+      "label": "Estación -1 o 0",
+      "points": 2,
+      "when": {
+        "field": "station",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "sta_3",
+      "label": "Estación +1 o +2",
+      "points": 3,
+      "when": {
+        "field": "station",
+        "op": "eq",
+        "value": "3"
+      }
+    },
+    {
+      "id": "con_1",
+      "label": "Consistencia intermedia",
+      "points": 1,
+      "when": {
+        "field": "consistency",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "con_2",
+      "label": "Consistencia blanda",
+      "points": 2,
+      "when": {
+        "field": "consistency",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "pos_1",
+      "label": "Posición intermedia",
+      "points": 1,
+      "when": {
+        "field": "position",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "pos_2",
+      "label": "Posición anterior",
+      "points": 2,
+      "when": {
+        "field": "position",
+        "op": "eq",
+        "value": "2"
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 5,
+      "severity": "moderate",
+      "interpretation": "Cérvix desfavorable (Bishop ≤ 5): menor probabilidad de éxito con inducción directa con oxitocina.",
+      "action": "Considerar maduración cervical previa (método mecánico con sonda de Foley o farmacológico según protocolo institucional y antecedente de cicatriz uterina)."
+    },
+    {
+      "min": 6,
+      "max": 7,
+      "severity": "low",
+      "interpretation": "Cérvix intermedio (Bishop 6–7): respuesta variable a la inducción.",
+      "action": "Individualizar maduración cervical frente a inducción con oxitocina según paridad, membranas y protocolo local."
+    },
+    {
+      "min": 8,
+      "max": 13,
+      "severity": "low",
+      "interpretation": "Cérvix favorable (Bishop ≥ 8): probabilidad de parto vaginal inducido similar al inicio espontáneo.",
+      "action": "Candidata adecuada para inducción directa con oxitocina si existe indicación clínica y no hay contraindicaciones."
+    }
+  ],
+  "notes": "Confirmar siempre ausencia de placenta previa, presentación anómala u otras contraindicaciones para parto vaginal antes de inducir."
+}
