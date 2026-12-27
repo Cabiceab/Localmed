@@ -1,0 +1,48 @@
+{
+  "id": "acr_tirads",
+  "name": "ACR TI-RADS (2017)",
+  "kind": "formula",
+  "formula": "acr_tirads",
+  "citation": "Tessler FN, Middleton WD, Grant EG, et al. ACR Thyroid Imaging, Reporting and Data System (TI-RADS): White Paper of the ACR TI-RADS Committee. J Am Coll Radiol. 2017;14(5):587-595. doi:10.1016/j.jacr.2017.01.046. Tabla de puntos y umbrales: ACR TI-RADS Atlas (American College of Radiology). Guía de uso: Tessler FN et al. Radiology. 2018;287(1):29-36. doi:10.1148/radiol.2017171240.",
+  "source_refs": [
+    "ACR TI-RADS 2017 white paper",
+    "ACR TI-RADS Atlas"
+  ],
+  "disclaimer": "Ayuda de estratificación ecográfica. No sustituye la lectura del radiólogo ni indica PAAF de forma autónoma.",
+  "notes_omitted": "No se incorporan elastografía ni patrones de Hashimoto (white knight, giraffe hide), excluidos del sistema ACR. El nódulo espongiforme se puntúa 0 y no suma otras categorías, según el atlas ACR.",
+  "inputs": [
+    {"id": "composition", "label": "Composición", "type": "select", "required": true, "options": [
+      {"value": "cystic", "label": "Quístico o casi completamente quístico (0)"},
+      {"value": "spongiform", "label": "Espongiforme, >50 % espacios quísticos (0)"},
+      {"value": "mixed", "label": "Mixto quístico y sólido (1)"},
+      {"value": "solid", "label": "Sólido o casi completamente sólido (2)"}
+    ]},
+    {"id": "echogenicity", "label": "Ecogenicidad", "type": "select", "options": [
+      {"value": "anechoic", "label": "Anecoico (0)"},
+      {"value": "hyper_iso", "label": "Hiperecoico o isoecoico (1)"},
+      {"value": "hypoechoic", "label": "Hipoecoico (2)"},
+      {"value": "very_hypoechoic", "label": "Muy hipoecoico, más que músculos pretiroideos (3)"}
+    ]},
+    {"id": "shape", "label": "Forma (plano axial)", "type": "select", "options": [
+      {"value": "wider", "label": "Más ancho que alto (0)"},
+      {"value": "taller", "label": "Más alto que ancho (3)"}
+    ]},
+    {"id": "margin", "label": "Margen (el más sospechoso)", "type": "select", "options": [
+      {"value": "smooth", "label": "Liso (0)"},
+      {"value": "ill_defined", "label": "Mal definido (0)"},
+      {"value": "lobulated_irregular", "label": "Lobulado o irregular (2)"},
+      {"value": "ete", "label": "Extensión extratiroidea (3)"}
+    ]},
+    {"id": "macrocalcifications", "label": "Macrocalcificaciones (1)", "type": "bool"},
+    {"id": "peripheral_calcifications", "label": "Calcificaciones periféricas / en anillo (2)", "type": "bool"},
+    {"id": "punctate_echogenic_foci", "label": "Focos ecogénicos puntiformes (3)", "type": "bool"},
+    {"id": "max_diameter_cm", "label": "Diámetro máximo (cm)", "type": "number", "unit": "cm"}
+  ],
+  "bands": [
+    {"id": "TR1", "severity": "low", "interpretation": "TR1 benigno (0 puntos).", "action": "No se recomienda PAAF."},
+    {"id": "TR2", "severity": "low", "interpretation": "TR2 no sospechoso (2 puntos).", "action": "No se recomienda PAAF."},
+    {"id": "TR3", "severity": "info", "interpretation": "TR3 levemente sospechoso (3 puntos).", "action": "PAAF si ≥ 2,5 cm; seguimiento si ≥ 1,5 cm."},
+    {"id": "TR4", "severity": "moderate", "interpretation": "TR4 moderadamente sospechoso (4–6 puntos).", "action": "PAAF si ≥ 1,5 cm; seguimiento si ≥ 1 cm."},
+    {"id": "TR5", "severity": "high", "interpretation": "TR5 altamente sospechoso (≥ 7 puntos).", "action": "PAAF si ≥ 1 cm; seguimiento si ≥ 0,5 cm. TR5 de 5–9 mm: valorar PAAF en decisión compartida."}
+  ]
+}

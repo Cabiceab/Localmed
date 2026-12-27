@@ -1,0 +1,37 @@
+{
+  "id": "bosniak_2019",
+  "name": "Bosniak v2019",
+  "kind": "formula",
+  "formula": "bosniak_2019",
+  "citation": "Silverman SG, Pedrosa I, Ellis JH, et al. Bosniak Classification of Cystic Renal Masses, Version 2019: An Update Proposal and Needs Assessment. Radiology. 2019;292(2):475-488. doi:10.1148/radiol.2019182646. Guía pictórica: Silverman SG et al. RadioGraphics. 2021;41(3). doi:10.1148/rg.2021200160.",
+  "source_refs": ["Bosniak Classification v2019"],
+  "disclaimer": "Ayuda para aplicar definiciones publicadas de pared, septos y nódulo. Si hay rasgos de varias clases, se asigna la más alta. No sustituye la lectura del radiólogo ni aplica a síndromes de cáncer renal hereditario.",
+  "notes_omitted": "La ecografía solo permite diagnosticar Bosniak I si el quiste es simple; el papel de la US en clases superiores se declara incierto en la propuesta 2019 y no se automatiza. El realce se define como ≥ 20 HU en TC o ≥ 15 % de señal en RM, y debe confirmarlo el médico.",
+  "inputs": [
+    {"id": "simple_cyst", "label": "Quiste simple: pared lisa ≤ 2 mm, líquido homogéneo (−9 a 20 HU o señal tipo LCR), sin septos ni calcificación", "type": "bool"},
+    {"id": "wall_or_septa_thickness_mm", "label": "Grosor máximo de pared o septo (mm)", "type": "number", "unit": "mm"},
+    {"id": "septa_count", "label": "Número de septos", "type": "number"},
+    {"id": "few_thin_septa", "label": "Uno a tres septos finos (≤ 2 mm)", "type": "bool"},
+    {"id": "many_enhancing_thin_septa", "label": "Cuatro o más septos finos realizados", "type": "bool"},
+    {"id": "wall_or_septa_enhances", "label": "La pared o los septos realzan", "type": "bool"},
+    {"id": "calcification_any", "label": "Calcificación de cualquier tipo", "type": "bool"},
+    {"id": "homogeneous", "label": "Masa homogénea", "type": "bool"},
+    {"id": "attenuation_hu", "label": "Atenuación (UH)", "type": "number", "unit": "UH"},
+    {"id": "enhances", "label": "La masa realza", "type": "bool"},
+    {"id": "nonenhancing_renal_mass_protocol", "label": "No realizada en protocolo de masa renal y > 20 UH", "type": "bool"},
+    {"id": "too_small_to_characterize", "label": "Homogénea, baja atenuación, demasiado pequeña para caracterizar", "type": "bool"},
+    {"id": "t2_csf_like", "label": "RM: homogénea, marcadamente hiperintensa en T2 (similar a LCR)", "type": "bool"},
+    {"id": "t1_markedly_hyperintense", "label": "RM: homogénea, marcadamente hiperintensa en T1 sin contraste", "type": "bool"},
+    {"id": "heterogeneous_t1_hyperintense_mri", "label": "RM: heterogéneamente hiperintensa en T1 con saturación grasa, sin criterios III/IV", "type": "bool"},
+    {"id": "thick_enhancing_wall_or_septa", "label": "Pared o septos realizados ≥ 4 mm", "type": "bool"},
+    {"id": "irregular_obtuse_protrusion_le_3mm", "label": "Protrusión obtusa ≤ 3 mm (engrosamiento irregular)", "type": "bool"},
+    {"id": "enhancing_nodule", "label": "Nódulo realizado (cualquier tamaño si márgenes agudos, o ≥ 4 mm si obtusos)", "type": "bool"}
+  ],
+  "bands": [
+    {"id": "I", "severity": "low", "interpretation": "Bosniak I: quiste simple benigno.", "action": "No requiere seguimiento por la clasificación."},
+    {"id": "II", "severity": "low", "interpretation": "Bosniak II: masa quística de comportamiento benigno esperado.", "action": "No requiere seguimiento oncológico de rutina según la clasificación 2019; correlacionar clínicamente."},
+    {"id": "IIF", "severity": "moderate", "interpretation": "Bosniak IIF: requiere seguimiento. La prevalencia real de malignidad no está establecida; la progresión es un indicador fuerte.", "action": "Seguimiento por imagen según criterio clínico."},
+    {"id": "III", "severity": "high", "interpretation": "Bosniak III: pared o septos realizados gruesos (≥ 4 mm) o irregulares, sin nódulo. Aproximadamente la mitad de las masas resecadas son malignas en series históricas.", "action": "Valoración urológica; la conducta depende de comorbilidad y expectativa de vida."},
+    {"id": "IV", "severity": "critical", "interpretation": "Bosniak IV: uno o más nódulos realizados. Alta probabilidad de malignidad (alrededor del 90 % en la propuesta 2019).", "action": "Valoración urológica prioritaria."}
+  ]
+}

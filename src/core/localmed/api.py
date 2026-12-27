@@ -85,6 +85,16 @@ class ValidateBody(BaseModel):
     notes: str | None = None
     physician_name: str = "Médico tratante"
     urgent_flags_acknowledged: bool = False
+    critical_communication_log: dict[str, Any] | None = None
+
+
+class CriticalCommunicationBody(BaseModel):
+    notified_physician: str = ""
+    channel: str = "telefono"
+    notified_at: str | None = None
+    read_back_confirmed: bool = False
+    notes: str = ""
+    required: bool | None = None
 
 
 class SettingsState:
@@ -701,6 +711,11 @@ def create_app() -> FastAPI:
         if flags and not body.urgent_flags_acknowledged:
             raise HTTPException(400, "Debe confirmar la lectura de las banderas de urgencia antes de firmar")
         validated = body.edited or output
+        comm = body.critical_communication_log or validated.get("critical_communication_log") or output.get("critical_communication_log") or {}
+        if _critical_communication_required(flags) and not _critical_communication_complete(comm):
+            raise HTTPException(400, "Hay un hallazgo crítico: registre la comunicación cerrada (médico notificado, medio, hora y read-back) antes de firmar")
+        if comm:
+            validated["critical_communication_log"] = {**comm, "required": _critical_communication_required(flags) or bool(comm.get("required"))}
         validated["status"] = "validated_by_physician"
         validated["ai_draft_banner"] = output.get("ai_draft_banner")
         validated["status"] = "validated_by_physician"
@@ -726,7 +741,7 @@ def create_app() -> FastAPI:
             "radiology.validate",
             "study",
             study_id,
-            {"physician": body.physician_name, "flags": flags, "original_ai_draft": output, "signed": validated},
+            {"physician": body.physician_name, "flags": flags, "original_ai_draft": output, "signed": validated, "critical_communication_log": validated.get("critical_communication_log")},
         )
         return validated
 
@@ -756,9 +771,57 @@ def create_app() -> FastAPI:
         return {"study_id": study_id, "status": "amended_draft", "version": version, "output": output}
 
     @app.get(f"{API_PREFIX}/radiology/studies")
-    def radiology_studies() -> dict[str, Any]:
-        rows = get_state().conn.execute("SELECT id, status, created_at, updated_at FROM studies ORDER BY updated_at DESC LIMIT 100").fetchall()
-        return {"studies": [row_to_dict(row) for row in rows]}
+    def radiology_studies(q: str | None = None, status: str | None = None, modality: str | None = None) -> dict[str, Any]:
+        rows = get_state().conn.execute("SELECT * FROM studies ORDER BY updated_at DESC LIMIT 200").fetchall()
+        items = [_worklist_item(row) for row in rows]
+        if q:
+            needle = q.strip().lower()
+            items = [item for item in items if needle in " ".join(str(item.get(k) or "") for k in ("id", "study_type", "modality", "chief_complaint", "status_label")).lower()]
+        if status:
+            items = [item for item in items if item.get("status_label") == status or item.get("status") == status]
+        if modality:
+            items = [item for item in items if str(item.get("study_type") or item.get("modality") or "") == modality]
+        items.sort(key=lambda item: (0 if item.get("priority") == "critica" else 1 if item.get("red_flag") else 2, item.get("updated_at") or ""), reverse=False)
+        items.sort(key=lambda item: (0 if item.get("unsigned_critical") else 1, 0 if item.get("red_flag") else 1))
+        return {"studies": items}
+
+    @app.put(f"{API_PREFIX}/radiology/studies/{{study_id}}/critical-communication")
+    async def radiology_critical_communication(study_id: str, body: CriticalCommunicationBody) -> dict[str, Any]:
+        row = get_state().conn.execute("SELECT * FROM studies WHERE id = ?", (study_id,)).fetchone()
+        if not row:
+            raise HTTPException(404, "Estudio no encontrado")
+        payload = json.loads(row["validated_json"] or row["output_json"] or "{}")
+        flags = payload.get("red_flags") or payload.get("urgent_flags") or []
+        log = {
+            "required": body.required if body.required is not None else _critical_communication_required(flags),
+            "notified_physician": body.notified_physician.strip(),
+            "channel": body.channel,
+            "notified_at": body.notified_at or utcnow(),
+            "read_back_confirmed": bool(body.read_back_confirmed),
+            "notes": body.notes,
+        }
+        payload["critical_communication_log"] = log
+        field = "validated_json" if row["validated_json"] else "output_json"
+        get_state().conn.execute(
+            f"UPDATE studies SET {field}=?, updated_at=? WHERE id=?",
+            (json.dumps(payload, ensure_ascii=False), utcnow(), study_id),
+        )
+        get_state().conn.commit()
+        audit(get_state().conn, "radiology.critical_communication", "study", study_id, log)
+        return {"study_id": study_id, "critical_communication_log": log}
+
+    @app.get(f"{API_PREFIX}/radiology/studies/{{study_id}}/annotations")
+    def radiology_list_annotations(study_id: str) -> dict[str, Any]:
+        rows = get_state().conn.execute(
+            "SELECT * FROM study_annotations WHERE study_id = ? ORDER BY created_at",
+            (study_id,),
+        ).fetchall()
+        items = []
+        for row in rows:
+            item = row_to_dict(row)
+            item["geometry"] = json.loads(item.pop("geometry_json") or "{}")
+            items.append(item)
+        return {"annotations": items}
 
     @app.post(f"{API_PREFIX}/radiology/studies/{{study_id}}/annotations")
     async def radiology_annotations(study_id: str, request: Request) -> dict[str, Any]:
@@ -788,7 +851,19 @@ def create_app() -> FastAPI:
             if data.get(key):
                 data[key.replace("_json", "")] = json.loads(data[key])
         images = get_state().conn.execute("SELECT * FROM study_images WHERE study_id = ?", (study_id,)).fetchall()
-        data["images"] = [row_to_dict(img) for img in images]
+        parsed_images = []
+        for img in images:
+            item = row_to_dict(img) or {}
+            if item.get("metadata_json"):
+                item["metadata"] = json.loads(item["metadata_json"])
+            if item.get("quality_json"):
+                item["quality"] = json.loads(item["quality_json"])
+            item["image_id"] = item.get("id")
+            parsed_images.append(item)
+        data["images"] = parsed_images
+        payload = data.get("validated") or data.get("output") or {}
+        data["critical_communication_log"] = payload.get("critical_communication_log")
+        data["worklist"] = _worklist_item(row)
         data["share_status"] = "validated_by_physician" if data.get("status") == "validated_by_physician" else "draft"
         versions = get_state().conn.execute(
             "SELECT version_number, status, source, created_at, validated_at FROM report_versions WHERE study_id = ? ORDER BY version_number",
@@ -808,6 +883,8 @@ def create_app() -> FastAPI:
             payload["scale_results"] = enc.get("scale_results") or []
             payload["checklist_results"] = enc.get("checklist_results") or []
             payload["alerts"] = enc.get("alerts") or payload.get("red_flags")
+            if enc.get("critical_communication_log") and not payload.get("critical_communication_log"):
+                payload["critical_communication_log"] = enc["critical_communication_log"]
         path = export_result(study_id, payload, body.format, radiology=True)
         return FileResponse(path, filename=path.name)
 
@@ -1059,6 +1136,74 @@ def _with_encounter(payload: dict[str, Any], row: Any) -> dict[str, Any]:
     if enc.get("inserted_notes"):
         data["suggested_plan"] = list(data.get("suggested_plan") or []) + list(enc["inserted_notes"])
     return data
+
+
+STATUS_LABELS = {
+    "ingested": "borrador",
+    "draft_ready": "pendiente de firma",
+    "draft": "pendiente de firma",
+    "validated_by_physician": "firmado",
+    "exported": "firmado",
+    "amended_draft": "enmendado",
+}
+
+
+def _critical_communication_required(flags: list[Any]) -> bool:
+    for flag in flags or []:
+        if not isinstance(flag, dict):
+            continue
+        if str(flag.get("severity")) in {"critica", "critical"} or flag.get("requires_immediate_communication"):
+            return True
+    return False
+
+
+def _critical_communication_complete(log: dict[str, Any] | None) -> bool:
+    if not isinstance(log, dict):
+        return False
+    return bool(str(log.get("notified_physician") or "").strip() and str(log.get("channel") or "").strip() and str(log.get("notified_at") or "").strip() and log.get("read_back_confirmed"))
+
+
+def _worklist_item(row: Any) -> dict[str, Any]:
+    data = row_to_dict(row) or {}
+    payload = {}
+    for key in ("validated_json", "output_json", "input_json"):
+        if data.get(key):
+            try:
+                payload = json.loads(data[key])
+                break
+            except json.JSONDecodeError:
+                payload = {}
+    inp = {}
+    if data.get("input_json"):
+        try:
+            inp = json.loads(data["input_json"])
+        except json.JSONDecodeError:
+            inp = {}
+    flags = payload.get("red_flags") or payload.get("urgent_flags") or []
+    ctx = inp.get("clinical_context") or {}
+    status = data.get("status") or ""
+    unsigned_critical = _critical_communication_required(flags) and status not in {"validated_by_physician", "exported"}
+    images = []
+    if isinstance(inp.get("images"), list):
+        images = inp["images"]
+    modality = None
+    if images and isinstance(images[0], dict):
+        modality = (images[0].get("metadata") or {}).get("modality") or images[0].get("source_type")
+    return {
+        "id": data.get("id"),
+        "status": status,
+        "status_label": STATUS_LABELS.get(status, status or "borrador"),
+        "study_type": inp.get("study_type") or payload.get("study_type") or "",
+        "modality": modality or inp.get("study_type") or "",
+        "chief_complaint": ctx.get("chief_complaint") or "",
+        "red_flags": flags,
+        "red_flag": bool(flags),
+        "priority": "critica" if unsigned_critical else ("alta" if flags else "rutinaria"),
+        "unsigned_critical": unsigned_critical,
+        "critical_communication_log": payload.get("critical_communication_log"),
+        "created_at": data.get("created_at"),
+        "updated_at": data.get("updated_at"),
+    }
 
 
 def _module(module_id: str):

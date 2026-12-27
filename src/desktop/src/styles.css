@@ -72,7 +72,21 @@ textarea { min-height: 80px; }
 .ok-banner { background: #e5f6ec; border-color: #2d6a4f; color: #1d4d38; }
 .checklist label, .scale-card label { display: flex; gap: 8px; align-items: flex-start; }
 .checklist input, .scale-card input[type="checkbox"] { width: auto; }
-main { max-width: 1280px; }
+main { max-width: 1480px; }
+.worklist { width: 100%; border-collapse: collapse; margin-top: 12px; }
+.worklist th, .worklist td { border-bottom: 1px solid var(--line); text-align: left; padding: 8px; }
+.critical-row { background: #fde8ea; }
+.badge-red { background: #9b2335; color: white; border-radius: 999px; padding: 2px 8px; font-size: 0.85rem; }
+.split-workspace { display: flex; gap: 12px; align-items: flex-start; }
+.split-left, .split-right { min-width: 0; }
+.split-right { max-height: 86vh; overflow: auto; padding-right: 6px; }
+.viewer-canvas-wrap { position: relative; }
+.viewer-overlay { position: absolute; left: 0; top: 0; pointer-events: none; }
+.loupe { position: fixed; width: 140px; height: 140px; border-radius: 50%; pointer-events: none; z-index: 20; }
+.cine-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 8px 0; }
+.cine-bar input[type="range"], .cine-bar select { width: auto; }
+.comm-log { border: 1px solid var(--danger); border-radius: 10px; padding: 10px; margin: 10px 0; background: #fff7f7; }
+.radiology-station .viewer-stage { height: 460px; }
 .muted { color: var(--muted); }
 .error { color: var(--danger); }
 .ok { color: var(--ok); }

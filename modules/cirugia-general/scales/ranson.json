@@ -1,0 +1,32 @@
+{
+  "id": "ranson",
+  "name": "Criterios de Ranson (ingreso + 48 h)",
+  "kind": "formula",
+  "formula": "ranson",
+  "citation": "Ranson JH, Rifkind KM, Roses DF, Fink SD, Eng K, Spencer FC. Prognostic signs and the role of operative management in acute pancreatitis. Surg Gynecol Obstet. 1974;139(1):69-81. Criterios no litiásicos de 48 h: Ranson JH, Rifkind KM, Turner JW. Prognostic signs and nonoperative peritoneal lavage in acute pancreatitis. Surg Gynecol Obstet. 1976;143(2):209-219. Variante litiásica: Ranson JH. The timing of biliary surgery in acute pancreatitis. Ann Surg. 1979;189(5):654-663. Tabla comparativa: Imrie CW. Can J Gastroenterol. 2003;17(5):325-328.",
+  "source_refs": ["Ranson 1974", "Ranson 1976", "Ranson 1979", "Imrie 2003"],
+  "disclaimer": "El puntaje completo no puede emitirse hasta las 48 horas. No sustituye BISAP, falla orgánica persistente ni el juicio clínico. Distinga pancreatitis litiásica y no litiásica: los cortes no son intercambiables.",
+  "notes_omitted": "No se incluyen porcentajes de mortalidad de fuentes secundarias. El artículo de 1976 informa que 1 de 162 pacientes con menos de 3 signos falleció o estuvo grave, frente a 24 de 38 con 3 o más signos. El aumento de BUN se implementa como > 5 mg/dL (no litiásica) y > 2 mg/dL (litiásica), según las tablas que citan los trabajos de Ranson; algunas revisiones escriben ≥ 5 y ≥ 2.",
+  "inputs": [
+    {"id": "etiology", "label": "Etiología", "type": "select", "required": true, "options": [
+      {"value": "non_gallstone", "label": "No litiásica (alcohol u otra): 11 criterios"},
+      {"value": "gallstone", "label": "Litiásica: 10 criterios, sin PaO2"}
+    ]},
+    {"id": "age", "label": "Edad (años)", "type": "number", "required": true},
+    {"id": "wbc", "label": "Leucocitos (/mm³)", "type": "number", "required": true},
+    {"id": "glucose_mg_dl", "label": "Glucosa (mg/dL)", "type": "number", "required": true},
+    {"id": "ldh", "label": "LDH (UI/L)", "type": "number", "required": true},
+    {"id": "ast", "label": "AST (UI/L)", "type": "number", "required": true},
+    {"id": "calcium_mg_dl", "label": "Calcio a las 48 h (mg/dL)", "type": "number"},
+    {"id": "hematocrit_fall_pct", "label": "Descenso de hematocrito (puntos porcentuales)", "type": "number"},
+    {"id": "pao2_mmhg", "label": "PaO2 (mmHg) — solo variante no litiásica", "type": "number"},
+    {"id": "bun_rise_mg_dl", "label": "Aumento de BUN (mg/dL)", "type": "number"},
+    {"id": "base_deficit", "label": "Déficit de base (mEq/L)", "type": "number"},
+    {"id": "fluid_sequestration_l", "label": "Secuestro de líquidos (L)", "type": "number"}
+  ],
+  "bands": [
+    {"id": "admission", "severity": "info", "interpretation": "Solo criterios de ingreso. El Ranson completo requiere los datos de 48 horas.", "action": "Completar laboratorios y balance a las 48 h. No usar este subtotal como puntaje definitivo."},
+    {"min": 0, "max": 2, "severity": "low", "interpretation": "Menos de 3 criterios. En la serie de 1976, la enfermedad grave o muerte fue infrecuente por debajo de 3 signos.", "action": "Vigilancia clínica. El puntaje no descarta deterioro."},
+    {"min": 3, "max": 11, "severity": "high", "interpretation": "Tres o más criterios de Ranson: se asocia a pancreatitis grave en las series originales.", "action": "Vigilancia estrecha, reanimación y búsqueda de falla orgánica. Correlacionar con BISAP y evolución."}
+  ]
+}
