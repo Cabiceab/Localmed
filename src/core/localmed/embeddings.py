@@ -15,21 +15,50 @@ class Embedder:
         self.backend = "hashed"
         self.session = None
         self.tokenizer = None
+        self.model_path: Path | None = None
         self._try_onnx()
+
+    @property
+    def retrieval_mode(self) -> str:
+        if self.backend.startswith("multilingual-e5") or self.backend.endswith("-onnx"):
+            return "hybrid-semantic-onnx"
+        return "lexical-fallback"
+
+    @property
+    def semantic(self) -> bool:
+        return self.retrieval_mode == "hybrid-semantic-onnx"
 
     def _model_dir(self) -> Path:
         return models_dir() / "embeddings" / "multilingual-e5-small"
 
-    def _try_onnx(self) -> None:
-        model_dir = self._model_dir()
+    def _candidate_dirs(self) -> list[Path]:
+        dirs = [self._model_dir()]
         for base in model_search_dirs():
             candidate = base / "embeddings" / "multilingual-e5-small"
-            if (candidate / "model.onnx").is_file() and (candidate / "tokenizer.json").is_file():
+            if candidate not in dirs:
+                dirs.append(candidate)
+        return dirs
+
+    def _onnx_file(self, model_dir: Path) -> Path | None:
+        for name in ("model.onnx", "model_quantized.onnx", "model_int8.onnx"):
+            path = model_dir / name
+            if path.is_file():
+                return path
+        return None
+
+    def _try_onnx(self) -> None:
+        model_dir = None
+        onnx_path = None
+        tok_path = None
+        for candidate in self._candidate_dirs():
+            found = self._onnx_file(candidate)
+            tok = candidate / "tokenizer.json"
+            if found and tok.is_file():
                 model_dir = candidate
+                onnx_path = found
+                tok_path = tok
                 break
-        onnx_path = model_dir / "model.onnx"
-        tok_path = model_dir / "tokenizer.json"
-        if not onnx_path.is_file() or not tok_path.is_file():
+        if not onnx_path or not tok_path:
             return
         try:
             import onnxruntime as ort
@@ -37,6 +66,7 @@ class Embedder:
 
             self.session = ort.InferenceSession(str(onnx_path), providers=["CPUExecutionProvider"])
             self.tokenizer = Tokenizer.from_file(str(tok_path))
+            self.model_path = onnx_path
             self.backend = "multilingual-e5-small-onnx"
         except Exception:
             self.session = None
@@ -44,7 +74,9 @@ class Embedder:
             self.backend = "hashed"
 
     def encode(self, texts: list[str], kind: str = "passage") -> np.ndarray:
-        if self.backend.startswith("multilingual-e5") and self.session and self.tokenizer:
+        if not texts:
+            return np.zeros((0, EMBED_DIM), dtype=np.float32)
+        if self.semantic and self.session and self.tokenizer:
             try:
                 return self._encode_e5(texts, kind)
             except Exception:

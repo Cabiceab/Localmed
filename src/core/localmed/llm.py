@@ -12,11 +12,49 @@ from typing import Any, Iterator
 
 import httpx
 
-from localmed.paths import model_search_dirs, repo_root
+from localmed.paths import data_dir, model_search_dirs, repo_root
 
 
 class LLMError(Exception):
     pass
+
+
+def validate_gguf(path: Path) -> dict[str, Any]:
+    """Valida cabecera GGUF (magic + versión) sin cargar los pesos."""
+    path = Path(path)
+    if not path.is_file():
+        raise LLMError("Archivo GGUF no encontrado")
+    size = path.stat().st_size
+    if size < 24:
+        raise LLMError("El archivo es demasiado pequeño para ser un GGUF válido")
+    with path.open("rb") as handle:
+        magic = handle.read(4)
+        if magic != b"GGUF":
+            raise LLMError("El archivo no tiene la firma GGUF")
+        version = struct_unpack_u32(handle.read(4))
+        if version not in {1, 2, 3}:
+            raise LLMError(f"Versión GGUF no soportada: {version}")
+        tensor_count = struct_unpack_u64(handle.read(8))
+        kv_count = struct_unpack_u64(handle.read(8))
+    return {
+        "path": str(path),
+        "bytes": size,
+        "version": version,
+        "tensor_count": tensor_count,
+        "metadata_kv_count": kv_count,
+    }
+
+
+def struct_unpack_u32(raw: bytes) -> int:
+    import struct
+
+    return int(struct.unpack("<I", raw)[0])
+
+
+def struct_unpack_u64(raw: bytes) -> int:
+    import struct
+
+    return int(struct.unpack("<Q", raw)[0])
 
 
 def find_llama_server() -> Path | None:
@@ -57,6 +95,15 @@ def find_gguf_model() -> Path | None:
     env = os.environ.get("LOCALMED_MODEL_PATH")
     if env and Path(env).is_file():
         return Path(env)
+    active = data_dir() / "active_model.json"
+    if active.is_file():
+        try:
+            record = json.loads(active.read_text(encoding="utf-8"))
+            path = Path(record.get("path") or "")
+            if path.is_file():
+                return path
+        except (OSError, json.JSONDecodeError, TypeError):
+            pass
     ggufs: list[Path] = []
     for models in model_search_dirs():
         if models.is_dir():
@@ -115,13 +162,25 @@ class LlamaServer:
             self.last_error = "No se encontró un modelo GGUF en models/"
             return False
         self.port = free_port()
+        hardware = {}
+        try:
+            from localmed.hardware import detect_hardware
+
+            hardware = detect_hardware()
+        except Exception:
+            hardware = {}
+        threads = os.environ.get("LOCALMED_THREADS") or str(hardware.get("recommended_threads") or max(1, (os.cpu_count() or 2) - 0))
+        ngl = os.environ.get("LOCALMED_NGL")
+        if ngl is None:
+            ngl = str(hardware.get("recommended_gpu_layers") or 0)
         cmd = [
             str(self.binary),
             "-m", str(self.model_path),
             "--host", "127.0.0.1",
             "--port", str(self.port),
             "-c", os.environ.get("LOCALMED_CTX", "4096"),
-            "-ngl", os.environ.get("LOCALMED_NGL", "0"),
+            "-ngl", str(ngl),
+            "-t", str(threads),
             "--jinja",
         ]
         if mmproj:
@@ -255,6 +314,142 @@ class LlamaServer:
                         continue
 
 
+class LlamaCppPythonAdapter:
+    """Adaptador opcional in-process si llama-cpp-python está instalado."""
+
+    def __init__(self) -> None:
+        self.llm = None
+        self.model_path: Path | None = None
+        self.last_error: str | None = None
+        self.base_url = "llama-cpp-python://local"
+
+    def start(self, model_path: Path | None = None, extra_args: list[str] | None = None, mmproj: Path | None = None) -> bool:
+        try:
+            from llama_cpp import Llama
+        except ImportError:
+            self.last_error = "llama-cpp-python no está instalado"
+            return False
+        self.model_path = model_path or find_gguf_model()
+        if not self.model_path:
+            self.last_error = "No se encontró un modelo GGUF en models/"
+            return False
+        try:
+            from localmed.hardware import detect_hardware
+
+            hw = detect_hardware()
+            n_threads = int(os.environ.get("LOCALMED_THREADS") or hw.get("recommended_threads") or 4)
+            n_gpu_layers = int(os.environ.get("LOCALMED_NGL") or hw.get("recommended_gpu_layers") or 0)
+            self.llm = Llama(
+                model_path=str(self.model_path),
+                n_ctx=int(os.environ.get("LOCALMED_CTX", "4096")),
+                n_threads=n_threads,
+                n_gpu_layers=n_gpu_layers,
+                verbose=False,
+            )
+            return True
+        except Exception as exc:
+            self.last_error = str(exc)
+            self.llm = None
+            return False
+
+    def stop(self) -> None:
+        self.llm = None
+
+    def chat(self, messages: list[dict[str, Any]], schema: dict[str, Any] | None = None,
+             temperature: float = 0.2, max_tokens: int = 1800) -> str:
+        if not self.llm:
+            raise LLMError("llama-cpp-python no está iniciado")
+        kwargs: dict[str, Any] = {
+            "messages": messages,
+            "temperature": temperature,
+            "max_tokens": max_tokens,
+        }
+        if schema:
+            kwargs["response_format"] = {"type": "json_object"}
+        result = self.llm.create_chat_completion(**kwargs)
+        content = result["choices"][0]["message"]["content"]
+        if not content:
+            raise LLMError("llama-cpp-python no devolvió contenido")
+        return content
+
+
+class LocalGGUFLLM:
+    """Runtime GGUF 100 % local: sidecar llama-server o llama-cpp-python."""
+
+    def __init__(self) -> None:
+        preferred = (os.environ.get("LOCALMED_LLM_ADAPTER") or "llama-server").strip().lower()
+        self.adapter_name = preferred
+        self.server = LlamaServer()
+        self.cpp = LlamaCppPythonAdapter()
+        self.runtime: LlamaServer | LlamaCppPythonAdapter = self.server
+        self.model_path: Path | None = None
+        self.last_error: str | None = None
+        self.backend_label = "GGUF local"
+
+    @property
+    def base_url(self) -> str | None:
+        return getattr(self.runtime, "base_url", None)
+
+    @property
+    def ready(self) -> bool:
+        if isinstance(self.runtime, LlamaCppPythonAdapter):
+            return bool(self.runtime.llm)
+        return bool(self.server.base_url)
+
+    def start(self, model_path: Path | None = None, extra_args: list[str] | None = None,
+              mmproj: Path | None = None) -> bool:
+        self.model_path = model_path or find_gguf_model()
+        if self.model_path:
+            try:
+                validate_gguf(self.model_path)
+            except LLMError as exc:
+                self.last_error = str(exc)
+                return False
+        use_cpp = self.adapter_name in {"llama-cpp-python", "llama_cpp", "cpp"}
+        if use_cpp:
+            ok = self.cpp.start(model_path=self.model_path, extra_args=extra_args, mmproj=mmproj)
+            if ok:
+                self.runtime = self.cpp
+                self.last_error = None
+                return True
+            self.last_error = self.cpp.last_error
+        ok = self.server.start(model_path=self.model_path, extra_args=extra_args, mmproj=mmproj)
+        self.runtime = self.server
+        self.model_path = self.server.model_path
+        self.last_error = None if ok else (self.server.last_error or self.last_error)
+        if ok:
+            self.adapter_name = "llama-server"
+        return ok
+
+    def stop(self) -> None:
+        self.server.stop()
+        self.cpp.stop()
+
+    def chat(self, messages: list[dict[str, Any]], schema: dict[str, Any] | None = None,
+             temperature: float = 0.2, max_tokens: int = 1800) -> str:
+        return self.runtime.chat(messages, schema=schema, temperature=temperature, max_tokens=max_tokens)
+
+    def chat_vision(self, prompt: str, image_paths: list[Path], schema: dict[str, Any] | None = None,
+                    max_tokens: int = 1800) -> str:
+        if isinstance(self.runtime, LlamaServer):
+            return self.runtime.chat_vision(prompt, image_paths, schema=schema, max_tokens=max_tokens)
+        raise LLMError("La visión local requiere el sidecar llama-server")
+
+    def probe(self) -> dict[str, Any]:
+        if not self.ready:
+            raise LLMError(self.last_error or "No hay runtime GGUF activo")
+        raw = self.chat(
+            [
+                {"role": "system", "content": "Responde solo JSON."},
+                {"role": "user", "content": 'Devuelve exactamente {"ok": true, "engine": "gguf-local"}'},
+            ],
+            temperature=0.0,
+            max_tokens=64,
+        )
+        parsed = extract_json(raw)
+        return {"ok": True, "engine": self.adapter_name, "model_path": str(self.model_path), "sample": parsed}
+
+
 def _clinical_differentials(complaint: str, hits: list[dict[str, Any]]) -> list[dict[str, Any]]:
     text = (complaint or "").lower()
     catalog = [
@@ -362,7 +557,7 @@ class MockLLM:
             ],
             "missing_information": rules.get("missing_information") or [],
             "citations": citations,
-            "notes": "Salida generada en modo simulado (sin pesos de modelo). El médico debe revisar cada punto.",
+            "notes": "Modo demostración (sin modelo GGUF instalado). El médico debe revisar cada punto.",
             "model_metadata": {
                 "model_id": "mock-llm",
                 "module_version": "0.1.0",

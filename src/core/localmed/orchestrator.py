@@ -338,7 +338,8 @@ class Orchestrator:
     def _generate(self, module: ClinicalModule, case: dict[str, Any], hits: list[dict[str, Any]],
                   rules: dict[str, Any], radiology: bool) -> dict[str, Any]:
         kind = "radiology" if radiology else "text"
-        if self.mock or not getattr(self.llm_runtime, "base_url", None):
+        runtime_ready = bool(getattr(self.llm_runtime, "ready", None) or getattr(self.llm_runtime, "base_url", None))
+        if self.mock or not runtime_ready:
             return self.mock_llm.chat_json(module.id, case, hits, rules, schema_kind=kind)
         messages = build_messages(module, case, hits, rules)
         try:
@@ -399,20 +400,24 @@ class Orchestrator:
 
 
 def persist_case(conn, case_id: str, module_id: str, case_input: dict[str, Any], output: dict[str, Any] | None, status: str) -> None:
+    from localmed.crypto import encrypt_json, encrypt_text
+
     now = utcnow()
     existing = conn.execute("SELECT id FROM cases WHERE id = ?", (case_id,)).fetchone()
     title = case_input.get("chief_complaint") or case_input.get("study_type") or module_id
+    sealed_title = encrypt_text(str(title) if title else "")
+    sealed_input = encrypt_json(case_input)
+    sealed_output = encrypt_json(output) if output else None
     if existing:
         conn.execute(
-            "UPDATE cases SET status=?, input_json=?, output_json=?, updated_at=? WHERE id=?",
-            (status, json.dumps(case_input, ensure_ascii=False), json.dumps(output, ensure_ascii=False) if output else None, now, case_id),
+            "UPDATE cases SET status=?, title=?, input_json=?, output_json=?, updated_at=? WHERE id=?",
+            (status, sealed_title, sealed_input, sealed_output, now, case_id),
         )
     else:
         conn.execute(
             """INSERT INTO cases (id, module_id, title, status, input_json, output_json, created_at, updated_at)
                VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
-            (case_id, module_id, title, status, json.dumps(case_input, ensure_ascii=False),
-             json.dumps(output, ensure_ascii=False) if output else None, now, now),
+            (case_id, module_id, sealed_title, status, sealed_input, sealed_output, now, now),
         )
     conn.commit()
     audit(conn, "case.save", "case", case_id, {"module_id": module_id, "status": status})

@@ -10,8 +10,10 @@ Prototipo de escritorio **100 % offline** de apoyo a la decisión clínica para 
 
 - UI en español: licencia, selector de módulos, formularios, análisis, citas RAG, casos recientes, exportación y ajustes.
 - Núcleo Python FastAPI con módulos cargados por manifiesto.
-- RAG local: troceo por secciones, FTS5 y embeddings (`multilingual-e5-small` ONNX si está en `models/`; si no, FTS5 + vector hash).
-- LLM local vía `llama-server` + GGUF, con modo mock para pruebas.
+- RAG local híbrido: BM25/FTS5 + embeddings semánticos `multilingual-e5-small` ONNX (`hybrid-semantic-onnx`); si el ONNX no está descargado, `lexical-fallback`.
+- LLM local GGUF vía `LocalGGUFLLM` (`llama-server` o `llama-cpp-python`). Sin pesos: **Modo demostración (sin modelo GGUF instalado)**.
+- Gestor de modelos en la UI: catálogo por RAM, descarga con SHA-256, importación `.gguf` desde USB.
+- Historial clínico cifrado en reposo. Firma Authenticode / notarización Apple en CI cuando hay secretos.
 - Radiología: DICOM y PNG/JPG, calidad, desidentificación, vista previa, informe editable y firma.
 - Licencias Ed25519 offline y emisor en `tools/license-issuer`.
 - CI para instalador Windows NSIS.
@@ -49,6 +51,7 @@ Sin modelo: `python tools/run_dev.py --mock-llm`.
 - [Especificación del módulo de Radiología](docs/modulo-radiologia-mvp.md)
 - [Cómo contribuyen los bots del equipo](docs/colaboracion-bots.md)
 - [Instalación y modelos](docs/INSTALACION.md)
+- [Comercialización, firma y claves](docs/comercializacion-y-firma.md)
 
 ## Aviso clínico
 

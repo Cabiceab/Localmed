@@ -50,6 +50,21 @@ async function request(path: string, init: RequestInit = {}) {
 
 export const api = {
   health: () => request("/api/v1/health"),
+  models: () => request("/api/v1/models"),
+  modelDownload: (id: string) => request("/api/v1/models/download", { method: "POST", body: JSON.stringify({ id }) }),
+  modelDownloadStatus: (jobId: string) => request(`/api/v1/models/downloads/${jobId}`),
+  modelDownloadCancel: (jobId: string) => request(`/api/v1/models/downloads/${jobId}/cancel`, { method: "POST" }),
+  modelActivate: (id: string) => request(`/api/v1/models/${encodeURIComponent(id)}/activate`, { method: "POST" }),
+  modelDelete: (id: string) => request(`/api/v1/models/${encodeURIComponent(id)}`, { method: "DELETE" }),
+  modelProbe: () => request("/api/v1/models/probe", { method: "POST" }),
+  modelImport: (file: File) => {
+    const data = new FormData();
+    data.append("file", file);
+    return request("/api/v1/models/import", { method: "POST", body: data });
+  },
+  security: () => request("/api/v1/security"),
+  setPassphrase: (passphrase: string) => request("/api/v1/security/passphrase", { method: "POST", body: JSON.stringify({ passphrase }) }),
+  unlock: (passphrase: string) => request("/api/v1/security/unlock", { method: "POST", body: JSON.stringify({ passphrase }) }),
   license: () => request("/api/v1/license"),
   activate: (raw: string) => request("/api/v1/license/activate", { method: "POST", body: raw, headers: { "Content-Type": "application/json" } }),
   modules: () => request("/api/v1/modules"),
