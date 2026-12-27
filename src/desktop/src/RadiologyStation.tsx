@@ -306,6 +306,7 @@ function StudyWorkspace({ studyId, onBack }: { studyId: string; onBack: () => vo
                   <label>Notas</label>
                   <textarea value={comm.notes} onChange={(e) => setComm({ ...comm, notes: e.target.value })} />
                   <p><button type="button" className="secondary" onClick={saveComm}>Guardar comunicación</button></p>
+                  {signedMsg.includes("comunicación") && <p className="ok">{signedMsg}</p>}
                 </div>
               )}
               <h3>Borrador de informe (editable)</h3>

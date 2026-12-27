@@ -113,11 +113,13 @@ export default function RadiologyViewer({
   const [playing, setPlaying] = useState(false);
   const [fps, setFps] = useState(10);
   const [loupe, setLoupe] = useState<{ x: number; y: number } | null>(null);
+  const [shapes, setShapes] = useState<{ kind: string; points: Point[]; label: string }[]>([]);
+  const windowLocked = useRef(false);
   const drag = useRef<{ x: number; y: number; panX: number; panY: number } | null>(null);
   const presets = presetsFor(studyType);
   const frames = payload?.frames || 1;
 
-  useEffect(() => { setFrame(0); setPlaying(false); points.current = []; }, [studyId, imageId]);
+  useEffect(() => { setFrame(0); setPlaying(false); points.current = []; setShapes([]); windowLocked.current = false; }, [studyId, imageId]);
 
   useEffect(() => {
     let cancelled = false;
@@ -127,10 +129,13 @@ export default function RadiologyViewer({
         if (cancelled) return;
         setPayload(data);
         setPixels(data.pixels);
-        const fallback = percentileWindow(data.pixels);
-        setCenter(data.window_center ?? fallback.center);
-        setWidth(data.window_width ?? fallback.width);
-        setInvert((data.photometric || "").toUpperCase() === "MONOCHROME1");
+        if (!windowLocked.current) {
+          const fallback = percentileWindow(data.pixels);
+          setCenter(data.window_center ?? fallback.center);
+          setWidth(data.window_width ?? fallback.width);
+          setInvert((data.photometric || "").toUpperCase() === "MONOCHROME1");
+          windowLocked.current = true;
+        }
       })
       .catch((err) => setError(String(err)));
     return () => { cancelled = true; };
@@ -154,7 +159,7 @@ export default function RadiologyViewer({
     }
     ctx.putImageData(image, 0, 0);
     drawOverlay();
-  }, [payload, pixels, center, width, invert, brightness, contrast, measure, angleText, ictText]);
+  }, [payload, pixels, center, width, invert, brightness, contrast, measure, angleText, ictText, shapes, tool]);
 
   useEffect(() => {
     if (!playing || frames <= 1) return;
@@ -192,21 +197,35 @@ export default function RadiologyViewer({
     ctx.clearRect(0, 0, overlay.width, overlay.height);
     ctx.strokeStyle = "#7CFFB2";
     ctx.fillStyle = "#7CFFB2";
-    ctx.lineWidth = 2;
-    const pts = points.current;
-    if (tool === "angle" && pts.length) {
+    ctx.lineWidth = 3;
+    ctx.font = "16px sans-serif";
+    const drawPoly = (pts: Point[]) => {
+      if (!pts.length) return;
       ctx.beginPath();
       ctx.moveTo(pts[0].x, pts[0].y);
       pts.slice(1).forEach((p) => ctx.lineTo(p.x, p.y));
       ctx.stroke();
-    }
+    };
+    shapes.forEach((shape) => {
+      if (shape.kind === "distance" && shape.points.length === 2) drawPoly(shape.points);
+      if (shape.kind === "angle") drawPoly(shape.points);
+      if (shape.kind === "ict") {
+        for (let i = 0; i < shape.points.length; i += 2) {
+          if (shape.points[i + 1]) drawPoly([shape.points[i], shape.points[i + 1]]);
+        }
+      }
+      const anchor = shape.points[shape.points.length - 1] || shape.points[0];
+      if (anchor) ctx.fillText(shape.kind === "ict" ? "ICT" : shape.label, anchor.x + 6, anchor.y - 8);
+    });
+    const pts = points.current;
+    if ((tool === "angle" || tool === "measure") && pts.length) drawPoly(pts);
     if (tool === "ict") {
       pts.forEach((p, i) => {
         ctx.beginPath();
         ctx.moveTo(p.x - 18, p.y);
         ctx.lineTo(p.x + 18, p.y);
         ctx.stroke();
-        ctx.fillText(["A izq", "A der", "B izq", "B der", "C izq", "C der"][i] || "", p.x + 6, p.y - 6);
+        ctx.fillText(["A1", "A2", "B1", "B2", "C1", "C2"][i] || "", p.x + 6, p.y - 6);
       });
     }
   }
@@ -221,12 +240,13 @@ export default function RadiologyViewer({
 
   function reset() {
     if (!payload) return;
-    const min = payload.pixel_min ?? 0;
-    const max = payload.pixel_max ?? 255;
-    setCenter(payload.window_center ?? (min + max) / 2);
-    setWidth(payload.window_width ?? Math.max(max - min, 1));
+    const fallback = pixels ? percentileWindow(pixels) : { center: 128, width: 256 };
+    setCenter(payload.window_center ?? fallback.center);
+    setWidth(payload.window_width ?? fallback.width);
     setBrightness(0); setContrast(1);
     setInvert((payload.photometric || "").toUpperCase() === "MONOCHROME1");
+    setMeasure(""); setAngleText(""); setIctText(""); setIctWarn(""); setShapes([]); points.current = [];
+    windowLocked.current = false;
     fit();
   }
 
@@ -247,18 +267,27 @@ export default function RadiologyViewer({
 
   function updateLoupe(event: React.MouseEvent) {
     if (tool !== "loupe") { setLoupe(null); return; }
+    setLoupe({ x: event.clientX, y: event.clientY });
+  }
+
+  useEffect(() => {
+    if (tool !== "loupe" || !loupe) return;
     const canvas = canvasRef.current;
     const loupeCanvas = loupeRef.current;
-    const pt = canvasPoint(event);
-    if (!canvas || !loupeCanvas || !pt) return;
-    setLoupe({ x: event.clientX, y: event.clientY });
+    if (!canvas || !loupeCanvas) return;
+    const rect = canvas.getBoundingClientRect();
+    const pt = {
+      x: ((loupe.x - rect.left) / Math.max(rect.width, 1)) * canvas.width,
+      y: ((loupe.y - rect.top) / Math.max(rect.height, 1)) * canvas.height,
+    };
     const ctx = loupeCanvas.getContext("2d");
     if (!ctx) return;
     const size = 140;
     loupeCanvas.width = size;
     loupeCanvas.height = size;
     ctx.imageSmoothingEnabled = false;
-    ctx.clearRect(0, 0, size, size);
+    ctx.fillStyle = "#111";
+    ctx.fillRect(0, 0, size, size);
     ctx.save();
     ctx.beginPath();
     ctx.arc(size / 2, size / 2, size / 2 - 2, 0, Math.PI * 2);
@@ -270,7 +299,7 @@ export default function RadiologyViewer({
     ctx.beginPath();
     ctx.arc(size / 2, size / 2, size / 2 - 2, 0, Math.PI * 2);
     ctx.stroke();
-  }
+  }, [tool, loupe, pixels, center, width, invert, brightness, contrast]);
 
   const displayW = payload ? payload.columns * fitScale * zoom : undefined;
   const displayH = payload ? payload.rows * fitScale * zoom : undefined;
@@ -306,14 +335,16 @@ export default function RadiologyViewer({
         <button type="button" className={tool === "ict" ? "primary" : "secondary"} onClick={() => { setTool("ict"); points.current = []; setIctText("ICT: marque bordes cardíacos (A) y diámetro torácico interno (C)"); setIctWarn(""); }}>ICT</button>
         <button type="button" className={tool === "loupe" ? "primary" : "secondary"} onClick={() => setTool(tool === "loupe" ? "pan" : "loupe")}>Lupa</button>
         {measure && <span className="ok">{measure}</span>}
-        {angleText && <span className="ok">{angleText}</span>}
-        {ictText && <span className="ok">{ictText}</span>}
+        {angleText && angleText.startsWith("Ángulo ") && angleText.includes("°") && <span className="ok">{angleText}</span>}
+        {ictText && ictText.startsWith("ICT ") && ictText.includes("=") && <span className="ok">{ictText}</span>}
         <button type="button" className="secondary" onClick={reset}>Reiniciar</button>
         {presets.map((preset) => <button type="button" className="secondary" key={preset.key} onClick={() => applyPreset(preset)}>{preset.label}</button>)}
         {(payload?.source_type || "").toLowerCase() !== "dicom" && <span className="error">NO DICOM (8 bits)</span>}
       </div>
+      {angleText && !angleText.includes("°") && <p className="muted">{angleText}</p>}
+      {ictText && !ictText.includes("=") && <p className="muted">{ictText}</p>}
       {ictWarn && <p className="error">{ictWarn}</p>}
-      {ictText && onInsertFinding && <p><button type="button" className="secondary" onClick={() => onInsertFinding(ictText + (ictWarn ? " " + ictWarn : ""))}>Insertar ICT en hallazgos</button></p>}
+      {ictText.includes("=") && onInsertFinding && <p><button type="button" className="secondary" onClick={() => onInsertFinding(ictText + (ictWarn ? " " + ictWarn : ""))}>Insertar ICT en hallazgos</button></p>}
       <div className="cine-bar">
         {frames > 1 ? (
           <>
@@ -344,7 +375,9 @@ export default function RadiologyViewer({
               const deg = angleDeg(points.current[0], points.current[1], points.current[2]);
               const text = `Ángulo ${deg.toFixed(1)}°`;
               setAngleText(text);
-              persist("angle", { points: points.current.slice(0, 3) }, deg, "deg", text);
+              const anglePoints = points.current.slice(0, 3);
+              persist("angle", { points: anglePoints }, deg, "deg", text);
+              setShapes((prev) => [...prev.filter((s) => s.kind !== "angle"), { kind: "angle", points: anglePoints, label: text }]);
               points.current = [];
             }
             if (tool === "ict" && points.current.length >= 6) {
@@ -362,7 +395,9 @@ export default function RadiologyViewer({
               } else {
                 setIctWarn("ICT ≤ 0,50 en PA. Interpretar junto con la silueta y la calidad técnica.");
               }
-              persist("ict", { points: points.current.slice(0, 6), ict }, ict, "ratio", text);
+              const ictPoints = points.current.slice(0, 6);
+              persist("ict", { points: ictPoints, ict }, ict, "ratio", text);
+              setShapes((prev) => [...prev.filter((s) => s.kind !== "ict"), { kind: "ict", points: ictPoints, label: text }]);
               points.current = [];
             }
             drawOverlay();
@@ -383,6 +418,7 @@ export default function RadiologyViewer({
               const text = `${d.value.toFixed(1)} ${d.unit}${d.unit === "px" ? " (sin PixelSpacing)" : ""}`;
               setMeasure(text);
               persist("distance", { start: measureStart.current, end: pt }, d.value, d.unit, text);
+              setShapes((prev) => [...prev.filter((s) => s.kind !== "distance"), { kind: "distance", points: [measureStart.current!, pt], label: text }]);
             }
           }
           drag.current = null;
@@ -394,7 +430,7 @@ export default function RadiologyViewer({
           <canvas ref={canvasRef} style={{ width: displayW, height: displayH }} />
           <canvas ref={overlayRef} className="viewer-overlay" style={{ width: displayW, height: displayH }} />
         </div>
-        {tool === "loupe" && loupe && <canvas ref={loupeRef} className="loupe" style={{ left: loupe.x + 18, top: loupe.y + 18 }} />}
+        {tool === "loupe" && <canvas ref={loupeRef} className="loupe" style={{ left: (loupe?.x ?? 24) + 18, top: (loupe?.y ?? 24) + 18, display: loupe ? "block" : "none" }} />}
       </div>
       <div className="row">
         <label>Centro de ventana {Math.round(center)}<input type="range" min={payload?.pixel_min ?? 0} max={payload?.pixel_max ?? 255} step="1" value={center} onChange={(e) => setCenter(Number(e.target.value))} /></label>
