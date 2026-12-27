@@ -238,6 +238,206 @@ def draft_internal_medicine(case: dict[str, Any], hits: list[dict[str, Any]], ru
     }
 
 
+OBGYN_SYNDROME_HINTS = [
+    ("preeclampsia_severa", ["preeclampsia", "fosfen", "epigastralg", "cefalea intensa", "pa 16", "pa 17"]),
+    ("eclampsia", ["eclampsia", "convulsion", "crisis convulsiva"]),
+    ("hemorragia_posparto", ["hemorragia posparto", "codigo rojo", "atonia", "sangrado masivo"]),
+    ("embarazo_ectopico", ["ectopico", "embarazo ectopico", "fosa iliaca", "amenorrea"]),
+    ("sepsis_obstetrica_corioamnionitis", ["corioamnionitis", "sepsis obstetric", "liquido amniotico fetido"]),
+    ("masa_anexial_sospechosa", ["masa anexial", "ca-125", "ca 125", "rmi"]),
+    ("control_prenatal", ["control prenatal", "induccion", "bishop"]),
+    ("sangrado_posmenopausico", ["sangrado posmenopaus", "metrorragia posmenopaus"]),
+    ("nodulo_mamario", ["nodulo mamario", "bi-rads", "birads"]),
+]
+
+
+def infer_obgyn_syndrome(case: dict[str, Any], hits: list[dict[str, Any]]) -> str:
+    text = _case_text(case)
+    for syndrome, hints in OBGYN_SYNDROME_HINTS:
+        if any(hint in text for hint in hints):
+            return syndrome
+    for hit in hits:
+        meta = hit.get("metadata") or {}
+        if meta.get("sindrome"):
+            return str(meta["sindrome"])
+    return "consulta_ginecoobstetrica"
+
+
+def _fallback_obgyn_differentials(syndrome: str, complaint: str, hits: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    catalog = {
+        "preeclampsia_severa": [
+            "Preeclampsia con criterios de severidad",
+            "Síndrome HELLP",
+            "Eclampsia",
+            "Hipertensión gestacional",
+        ],
+        "eclampsia": ["Eclampsia", "Preeclampsia con criterios de severidad", "Crisis convulsiva de otra causa"],
+        "hemorragia_posparto": [
+            "Hemorragia posparto por atonía uterina",
+            "Desgarro del canal del parto",
+            "Retención de restos placentarios",
+            "Coagulopatía obstétrica",
+        ],
+        "embarazo_ectopico": [
+            "Embarazo ectópico roto",
+            "Aborto",
+            "Torsión anexial",
+            "Apendicitis",
+        ],
+        "sepsis_obstetrica_corioamnionitis": [
+            "Corioamnionitis / infección intraamniótica",
+            "Sepsis obstétrica",
+            "Pielonefritis",
+        ],
+        "masa_anexial_sospechosa": [
+            "Masa anexial sospechosa de malignidad",
+            "Quiste ovárico complejo benigno",
+            "Endometrioma",
+        ],
+    }
+    names = catalog.get(syndrome) or [
+        "Cuadro gineco-obstétrico por caracterizar",
+        "Causa grave a descartar según el motivo de consulta",
+    ]
+    cite = hits[0]["chunk_id"] if hits else None
+    title = hits[0]["title"] if hits else complaint
+    out = []
+    for name in names:
+        supports = [f"Motivo: {complaint}", f"Síndrome de trabajo: {syndrome.replace('_', ' ')}"]
+        if cite:
+            supports.append(f"Respaldo RAG: {title} [{cite}]")
+        out.append(
+            {
+                "name": name,
+                "supports": supports,
+                "against": ["Falta confirmación con examen, estudios y revisión médica."],
+                "likelihood": "por correlacionar",
+                "reasoning": f"Diferencial priorizado para {syndrome.replace('_', ' ')} según la base local.",
+            }
+        )
+    return out
+
+
+def draft_ginecologia(case: dict[str, Any], hits: list[dict[str, Any]], rules: dict[str, Any]) -> dict[str, Any]:
+    complaint = case.get("chief_complaint") or "consulta gineco-obstétrica"
+    age = case.get("age", "?")
+    sex = case.get("sex", "F")
+    syndrome = infer_obgyn_syndrome(case, hits)
+    extracted = extract_from_hits(hits, syndrome=syndrome)
+    differentials = extracted["differentials"]
+    fallback = _fallback_obgyn_differentials(syndrome, complaint, hits)
+    if len(differentials) < 2:
+        differentials = fallback
+    else:
+        names = {_norm(item["name"]) for item in differentials}
+        for item in fallback:
+            if _norm(item["name"]) not in names:
+                differentials.append(item)
+        differentials = differentials[:6]
+    workup = extracted["workup"] or [
+        "Confirmar estado gestacional, FUM y fórmula obstétrica cuando aplique",
+        "Completar signos vitales maternos y examen físico dirigido",
+    ]
+    plan = extracted["plan"]
+    if rules.get("red_flags"):
+        plan = [f"Atender primero: {flag.get('label')} — {flag.get('reason')}" for flag in rules["red_flags"][:4]] + plan
+    if rules.get("missing_information"):
+        plan.append("Completar los datos críticos faltantes antes de descartar emergencias obstétricas o ginecológicas.")
+        workup.append("Obtener los datos declarados como faltantes por las reglas deterministas.")
+    if not plan:
+        plan = workup[:4]
+    citations = citations_from_hits(hits)
+    pregnancy = case.get("pregnancy_status") or "no documentado"
+    ga = case.get("gestational_age_weeks")
+    formula = case.get("obstetric_formula") or "no documentada"
+    lmp = case.get("lmp_date") or "no documentada"
+    test = case.get("pregnancy_test_result") or "no documentada"
+    obstetric_status = (
+        f"Estado: {pregnancy}. Edad gestacional: {_plain_number(ga) if ga not in (None, '') else 'no documentada'} semanas. "
+        f"Fórmula obstétrica: {formula}. FUM: {lmp}. Prueba de embarazo: {test}."
+    )
+    vitals = case.get("vitals") or {}
+    shock_note = None
+    try:
+        hr = float(vitals.get("hr"))
+        sbp = float(vitals.get("bp_sys"))
+        if sbp > 0:
+            shock_note = f"Índice de Choque Obstétrico (FC/PAS) = {round(hr / sbp, 2)}."
+    except (TypeError, ValueError):
+        shock_note = None
+    illness = str(case.get("history_present_illness") or "no detallada").rstrip(". ")
+    summary = (
+        f"Paciente {sex} de {_plain_number(age)} años. Motivo: {complaint}. "
+        f"{obstetric_status} "
+        f"Enfermedad actual: {illness}. "
+        f"Síndrome de trabajo inferido: {syndrome.replace('_', ' ')}. "
+        f"Banderas deterministas: {len(rules.get('red_flags') or [])}."
+    )
+    notes_scales = [item for item in [shock_note] if item]
+    blob = json_safe_text(differentials) + json_safe_text(workup) + json_safe_text(plan) + summary
+    if "{{" in blob:
+        differentials = fallback
+        workup = [
+            "Confirmar estado gestacional, FUM y fórmula obstétrica cuando aplique",
+            "Completar signos vitales maternos y examen físico dirigido",
+        ]
+        plan = workup[:4]
+    return {
+        "module": "ginecologia_obstetricia",
+        "status": "draft",
+        "ai_draft_banner": AI_DRAFT_BANNER,
+        "case_summary": summary,
+        "obstetric_status_summary": obstetric_status,
+        "syndrome": syndrome,
+        "differentials": differentials,
+        "red_flags": rules.get("red_flags") or [],
+        "suggested_workup": workup,
+        "suggested_plan": plan,
+        "suggested_questions": [
+            "¿Hay inestabilidad hemodinámica, preeclampsia con severidad o Código Rojo?",
+            "¿Falta prueba de embarazo, edad gestacional o fórmula obstétrica?",
+        ],
+        "missing_information": rules.get("missing_information") or [],
+        "hemodynamic_and_scales_notes": notes_scales,
+        "patient_warning_signs": [
+            "Cefalea intensa, fosfenos, epigastralgia o convulsiones",
+            "Sangrado abundante, mareo o síncope",
+            "Disminución de movimientos fetales o pérdida de líquido",
+        ],
+        "citations": citations,
+        "notes": (
+            "Borrador armado con reglas deterministas y fragmentos de la base local de Ginecología y Obstetricia. "
+            "El médico debe revisar cada diferencial, estudio y plan. Contenido pendiente de revisión médica."
+        ),
+        "model_metadata": {
+            "model_id": "localmed-kb-draft",
+            "module_version": "0.1.0",
+            "processed_offline": True,
+            "mode": "rules_and_rag_draft",
+        },
+    }
+
+
+def _plain_number(value: Any) -> str:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return str(value if value not in (None, "") else "?")
+    if number.is_integer():
+        return str(int(number))
+    return str(number)
+
+
+def json_safe_text(value: Any) -> str:
+    if isinstance(value, str):
+        return value
+    if isinstance(value, list):
+        return " ".join(json_safe_text(item) for item in value)
+    if isinstance(value, dict):
+        return " ".join(json_safe_text(item) for item in value.values())
+    return str(value or "")
+
+
 def _fallback_mi_differentials(syndrome: str, complaint: str, hits: list[dict[str, Any]]) -> list[dict[str, Any]]:
     catalog = {
         "dolor_toracico": [

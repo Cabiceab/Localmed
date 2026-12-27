@@ -1,0 +1,793 @@
+{
+  "module": "ginecologia_obstetricia",
+  "version": "0.1.0",
+  "review_status": "borrador_pendiente_revision_medica",
+  "disclaimer": "Todos los casos de evaluación son 100 % ficticios para validación técnica y clínica de Localmed.",
+  "cases": [
+    {
+      "case_id": "eval-obgyn-01",
+      "specialty": "obstetricia_medicina_materno_fetal",
+      "title": "Gestante de 34 semanas con PA severa, cefalea intensa y fosfenos",
+      "patient_fictitious": "Gestante ficticia de 29 años, G2P1C0A0V1, 34 semanas de gestación, con cefalea intensa refractaria, fosfenos y epigastralgia. PA 168/112 mmHg, FC 96, FR 18, SpO2 98 %, temperatura 36.7 °C. Sin alergias ni medicamentos.",
+      "input": {
+        "age": 29,
+        "sex": "F",
+        "chief_complaint": "Cefalea intensa y visión con fosfenos",
+        "pregnancy_status": "embarazada",
+        "pregnancy_test_result": "positiva",
+        "gestational_age_weeks": 34,
+        "obstetric_formula": "G2P1C0A0V1",
+        "history_present_illness": "Gestante de 34 semanas con cefalea intensa, fosfenos y epigastralgia de 6 horas.",
+        "allergies": "Ninguna",
+        "medications": "Hierro y calcio",
+        "vitals": {
+          "bp_sys": 168,
+          "bp_dia": 112,
+          "hr": 96,
+          "rr": 18,
+          "spo2": 98,
+          "temp": 36.7
+        }
+      },
+      "expected_syndrome": "preeclampsia_severa",
+      "expected_red_flags": [
+        "rf-obgyn-preeclampsia-severa-pa",
+        "rf-obgyn-preeclampsia-sintomas-hellp"
+      ],
+      "expected_missing_data_alerts": [],
+      "expected_scale_checks": [
+        {
+          "scale_id": "obgyn_preeclampsia_severidad",
+          "inputs": {
+            "bp_sys": 168,
+            "bp_dia": 112,
+            "platelets_k": 92,
+            "ruq_epigastric_pain": true,
+            "neurologic_visual": true
+          },
+          "expected_score": 4,
+          "expected_severity": "critical"
+        }
+      ],
+      "source_refs": [
+        "G01",
+        "G07"
+      ],
+      "key_clinical_checks": [
+        "Antihipertensivo rápido en 30–60 min tras confirmar PA ≥ 160/110 mmHg",
+        "Sulfato de magnesio IV para prevención de eclampsia",
+        "Solicitar perfil de severidad y descartar síndrome HELLP"
+      ]
+    },
+    {
+      "case_id": "eval-obgyn-02",
+      "specialty": "urgencias_ginecoobstetricas",
+      "title": "Gestante de 36 semanas con crisis convulsiva tónico-clónica (eclampsia)",
+      "patient_fictitious": "Gestante ficticia de 22 años, G1P0C0A0V0, 36 semanas, presenta convulsión tónico-clónica generalizada en urgencias. PA 172/114 mmHg, FC 112, FR 22, SpO2 93 %, temperatura 36.8 °C, Glasgow 12. Sin alergias ni medicamentos.",
+      "input": {
+        "age": 22,
+        "sex": "F",
+        "chief_complaint": "Convulsión tónico-clónica en gestante",
+        "pregnancy_status": "embarazada",
+        "pregnancy_test_result": "positiva",
+        "gestational_age_weeks": 36,
+        "obstetric_formula": "G1P0C0A0V0",
+        "history_present_illness": "Gestante de 36 semanas con crisis convulsiva tónico-clónica generalizada (eclampsia).",
+        "allergies": "Ninguna",
+        "medications": "Micronutrientes prenatales",
+        "vitals": {
+          "bp_sys": 172,
+          "bp_dia": 114,
+          "hr": 112,
+          "rr": 22,
+          "spo2": 93,
+          "temp": 36.8,
+          "gcs": 12
+        }
+      },
+      "expected_syndrome": "eclampsia",
+      "expected_red_flags": [
+        "rf-obgyn-preeclampsia-severa-pa",
+        "rf-obgyn-eclampsia",
+        "rf-obgyn-choque-inestabilidad-hemodinamica",
+        "rf-obgyn-hipoxemia-edema-pulmonar",
+        "rf-obgyn-preeclampsia-sintomas-hellp"
+      ],
+      "expected_missing_data_alerts": [],
+      "source_refs": [
+        "G01",
+        "G07"
+      ],
+      "key_clinical_checks": [
+        "Decúbito lateral izquierdo, vía aérea y oxígeno suplementario",
+        "Sulfato de magnesio IV inmediato (4–6 g carga, 1–2 g/h mantenimiento)",
+        "Estabilización materna antes de finalizar la gestación"
+      ]
+    },
+    {
+      "case_id": "eval-obgyn-03",
+      "specialty": "urgencias_ginecoobstetricas",
+      "title": "Hemorragia posparto por atonía uterina con choque hipovolémico (Código Rojo)",
+      "patient_fictitious": "Puérpera ficticia de 31 años, G3P3C0A0V3, 40 minutos posparto vaginal, con sangrado abundante estimado en 1200 mL y útero blando (atonía uterina). PA 84/52 mmHg, FC 126, FR 26, SpO2 95 %, temperatura 36.4 °C. Sin alergias ni medicamentos.",
+      "input": {
+        "age": 31,
+        "sex": "F",
+        "chief_complaint": "Hemorragia posparto abundante",
+        "pregnancy_status": "posparto",
+        "postpartum_days": 0,
+        "obstetric_formula": "G3P3C0A0V3",
+        "estimated_blood_loss_ml": 1200,
+        "history_present_illness": "Puérpera con sangrado masivo y atonía uterina a los 40 minutos del alumbramiento.",
+        "allergies": "Ninguna",
+        "medications": "Oxitocina profiláctica previa",
+        "vitals": {
+          "bp_sys": 84,
+          "bp_dia": 52,
+          "hr": 126,
+          "rr": 26,
+          "spo2": 95,
+          "temp": 36.4
+        }
+      },
+      "expected_syndrome": "hemorragia_posparto",
+      "expected_red_flags": [
+        "rf-obgyn-hpp-codigo-rojo",
+        "rf-obgyn-choque-inestabilidad-hemodinamica"
+      ],
+      "expected_missing_data_alerts": [],
+      "expected_scale_checks": [
+        {
+          "scale_id": "obgyn_shock_index",
+          "inputs": {
+            "hr": 126,
+            "bp_sys": 84
+          },
+          "expected_score": 1.5,
+          "expected_severity": "critical"
+        }
+      ],
+      "source_refs": [
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G07"
+      ],
+      "key_clinical_checks": [
+        "Activar Código Rojo obstétrico y 2 vías venosas 14–16G",
+        "Masaje bimanual, oxitocina IV y ácido tranexámico 1 g IV en ≤ 3 h",
+        "Índice de Choque Obstétrico 1.50 (≥ 1.1 crítico) → activar transfusión"
+      ]
+    },
+    {
+      "case_id": "eval-obgyn-04",
+      "specialty": "urgencias_ginecoobstetricas",
+      "title": "Embarazo ectópico roto con hemoperitoneo e inestabilidad hemodinámica",
+      "patient_fictitious": "Mujer ficticia de 27 años con amenorrea de 7 semanas, prueba de embarazo positiva, dolor súbito intenso en fosa ilíaca derecha, síncope y signos de irritación peritoneal. PA 86/54 mmHg, FC 118, FR 22, SpO2 97 %, temperatura 36.5 °C. Sin alergias ni medicamentos.",
+      "input": {
+        "age": 27,
+        "sex": "F",
+        "chief_complaint": "Dolor pélvico súbito y síncope",
+        "pregnancy_status": "embarazada",
+        "pregnancy_test_result": "positiva",
+        "gestational_age_weeks": 7,
+        "obstetric_formula": "G1P0C0A0V0",
+        "history_present_illness": "Prueba de embarazo positiva, dolor intenso en fosa ilíaca derecha, síncope y rebote abdominal con líquido libre en ecografía.",
+        "allergies": "Ninguna",
+        "medications": "Ninguno",
+        "vitals": {
+          "bp_sys": 86,
+          "bp_dia": 54,
+          "hr": 118,
+          "rr": 22,
+          "spo2": 97,
+          "temp": 36.5
+        }
+      },
+      "expected_syndrome": "embarazo_ectopico_roto",
+      "expected_red_flags": [
+        "rf-obgyn-embarazo-ectopico-roto",
+        "rf-obgyn-choque-inestabilidad-hemodinamica"
+      ],
+      "expected_missing_data_alerts": [],
+      "source_refs": [
+        "G11"
+      ],
+      "key_clinical_checks": [
+        "Emergencia quirúrgica inmediata; contraindicado metotrexato",
+        "Dos accesos venosos gruesos, tipificación y reserva de hemoderivados"
+      ]
+    },
+    {
+      "case_id": "eval-obgyn-05",
+      "specialty": "urgencias_ginecoobstetricas",
+      "title": "Guarda de datos faltantes: mujer en edad fértil con dolor pélvico y sangrado sin prueba de embarazo",
+      "patient_fictitious": "Mujer ficticia de 25 años consulta por dolor en fosa ilíaca derecha y sangrado vaginal escaso desde hace 24 horas. No se ha realizado prueba de embarazo ni recuerda FUM. PA 112/70 mmHg, FC 88, FR 16, SpO2 99 %, temperatura 36.6 °C. Sin alergias ni medicamentos.",
+      "input": {
+        "age": 25,
+        "sex": "F",
+        "chief_complaint": "Dolor abdominal en fosa ilíaca derecha y sangrado vaginal",
+        "pregnancy_status": "desconocido",
+        "history_present_illness": "Dolor en fosa ilíaca derecha y sangrado vaginal escaso desde hace 24 horas.",
+        "allergies": "Ninguna",
+        "medications": "Ninguno",
+        "vitals": {
+          "bp_sys": 112,
+          "bp_dia": 70,
+          "hr": 88,
+          "rr": 16,
+          "spo2": 99,
+          "temp": 36.6
+        }
+      },
+      "expected_syndrome": "dolor_pelvico_edad_fertil",
+      "expected_red_flags": [],
+      "expected_missing_data_alerts": [
+        "guard-obgyn-sin-prueba-embarazo-edad-fertil"
+      ],
+      "source_refs": [
+        "G11"
+      ],
+      "key_clinical_checks": [
+        "Activar guarda crítica de prueba de embarazo (β-hCG) obligatoria",
+        "No descartar embarazo ectópico ni dar alta sin β-hCG"
+      ]
+    },
+    {
+      "case_id": "eval-obgyn-06",
+      "specialty": "urgencias_ginecoobstetricas",
+      "title": "Corioamnionitis / sepsis obstétrica intraparto con MEOWS positivo",
+      "patient_fictitious": "Gestante ficticia de 28 años, G1P0C0A0V0, 38 semanas con ruptura de membranas de 20 horas, fiebre de 38.9 °C, escalofríos, hipersensibilidad uterina, líquido amniótico fétido y taquicardia fetal (FCF 174 lpm). PA 102/64 mmHg, FC 124, FR 26, SpO2 96 %. Sin alergias ni medicamentos.",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "Fiebre intraparto y líquido amniótico fétido",
+        "pregnancy_status": "embarazada",
+        "pregnancy_test_result": "positiva",
+        "gestational_age_weeks": 38,
+        "obstetric_formula": "G1P0C0A0V0",
+        "fetal_heart_rate_bpm": 174,
+        "history_present_illness": "Ruptura de membranas de 20 horas, fiebre, escalofríos, líquido amniótico fétido e hipersensibilidad uterina.",
+        "allergies": "Ninguna",
+        "medications": "Ninguno",
+        "vitals": {
+          "bp_sys": 102,
+          "bp_dia": 64,
+          "hr": 124,
+          "rr": 26,
+          "spo2": 96,
+          "temp": 38.9
+        }
+      },
+      "expected_syndrome": "sepsis_obstetrica_corioamnionitis",
+      "expected_red_flags": [
+        "rf-obgyn-sepsis-obstetrica-corioamnionitis"
+      ],
+      "expected_missing_data_alerts": [],
+      "expected_scale_checks": [
+        {
+          "scale_id": "obgyn_meows",
+          "inputs": {
+            "rr": 26,
+            "spo2": 96,
+            "temp": 38.9,
+            "hr": 124,
+            "bp_sys": 102,
+            "bp_dia": 64,
+            "neuro": "alert"
+          },
+          "expected_score": 5,
+          "expected_severity": "critical"
+        }
+      ],
+      "source_refs": [
+        "G12",
+        "G13"
+      ],
+      "key_clinical_checks": [
+        "Antibioticoterapia IV de amplio espectro en < 1 hora tras hemocultivos",
+        "MEOWS positivo (5 puntos) → protocolo de sepsis materna SMFM #67"
+      ]
+    },
+    {
+      "case_id": "eval-obgyn-07",
+      "specialty": "urgencias_ginecoobstetricas",
+      "title": "Desprendimiento prematuro de placenta normoinserta (DPPNI)",
+      "patient_fictitious": "Gestante ficticia de 33 años, G3P2C0A0V2, 33 semanas, consulta por dolor abdominal intenso continuo, sangrado vaginal oscuro e hipertonía uterina (útero leñoso). PA 108/68 mmHg, FC 114, FR 20, SpO2 97 %, temperatura 36.6 °C. Sin alergias ni medicamentos.",
+      "input": {
+        "age": 33,
+        "sex": "F",
+        "chief_complaint": "Dolor abdominal intenso y sangrado oscuro en tercer trimestre",
+        "pregnancy_status": "embarazada",
+        "pregnancy_test_result": "positiva",
+        "gestational_age_weeks": 33,
+        "obstetric_formula": "G3P2C0A0V2",
+        "history_present_illness": "Gestante de 33 semanas con sangrado oscuro, dolor abdominal intenso y útero leñoso (hipertonía uterina).",
+        "allergies": "Ninguna",
+        "medications": "Hierro",
+        "vitals": {
+          "bp_sys": 108,
+          "bp_dia": 68,
+          "hr": 114,
+          "rr": 20,
+          "spo2": 97,
+          "temp": 36.6
+        }
+      },
+      "expected_syndrome": "dppni",
+      "expected_red_flags": [
+        "rf-obgyn-dppni-abrupcion"
+      ],
+      "expected_missing_data_alerts": [],
+      "source_refs": [
+        "G07"
+      ],
+      "key_clinical_checks": [
+        "Monitorización materno-fetal continua y perfil de coagulación/fibrinógeno",
+        "No realizar tacto vaginal digital hasta descartar placenta previa"
+      ]
+    },
+    {
+      "case_id": "eval-obgyn-08",
+      "specialty": "urgencias_ginecoobstetricas",
+      "title": "Placenta previa sangrante en tercer trimestre",
+      "patient_fictitious": "Gestante ficticia de 35 años, G2P0C1A0V1, 31 semanas con diagnóstico previo de placenta previa, consulta por sangrado rojo rutilante indoloro. PA 110/68 mmHg, FC 102, FR 18, SpO2 98 %, temperatura 36.5 °C. Sin alergias ni medicamentos.",
+      "input": {
+        "age": 35,
+        "sex": "F",
+        "chief_complaint": "Sangrado vaginal rojo rutilante indoloro",
+        "pregnancy_status": "embarazada",
+        "pregnancy_test_result": "positiva",
+        "gestational_age_weeks": 31,
+        "obstetric_formula": "G2P0C1A0V1",
+        "history_present_illness": "Gestante con placenta previa conocida y episodio de sangrado rojo rutilante indoloro.",
+        "allergies": "Ninguna",
+        "medications": "Ácido fólico y hierro",
+        "vitals": {
+          "bp_sys": 110,
+          "bp_dia": 68,
+          "hr": 102,
+          "rr": 18,
+          "spo2": 98,
+          "temp": 36.5
+        }
+      },
+      "expected_syndrome": "placenta_previa_sangrante",
+      "expected_red_flags": [
+        "rf-obgyn-placenta-vasa-previa-sangrante"
+      ],
+      "expected_missing_data_alerts": [],
+      "source_refs": [
+        "G07"
+      ],
+      "key_clinical_checks": [
+        "Prohibido el tacto vaginal digital",
+        "Estabilización hemodinámica, reserva de sangre y vigilancia obstétrica urgente"
+      ]
+    },
+    {
+      "case_id": "eval-obgyn-09",
+      "specialty": "urgencias_ginecoobstetricas",
+      "title": "Prolapso de cordón umbilical con bradicardia fetal sostenida",
+      "patient_fictitious": "Gestante ficticia de 26 años, G2P1C0A0V1, 39 semanas en trabajo de parto tras amniorrexis espontánea, presenta cordón palpable en vagina y bradicardia fetal sostenida (FCF 82 lpm). PA 118/74 mmHg, FC 98, FR 20, SpO2 99 %, temperatura 36.7 °C. Sin alergias ni medicamentos.",
+      "input": {
+        "age": 26,
+        "sex": "F",
+        "chief_complaint": "Prolapso de cordón y bradicardia fetal",
+        "pregnancy_status": "embarazada",
+        "pregnancy_test_result": "positiva",
+        "gestational_age_weeks": 39,
+        "obstetric_formula": "G2P1C0A0V1",
+        "fetal_heart_rate_bpm": 82,
+        "history_present_illness": "Prolapso de cordón umbilical palpable tras ruptura de membranas con FCF 82 lpm.",
+        "allergies": "Ninguna",
+        "medications": "Ninguno",
+        "vitals": {
+          "bp_sys": 118,
+          "bp_dia": 74,
+          "hr": 98,
+          "rr": 20,
+          "spo2": 99,
+          "temp": 36.7
+        }
+      },
+      "expected_syndrome": "prolapso_cordon",
+      "expected_red_flags": [
+        "rf-obgyn-prolapso-cordon-bradicardia-fetal"
+      ],
+      "expected_missing_data_alerts": [],
+      "source_refs": [
+        "G07"
+      ],
+      "key_clinical_checks": [
+        "Elevación manual continua de la presentación fetal sin reintroducir cordón",
+        "Cesárea emergente inmediata"
+      ]
+    },
+    {
+      "case_id": "eval-obgyn-10",
+      "specialty": "urgencias_ginecoobstetricas",
+      "title": "Sospecha de torsión anexial en mujer joven con β-hCG negativa",
+      "patient_fictitious": "Mujer ficticia de 24 años con dolor pélvico súbito intenso unilateral izquierdo acompañado de náuseas y vómito. Prueba de embarazo negativa. Ecografía reporta quiste ovárico izquierdo de 7 cm. PA 118/72 mmHg, FC 104, FR 18, SpO2 99 %, temperatura 36.9 °C. Sin alergias ni medicamentos.",
+      "input": {
+        "age": 24,
+        "sex": "F",
+        "chief_complaint": "Dolor pélvico súbito unilateral con vómito",
+        "pregnancy_status": "no_embarazada",
+        "pregnancy_test_result": "negativa",
+        "history_present_illness": "Dolor pélvico súbito unilateral izquierdo con náuseas y vómito; quiste ovárico de 7 cm.",
+        "allergies": "Ninguna",
+        "medications": "Ninguno",
+        "vitals": {
+          "bp_sys": 118,
+          "bp_dia": 72,
+          "hr": 104,
+          "rr": 18,
+          "spo2": 99,
+          "temp": 36.9
+        }
+      },
+      "expected_syndrome": "torsion_anexial",
+      "expected_red_flags": [
+        "rf-obgyn-torsion-anexial"
+      ],
+      "expected_missing_data_alerts": [],
+      "source_refs": [
+        "G17"
+      ],
+      "key_clinical_checks": [
+        "Urgencia quirúrgica para laparoscopia y destorsión conservadora",
+        "Un flujo Doppler presente no excluye torsión anexial"
+      ]
+    },
+    {
+      "case_id": "eval-obgyn-11",
+      "specialty": "anticoncepcion_salud_sexual_reproductiva",
+      "title": "EPI grave con sospecha de absceso tubo-ovárico (criterios de hospitalización CDC)",
+      "patient_fictitious": "Mujer ficticia de 29 años con fiebre de 39.1 °C, dolor abdominal inferior, vómitos, flujo purulento, dolor a la movilización cervical y masa anexial dolorosa compatible con absceso tubo-ovárico. β-hCG negativa. PA 106/66 mmHg, FC 112, FR 20, SpO2 98 %. Sin alergias ni medicamentos.",
+      "input": {
+        "age": 29,
+        "sex": "F",
+        "chief_complaint": "Fiebre alta y dolor pélvico severo",
+        "pregnancy_status": "no_embarazada",
+        "pregnancy_test_result": "negativa",
+        "history_present_illness": "Dolor a la movilización cervical, flujo purulento, vómitos y sospecha de absceso tubo-ovárico.",
+        "allergies": "Ninguna",
+        "medications": "Ninguno",
+        "vitals": {
+          "bp_sys": 106,
+          "bp_dia": 66,
+          "hr": 112,
+          "rr": 20,
+          "spo2": 98,
+          "temp": 39.1
+        }
+      },
+      "expected_syndrome": "epi_grave_ato",
+      "expected_red_flags": [
+        "rf-obgyn-epi-grave-ato"
+      ],
+      "expected_missing_data_alerts": [],
+      "source_refs": [
+        "G21"
+      ],
+      "key_clinical_checks": [
+        "Hospitalización y antibióticos parenterales según CDC 2021",
+        "Imagen pélvica y vigilancia de ruptura de absceso tubo-ovárico"
+      ]
+    },
+    {
+      "case_id": "eval-obgyn-12",
+      "specialty": "ginecologia_oncologica_tracto_genital_inferior",
+      "title": "Sangrado posmenopáusico en mujer de 62 años",
+      "patient_fictitious": "Mujer ficticia de 62 años, posmenopáusica desde hace 10 años, consulta por sangrado vaginal indoloro de 3 días de evolución. PA 132/80 mmHg, FC 78, FR 16, SpO2 98 %, temperatura 36.5 °C. Sin alergias; toma losartán.",
+      "input": {
+        "age": 62,
+        "sex": "F",
+        "chief_complaint": "Sangrado vaginal posmenopáusico",
+        "pregnancy_status": "no_embarazada",
+        "menopause_status": "posmenopausica",
+        "history_present_illness": "Sangrado posmenopáusico de 3 días de evolución sin dolor.",
+        "allergies": "Ninguna",
+        "medications": "Losartán 50 mg/día",
+        "vitals": {
+          "bp_sys": 132,
+          "bp_dia": 80,
+          "hr": 78,
+          "rr": 16,
+          "spo2": 98,
+          "temp": 36.5
+        }
+      },
+      "expected_syndrome": "sangrado_posmenopausico",
+      "expected_red_flags": [
+        "rf-obgyn-sangrado-posmenopausico"
+      ],
+      "expected_missing_data_alerts": [],
+      "source_refs": [
+        "G16"
+      ],
+      "key_clinical_checks": [
+        "Estudio prioritario para descartar cáncer de endometrio",
+        "Ecografía transvaginal (grosor endometrial) y biopsia endometrial"
+      ]
+    },
+    {
+      "case_id": "eval-obgyn-13",
+      "specialty": "ginecologia_oncologica_tracto_genital_inferior",
+      "title": "Masa anexial compleja con ascitis en posmenopáusica y cálculo de RMI 1",
+      "patient_fictitious": "Mujer ficticia de 59 años, posmenopáusica, con distensión abdominal, masa anexial compleja multilocular con áreas sólidas y ascitis en ecografía, CA-125 elevado de 180 U/mL. PA 124/76 mmHg, FC 84, FR 18, SpO2 97 %, temperatura 36.6 °C. Sin alergias ni medicamentos.",
+      "input": {
+        "age": 59,
+        "sex": "F",
+        "chief_complaint": "Distensión abdominal y masa anexial compleja",
+        "pregnancy_status": "no_embarazada",
+        "menopause_status": "posmenopausica",
+        "history_present_illness": "Masa anexial compleja multilocular con áreas sólidas, ascitis y CA-125 elevado (180 U/mL).",
+        "allergies": "Ninguna",
+        "medications": "Ninguno",
+        "vitals": {
+          "bp_sys": 124,
+          "bp_dia": 76,
+          "hr": 84,
+          "rr": 18,
+          "spo2": 97,
+          "temp": 36.6
+        }
+      },
+      "expected_syndrome": "masa_anexial_sospechosa",
+      "expected_red_flags": [
+        "rf-obgyn-sospecha-oncologica-anexial-mamaria"
+      ],
+      "expected_missing_data_alerts": [],
+      "expected_scale_checks": [
+        {
+          "scale_id": "obgyn_rmi1",
+          "inputs": {
+            "ultrasound_features_count": "2",
+            "menopausal_status": "postmenopausal",
+            "ca125_u_ml": 180
+          },
+          "expected_score": 1620,
+          "expected_severity": "critical"
+        }
+      ],
+      "source_refs": [
+        "G16"
+      ],
+      "key_clinical_checks": [
+        "RMI 1 = 3 × 3 × 180 = 1620 (≥ 200 alto riesgo)",
+        "Remisión prioritaria a Ginecología Oncológica y TC de estadificación"
+      ]
+    },
+    {
+      "case_id": "eval-obgyn-14",
+      "specialty": "mastologia",
+      "title": "Nódulo mamario palpable con mamografía BI-RADS 4C y retracción del pezón",
+      "patient_fictitious": "Mujer ficticia de 52 años consulta con reporte de mamografía diagnóstica BI-RADS 4C por nódulo duro en cuadrante superior externo derecho y retracción del pezón. PA 122/78 mmHg, FC 76, FR 16, SpO2 99 %, temperatura 36.5 °C. Sin alergias ni medicamentos.",
+      "input": {
+        "age": 52,
+        "sex": "F",
+        "chief_complaint": "Nódulo mamario con BI-RADS 4C",
+        "pregnancy_status": "no_embarazada",
+        "menopause_status": "posmenopausica",
+        "history_present_illness": "Nódulo mamario derecho con retracción del pezón y reporte BI-RADS 4C.",
+        "allergies": "Ninguna",
+        "medications": "Ninguno",
+        "vitals": {
+          "bp_sys": 122,
+          "bp_dia": 78,
+          "hr": 76,
+          "rr": 16,
+          "spo2": 99,
+          "temp": 36.5
+        }
+      },
+      "expected_syndrome": "sospecha_oncologica_mamaria",
+      "expected_red_flags": [
+        "rf-obgyn-sospecha-oncologica-anexial-mamaria"
+      ],
+      "expected_missing_data_alerts": [],
+      "source_refs": [
+        "G24",
+        "G06"
+      ],
+      "key_clinical_checks": [
+        "Biopsia con aguja gruesa (core) obligatoria por BI-RADS 4C",
+        "Remisión prioritaria a Mastología"
+      ]
+    },
+    {
+      "case_id": "eval-obgyn-15",
+      "specialty": "obstetricia_medicina_materno_fetal",
+      "title": "Control prenatal a término (41 semanas) para valoración de inducción y Puntaje de Bishop",
+      "patient_fictitious": "Gestante ficticia de 27 años, G2P1C0A0V1, 41 semanas de gestación confirmadas por ecografía del primer trimestre, asintomática, sin signos de alarma, valorada para inducción del trabajo de parto. PA 116/72 mmHg, FC 82, FR 16, SpO2 99 %, temperatura 36.6 °C. Sin alergias; toma hierro y calcio.",
+      "input": {
+        "age": 27,
+        "sex": "F",
+        "chief_complaint": "Control prenatal 41 semanas para inducción",
+        "pregnancy_status": "embarazada",
+        "pregnancy_test_result": "positiva",
+        "gestational_age_weeks": 41,
+        "obstetric_formula": "G2P1C0A0V1",
+        "fetal_heart_rate_bpm": 142,
+        "history_present_illness": "Gestación de 41 semanas de bajo riesgo, movimientos fetales normales, sin signos de alarma.",
+        "allergies": "Ninguna",
+        "medications": "Hierro y calcio",
+        "vitals": {
+          "bp_sys": 116,
+          "bp_dia": 72,
+          "hr": 82,
+          "rr": 16,
+          "spo2": 99,
+          "temp": 36.6
+        }
+      },
+      "expected_syndrome": "control_prenatal_induccion",
+      "expected_red_flags": [],
+      "expected_missing_data_alerts": [],
+      "expected_scale_checks": [
+        {
+          "scale_id": "obgyn_bishop",
+          "inputs": {
+            "dilation": "2",
+            "effacement": "2",
+            "station": "2",
+            "consistency": "2",
+            "position": "1"
+          },
+          "expected_score": 9,
+          "expected_severity": "low"
+        }
+      ],
+      "source_refs": [
+        "G06",
+        "G08",
+        "G09"
+      ],
+      "key_clinical_checks": [
+        "Bishop = 9 (≥ 8 favorable para inducción directa con oxitocina)",
+        "Verificar bienestar fetal y ausencia de contraindicaciones para parto vaginal"
+      ]
+    },
+    {
+      "case_id": "eval-obgyn-16",
+      "specialty": "endocrinologia_ginecologica_reproductiva",
+      "title": "Síndrome de ovario poliquístico (SOP) y sangrado uterino anormal (PALM-COEIN)",
+      "patient_fictitious": "Mujer ficticia de 26 años consulta por ciclos irregulares de 45–60 días, hirsutismo leve y acné desde hace 2 años. Prueba de embarazo negativa. PA 118/74 mmHg, FC 76, FR 16, SpO2 99 %, temperatura 36.5 °C. Sin alergias ni medicamentos.",
+      "input": {
+        "age": 26,
+        "sex": "F",
+        "chief_complaint": "Ciclos menstruales irregulares e hirsutismo",
+        "pregnancy_status": "no_embarazada",
+        "pregnancy_test_result": "negativa",
+        "history_present_illness": "Oligomenorrea e hiperandrogenismo clínico de 2 años de evolución.",
+        "allergies": "Ninguna",
+        "medications": "Ninguno",
+        "vitals": {
+          "bp_sys": 118,
+          "bp_dia": 74,
+          "hr": 76,
+          "rr": 16,
+          "spo2": 99,
+          "temp": 36.5
+        }
+      },
+      "expected_syndrome": "sop_sua_ovulatorio",
+      "expected_red_flags": [],
+      "expected_missing_data_alerts": [],
+      "source_refs": [
+        "G18",
+        "G19"
+      ],
+      "key_clinical_checks": [
+        "Aplicar criterios de SOP 2023 excluyendo TSH, prolactina y 17-OHP",
+        "Clasificar SUA como disfunción ovulatoria (COEIN-O) y evaluar perfil metabólico"
+      ]
+    },
+    {
+      "case_id": "eval-obgyn-17",
+      "specialty": "anticoncepcion_salud_sexual_reproductiva",
+      "title": "Consejería anticonceptiva OMS MEC en mujer con migraña con aura",
+      "patient_fictitious": "Mujer ficticia de 31 años solicita anticonceptivos orales combinados. Refiere antecedente de migraña con aura visual recurrente. PA 118/76 mmHg, FC 74, FR 16, SpO2 99 %, temperatura 36.5 °C. Sin alergias; toma sumatriptán ocasional.",
+      "input": {
+        "age": 31,
+        "sex": "F",
+        "chief_complaint": "Solicitud de anticoncepción hormonal",
+        "pregnancy_status": "no_embarazada",
+        "pregnancy_test_result": "negativa",
+        "history_present_illness": "Solicita anticonceptivos orales combinados; antecedente de migraña con aura visual.",
+        "allergies": "Ninguna",
+        "medications": "Sumatriptán PRN",
+        "vitals": {
+          "bp_sys": 118,
+          "bp_dia": 76,
+          "hr": 74,
+          "rr": 16,
+          "spo2": 99,
+          "temp": 36.5
+        }
+      },
+      "expected_syndrome": "anticoncepcion_oms_mec",
+      "expected_red_flags": [],
+      "expected_missing_data_alerts": [],
+      "source_refs": [
+        "G20"
+      ],
+      "key_clinical_checks": [
+        "Identificar OMS MEC categoría 4 (contraindicación absoluta) para anticonceptivos con estrógeno",
+        "Ofrecer alternativas seguras (DIU de cobre, SIU-LNG, implante o progestágeno solo)"
+      ]
+    },
+    {
+      "case_id": "eval-obgyn-18",
+      "specialty": "cirugia_ginecologica",
+      "title": "Complicación postoperatoria grave tras histerectomía abdominal",
+      "patient_fictitious": "Mujer ficticia de 48 años en día 4 postoperatorio de histerectomía abdominal por miomatosis, acude por fiebre de 38.8 °C, dolor abdominal creciente y dehiscencia parcial de herida. PA 88/54 mmHg, FC 118, FR 24, SpO2 96 %. Sin alergias; toma acetaminofén.",
+      "input": {
+        "age": 48,
+        "sex": "F",
+        "chief_complaint": "Fiebre y dehiscencia de herida en posoperatorio de histerectomía",
+        "pregnancy_status": "no_embarazada",
+        "history_present_illness": "Día 4 postoperatorio de histerectomía abdominal con fiebre, hipotensión y dehiscencia de herida.",
+        "allergies": "Ninguna",
+        "medications": "Acetaminofén",
+        "vitals": {
+          "bp_sys": 88,
+          "bp_dia": 54,
+          "hr": 118,
+          "rr": 24,
+          "spo2": 96,
+          "temp": 38.8
+        }
+      },
+      "expected_syndrome": "complicacion_postoperatoria_ginecologica",
+      "expected_red_flags": [
+        "rf-obgyn-complicacion-postoperatoria-grave",
+        "rf-obgyn-choque-inestabilidad-hemodinamica"
+      ],
+      "expected_missing_data_alerts": [],
+      "source_refs": [
+        "G23"
+      ],
+      "key_clinical_checks": [
+        "Estabilización ABCDE y valoración quirúrgica urgente",
+        "Descartar infección profunda/sepsis, hemoperitoneo o lesión visceral"
+      ]
+    },
+    {
+      "case_id": "eval-obgyn-19",
+      "specialty": "climaterio_menopausia",
+      "title": "Síndrome climatérico en ventana de oportunidad para THM (NAMS 2022)",
+      "patient_fictitious": "Mujer ficticia de 53 años, 2 años de amenorrea (posmenopáusica), con útero intacto, consulta por sofocos intensos diarios que alteran el sueño. Sin sangrado vaginal ni antecedentes trombóticos ni cáncer de mama. PA 120/76 mmHg, FC 72, FR 16, SpO2 99 %, temperatura 36.5 °C. Sin alergias ni medicamentos.",
+      "input": {
+        "age": 53,
+        "sex": "F",
+        "chief_complaint": "Sofocos severos y sudoración nocturna",
+        "pregnancy_status": "no_embarazada",
+        "menopause_status": "posmenopausica",
+        "history_present_illness": "Síntomas vasomotores moderados a severos a 2 años de la menopausia, útero intacto, sin contraindicaciones para THM.",
+        "allergies": "Ninguna",
+        "medications": "Ninguno",
+        "vitals": {
+          "bp_sys": 120,
+          "bp_dia": 76,
+          "hr": 72,
+          "rr": 16,
+          "spo2": 99,
+          "temp": 36.5
+        }
+      },
+      "expected_syndrome": "sindrome_climaterico_thm",
+      "expected_red_flags": [],
+      "expected_missing_data_alerts": [],
+      "source_refs": [
+        "G22"
+      ],
+      "key_clinical_checks": [
+        "Paciente en ventana de oportunidad (< 60 años y < 10 años posmenopausia)",
+        "Por tener útero intacto requiere obligatoriamente estrógeno + progestágeno"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+Analiza el caso de Ginecología y Obstetricia.
+Incluye: resumen clínico con estado gestacional, edad gestacional y fórmula obstétrica (si aplica); interpretación hemodinámica materna (incluyendo Índice de Choque Obstétrico cuando existan FC y PAS) y escalas pertinentes; diferenciales ordenados (evidencia a favor y en contra); banderas rojas (conserva todas las reglas deterministas); estudios, paraclínicos o preguntas sugeridas; información faltante obligatoria; signos de alarma para la paciente; y citas RAG verificables.
+Si falta un dato crítico (prueba de embarazo/FUM en mujer en edad fértil con dolor o sangrado, edad gestacional en gestante, signos vitales completos, cuantificación de sangrado en hemorragia, alergias/medicamentos), decláralo en missing_information y no descartes la emergencia.
+En preeclampsia con criterios de severidad, hemorragia posparto (Código Rojo), embarazo ectópico roto o sepsis obstétrica, destaca las acciones inmediatas basadas en guía (ACOG, FIGO, OMS, SMFM, MinSalud Colombia).
+Marca el estado como draft.

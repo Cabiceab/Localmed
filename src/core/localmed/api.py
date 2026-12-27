@@ -304,8 +304,10 @@ def create_app() -> FastAPI:
         case_input = body.input
         if body.module_id == "cirugia-general":
             case_input = _normalize_cg_input(case_input, case_id)
-        elif body.module_id == "medicina-interna":
+        elif body.module_id in {"medicina-interna", "ginecologia_obstetricia"}:
             case_input = _sanitize_vitals(case_input)
+            if body.module_id == "ginecologia_obstetricia":
+                case_input = _sanitize_obgyn_numbers(case_input)
         persist_case(get_state().conn, case_id, body.module_id, case_input, None, "analyzing")
 
         def events():
@@ -394,8 +396,33 @@ def create_app() -> FastAPI:
                     "url": src.get("url"),
                     "redistribution": src.get("redistribution_in_software"),
                 })
+        obgyn_sources = sources_dir() / "ginecologia_obstetricia" / "sources.json"
+        if obgyn_sources.is_file():
+            data = json.loads(obgyn_sources.read_text(encoding="utf-8"))
+            for src in data.get("sources") or []:
+                items.append({
+                    "module": "ginecologia_obstetricia",
+                    "source_id": src.get("source_id"),
+                    "title": src.get("title"),
+                    "year": src.get("year"),
+                    "license": src.get("license"),
+                    "url": src.get("url"),
+                    "attribution": f"{src.get('title')} ({src.get('year')}). {src.get('license')}. {src.get('url')}",
+                })
+        mi_sources = sources_dir() / "medicina-interna" / "sources.json"
+        if mi_sources.is_file():
+            data = json.loads(mi_sources.read_text(encoding="utf-8"))
+            for src in data.get("sources") or []:
+                items.append({
+                    "module": "medicina-interna",
+                    "source_id": src.get("source_id"),
+                    "title": src.get("title"),
+                    "year": src.get("year"),
+                    "license": src.get("license"),
+                    "url": src.get("url"),
+                })
         return {
-            "attribution_note": "Las fuentes de Cirugía General incluidas en el RAG son CC BY 4.0 (y una CC BY 2.0 según el especialista) y requieren atribución. Radiología usa síntesis originales; el catálogo indica qué fuentes son solo referencia.",
+            "attribution_note": "Las fuentes de Cirugía General incluidas en el RAG son CC BY 4.0 (y una CC BY 2.0 según el especialista) y requieren atribución. Radiología y Ginecología y Obstetricia usan síntesis originales; el catálogo indica qué fuentes son solo referencia.",
             "sources": items,
         }
 
@@ -1013,6 +1040,27 @@ def _sanitize_vitals(payload: dict[str, Any]) -> dict[str, Any]:
             except (TypeError, ValueError):
                 cleaned[key] = None
     data["vitals"] = cleaned
+    return data
+
+
+def _sanitize_obgyn_numbers(payload: dict[str, Any]) -> dict[str, Any]:
+    data = dict(payload)
+    for key in (
+        "age",
+        "gestational_age_weeks",
+        "postpartum_days",
+        "estimated_blood_loss_ml",
+        "fetal_heart_rate_bpm",
+    ):
+        value = data.get(key)
+        if value in ("", None):
+            if key != "age":
+                data[key] = None
+            continue
+        try:
+            data[key] = float(value)
+        except (TypeError, ValueError):
+            data[key] = None if key != "age" else data.get(key)
     return data
 
 

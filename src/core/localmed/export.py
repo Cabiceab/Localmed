@@ -99,6 +99,7 @@ def render_document(payload: dict[str, Any], banner: str, markdown: bool = False
         lines.append(heading("Citas"))
         for cite in payload["citations"]:
             lines.append(f"- {plain_text(cite.get('title') or cite.get('fuente') or cite.get('doc_id') or cite.get('source_id'))} / {plain_text(cite.get('section') or cite.get('seccion'))} [{cite.get('chunk_id')}]")
+        lines.append("")
     lines.append("Documento de apoyo. El médico tratante debe revisar y firmar el contenido clínico.")
     return "\n".join(lines).strip() + "\n"
 

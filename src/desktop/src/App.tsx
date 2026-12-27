@@ -27,7 +27,14 @@ function sanitizeCaseInput(input: any) {
   for (const [key, value] of Object.entries(input.vitals || {})) {
     vitals[key] = value === "" || value == null || Number.isNaN(Number(value)) ? null : Number(value);
   }
-  return { ...input, vitals };
+  const numericKeys = ["age", "gestational_age_weeks", "postpartum_days", "estimated_blood_loss_ml", "fetal_heart_rate_bpm"];
+  const next = { ...input, vitals };
+  for (const key of numericKeys) {
+    if (!(key in next)) continue;
+    const value = next[key];
+    next[key] = value === "" || value == null || Number.isNaN(Number(value)) ? (key === "age" ? next[key] : null) : Number(value);
+  }
+  return next;
 }
 
 export default function App() {

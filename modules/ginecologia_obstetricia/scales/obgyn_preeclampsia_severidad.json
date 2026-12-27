@@ -1,0 +1,168 @@
+{
+  "id": "obgyn_preeclampsia_severidad",
+  "name": "Criterios determinísticos de preeclampsia con características de severidad (ACOG PB 222)",
+  "kind": "sum",
+  "citation": "ACOG Practice Bulletin No. 222: Gestational Hypertension and Preeclampsia. Obstet Gynecol. 2020;135(6):e237-e260.",
+  "source_refs": [
+    "G01",
+    "G07"
+  ],
+  "population": "Gestantes ≥ 20 semanas o puérperas con sospecha o diagnóstico de trastorno hipertensivo del embarazo",
+  "inputs": [
+    {
+      "id": "bp_sys",
+      "label": "Presión arterial sistólica (mmHg)",
+      "type": "number",
+      "required": true
+    },
+    {
+      "id": "bp_dia",
+      "label": "Presión arterial diastólica (mmHg)",
+      "type": "number",
+      "required": true
+    },
+    {
+      "id": "platelets_k",
+      "label": "Plaquetas (×10³/μL; ej. 95 = 95.000/μL)",
+      "type": "number",
+      "required": false
+    },
+    {
+      "id": "creatinine_mg_dl",
+      "label": "Creatinina sérica (mg/dL)",
+      "type": "number",
+      "required": false
+    },
+    {
+      "id": "creatinine_doubled",
+      "label": "Duplicación de creatinina basal sin otra enfermedad renal",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "id": "transaminases_ge_2x",
+      "label": "AST o ALT ≥ 2 veces el límite superior normal",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "id": "ruq_epigastric_pain",
+      "label": "Dolor persistente grave en CSD/epigastrio refractario a medicación",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "id": "pulmonary_edema",
+      "label": "Edema pulmonar",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "id": "neurologic_visual",
+      "label": "Cefalea de nueva aparición refractaria o síntomas visuales (escotomas, fosfenos, visión borrosa)",
+      "type": "boolean",
+      "required": false
+    }
+  ],
+  "rules": [
+    {
+      "id": "pe_bp_severe",
+      "label": "PA en rango severo (PAS ≥ 160 o PAD ≥ 110 mmHg)",
+      "points": 1,
+      "when": {
+        "any": [
+          {
+            "field": "bp_sys",
+            "op": "gte",
+            "value": 160
+          },
+          {
+            "field": "bp_dia",
+            "op": "gte",
+            "value": 110
+          }
+        ]
+      }
+    },
+    {
+      "id": "pe_thrombocytopenia",
+      "label": "Trombocitopenia (plaquetas < 100 ×10³/μL)",
+      "points": 1,
+      "when": {
+        "field": "platelets_k",
+        "op": "lt",
+        "value": 100
+      }
+    },
+    {
+      "id": "pe_renal",
+      "label": "Insuficiencia renal (creatinina > 1.1 mg/dL o duplicación basal)",
+      "points": 1,
+      "when": {
+        "any": [
+          {
+            "field": "creatinine_mg_dl",
+            "op": "gt",
+            "value": 1.1
+          },
+          {
+            "field": "creatinine_doubled",
+            "op": "truthy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pe_hepatic",
+      "label": "Compromiso hepático (transaminasas ≥ 2× LSN o dolor persistente en CSD/epigastrio)",
+      "points": 1,
+      "when": {
+        "any": [
+          {
+            "field": "transaminases_ge_2x",
+            "op": "truthy"
+          },
+          {
+            "field": "ruq_epigastric_pain",
+            "op": "truthy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pe_pulmonary_edema",
+      "label": "Edema pulmonar",
+      "points": 1,
+      "when": {
+        "field": "pulmonary_edema",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "pe_neuro_visual",
+      "label": "Cefalea refractaria de nueva aparición o síntomas visuales",
+      "points": 1,
+      "when": {
+        "field": "neurologic_visual",
+        "op": "truthy"
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 0,
+      "severity": "low",
+      "interpretation": "0 criterios de severidad registrados en los parámetros evaluados.",
+      "action": "Si PA ≥ 140/90 mmHg, completar estudio completo de preeclampsia (proteinuria, hemograma, creatinina, AST/ALT) y vigilancia estrecha materno-fetal."
+    },
+    {
+      "min": 1,
+      "max": 6,
+      "severity": "critical",
+      "interpretation": "Preeclampsia con características de severidad (≥ 1 criterio ACOG PB 222 presente).",
+      "action": "Manejo hospitalario urgente: antihipertensivo rápido si PA ≥ 160/110 mmHg (en 30–60 min), sulfato de magnesio para prevención de eclampsia, paraclínicos completos (descartar HELLP) y planificación obstétrica según edad gestacional y estabilidad materno-fetal."
+    }
+  ],
+  "notes": "La proteinuria masiva y la restricción del crecimiento fetal ya no forman parte de los criterios de severidad ACOG 2020 por sí solas, aunque exigen vigilancia estrecha. Cualquier criterio aislado define severidad."
+}

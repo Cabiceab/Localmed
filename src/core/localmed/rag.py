@@ -238,6 +238,13 @@ def _connect_index(path: Path) -> sqlite3.Connection:
 
 
 SKIP_MD = {"rag_schema.md", "readme.md", "catalogo-fuentes-y-licencias.md", "sources_catalog.md", "sources.md"}
+SKIP_MODULE_PARTS = {"eval", "prototype", "templates", "prompts"}
+
+
+def _skip_module_markdown(path: Path) -> bool:
+    if path.name.lower() in SKIP_MD:
+        return True
+    return any(part in SKIP_MODULE_PARTS for part in path.parts)
 
 
 def source_fingerprint(module_id: str) -> str:
@@ -273,7 +280,7 @@ def build_index(module_id: str, embedder: Embedder | None = None) -> dict[str, A
     module_root = modules_dir() / module_id
     if module_root.is_dir() and module_id != "radiologia":
         for path in sorted(module_root.rglob("*.md")):
-            if "eval" in path.parts or "prototype" in path.parts:
+            if _skip_module_markdown(path):
                 continue
             chunks.extend(chunk_markdown(path, module_id))
     seen = set()

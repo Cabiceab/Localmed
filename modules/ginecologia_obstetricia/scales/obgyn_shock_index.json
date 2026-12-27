@@ -1,0 +1,52 @@
+{
+  "id": "obgyn_shock_index",
+  "name": "Índice de Choque Obstétrico (Obstetric Shock Index = FC / PAS)",
+  "kind": "formula",
+  "formula": "obgyn_shock_index",
+  "formula_expression": "round(hr / bp_sys, 2)",
+  "citation": "Nathan HL, El Ayadi A, Hezelgrave NL, et al. Shock index: an effective predictor of outcome in postpartum haemorrhage? BJOG. 2015;122(2):268-275 (PMID 25546050). Adoptado en FIGO PPH 2022.",
+  "source_refs": [
+    "G05",
+    "G04",
+    "G02"
+  ],
+  "population": "Gestantes y puérperas con hemorragia obstétrica o sospecha de hipovolemia",
+  "inputs": [
+    {
+      "id": "hr",
+      "label": "Frecuencia cardíaca materna (lpm)",
+      "type": "number",
+      "required": true
+    },
+    {
+      "id": "bp_sys",
+      "label": "Presión arterial sistólica (mmHg)",
+      "type": "number",
+      "required": true
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 0.89,
+      "severity": "low",
+      "interpretation": "Índice de Choque Obstétrico normal (< 0.90).",
+      "action": "Mantener vigilancia clínica y cuantificación continua de pérdidas sanguíneas; un valor normal no descarta sangrado activo temprano."
+    },
+    {
+      "min": 0.9,
+      "max": 1.09,
+      "severity": "high",
+      "interpretation": "Índice de Choque Obstétrico en rango de alerta (0.90–1.09): mayor riesgo de HPP severa y necesidad de transfusión.",
+      "action": "Activar Código Rojo obstétrico, asegurar 2 accesos venosos gruesos, tipificación/reserva de sangre, uterotónicos y ácido tranexámico si HPP."
+    },
+    {
+      "min": 1.1,
+      "max": 10,
+      "severity": "critical",
+      "interpretation": "Índice de Choque Obstétrico crítico (≥ 1.10; ≥ 1.40 compromiso muy severo): alta probabilidad de choque hipovolémico grave, transfusión masiva y necesidad de UCI.",
+      "action": "Reanimación hemostática inmediata (protocolo de transfusión masiva institucional), control definitivo del sangrado y traslado a nivel de alta complejidad/UCI."
+    }
+  ],
+  "notes": "Los umbrales obstétricos (≥ 0.9 alerta; ≥ 1.1–1.4 severo) son superiores a los de población no gestante por los cambios fisiológicos cardiovasculares del embarazo. Requiere registrar la fórmula 'obgyn_shock_index' en FORMULAS de src/core/localmed/scales.py (ver scripts/obgyn_formulas.py)."
+}

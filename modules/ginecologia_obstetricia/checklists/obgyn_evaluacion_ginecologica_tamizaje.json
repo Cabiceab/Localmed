@@ -1,0 +1,82 @@
+{
+  "id": "obgyn_evaluacion_ginecologica_tamizaje",
+  "name": "Lista de verificación — Evaluación Ginecológica Integral y Tamizaje Cervical/Mamario (Res. 3280 / OMS / ASCCP)",
+  "citation": "Resolución 3280 de 2018 MinSalud Colombia; WHO Cervical Pre-cancer Guideline 2nd ed. (2021); ASCCP Risk-Based Management Consensus Guidelines (2019/2020); ACR BI-RADS 5th ed. (2013).",
+  "source_refs": [
+    "G06",
+    "G14",
+    "G15",
+    "G20",
+    "G24"
+  ],
+  "sections": [
+    {
+      "id": "anamnesis_gineco",
+      "title": "1. Anamnesis gineco-obstétrica y seguridad",
+      "items": [
+        {
+          "id": "gin_fum_embarazo",
+          "label": "FUM, patrón menstrual (regularidad, duración, volumen) y descarte de embarazo (β-hCG si edad fértil con dolor, sangrado o retraso)",
+          "critical": true
+        },
+        {
+          "id": "gin_formula_ant",
+          "label": "Fórmula obstétrica (G-P-C-A-V), estado menopáusico, alergias y medicamentos actuales",
+          "critical": true
+        },
+        {
+          "id": "gin_anticoncepcion",
+          "label": "Necesidades de anticoncepción evaluadas con Criterios Médicos de Elegibilidad OMS MEC (categorías 1–4)",
+          "critical": false
+        },
+        {
+          "id": "gin_its_violencia",
+          "label": "Evaluación de riesgo de ITS, salud sexual y tamizaje de violencia basada en género",
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "tamizaje_cervical",
+      "title": "2. Tamizaje de cáncer de cuello uterino (Res. 3280 Colombia / OMS 2021)",
+      "items": [
+        {
+          "id": "gin_citologia_25_29",
+          "label": "25–29 años: citología cervicouterina en esquema 1-3-3 (o antes según criterio de riesgo en Res. 3280)",
+          "critical": true
+        },
+        {
+          "id": "gin_vph_30_65",
+          "label": "30–65 años: prueba ADN-VPH cada 5 años si negativa (con triaje por citología si VPH positiva, o colposcopia directa en VPH 16/18 según protocolo)",
+          "critical": true
+        },
+        {
+          "id": "gin_asccp",
+          "label": "Resultados anormales gestionados según riesgo de NIC 3+ (guía ASCCP / colposcopia y biopsia dirigida)",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "tamizaje_mamario",
+      "title": "3. Tamizaje y evaluación mamaria (Res. 3280 / ACR BI-RADS)",
+      "items": [
+        {
+          "id": "gin_ecm",
+          "label": "Examen clínico de mama anual a partir de los 40 años (o ante cualquier síntoma mamario a cualquier edad)",
+          "critical": true
+        },
+        {
+          "id": "gin_mamografia",
+          "label": "Mamografía bilateral de tamizaje cada 2 años en mujeres de 50 a 69 años (Res. 3280 Colombia)",
+          "critical": true
+        },
+        {
+          "id": "gin_birads",
+          "label": "Categoría ACR BI-RADS verificada: BI-RADS 0 completar imagen; BI-RADS 3 seguimiento 6 meses; BI-RADS 4–5 biopsia core prioritaria",
+          "critical": true
+        }
+      ]
+    }
+  ]
+}

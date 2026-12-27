@@ -1,0 +1,373 @@
+{
+  "module": "ginecologia_obstetricia",
+  "version": "0.1.0",
+  "last_verified": "2026-12-27",
+  "review_status": "borrador_pendiente_revision_medica",
+  "editorial_policy": "Todos los documentos RAG del módulo son síntesis originales en español con cita bibliográfica verificada. No se redistribuyen textos, tablas ni figuras con derechos reservados.",
+  "sources": [
+    {
+      "source_id": "G01",
+      "title": "ACOG Practice Bulletin No. 222: Gestational Hypertension and Preeclampsia",
+      "organization": "American College of Obstetricians and Gynecologists (ACOG)",
+      "year": 2020,
+      "document_type": "Practice Bulletin",
+      "identifier": "Practice Bulletin No. 222",
+      "url": "https://www.acog.org/clinical/clinical-guidance/practice-bulletin/articles/2020/06/gestational-hypertension-and-preeclampsia",
+      "license": "Copyright ACOG; síntesis original con cita",
+      "topics": [
+        "preeclampsia",
+        "hipertension_gestacional",
+        "eclampsia",
+        "hellp",
+        "sulfato_de_magnesio"
+      ]
+    },
+    {
+      "source_id": "G02",
+      "title": "ACOG Practice Bulletin No. 183: Postpartum Hemorrhage",
+      "organization": "American College of Obstetricians and Gynecologists (ACOG)",
+      "year": 2017,
+      "document_type": "Practice Bulletin",
+      "identifier": "Practice Bulletin No. 183",
+      "url": "https://www.acog.org/clinical/clinical-guidance/practice-bulletin/articles/2017/10/postpartum-hemorrhage",
+      "license": "Copyright ACOG; síntesis original con cita",
+      "topics": [
+        "hemorragia_posparto",
+        "utero_tonicos",
+        "codigo_rojo"
+      ]
+    },
+    {
+      "source_id": "G03",
+      "title": "WHO Recommendation on Tranexamic Acid for the Treatment of Postpartum Haemorrhage",
+      "organization": "Organización Mundial de la Salud (OMS)",
+      "year": 2017,
+      "document_type": "Guideline",
+      "identifier": "ISBN 978-92-4-155015-4",
+      "url": "https://www.who.int/publications/i/item/9789241550154",
+      "license": "© OMS 2017 (CC BY-NC-SA 3.0 IGO); síntesis original con cita",
+      "topics": [
+        "hemorragia_posparto",
+        "acido_tranexamico"
+      ]
+    },
+    {
+      "source_id": "G04",
+      "title": "FIGO recommendations on the management of postpartum hemorrhage 2022",
+      "organization": "International Federation of Gynecology and Obstetrics (FIGO)",
+      "year": 2022,
+      "document_type": "Guideline",
+      "identifier": "PMC9313855 / Int J Gynaecol Obstet 2022",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9313855/",
+      "license": "Open Access (PMC); síntesis original con cita",
+      "topics": [
+        "hemorragia_posparto",
+        "codigo_rojo",
+        "indice_choque_obstetrico"
+      ]
+    },
+    {
+      "source_id": "G05",
+      "title": "Shock index: an effective predictor of outcome in postpartum haemorrhage? (Nathan HL et al.)",
+      "organization": "BJOG: An International Journal of Obstetrics & Gynaecology",
+      "year": 2015,
+      "document_type": "Primary Validation Study",
+      "identifier": "PMID 25546050 / BJOG 2015;122(2):268-275",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25546050/",
+      "license": "Referencia científica primaria; síntesis original con cita",
+      "topics": [
+        "indice_choque_obstetrico",
+        "hemorragia_posparto"
+      ]
+    },
+    {
+      "source_id": "G06",
+      "title": "Resolución 3280 de 2018: Rutas Integrales de Atención en Salud (RIAS) Materno Perinatal y de Promoción y Mantenimiento de la Salud",
+      "organization": "Ministerio de Salud y Protección Social de Colombia",
+      "year": 2018,
+      "document_type": "Normativa Nacional",
+      "identifier": "Resolución 3280 de 2018",
+      "url": "https://normograma.info/cafe2/docs/pdf/resolucion_minsaludps_3280_2018.pdf",
+      "license": "Norma pública oficial de Colombia; síntesis original con cita",
+      "topics": [
+        "control_prenatal",
+        "tamizaje_cervical",
+        "tamizaje_mamario",
+        "salud_sexual_reproductiva"
+      ]
+    },
+    {
+      "source_id": "G07",
+      "title": "Guía de Práctica Clínica para la prevención, detección temprana y tratamiento de las complicaciones del embarazo, parto o puerperio",
+      "organization": "Ministerio de Salud y Protección Social de Colombia",
+      "year": 2013,
+      "document_type": "Guía de Práctica Clínica",
+      "identifier": "GPC MinSalud Colombia Embarazo, Parto y Puerperio (2013)",
+      "url": "https://sites.bvsalud.org/bigg/biblio/resource/?id=biblioref.referencesource.1049036",
+      "license": "Documento público institucional; síntesis original con cita",
+      "topics": [
+        "control_prenatal",
+        "codigo_rojo",
+        "preeclampsia",
+        "parto_pretermino",
+        "sepsis_obstetrica"
+      ]
+    },
+    {
+      "source_id": "G08",
+      "title": "WHO Recommendations on Antenatal Care for a Positive Pregnancy Experience",
+      "organization": "Organización Mundial de la Salud (OMS)",
+      "year": 2016,
+      "document_type": "Guideline",
+      "identifier": "ISBN 978-92-4-154991-2",
+      "url": "https://www.who.int/publications/i/item/9789241549912",
+      "license": "© OMS 2016; síntesis original con cita",
+      "topics": [
+        "control_prenatal",
+        "suplementacion",
+        "tamizaje_prenatal"
+      ]
+    },
+    {
+      "source_id": "G09",
+      "title": "Pelvic Scoring for Elective Induction (Bishop EH)",
+      "organization": "Obstetrics & Gynecology",
+      "year": 1964,
+      "document_type": "Primary Scale Paper",
+      "identifier": "PMID 14199536 / Obstet Gynecol 1964;24:266-268",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14199536/",
+      "license": "Referencia científica primaria; síntesis original con cita",
+      "topics": [
+        "puntaje_bishop",
+        "induccion_trabajo_parto"
+      ]
+    },
+    {
+      "source_id": "G10",
+      "title": "ACOG Practice Bulletin No. 190: Gestational Diabetes Mellitus",
+      "organization": "American College of Obstetricians and Gynecologists (ACOG)",
+      "year": 2018,
+      "document_type": "Practice Bulletin",
+      "identifier": "Practice Bulletin No. 190",
+      "url": "https://www.acog.org/clinical/guidance/practice-bulletin/2018/02/gestational-diabetes-mellitus/",
+      "license": "Copyright ACOG; síntesis original con cita",
+      "topics": [
+        "diabetes_gestacional",
+        "control_prenatal"
+      ]
+    },
+    {
+      "source_id": "G11",
+      "title": "ACOG Practice Bulletin No. 193: Tubal Ectopic Pregnancy",
+      "organization": "American College of Obstetricians and Gynecologists (ACOG)",
+      "year": 2018,
+      "document_type": "Practice Bulletin",
+      "identifier": "Practice Bulletin No. 193",
+      "url": "https://www.acog.org/clinical/clinical-guidance/practice-bulletin/articles/2018/03/tubal-ectopic-pregnancy",
+      "license": "Copyright ACOG; síntesis original con cita",
+      "topics": [
+        "embarazo_ectopico",
+        "hemorragia_primer_trimestre"
+      ]
+    },
+    {
+      "source_id": "G12",
+      "title": "ACOG Committee Opinion No. 712: Intrapartum Management of Intraamniotic Infection",
+      "organization": "American College of Obstetricians and Gynecologists (ACOG)",
+      "year": 2017,
+      "document_type": "Committee Opinion",
+      "identifier": "Committee Opinion No. 712",
+      "url": "https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2017/08/intrapartum-management-of-intraamniotic-infection",
+      "license": "Copyright ACOG; síntesis original con cita",
+      "topics": [
+        "corioamnionitis",
+        "infeccion_intraamniotica",
+        "sepsis_obstetrica"
+      ]
+    },
+    {
+      "source_id": "G13",
+      "title": "SMFM Consult Series #67: Maternal Sepsis",
+      "organization": "Society for Maternal-Fetal Medicine (SMFM)",
+      "year": 2023,
+      "document_type": "Consult Series",
+      "identifier": "PMID 37236495 / SMFM Consult Series #67",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37236495/",
+      "license": "Copyright SMFM/AJOG; síntesis original con cita",
+      "topics": [
+        "sepsis_obstetrica",
+        "meows",
+        "urgencias_obstetricas"
+      ]
+    },
+    {
+      "source_id": "G14",
+      "title": "WHO Guideline for Screening and Treatment of Cervical Pre-cancer Lesions for Cervical Cancer Prevention, 2nd edition",
+      "organization": "Organización Mundial de la Salud (OMS)",
+      "year": 2021,
+      "document_type": "Guideline",
+      "identifier": "WHO Cervical Pre-cancer Guideline 2nd ed. (2021)",
+      "url": "https://apps.who.int/iris/handle/10665/350652",
+      "license": "© OMS 2021 (CC BY-NC-SA 3.0 IGO); síntesis original con cita",
+      "topics": [
+        "tamizaje_cervical",
+        "vph",
+        "colposcopia"
+      ]
+    },
+    {
+      "source_id": "G15",
+      "title": "2019 ASCCP Risk-Based Management Consensus Guidelines for Abnormal Cervical Cancer Screening Tests and Cancer Precursors (Perkins RB et al.)",
+      "organization": "American Society for Colposcopy and Cervical Pathology (ASCCP)",
+      "year": 2020,
+      "document_type": "Consensus Guideline",
+      "identifier": "PMID 32243306 / J Low Genit Tract Dis 2020",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32243306/",
+      "license": "Referencia científica; síntesis original con cita",
+      "topics": [
+        "tamizaje_cervical",
+        "colposcopia",
+        "tracto_genital_inferior"
+      ]
+    },
+    {
+      "source_id": "G16",
+      "title": "RCOG Green-top Guideline No. 34: Management of Ovarian Cysts in Postmenopausal Women (incluye RMI 1 de Jacobs 1990)",
+      "organization": "Royal College of Obstetricians and Gynaecologists (RCOG)",
+      "year": 2016,
+      "document_type": "Green-top Guideline",
+      "identifier": "Green-top Guideline No. 34",
+      "url": "https://www.rcog.org.uk/media/4v3ncfib/gtg_34.pdf",
+      "license": "Copyright RCOG; síntesis original con cita",
+      "topics": [
+        "masa_anexial",
+        "rmi1",
+        "ginecologia_oncologica"
+      ]
+    },
+    {
+      "source_id": "G17",
+      "title": "RCOG Green-top Guideline No. 62: Management of Suspected Ovarian Masses in Premenopausal Women",
+      "organization": "Royal College of Obstetricians and Gynaecologists (RCOG)",
+      "year": 2011,
+      "document_type": "Green-top Guideline",
+      "identifier": "Green-top Guideline No. 62",
+      "url": "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/ovarian-masses-in-premenopausal-women-management-of-suspected-green-top-guideline-no-62/",
+      "license": "Copyright RCOG; síntesis original con cita",
+      "topics": [
+        "masa_anexial",
+        "torsion_anexial",
+        "quiste_ovarico"
+      ]
+    },
+    {
+      "source_id": "G18",
+      "title": "The two FIGO systems for normal and abnormal uterine bleeding symptoms and classification of causes of abnormal uterine bleeding in the reproductive years: 2018 revisions (PALM-COEIN, Munro MG et al.)",
+      "organization": "International Federation of Gynecology and Obstetrics (FIGO)",
+      "year": 2018,
+      "document_type": "Classification System",
+      "identifier": "Int J Gynaecol Obstet 2018;143(3):393-408",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30198563/",
+      "license": "Referencia científica FIGO; síntesis original con cita",
+      "topics": [
+        "sangrado_uterino_anormal",
+        "palm_coein",
+        "endocrinologia_ginecologica"
+      ]
+    },
+    {
+      "source_id": "G19",
+      "title": "Recommendations from the 2023 International Evidence-Based Guideline for the Assessment and Management of Polycystic Ovary Syndrome (Teede HJ et al.)",
+      "organization": "International PCOS Network / Monash / ESHRE / ASRM",
+      "year": 2023,
+      "document_type": "International Evidence-Based Guideline",
+      "identifier": "PMID 37580861 / PMC10505534",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10505534/",
+      "license": "Open Access (PMC); síntesis original con cita",
+      "topics": [
+        "sop",
+        "endocrinologia_ginecologica",
+        "hiperandrogenismo",
+        "amenorrea"
+      ]
+    },
+    {
+      "source_id": "G20",
+      "title": "Medical Eligibility Criteria for Contraceptive Use, 5th edition (OMS MEC)",
+      "organization": "Organización Mundial de la Salud (OMS)",
+      "year": 2015,
+      "document_type": "Guideline",
+      "identifier": "ISBN 978-92-4-154915-8",
+      "url": "https://www.who.int/publications/i/item/9789241549158",
+      "license": "© OMS 2015; síntesis original con cita",
+      "topics": [
+        "anticoncepcion",
+        "oms_mec",
+        "larc",
+        "anticoncepcion_emergencia"
+      ]
+    },
+    {
+      "source_id": "G21",
+      "title": "Sexually Transmitted Infections Treatment Guidelines, 2021 — Pelvic Inflammatory Disease (PID)",
+      "organization": "Centers for Disease Control and Prevention (CDC)",
+      "year": 2021,
+      "document_type": "Clinical Practice Guideline",
+      "identifier": "MMWR Recomm Rep 2021;70(No. RR-4)",
+      "url": "https://www.cdc.gov/std/treatment-guidelines/default.htm",
+      "license": "Dominio público federal EE. UU. (CDC); síntesis original con cita",
+      "topics": [
+        "epi",
+        "its",
+        "absceso_tubo_ovarico"
+      ]
+    },
+    {
+      "source_id": "G22",
+      "title": "The 2022 Hormone Therapy Position Statement of The North American Menopause Society (NAMS)",
+      "organization": "The North American Menopause Society (The Menopause Society)",
+      "year": 2022,
+      "document_type": "Position Statement",
+      "identifier": "Menopause 2022;29(7):767-794",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35797481/",
+      "license": "Referencia científica; síntesis original con cita",
+      "topics": [
+        "climaterio",
+        "menopausia",
+        "terapia_hormonal",
+        "osteoporosis"
+      ]
+    },
+    {
+      "source_id": "G23",
+      "title": "ACOG Practice Bulletin No. 195: Prevention of Infection After Gynecologic Procedures",
+      "organization": "American College of Obstetricians and Gynecologists (ACOG)",
+      "year": 2018,
+      "document_type": "Practice Bulletin",
+      "identifier": "Practice Bulletin No. 195",
+      "url": "https://www.acog.org/clinical/guidance/practice-bulletin/2018/06/prevention-of-infection-after-gynecologic-procedures/",
+      "license": "Copyright ACOG; síntesis original con cita",
+      "topics": [
+        "cirugia_ginecologica",
+        "profilaxis_antibiotica",
+        "preoperatorio"
+      ]
+    },
+    {
+      "source_id": "G24",
+      "title": "ACR BI-RADS Atlas: Breast Imaging Reporting and Data System, 5th Edition",
+      "organization": "American College of Radiology (ACR)",
+      "year": 2013,
+      "document_type": "Reporting System Reference",
+      "identifier": "ACR BI-RADS 5th Edition",
+      "url": "https://www.acr.org/Clinical-Resources/Reporting-and-Data-Systems/Bi-Rads",
+      "license": "Copyright ACR; síntesis original con cita de categorías clínicas",
+      "topics": [
+        "mastologia",
+        "birads",
+        "nodulo_mamario",
+        "tamizaje_mamario"
+      ]
+    }
+  ]
+}

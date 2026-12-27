@@ -35,6 +35,7 @@ a = Analysis(
         "localmed.checklists",
         "localmed.alerts",
         "localmed.drafts",
+        "localmed.obgyn_formulas",
         "localmed.vision_onnx",
         "uvicorn.logging",
         "uvicorn.loops.auto",
