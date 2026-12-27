@@ -29,6 +29,9 @@ def client(tmp_path, monkeypatch):
     from localmed import api as api_mod
 
     api_mod.STATE = None
+    from localmed.crypto import reset_runtime_key
+
+    reset_runtime_key()
     from fastapi.testclient import TestClient
 
     with TestClient(api_mod.create_app()) as test_client:

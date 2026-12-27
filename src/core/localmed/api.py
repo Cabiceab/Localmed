@@ -22,7 +22,17 @@ from localmed.embeddings import Embedder
 from localmed.export import export_result
 from localmed.hardware import detect_hardware
 from localmed.licensing import LicenseError, activate_license, license_status, module_enabled
-from localmed.llm import LlamaServer, find_gguf_model, find_llama_server, find_vlm
+from localmed.crypto import CryptoError, decrypt_json, decrypt_text, encrypt_json, encrypt_text, encryption_status, set_passphrase, unlock_with_passphrase
+from localmed.llm import LlamaServer, LocalGGUFLLM, find_gguf_model, find_llama_server, find_vlm
+from localmed.model_manager import (
+    activate_model,
+    cancel_download,
+    delete_model,
+    get_job,
+    import_gguf,
+    list_models,
+    start_download,
+)
 from localmed.modules import discover_modules
 from localmed.orchestrator import Orchestrator, new_case_id, persist_case, validate_against
 from localmed.paths import data_dir, repo_root
@@ -104,14 +114,14 @@ class SettingsState:
         self.conn = connect()
         self.modules = discover_modules()
         self.embedder = Embedder()
-        self.llama = LlamaServer()
+        self.llama = LocalGGUFLLM()
         self.vision = LlamaServer()
         self.llama_started = False
         self.vision_started = False
         if not self.mock:
             self.llama_started = self.llama.start()
             if not self.llama_started:
-                # Keep serving with mock fallback so the prototype remains usable.
+                # Sin GGUF o sidecar: modo demostración explícito, apto para CI.
                 self.mock = True
         for module_id in self.modules:
             try:
@@ -119,6 +129,31 @@ class SettingsState:
             except Exception:
                 pass
         self.orchestrator = Orchestrator(self.modules, self.llama, mock=self.mock, vision_runtime=None)
+
+    def reload_llm(self) -> dict[str, Any]:
+        self.llama.stop()
+        forced_mock = os.environ.get("LOCALMED_MOCK_LLM", "").lower() in {"1", "true", "yes"}
+        self.mock = forced_mock
+        self.llama_started = False
+        if not self.mock:
+            self.llama_started = self.llama.start()
+            if not self.llama_started:
+                self.mock = True
+        self.orchestrator = Orchestrator(self.modules, self.llama, mock=self.mock, vision_runtime=self.orchestrator.vision_runtime)
+        return {
+            "mock_llm": self.mock,
+            "started": self.llama_started,
+            "model_path": str(self.llama.model_path) if self.llama.model_path else None,
+            "error": self.llama.last_error,
+        }
+
+    def reload_embedder(self) -> None:
+        self.embedder = Embedder()
+        for module_id in self.modules:
+            try:
+                ensure_index(module_id, embedder=self.embedder)
+            except Exception:
+                pass
 
     def ensure_vision(self) -> bool:
         if self.vision_started and self.vision.base_url:
@@ -195,11 +230,20 @@ def create_app() -> FastAPI:
             "app": APP_NAME,
             "offline": True,
             "mock_llm": state.mock,
+            "llm_backend": "demo" if state.mock else "gguf-local",
+            "llm_badge": (
+                "Modo demostración (sin modelo GGUF instalado)"
+                if state.mock
+                else "GGUF local"
+            ),
+            "llm_adapter": getattr(state.llama, "adapter_name", None),
             "llama_server": bool(state.llama.base_url),
             "llama_error": state.llama.last_error,
             "model_path": str(find_gguf_model()) if find_gguf_model() else None,
             "llama_binary": str(find_llama_server()) if find_llama_server() else None,
             "embedding_backend": state.embedder.backend,
+            "retrieval_mode": state.embedder.retrieval_mode,
+            "encryption": encryption_status(),
             "vision_model": str(vlm) if vlm else None,
             "vision_mmproj": str(mmproj) if mmproj else None,
             "vision_ready": bool(state.vision_started and state.vision.base_url),
@@ -285,7 +329,12 @@ def create_app() -> FastAPI:
     @app.get(f"{API_PREFIX}/cases")
     def list_cases() -> dict[str, Any]:
         rows = get_state().conn.execute("SELECT id, module_id, title, status, created_at, updated_at FROM cases ORDER BY updated_at DESC LIMIT 50").fetchall()
-        return {"cases": [row_to_dict(row) for row in rows]}
+        items = []
+        for row in rows:
+            item = row_to_dict(row) or {}
+            item["title"] = decrypt_text(item.get("title"))
+            items.append(item)
+        return {"cases": items}
 
     @app.get(f"{API_PREFIX}/cases/{{case_id}}")
     def get_case(case_id: str) -> dict[str, Any]:
@@ -293,9 +342,12 @@ def create_app() -> FastAPI:
         if not row:
             raise HTTPException(404, "Caso no encontrado")
         data = row_to_dict(row)
-        data["input"] = json.loads(data.pop("input_json"))
-        data["output"] = json.loads(data["output_json"]) if data.get("output_json") else None
-        data["edited"] = json.loads(data["edited_json"]) if data.get("edited_json") else None
+        data["title"] = decrypt_text(data.get("title"))
+        data["input"] = decrypt_json(data.pop("input_json"))
+        data["output"] = decrypt_json(data["output_json"]) if data.get("output_json") else None
+        data["edited"] = decrypt_json(data["edited_json"]) if data.get("edited_json") else None
+        if data.get("encounter_json"):
+            data["encounter"] = decrypt_json(data.get("encounter_json"))
         return data
 
     @app.post(f"{API_PREFIX}/cases/{{case_id}}/analyze")
@@ -334,13 +386,13 @@ def create_app() -> FastAPI:
         row = get_state().conn.execute("SELECT * FROM cases WHERE id = ?", (case_id,)).fetchone()
         if not row:
             raise HTTPException(404, "Caso no encontrado")
-        edited = body.edited or (json.loads(row["output_json"]) if row["output_json"] else {})
+        edited = body.edited or (decrypt_json(row["output_json"]) if row["output_json"] else {})
         edited["status"] = "validated"
         edited["validated_by"] = body.physician_name
         edited["validated_at"] = utcnow()
         get_state().conn.execute(
             "UPDATE cases SET status=?, edited_json=?, updated_at=? WHERE id=?",
-            ("validated", json.dumps(edited, ensure_ascii=False), utcnow(), case_id),
+            ("validated", encrypt_json(edited), utcnow(), case_id),
         )
         get_state().conn.commit()
         audit(get_state().conn, "case.validate", "case", case_id, {"physician": body.physician_name})
@@ -351,7 +403,7 @@ def create_app() -> FastAPI:
         row = get_state().conn.execute("SELECT * FROM cases WHERE id = ?", (case_id,)).fetchone()
         if not row:
             raise HTTPException(404, "Caso no encontrado")
-        payload = _with_encounter(json.loads(row["edited_json"] or row["output_json"] or "{}"), row)
+        payload = _with_encounter(decrypt_json(row["edited_json"] or row["output_json"] or "") or {}, row)
         path = export_result(case_id, payload, body.format, radiology=row["module_id"] == "radiologia")
         return FileResponse(path, filename=path.name)
 
@@ -360,7 +412,7 @@ def create_app() -> FastAPI:
         row = get_state().conn.execute("SELECT * FROM cases WHERE id = ?", (case_id,)).fetchone()
         if not row:
             raise HTTPException(404, "Caso no encontrado")
-        payload = _with_encounter(json.loads(row["edited_json"] or row["output_json"] or "{}"), row)
+        payload = _with_encounter(decrypt_json(row["edited_json"] or row["output_json"] or "") or {}, row)
         return {"case_id": case_id, "text": render_text(payload, "BORRADOR GENERADO POR IA — PENDIENTE DE REVISIÓN MÉDICA")}
 
     @app.get(f"{API_PREFIX}/sources")
@@ -499,7 +551,7 @@ def create_app() -> FastAPI:
         get_state().conn.execute(
             """INSERT OR REPLACE INTO studies (id, status, input_json, created_at, updated_at)
                VALUES (?, ?, ?, COALESCE((SELECT created_at FROM studies WHERE id = ?), ?), ?)""",
-            (study_id, "ingested", json.dumps({"images": images}, ensure_ascii=False), study_id, now, now),
+            (study_id, "ingested", encrypt_json({"images": images}), study_id, now, now),
         )
         get_state().conn.commit()
         audit(get_state().conn, "radiology.ingest", "study", study_id, {"n_images": len(images)})
@@ -654,8 +706,8 @@ def create_app() -> FastAPI:
         get_state().conn.execute(
             """INSERT OR REPLACE INTO studies (id, status, input_json, output_json, report_json, created_at, updated_at)
                VALUES (?, ?, ?, ?, ?, COALESCE((SELECT created_at FROM studies WHERE id = ?), ?), ?)""",
-            (study_id, "draft_ready", json.dumps(payload, ensure_ascii=False),
-             json.dumps(output, ensure_ascii=False), json.dumps((output or {}).get("report_draft"), ensure_ascii=False),
+            (study_id, "draft_ready", encrypt_json(payload),
+             encrypt_json(output), encrypt_json((output or {}).get("report_draft")),
              study_id, now, now),
         )
         get_state().conn.commit()
@@ -689,14 +741,14 @@ def create_app() -> FastAPI:
             raise HTTPException(404, "Estudio no encontrado")
         if row["status"] in {"validated_by_physician", "exported"}:
             raise HTTPException(409, "El informe firmado es inmutable; cree una enmienda")
-        output = json.loads(row["output_json"] or "{}")
+        output = decrypt_json(row["output_json"]) or {}
         if payload.get("report_draft"):
             output["report_draft"] = payload["report_draft"]
         if payload.get("findings"):
             output["findings"] = payload["findings"]
         get_state().conn.execute(
             "UPDATE studies SET output_json=?, report_json=?, updated_at=? WHERE id=?",
-            (json.dumps(output, ensure_ascii=False), json.dumps(output.get("report_draft"), ensure_ascii=False), utcnow(), study_id),
+            (encrypt_json(output), encrypt_json(output.get("report_draft")), utcnow(), study_id),
         )
         get_state().conn.commit()
         return output
@@ -708,7 +760,7 @@ def create_app() -> FastAPI:
             raise HTTPException(404, "Estudio no encontrado")
         if row["status"] in {"validated_by_physician", "exported"}:
             raise HTTPException(409, "El informe firmado es inmutable; cree una enmienda")
-        output = json.loads(row["output_json"] or "{}")
+        output = decrypt_json(row["output_json"]) or {}
         flags = output.get("red_flags") or output.get("urgent_flags") or []
         if flags and not body.urgent_flags_acknowledged:
             raise HTTPException(400, "Debe confirmar la lectura de las banderas de urgencia antes de firmar")
@@ -725,7 +777,7 @@ def create_app() -> FastAPI:
         validated["validated_at"] = utcnow()
         get_state().conn.execute(
             "UPDATE studies SET status=?, validated_json=?, updated_at=? WHERE id=?",
-            ("validated_by_physician", json.dumps(validated, ensure_ascii=False), utcnow(), study_id),
+            ("validated_by_physician", encrypt_json(validated), utcnow(), study_id),
         )
         get_state().conn.commit()
         next_version = _next_report_version(study_id)
@@ -758,7 +810,7 @@ def create_app() -> FastAPI:
             raise HTTPException(404, "Estudio no encontrado")
         if row["status"] not in {"validated_by_physician", "exported"}:
             raise HTTPException(409, "Solo se enmienda un informe ya firmado")
-        output = json.loads(row["validated_json"] or row["output_json"] or "{}")
+        output = decrypt_json(row["validated_json"] or row["output_json"]) or {}
         if payload.get("report_draft"):
             output["report_draft"] = payload["report_draft"]
         output["status"] = "amended_draft"
@@ -766,7 +818,7 @@ def create_app() -> FastAPI:
         _save_report_version(study_id, version, output.get("report_draft") or {}, "amended_draft", "physician_amendment", amendment_reason=reason)
         get_state().conn.execute(
             "UPDATE studies SET status=?, output_json=?, updated_at=? WHERE id=?",
-            ("amended_draft", json.dumps(output, ensure_ascii=False), utcnow(), study_id),
+            ("amended_draft", encrypt_json(output), utcnow(), study_id),
         )
         get_state().conn.commit()
         audit(get_state().conn, "radiology.amend", "study", study_id, {"version": version, "reason": reason})
@@ -792,7 +844,7 @@ def create_app() -> FastAPI:
         row = get_state().conn.execute("SELECT * FROM studies WHERE id = ?", (study_id,)).fetchone()
         if not row:
             raise HTTPException(404, "Estudio no encontrado")
-        payload = json.loads(row["validated_json"] or row["output_json"] or "{}")
+        payload = decrypt_json(row["validated_json"] or row["output_json"]) or {}
         flags = payload.get("red_flags") or payload.get("urgent_flags") or []
         log = {
             "required": body.required if body.required is not None else _critical_communication_required(flags),
@@ -806,7 +858,7 @@ def create_app() -> FastAPI:
         field = "validated_json" if row["validated_json"] else "output_json"
         get_state().conn.execute(
             f"UPDATE studies SET {field}=?, updated_at=? WHERE id=?",
-            (json.dumps(payload, ensure_ascii=False), utcnow(), study_id),
+            (encrypt_json(payload), utcnow(), study_id),
         )
         get_state().conn.commit()
         audit(get_state().conn, "radiology.critical_communication", "study", study_id, log)
@@ -851,7 +903,7 @@ def create_app() -> FastAPI:
         data = row_to_dict(row)
         for key in ("input_json", "output_json", "report_json", "validated_json"):
             if data.get(key):
-                data[key.replace("_json", "")] = json.loads(data[key])
+                data[key.replace("_json", "")] = decrypt_json(data[key])
         images = get_state().conn.execute("SELECT * FROM study_images WHERE study_id = ?", (study_id,)).fetchall()
         parsed_images = []
         for img in images:
@@ -879,9 +931,9 @@ def create_app() -> FastAPI:
         row = get_state().conn.execute("SELECT * FROM studies WHERE id = ?", (study_id,)).fetchone()
         if not row:
             raise HTTPException(404, "Estudio no encontrado")
-        payload = json.loads(row["validated_json"] or row["output_json"] or "{}")
+        payload = decrypt_json(row["validated_json"] or row["output_json"]) or {}
         if "encounter_json" in row.keys() and row["encounter_json"]:
-            enc = json.loads(row["encounter_json"])
+            enc = decrypt_json(row["encounter_json"]) or {}
             payload["scale_results"] = enc.get("scale_results") or []
             payload["checklist_results"] = enc.get("checklist_results") or []
             payload["alerts"] = enc.get("alerts") or payload.get("red_flags")
@@ -942,9 +994,9 @@ def create_app() -> FastAPI:
         row = get_state().conn.execute("SELECT id FROM cases WHERE id = ?", (case_id,)).fetchone()
         if not row:
             persist_case(get_state().conn, case_id, module_id, body.input or {}, None, "created")
-        get_state().conn.execute("UPDATE cases SET encounter_json=?, updated_at=? WHERE id=?", (json.dumps(encounter, ensure_ascii=False), utcnow(), case_id))
+        get_state().conn.execute("UPDATE cases SET encounter_json=?, updated_at=? WHERE id=?", (encrypt_json(encounter), utcnow(), case_id))
         if module_id == "radiologia":
-            get_state().conn.execute("UPDATE studies SET encounter_json=?, updated_at=? WHERE id=?", (json.dumps(encounter, ensure_ascii=False), utcnow(), case_id))
+            get_state().conn.execute("UPDATE studies SET encounter_json=?, updated_at=? WHERE id=?", (encrypt_json(encounter), utcnow(), case_id))
         get_state().conn.commit()
         return encounter
 
@@ -953,12 +1005,136 @@ def create_app() -> FastAPI:
         row = get_state().conn.execute("SELECT encounter_json FROM cases WHERE id = ?", (case_id,)).fetchone()
         if not row:
             raise HTTPException(404, "Caso no encontrado")
-        return json.loads(row["encounter_json"]) if row["encounter_json"] else {"scale_results": [], "checklist_results": [], "alerts": []}
+        return decrypt_json(row["encounter_json"]) if row["encounter_json"] else {"scale_results": [], "checklist_results": [], "alerts": []}
 
     @app.get(f"{API_PREFIX}/audit/export")
     def audit_export() -> dict[str, Any]:
         rows = get_state().conn.execute("SELECT * FROM audit_log ORDER BY id ASC").fetchall()
         return {"entries": [row_to_dict(row) for row in rows]}
+
+    @app.get(f"{API_PREFIX}/models")
+    def models_catalog() -> dict[str, Any]:
+        state = get_state()
+        payload = list_models()
+        payload["llm_backend"] = "demo" if state.mock else "gguf-local"
+        payload["llm_badge"] = (
+            "Modo demostración (sin modelo GGUF instalado)" if state.mock else "GGUF local"
+        )
+        payload["retrieval_mode"] = state.embedder.retrieval_mode
+        payload["embedding_backend"] = state.embedder.backend
+        payload["llama_error"] = state.llama.last_error
+        return payload
+
+    @app.get(f"{API_PREFIX}/models/hardware")
+    def models_hardware() -> dict[str, Any]:
+        return detect_hardware()
+
+    @app.post(f"{API_PREFIX}/models/download")
+    async def models_download(request: Request) -> dict[str, Any]:
+        body = await request.json()
+        model_id = body.get("id") or body.get("model_id")
+        if not model_id:
+            raise HTTPException(400, "Indique id del modelo")
+        try:
+            return start_download(model_id)
+        except KeyError as exc:
+            raise HTTPException(404, str(exc)) from exc
+
+    @app.get(f"{API_PREFIX}/models/downloads/{{job_id}}")
+    def models_download_status(job_id: str) -> dict[str, Any]:
+        try:
+            return get_job(job_id)
+        except KeyError as exc:
+            raise HTTPException(404, str(exc)) from exc
+
+    @app.post(f"{API_PREFIX}/models/downloads/{{job_id}}/cancel")
+    def models_download_cancel(job_id: str) -> dict[str, Any]:
+        try:
+            return cancel_download(job_id)
+        except KeyError as exc:
+            raise HTTPException(404, str(exc)) from exc
+
+    @app.post(f"{API_PREFIX}/models/import")
+    async def models_import(file: UploadFile = File(...)) -> dict[str, Any]:
+        suffix = Path(file.filename or "modelo.gguf").suffix.lower()
+        if suffix != ".gguf":
+            raise HTTPException(400, "Importe un archivo .gguf")
+        tmp = data_dir() / "imports"
+        tmp.mkdir(parents=True, exist_ok=True)
+        dest = tmp / Path(file.filename or "modelo.gguf").name
+        dest.write_bytes(await file.read())
+        try:
+            result = import_gguf(dest, original_name=file.filename)
+        except (ValueError, FileNotFoundError) as exc:
+            dest.unlink(missing_ok=True)
+            raise HTTPException(400, str(exc)) from exc
+        except Exception as exc:
+            dest.unlink(missing_ok=True)
+            raise HTTPException(400, str(exc)) from exc
+        audit(get_state().conn, "models.import", "model", result.get("filename"), {"sha256": result.get("sha256")})
+        return result
+
+    @app.post(f"{API_PREFIX}/models/{{model_id}}/activate")
+    def models_activate(model_id: str) -> dict[str, Any]:
+        try:
+            activated = activate_model(model_id)
+        except FileNotFoundError as exc:
+            raise HTTPException(404, str(exc)) from exc
+        reload = get_state().reload_llm()
+        if model_id == "multilingual-e5-small-onnx":
+            get_state().reload_embedder()
+        audit(get_state().conn, "models.activate", "model", model_id, reload)
+        return {**activated, "runtime": reload}
+
+    @app.delete(f"{API_PREFIX}/models/{{model_id}}")
+    def models_delete(model_id: str) -> dict[str, Any]:
+        try:
+            deleted = delete_model(model_id)
+        except FileNotFoundError as exc:
+            raise HTTPException(404, str(exc)) from exc
+        get_state().reload_llm()
+        audit(get_state().conn, "models.delete", "model", model_id, deleted)
+        return deleted
+
+    @app.post(f"{API_PREFIX}/models/probe")
+    def models_probe() -> dict[str, Any]:
+        state = get_state()
+        if state.mock:
+            return {
+                "ok": True,
+                "mode": "demo",
+                "badge": "Modo demostración (sin modelo GGUF instalado)",
+                "message": "No hay un GGUF activo. El núcleo responde con reglas deterministas y RAG local.",
+                "retrieval_mode": state.embedder.retrieval_mode,
+            }
+        try:
+            result = state.llama.probe()
+            result["mode"] = "gguf-local"
+            result["badge"] = "GGUF local"
+            result["retrieval_mode"] = state.embedder.retrieval_mode
+            return result
+        except Exception as exc:
+            raise HTTPException(500, f"La prueba de inferencia local falló: {exc}") from exc
+
+    @app.get(f"{API_PREFIX}/security")
+    def security_status() -> dict[str, Any]:
+        return encryption_status()
+
+    @app.post(f"{API_PREFIX}/security/passphrase")
+    async def security_passphrase(request: Request) -> dict[str, Any]:
+        body = await request.json()
+        try:
+            return set_passphrase(str(body.get("passphrase") or ""))
+        except CryptoError as exc:
+            raise HTTPException(400, str(exc)) from exc
+
+    @app.post(f"{API_PREFIX}/security/unlock")
+    async def security_unlock(request: Request) -> dict[str, Any]:
+        body = await request.json()
+        try:
+            return unlock_with_passphrase(str(body.get("passphrase") or ""))
+        except CryptoError as exc:
+            raise HTTPException(400, str(exc)) from exc
 
     ui_dist = repo_root() / "src" / "desktop" / "dist"
     if ui_dist.is_dir():
@@ -1146,6 +1322,7 @@ def _save_report_version(
     amendment_reason: str | None = None,
 ) -> None:
     blob = json.dumps(report, ensure_ascii=False, sort_keys=True)
+    sealed = encrypt_text(blob)
     get_state().conn.execute(
         """INSERT OR REPLACE INTO report_versions
            (id, study_id, version_number, parent_version_id, status, source, report_json, amendment_reason,
@@ -1158,7 +1335,7 @@ def _save_report_version(
             f"{study_id}-v{version - 1}" if version else None,
             status,
             source,
-            blob,
+            sealed,
             amendment_reason,
             1 if acknowledged else 0,
             physician_name,
@@ -1176,7 +1353,7 @@ def _with_encounter(payload: dict[str, Any], row: Any) -> dict[str, Any]:
     raw = row["encounter_json"] if "encounter_json" in row.keys() else None
     if not raw:
         return data
-    enc = json.loads(raw)
+    enc = decrypt_json(raw) or {}
     data["scale_results"] = enc.get("scale_results") or []
     data["checklist_results"] = enc.get("checklist_results") or []
     if enc.get("alerts"):
@@ -1217,15 +1394,15 @@ def _worklist_item(row: Any) -> dict[str, Any]:
     for key in ("validated_json", "output_json", "input_json"):
         if data.get(key):
             try:
-                payload = json.loads(data[key])
+                payload = decrypt_json(data[key]) or {}
                 break
-            except json.JSONDecodeError:
+            except Exception:
                 payload = {}
     inp = {}
     if data.get("input_json"):
         try:
-            inp = json.loads(data["input_json"])
-        except json.JSONDecodeError:
+            inp = decrypt_json(data["input_json"]) or {}
+        except Exception:
             inp = {}
     flags = payload.get("red_flags") or payload.get("urgent_flags") or []
     ctx = inp.get("clinical_context") or {}

@@ -1,0 +1,232 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-12-27",
+  "notes": "Catálogo offline de modelos GGUF con buen desempeño en español clínico y de embeddings ONNX. Los pesos no se incluyen en el repositorio: se descargan o se importan desde USB. Todas las fuentes listadas permiten uso comercial si se conservan los avisos de licencia.",
+  "tiers": [
+    {
+      "id": "lightweight",
+      "label": "Ligero (4–8 GB RAM)",
+      "min_ram_gb": 4,
+      "max_ram_gb": 8,
+      "description": "Consultorios con equipos justos. Prioriza latencia y huella de memoria."
+    },
+    {
+      "id": "recommended",
+      "label": "Recomendado (16 GB RAM)",
+      "min_ram_gb": 12,
+      "max_ram_gb": 24,
+      "description": "Perfil de beta cerrada para la mayoría de consultorios."
+    },
+    {
+      "id": "high-precision",
+      "label": "Alta precisión (32 GB+ RAM)",
+      "min_ram_gb": 28,
+      "description": "Estaciones con más RAM o GPU; mejor adherencia a JSON clínico."
+    }
+  ],
+  "llm": [
+    {
+      "id": "qwen2.5-1.5b-instruct-q4_k_m",
+      "kind": "llm",
+      "name": "Qwen2.5 1.5B Instruct · Q4_K_M",
+      "tier": "lightweight",
+      "filename": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "family": "qwen2.5",
+      "parameters": "1.5B",
+      "quantization": "Q4_K_M",
+      "languages": ["es", "en"],
+      "clinical_notes": "Opción mínima viable en español. Útil para equipos de 4–8 GB. El médico revisa siempre el borrador.",
+      "ram_required_gb": 4,
+      "ram_recommended_gb": 6,
+      "disk_bytes": 1117320736,
+      "disk_gb": 1.04,
+      "context_tokens": 4096,
+      "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+      "license": "Apache-2.0",
+      "source": {
+        "hub": "huggingface",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+        "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf"
+      }
+    },
+    {
+      "id": "qwen2.5-3b-instruct-q4_k_m",
+      "kind": "llm",
+      "name": "Qwen2.5 3B Instruct · Q4_K_M",
+      "tier": "lightweight",
+      "filename": "qwen2.5-3b-instruct-q4_k_m.gguf",
+      "family": "qwen2.5",
+      "parameters": "3B",
+      "quantization": "Q4_K_M",
+      "languages": ["es", "en"],
+      "clinical_notes": "Mejor calidad en español que 1.5B, aún cabe en 8 GB RAM.",
+      "ram_required_gb": 6,
+      "ram_recommended_gb": 8,
+      "disk_bytes": 2104932768,
+      "disk_gb": 1.96,
+      "context_tokens": 4096,
+      "sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+      "license": "Apache-2.0",
+      "source": {
+        "hub": "huggingface",
+        "repo": "Qwen/Qwen2.5-3B-Instruct-GGUF",
+        "url": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/resolve/main/qwen2.5-3b-instruct-q4_k_m.gguf"
+      }
+    },
+    {
+      "id": "llama-3.2-3b-instruct-q4_k_m",
+      "kind": "llm",
+      "name": "Llama 3.2 3B Instruct · Q4_K_M",
+      "tier": "lightweight",
+      "filename": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+      "family": "llama-3.2",
+      "parameters": "3B",
+      "quantization": "Q4_K_M",
+      "languages": ["es", "en"],
+      "clinical_notes": "Alternativa ligera. Llama 3.2 Community License: uso comercial permitido con atribución.",
+      "ram_required_gb": 6,
+      "ram_recommended_gb": 8,
+      "disk_bytes": 2019377696,
+      "disk_gb": 1.88,
+      "context_tokens": 4096,
+      "sha256": "6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff",
+      "license": "Llama 3.2 Community License",
+      "source": {
+        "hub": "huggingface",
+        "repo": "bartowski/Llama-3.2-3B-Instruct-GGUF",
+        "url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_K_M.gguf"
+      }
+    },
+    {
+      "id": "qwen2.5-7b-instruct-q4_k_m",
+      "kind": "llm",
+      "name": "Qwen2.5 7B Instruct · Q4_K_M",
+      "tier": "recommended",
+      "filename": "Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+      "family": "qwen2.5",
+      "parameters": "7B",
+      "quantization": "Q4_K_M",
+      "languages": ["es", "en"],
+      "clinical_notes": "Perfil recomendado para beta cerrada en equipos de 16 GB. Buen español y seguimiento de JSON.",
+      "ram_required_gb": 12,
+      "ram_recommended_gb": 16,
+      "disk_bytes": 4683074240,
+      "disk_gb": 4.36,
+      "context_tokens": 8192,
+      "sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+      "license": "Apache-2.0",
+      "source": {
+        "hub": "huggingface",
+        "repo": "bartowski/Qwen2.5-7B-Instruct-GGUF",
+        "url": "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q4_K_M.gguf"
+      }
+    },
+    {
+      "id": "qwen2.5-7b-instruct-q5_k_m",
+      "kind": "llm",
+      "name": "Qwen2.5 7B Instruct · Q5_K_M",
+      "tier": "recommended",
+      "filename": "Qwen2.5-7B-Instruct-Q5_K_M.gguf",
+      "family": "qwen2.5",
+      "parameters": "7B",
+      "quantization": "Q5_K_M",
+      "languages": ["es", "en"],
+      "clinical_notes": "Misma familia 7B con cuantización más fiel. Recomendado si hay 16–24 GB RAM.",
+      "ram_required_gb": 14,
+      "ram_recommended_gb": 16,
+      "disk_bytes": 5444831936,
+      "disk_gb": 5.07,
+      "context_tokens": 8192,
+      "sha256": "2e998d7e181c8756c5ffc55231b9ee1cdc9d3acec4245d6e27d32bd8e738c474",
+      "license": "Apache-2.0",
+      "source": {
+        "hub": "huggingface",
+        "repo": "bartowski/Qwen2.5-7B-Instruct-GGUF",
+        "url": "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q5_K_M.gguf"
+      }
+    },
+    {
+      "id": "qwen2.5-14b-instruct-q4_k_m",
+      "kind": "llm",
+      "name": "Qwen2.5 14B Instruct · Q4_K_M",
+      "tier": "high-precision",
+      "filename": "Qwen2.5-14B-Instruct-Q4_K_M.gguf",
+      "family": "qwen2.5",
+      "parameters": "14B",
+      "quantization": "Q4_K_M",
+      "languages": ["es", "en"],
+      "clinical_notes": "Alta precisión para estaciones de 32 GB o GPU. Mejor consistencia en diferenciales y JSON.",
+      "ram_required_gb": 24,
+      "ram_recommended_gb": 32,
+      "disk_bytes": 8988110976,
+      "disk_gb": 8.37,
+      "context_tokens": 8192,
+      "sha256": "e47ad95dad6ff848b431053b375adb5d39321290ea2c638682577dafca87c008",
+      "license": "Apache-2.0",
+      "source": {
+        "hub": "huggingface",
+        "repo": "bartowski/Qwen2.5-14B-Instruct-GGUF",
+        "url": "https://huggingface.co/bartowski/Qwen2.5-14B-Instruct-GGUF/resolve/main/Qwen2.5-14B-Instruct-Q4_K_M.gguf"
+      }
+    },
+    {
+      "id": "qwen2.5-14b-instruct-q5_k_m",
+      "kind": "llm",
+      "name": "Qwen2.5 14B Instruct · Q5_K_M",
+      "tier": "high-precision",
+      "filename": "Qwen2.5-14B-Instruct-Q5_K_M.gguf",
+      "family": "qwen2.5",
+      "parameters": "14B",
+      "quantization": "Q5_K_M",
+      "languages": ["es", "en"],
+      "clinical_notes": "Cuantización más fiel del 14B. Requiere ~32 GB RAM o GPU con VRAM suficiente.",
+      "ram_required_gb": 28,
+      "ram_recommended_gb": 32,
+      "disk_bytes": 10508873856,
+      "disk_gb": 9.79,
+      "context_tokens": 8192,
+      "sha256": "48ad2dafedac636f62847f5338c356cd21f5cfa6b1e2c885360cb10c890b8cb2",
+      "license": "Apache-2.0",
+      "source": {
+        "hub": "huggingface",
+        "repo": "bartowski/Qwen2.5-14B-Instruct-GGUF",
+        "url": "https://huggingface.co/bartowski/Qwen2.5-14B-Instruct-GGUF/resolve/main/Qwen2.5-14B-Instruct-Q5_K_M.gguf"
+      }
+    }
+  ],
+  "embeddings": [
+    {
+      "id": "multilingual-e5-small-onnx",
+      "kind": "embeddings",
+      "name": "multilingual-e5-small · ONNX",
+      "tier": "lightweight",
+      "dirname": "embeddings/multilingual-e5-small",
+      "languages": ["es", "en", "multilingual"],
+      "clinical_notes": "Embeddings semánticos multilingües para RAG híbrido BM25 + vectores. Imprescindible para no mezclar documentos de especialidades distintas.",
+      "ram_required_gb": 2,
+      "ram_recommended_gb": 4,
+      "disk_bytes": 487351263,
+      "disk_gb": 0.45,
+      "files": [
+        {
+          "filename": "model.onnx",
+          "disk_bytes": 470268533,
+          "sha256": "4aa845c27760e06e9a686b9d8b5d440eae4b6612cd09e5b522b716d3941f77ff",
+          "url": "https://huggingface.co/Xenova/multilingual-e5-small/resolve/main/onnx/model.onnx"
+        },
+        {
+          "filename": "tokenizer.json",
+          "disk_bytes": 17082730,
+          "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+          "url": "https://huggingface.co/Xenova/multilingual-e5-small/resolve/main/tokenizer.json"
+        }
+      ],
+      "license": "MIT",
+      "source": {
+        "hub": "huggingface",
+        "repo": "Xenova/multilingual-e5-small",
+        "url": "https://huggingface.co/Xenova/multilingual-e5-small"
+      }
+    }
+  ]
+}

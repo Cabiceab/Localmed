@@ -12,6 +12,7 @@ a = Analysis(
         (str(ROOT / "modules"), "modules"),
         (str(ROOT / "knowledge-base"), "knowledge-base"),
         (str(CORE / "localmed" / "keys" / "public.pem"), "keys"),
+        (str(ROOT / "models_catalog.json"), "."),
     ],
     hiddenimports=[
         # uvicorn importa la app por nombre ("localmed.api:app"), así que hay que
@@ -36,6 +37,9 @@ a = Analysis(
         "localmed.alerts",
         "localmed.drafts",
         "localmed.vision_onnx",
+        "localmed.catalog",
+        "localmed.crypto",
+        "localmed.model_manager",
         "uvicorn.logging",
         "uvicorn.loops.auto",
         "uvicorn.protocols.http.auto",

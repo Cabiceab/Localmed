@@ -237,7 +237,27 @@ def _connect_index(path: Path) -> sqlite3.Connection:
     return conn
 
 
-SKIP_MD = {"rag_schema.md", "readme.md", "catalogo-fuentes-y-licencias.md", "sources_catalog.md", "sources.md"}
+SKIP_MD = {
+    "rag_schema.md",
+    "readme.md",
+    "catalogo-fuentes-y-licencias.md",
+    "sources_catalog.md",
+    "sources.md",
+    "revision_clinica.md",
+}
+SKIP_DIR_NAMES = {"raw", "eval", "tools", "prompts", "templates", "schemas", "prototype", "lexicon"}
+
+
+def _skip_source_path(path: Path) -> bool:
+    parts = {part.lower() for part in path.parts}
+    if parts & SKIP_DIR_NAMES:
+        return True
+    name = path.name.lower()
+    if name in SKIP_MD or name.startswith("readme"):
+        return True
+    if name.endswith("_prompt.txt") or name.endswith(".prompt.md"):
+        return True
+    return False
 
 
 def source_fingerprint(module_id: str) -> str:
@@ -249,10 +269,13 @@ def source_fingerprint(module_id: str) -> str:
         for path in sorted(root.rglob("*")):
             if not path.is_file() or path.suffix.lower() not in {".md", ".json", ".jsonl", ".yaml", ".yml"}:
                 continue
-            if "raw" in path.parts or "eval" in path.parts or path.parent.name == "tools":
+            if _skip_source_path(path):
                 continue
             digest.update(str(path).encode())
             digest.update(path.read_bytes())
+    embedder = Embedder()
+    digest.update(embedder.backend.encode())
+    digest.update(embedder.retrieval_mode.encode())
     return digest.hexdigest()
 
 
@@ -267,13 +290,13 @@ def build_index(module_id: str, embedder: Embedder | None = None) -> dict[str, A
         chunks.extend(_chunks_from_radiology_jsonl(specialist_jsonl))
     if source.is_dir():
         for path in sorted(source.rglob("*.md")):
-            if path.name.lower() in SKIP_MD or path.parent.name == "tools" or "raw" in path.parts:
+            if _skip_source_path(path):
                 continue
             chunks.extend(chunk_markdown(path, module_id))
     module_root = modules_dir() / module_id
     if module_root.is_dir() and module_id != "radiologia":
         for path in sorted(module_root.rglob("*.md")):
-            if "eval" in path.parts or "prototype" in path.parts:
+            if _skip_source_path(path):
                 continue
             # Plantillas, prompts y README no son conocimiento clínico citabile;
             # indexarlos mete placeholders {{fr}} y títulos técnicos en el borrador.
@@ -353,6 +376,7 @@ def build_index(module_id: str, embedder: Embedder | None = None) -> dict[str, A
         "chunk_count": str(len(chunks)),
         "source_doc_count": str(len({c["doc_id"] for c in chunks})),
         "embedding_backend": embedder.backend,
+        "retrieval_mode": embedder.retrieval_mode,
         "sqlite_vec": "1" if vec_ok else "0",
         "sha256": digest,
         "source_fingerprint": source_fingerprint(module_id),
@@ -382,11 +406,13 @@ def ensure_index(module_id: str, embedder: Embedder | None = None) -> dict[str, 
         conn = sqlite3.connect(str(path))
         try:
             row = conn.execute("SELECT value FROM index_metadata WHERE key = 'source_fingerprint'").fetchone()
+            backend_row = conn.execute("SELECT value FROM index_metadata WHERE key = 'embedding_backend'").fetchone()
             count = conn.execute("SELECT COUNT(*) FROM chunks").fetchone()[0]
         except sqlite3.Error:
-            row, count = None, 0
+            row, count, backend_row = None, 0, None
         conn.close()
-        if row and row[0] == fingerprint:
+        current_backend = (embedder or Embedder()).backend
+        if row and row[0] == fingerprint and backend_row and backend_row[0] == current_backend:
             return {"module_id": module_id, "chunk_count": count, "path": str(path), "rebuilt": False}
     result = build_index(module_id, embedder=embedder)
     result["rebuilt"] = True
@@ -435,12 +461,20 @@ def search(module_id: str, query: str, limit: int = 6, embedder: Embedder | None
         scored.sort(reverse=True)
         vec_hits = [chunk_id for _, chunk_id in scored[:20]]
 
-    fused = _rrf([fts_hits, vec_hits])
+    fused = _hybrid_scores(conn, query, query_vec, fts_hits, vec_hits, embedder)
     results = []
-    for chunk_id, score in fused[:limit]:
+    seen_docs: dict[str, int] = {}
+    for chunk_id, score in fused:
         row = conn.execute("SELECT * FROM chunks WHERE chunk_id = ?", (chunk_id,)).fetchone()
         if not row:
             continue
+        doc_id = row["doc_id"]
+        # Evita inundar el contexto con muchos fragmentos del mismo documento no relacionado.
+        if seen_docs.get(doc_id, 0) >= 2:
+            continue
+        if results and score < (results[0]["score"] * 0.42) and not _lexical_overlap(query, row["title"] + " " + row["text"]):
+            continue
+        seen_docs[doc_id] = seen_docs.get(doc_id, 0) + 1
         meta = json.loads(row["metadata_json"] or "{}")
         results.append(
             {
@@ -452,11 +486,77 @@ def search(module_id: str, query: str, limit: int = 6, embedder: Embedder | None
                 "text": row["text"],
                 "excerpt": row["text"][:400],
                 "score": score,
+                "retrieval_mode": embedder.retrieval_mode,
                 "metadata": meta,
             }
         )
+        if len(results) >= limit:
+            break
     conn.close()
     return results
+
+
+def _lexical_overlap(query: str, text: str) -> bool:
+    q = set(re.findall(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]{4,}", (query or "").lower()))
+    t = set(re.findall(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]{4,}", (text or "").lower()))
+    return bool(q & t)
+
+
+def _hybrid_scores(
+    conn: sqlite3.Connection,
+    query: str,
+    query_vec: np.ndarray,
+    fts_hits: list[str],
+    vec_hits: list[str],
+    embedder: Embedder,
+) -> list[tuple[str, float]]:
+    bm25_scores: dict[str, float] = {}
+    try:
+        rows = conn.execute(
+            "SELECT chunk_id, bm25(chunks_fts) AS rank FROM chunks_fts WHERE chunks_fts MATCH ? ORDER BY rank LIMIT 30",
+            (_fts_query(query),),
+        ).fetchall()
+        raw = [float(row["rank"]) for row in rows]
+        # bm25() de SQLite es más bajo (más negativo) cuando hay mejor coincidencia.
+        if raw:
+            best = min(raw)
+            worst = max(raw)
+            span = (worst - best) or 1.0
+            for row in rows:
+                bm25_scores[row["chunk_id"]] = 1.0 - ((float(row["rank"]) - best) / span)
+    except sqlite3.Error:
+        for rank, chunk_id in enumerate(fts_hits, start=1):
+            bm25_scores[chunk_id] = 1.0 / rank
+
+    cosine_scores: dict[str, float] = {}
+    candidate_ids = list(dict.fromkeys(fts_hits + vec_hits))
+    if not candidate_ids:
+        rows = conn.execute("SELECT chunk_id, embedding FROM chunks").fetchall()
+    else:
+        placeholders = ",".join("?" for _ in candidate_ids)
+        rows = conn.execute(f"SELECT chunk_id, embedding FROM chunks WHERE chunk_id IN ({placeholders})", candidate_ids).fetchall()
+        # Completa con el resto si el conjunto candidato es pequeño.
+        if len(rows) < 12:
+            extra = conn.execute("SELECT chunk_id, embedding FROM chunks").fetchall()
+            seen = {row["chunk_id"] for row in rows}
+            rows = list(rows) + [row for row in extra if row["chunk_id"] not in seen]
+    qn = np.linalg.norm(query_vec) or 1.0
+    for row in rows:
+        vec = np.frombuffer(row["embedding"], dtype=np.float32)
+        denom = (qn * (np.linalg.norm(vec) or 1.0))
+        cosine_scores[row["chunk_id"]] = float(np.dot(query_vec, vec) / denom)
+
+    semantic_weight = 0.62 if embedder.semantic else 0.28
+    lexical_weight = 1.0 - semantic_weight
+    fused: dict[str, float] = {}
+    for chunk_id in set(bm25_scores) | set(cosine_scores) | set(fts_hits) | set(vec_hits):
+        lexical = bm25_scores.get(chunk_id, 0.0)
+        semantic = max(0.0, cosine_scores.get(chunk_id, 0.0))
+        fused[chunk_id] = lexical_weight * lexical + semantic_weight * semantic
+    rrf = dict(_rrf([fts_hits, vec_hits]))
+    for chunk_id, score in rrf.items():
+        fused[chunk_id] = fused.get(chunk_id, 0.0) + 0.15 * score
+    return sorted(fused.items(), key=lambda item: item[1], reverse=True)
 
 
 def _rrf(rankings: list[list[str]], k: int = 60) -> list[tuple[str, float]]:

@@ -41,6 +41,7 @@
       "../../../knowledge-base": "knowledge-base",
       "../../../src/core/localmed/keys/public.pem": "keys/public.pem",
       "../../../tools/license-issuer/samples/trial.lic": "licenses/trial.lic",
+      "../../../models_catalog.json": "models_catalog.json",
       "resources/localmed-core/": "localmed-core/",
       "resources/llama/": "llama/"
     },

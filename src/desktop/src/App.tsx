@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { analyzeStream, api, bootstrap, downloadResponse } from "./api";
 import ConsultFlow from "./ConsultFlow";
+import ModelManager from "./ModelManager";
 import RadiologyStation from "./RadiologyStation";
 
-type View = "license" | "home" | "case" | "radiology" | "settings" | "result";
+type View = "license" | "home" | "case" | "radiology" | "settings" | "result" | "models";
 
 const emptyVitals = { bp_sys: null, bp_dia: null, hr: null, rr: null, spo2: null, temp: null, glucose: null, gcs: null };
 const vitalLabels: Record<string, string> = {
@@ -50,6 +51,7 @@ export default function App() {
   const [stream, setStream] = useState("");
   const [busy, setBusy] = useState(false);
   const [settings, setSettings] = useState<any>(null);
+  const [health, setHealth] = useState<any>(null);
 
   async function refresh() {
     const lic = await api.license();
@@ -58,6 +60,11 @@ export default function App() {
     setModules(mods.modules || []);
     const recent = await api.cases();
     setCases(recent.cases || []);
+    try {
+      setHealth(await api.health());
+    } catch {
+      setHealth(null);
+    }
     if (lic.valid) setView((v) => (v === "license" ? "home" : v));
     else setView("license");
   }
@@ -84,6 +91,7 @@ export default function App() {
         <h1>Localmed · apoyo clínico offline</h1>
         <nav>
           <button onClick={() => { setError(""); setView("home"); }}>Inicio</button>
+          <button onClick={() => { setError(""); setView("models"); }}>Modelos locales</button>
           <button onClick={() => { setError(""); api.settings().then(setSettings); setView("settings"); }}>Ajustes</button>
           <button onClick={() => { setError(""); api.settings().then(setSettings); setView("settings"); }}>Fuentes</button>
         </nav>
@@ -91,11 +99,18 @@ export default function App() {
       <main>
         {error && <p className="error">{error}</p>}
         {view === "license" && <LicenseScreen onActivated={refresh} />}
+        {health?.llm_badge && view !== "license" && (
+          <div className={`engine-banner ${health.mock_llm ? "demo" : "live"}`}>
+            {health.llm_badge} · RAG {health.retrieval_mode || health.embedding_backend}
+          </div>
+        )}
         {view === "home" && (
           <Home
             license={license}
             modules={modules}
             cases={cases}
+            health={health}
+            onModels={() => setView("models")}
             onOpen={(id: string) => {
               setError("");
               setModuleId(id);
@@ -144,10 +159,12 @@ export default function App() {
             moduleId={moduleId}
             caseId={caseId}
             result={result}
+            health={health}
             onChange={setResult}
             onBack={() => { refresh(); setView("home"); }}
           />
         )}
+        {view === "models" && <ModelManager onChanged={async () => { setHealth(await api.health()); }} />}
         {view === "settings" && <SettingsView settings={settings} onRebuild={async () => { await api.rebuild(); setSettings(await api.settings()); }} />}
       </main>
     </div>
@@ -194,9 +211,16 @@ function LicenseScreen({ onActivated }: { onActivated: () => Promise<void> }) {
   );
 }
 
-function Home({ license, modules, cases, onOpen, onCase }: any) {
+function Home({ license, modules, cases, health, onOpen, onCase, onModels }: any) {
   return (
     <>
+      {health?.mock_llm && (
+        <div className="card">
+          <h2>Primer arranque</h2>
+          <p>No hay un modelo GGUF activo. Puede trabajar en modo demostración o instalar un modelo local para inferencia real offline.</p>
+          <button className="primary" onClick={onModels}>Abrir Modelos locales</button>
+        </div>
+      )}
       <div className="card">
         <h2>Módulos</h2>
         <p className="muted">
@@ -228,7 +252,7 @@ function Home({ license, modules, cases, onOpen, onCase }: any) {
   );
 }
 
-function ResultView({ moduleId, caseId, result, onChange, onBack }: any) {
+function ResultView({ moduleId, caseId, result, health, onChange, onBack }: any) {
   const radiology = moduleId === "radiologia";
   const [ack, setAck] = useState(false);
   const [signedMsg, setSignedMsg] = useState("");
@@ -269,6 +293,11 @@ function ResultView({ moduleId, caseId, result, onChange, onBack }: any) {
   return (
     <div className="card">
       {validated ? <div className="banner ok-banner">Informe firmado. Documento validado por el médico. La versión firmada queda inmutable.</div> : (result.ai_draft_banner && <div className="banner">{result.ai_draft_banner}</div>)}
+      {health?.mock_llm || result.model_metadata?.mode === "mock" || result.model_metadata?.model_id === "mock-llm" || result.model_metadata?.mode === "rules_and_rag_draft" ? (
+        <p className="badge badge-demo">Modo demostración (sin modelo GGUF instalado)</p>
+      ) : (
+        <p className="badge badge-ok">GGUF local</p>
+      )}
       {signedMsg && <p className="ok" role="status">{signedMsg}</p>}
       {radiology && versions.length > 0 && (
         <p className="muted">Versiones: {versions.map((item) => `v${item.version_number} ${item.status}`).join(" · ")}</p>
@@ -409,6 +438,29 @@ function ResultView({ moduleId, caseId, result, onChange, onBack }: any) {
   );
 }
 
+function PassphraseBox() {
+  const [phrase, setPhrase] = useState("");
+  const [msg, setMsg] = useState("");
+  return (
+    <div className="scale-card">
+      <strong>Frase de cifrado del historial</strong>
+      <p className="muted">Opcional. Protege notas y casos guardados con una clave derivada de su frase. Mínimo 8 caracteres.</p>
+      <input type="password" value={phrase} onChange={(e) => setPhrase(e.target.value)} placeholder="Frase de cifrado" />
+      <p>
+        <button className="secondary" onClick={async () => {
+          try {
+            const status = await api.setPassphrase(phrase);
+            setMsg(`Cifrado actualizado (${status.backend}).`);
+          } catch (err) {
+            setMsg(String(err));
+          }
+        }}>Guardar frase</button>
+      </p>
+      {msg && <p>{msg}</p>}
+    </div>
+  );
+}
+
 function SettingsView({ settings, onRebuild }: any) {
   const [sources, setSources] = useState<any>(null);
   useEffect(() => { api.sources().then(setSources).catch(() => setSources({ sources: [] })); }, []);
@@ -416,10 +468,13 @@ function SettingsView({ settings, onRebuild }: any) {
   return (
     <div className="card">
       <h2>Ajustes y estado</h2>
-      <p>Modo LLM: {settings.mock_llm ? "simulado / respaldo (no se está usando el modelo GGUF en este arranque)" : "llama-server"}</p>
+      <p>Modo LLM: {settings.llm_badge || (settings.mock_llm ? "Modo demostración (sin modelo GGUF instalado)" : "GGUF local")}</p>
+      <p>Modelo activo: {settings.mock_llm ? "ninguno (modo demostración)" : (settings.model_path || "no encontrado")}</p>
       <p>Modelo en disco: {settings.model_path || "no encontrado"}</p>
       <p>llama-server: {settings.mock_llm ? "no activo en este arranque" : (settings.llama_binary || "no encontrado")} {settings.llama_error ? `· ${settings.llama_error}` : ""}</p>
-      <p>Embeddings: {settings.embedding_backend}</p>
+      <p>Embeddings: {settings.embedding_backend} · RAG {settings.retrieval_mode || "lexical-fallback"}</p>
+      <p>Cifrado en reposo: {settings.encryption?.enabled ? `activo (${settings.encryption.backend})` : "inactivo"}</p>
+      <PassphraseBox />
       <p>Visión: {settings.vision_ready ? `activa · ${settings.vision_model}` : (settings.vision_model || "no hay modelo de visión; Radiología no lee píxeles y lo declara")}</p>
       {settings.vision_error && <p className="muted">Visión: {settings.vision_error}</p>}
       <p>Hardware: {settings.hardware?.os} · RAM {settings.hardware?.ram_gb} GB · CPU {settings.hardware?.cpu_count} · {settings.hardware?.gpu}</p>
