@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedLocal · Software clínico local y sin conexión para médicos</title>
+<meta name="description" content="MedLocal es un software de escritorio de apoyo clínico 100 % sin conexión para Medicina Interna, Cirugía General y Radiología. Diagnósticos diferenciales fundamentados, signos de alarma y borradores de notas e informes sin que los datos salgan de su computador.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0B2C42">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="canonical" href="https://[DOMINIO]/">
+
+<!-- Open Graph / redes sociales. Reemplace [DOMINIO] por el dominio definitivo (URL absolutas). -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="MedLocal">
+<meta property="og:title" content="MedLocal · Apoyo clínico en su consultorio, sin nube y sin internet.">
+<meta property="og:description" content="Software de escritorio 100 % offline para Medicina Interna, Cirugía General y Radiología. Diferenciales fundamentados, signos de alarma y borradores editables sin enviar datos a la nube.">
+<meta property="og:url" content="https://[DOMINIO]/">
+<meta property="og:image" content="https://[DOMINIO]/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MedLocal — Software clínico local y sin conexión">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MedLocal · Apoyo clínico en su consultorio, sin nube y sin internet.">
+<meta name="twitter:description" content="Software de escritorio 100 % offline para Medicina Interna, Cirugía General y Radiología.">
+<meta name="twitter:image" content="https://[DOMINIO]/assets/og-image.png">
+
+<style>
+/* Tipografías autoalojadas (SIL Open Font License) — sin dependencia de CDNs externos */
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("assets/fonts/ibm-plex-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("assets/fonts/source-serif-4.woff2") format("woff2");
+  font-weight: 500 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --white: #FFFFFF;
+  --mist: #F5F8FB;
+  --mist-2: #EBF1F7;
+  --navy: #0D2238;
+  --band-dark: #0B2C42;
+  --band-dark-2: #123A54;
+  --blue: #005A9C;
+  --blue-hover: #004478;
+  --blue-soft: #EDF5FC;
+  --teal: #0D7A72;
+  --teal-soft: #EBF6F5;
+  --ink: #0D2238;
+  --ink-2: #3D5266;
+  --muted: #61758A;
+  --border: #DCE5EE;
+  --border-strong: #C3D2E1;
+  --alert: #B42318;
+  --alert-bg: #FEF3F2;
+  --alert-border: #FECDCA;
+  --warn: #8A5300;
+  --warn-bg: #FFFBEB;
+  --warn-border: #FDE68A;
+  --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Liberation Sans", sans-serif;
+  --serif: "Source Serif 4", Georgia, "Liberation Serif", serif;
+  --shadow-sm: 0 1px 3px rgba(13, 34, 56, .06);
+  --shadow-md: 0 12px 32px -12px rgba(13, 34, 56, .12);
+  --shadow-window: 0 24px 60px -20px rgba(13, 34, 56, .18), 0 0 0 1px rgba(13, 34, 56, .08);
+  --max: 1160px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Modos comerciales: preventa (por defecto) vs venta */
+body[data-mode="preventa"] .only-venta { display: none !important; }
+body[data-mode="venta"] .only-preventa { display: none !important; }
+
+a { color: var(--blue); text-underline-offset: 3px; }
+a:hover { color: var(--blue-hover); }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+img { max-width: 100%; height: auto; display: block; }
+
+.skip-link {
+  position: absolute; left: -9999px; top: 0;
+  background: var(--navy); color: #fff; padding: 10px 16px; z-index: 300;
+  font-size: .9rem; text-decoration: none;
+}
+.skip-link:focus { left: 12px; top: 12px; }
+
+.container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+
+/* Tipografía institucional */
+.section-label {
+  display: block;
+  font-size: .86rem;
+  font-weight: 600;
+  color: var(--blue);
+  margin: 0 0 12px;
+  letter-spacing: .01em;
+}
+.section-label-teal { color: var(--teal); }
+.section-label-light { color: #8BD3D0; }
+
+h1, h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  color: var(--navy);
+  margin: 0;
+  letter-spacing: -.018em;
+}
+h1 {
+  font-size: clamp(2.35rem, 4.4vw, 3.55rem);
+  line-height: 1.09;
+}
+h2 {
+  font-size: clamp(1.75rem, 3vw, 2.45rem);
+  line-height: 1.16;
+}
+h3 {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 1.16rem;
+  line-height: 1.32;
+  color: var(--navy);
+  margin: 0;
+}
+.lead {
+  font-size: 1.08rem;
+  line-height: 1.68;
+  color: var(--ink-2);
+  margin: 16px 0 0;
+  max-width: 62ch;
+}
+
+/* Botones sobrios e institucionales */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-family: var(--sans);
+  font-size: .95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 13px 24px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-primary:hover { background: var(--blue-hover); color: #fff; }
+.btn-secondary { background: var(--white); color: var(--navy); border-color: var(--border-strong); }
+.btn-secondary:hover { background: var(--mist); border-color: var(--navy); color: var(--navy); }
+.btn-sm { padding: 9px 17px; font-size: .88rem; }
+.btn-lg { padding: 14px 28px; font-size: .98rem; }
+.btn-block { width: 100%; }
+
+/* Cabecera limpia y luminosa */
+header.site {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255, 255, 255, .96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-row {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 74px; gap: 24px;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 11px;
+  text-decoration: none; color: var(--navy);
+}
+.brand-mark {
+  width: 34px; height: 34px; flex: none;
+  display: grid; place-items: center;
+  background: var(--blue);
+  color: #fff;
+  border-radius: 7px;
+}
+.brand-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1;
+}
+.nav-links {
+  display: flex; align-items: center; gap: 28px;
+  list-style: none; margin: 0; padding: 0;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--ink-2);
+  font-size: .93rem;
+  font-weight: 500;
+}
+.nav-links a:hover { color: var(--blue); }
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+.nav-toggle {
+  display: none; background: var(--white);
+  border: 1px solid var(--border-strong); border-radius: 6px;
+  padding: 8px 14px; color: var(--navy); font-size: .88rem; font-weight: 600; cursor: pointer;
+}
+
+/* HERO LUMINOSO INSTITUCIONAL + ESCENARIO AMPLIO DE PRODUCTO */
+.hero {
+  background: linear-gradient(180deg, var(--white) 0%, var(--mist) 100%);
+  padding: 68px 0 88px;
+  border-bottom: 1px solid var(--border);
+}
+.hero-intro {
+  max-width: 820px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+.hero-intro .lead {
+  margin: 20px auto 0;
+  max-width: 64ch;
+  font-size: 1.12rem;
+}
+.hero-actions {
+  display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 14px;
+  margin-top: 30px;
+}
+.hero-trust {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px;
+  margin-top: 24px;
+  font-size: .88rem;
+  color: var(--muted);
+}
+.hero-trust span {
+  display: inline-flex; align-items: center; gap: 7px;
+}
+.hero-trust svg { color: var(--teal); flex: none; }
+
+/* Escenario amplio de aplicación de escritorio (3 columnas reales) */
+.desktop-stage {
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: var(--shadow-window);
+  overflow: hidden;
+}
+.win-topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 11px 18px;
+  background: var(--navy);
+  color: #E7EFF7;
+  font-size: .82rem;
+  font-weight: 500;
+}
+.win-topbar-left { display: flex; align-items: center; gap: 10px; }
+.win-icon {
+  width: 20px; height: 20px; border-radius: 4px;
+  background: var(--teal); color: #fff;
+  display: grid; place-items: center;
+}
+.win-status {
+  display: inline-flex; align-items: center; gap: 7px;
+  color: #9CE0DB;
+  font-size: .78rem;
+}
+.win-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: #4CC9C0;
+}
+
+.win-body-3col {
+  display: grid;
+  grid-template-columns: 196px minmax(0, .95fr) minmax(0, 1.15fr);
+  min-height: 410px;
+}
+.win-rail {
+  background: #F4F7FA;
+  border-right: 1px solid var(--border);
+  padding: 18px 12px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.win-rail-heading {
+  font-size: .72rem; font-weight: 600; color: var(--muted);
+  padding: 6px 10px 6px; letter-spacing: .03em; text-transform: uppercase;
+}
+.win-rail-item {
+  padding: 9px 11px;
+  border-radius: 6px;
+  font-size: .85rem;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.win-rail-item.active {
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-weight: 600;
+}
+.win-rail-divider { height: 1px; background: var(--border); margin: 12px 8px; }
+.win-rail-meta {
+  padding: 7px 10px;
+  font-size: .78rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.win-rail-meta b { display: block; color: var(--navy); font-weight: 600; }
+
+.win-pane {
+  padding: 22px 24px;
+}
+.win-pane-mid {
+  border-right: 1px solid var(--border);
+  background: #FAFBFD;
+}
+.win-pane-right {
+  background: var(--white);
+}
+.win-draft-notice {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--warn);
+  font-size: .78rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.pane-block + .pane-block {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #E7EEF5;
+}
+.pane-title {
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--blue);
+  margin: 0 0 7px;
+}
+.pane-text {
+  margin: 0;
+  font-size: .89rem;
+  line-height: 1.56;
+  color: var(--ink);
+}
+.dx-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  padding: 9px 0 9px 12px;
+  border-left: 3px solid var(--border-strong);
+  margin-bottom: 8px;
+}
+.dx-item:last-child { margin-bottom: 0; }
+.dx-item.prio-high { border-left-color: var(--alert); }
+.dx-item.prio-med { border-left-color: #D97706; }
+.dx-item.prio-low { border-left-color: var(--blue); }
+.dx-item strong { display: block; font-size: .88rem; color: var(--navy); }
+.dx-item span { display: block; font-size: .81rem; color: var(--ink-2); margin-top: 2px; }
+.dx-level {
+  font-size: .74rem; font-weight: 600; color: var(--muted); white-space: nowrap; padding-top: 2px;
+}
+.dx-item.prio-high .dx-level { color: var(--alert); }
+
+.alert-clinical {
+  background: var(--alert-bg);
+  border: 1px solid var(--alert-border);
+  border-left: 4px solid var(--alert);
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-top: 14px;
+}
+.alert-clinical strong {
+  display: block; font-size: .8rem; font-weight: 700; color: var(--alert); margin-bottom: 3px;
+}
+.alert-clinical p { margin: 0; font-size: .84rem; line-height: 1.5; color: #6B1A14; }
+
+.ref-list {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.ref-list li {
+  font-size: .81rem;
+  color: var(--ink-2);
+  padding: 6px 10px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+.stage-caption {
+  margin: 14px auto 0;
+  max-width: 74ch;
+  text-align: center;
+  font-size: .82rem;
+  color: var(--muted);
+}
+
+/* Secciones con aire generoso */
+.section {
+  padding: 96px 0;
+  scroll-margin-top: 76px;
+}
+.section-mist {
+  background: var(--mist);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.section-head {
+  max-width: 700px;
+  margin-bottom: 52px;
+}
+
+/* 1. UTILIDAD CLÍNICA: Foto humana + flujo de consulta en 3 pasos */
+.consult-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: 56px;
+  align-items: center;
+  margin-bottom: 64px;
+}
+.consult-photo {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+}
+.consult-photo img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.consult-points {
+  list-style: none; margin: 24px 0 0; padding: 0;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.consult-points li {
+  display: flex; gap: 11px; align-items: flex-start;
+  font-size: .96rem; color: var(--ink-2);
+}
+.consult-points svg { color: var(--teal); flex: none; margin-top: 4px; }
+
+.workflow-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--border-strong);
+  padding-top: 36px;
+  gap: 36px;
+}
+.workflow-step {
+  padding-right: 12px;
+}
+.workflow-num {
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: var(--blue);
+  line-height: 1;
+  margin-bottom: 14px;
+}
+.workflow-step h3 { margin-bottom: 10px; font-size: 1.14rem; }
+.workflow-step p { margin: 0; font-size: .94rem; color: var(--ink-2); line-height: 1.62; }
+
+/* 2. MÓDULOS POR ESPECIALIDAD (Tabs institucionales + mockup propio por especialidad) */
+.tab-bar {
+  display: flex; flex-wrap: wrap; gap: 32px;
+  border-bottom: 1px solid var(--border-strong);
+  margin-bottom: 36px;
+}
+.tab-btn {
+  background: transparent; border: 0;
+  padding: 0 0 14px;
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  position: relative;
+}
+.tab-btn:hover { color: var(--navy); }
+.tab-btn[aria-selected="true"] { color: var(--blue); }
+.tab-btn[aria-selected="true"]::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: -1px;
+  height: 3px; background: var(--blue);
+}
+
+.module-panel {
+  display: none;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  gap: 44px;
+  align-items: start;
+}
+.module-panel.active { display: grid; }
+.module-copy h3 {
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.module-copy > p { margin: 0 0 22px; color: var(--ink-2); font-size: .98rem; }
+.module-list {
+  list-style: none; margin: 0; padding: 0;
+  border-top: 1px solid var(--border);
+}
+.module-list li {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: .93rem;
+  color: var(--ink-2);
+}
+.module-list strong { color: var(--navy); }
+
+.rad-grid {
+  display: grid;
+  grid-template-columns: 205px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.rad-viewer {
+  background: #0D1B2A;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #233B54;
+}
+.rad-viewer img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.rad-viewer-cap {
+  padding: 9px 11px;
+  font-size: .74rem;
+  color: #C2D4E6;
+  line-height: 1.45;
+}
+.rad-viewer-cap b { display: block; color: #FFFFFF; }
+
+.module-directory {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+  padding-top: 36px;
+  border-top: 1px solid var(--border);
+}
+.dir-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 22px 24px;
+}
+.dir-card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+.dir-card p { margin: 0 0 12px; font-size: .89rem; color: var(--ink-2); }
+.dir-link {
+  background: transparent; border: 0; padding: 0;
+  font-family: var(--sans); font-size: .88rem; font-weight: 600;
+  color: var(--blue); cursor: pointer;
+}
+.dir-link:hover { color: var(--blue-hover); text-decoration: underline; }
+
+/* 3. PRIVACIDAD LOCAL (Única banda de contraste institucional, inspirada en Oracle Health) */
+.section-band {
+  background: var(--band-dark);
+  color: #E3EDF5;
+}
+.section-band h2, .section-band h3 { color: #FFFFFF; }
+.section-band .lead { color: #C2D5E6; }
+
+.privacy-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  border-top: 1px solid rgba(255, 255, 255, .16);
+  padding-top: 38px;
+}
+.privacy-item svg { color: #7DD3CE; margin-bottom: 14px; }
+.privacy-item h3 { font-size: 1.05rem; margin-bottom: 8px; }
+.privacy-item p { margin: 0; font-size: .91rem; color: #C2D5E6; line-height: 1.6; }
+
+.tech-note {
+  margin-top: 44px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, .14);
+  font-size: .84rem;
+  color: #9BB7CE;
+  line-height: 1.6;
+}
+.tech-note strong { color: #DCEAF5; font-weight: 600; }
+
+/* 4. REQUISITOS DE EQUIPO */
+.req-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+.req-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 30px;
+}
+.req-card.highlight { border-top: 3px solid var(--teal); }
+.req-card-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid var(--border);
+}
+.req-tag { font-size: .82rem; font-weight: 600; color: var(--teal); }
+.req-list { list-style: none; margin: 0; padding: 0; }
+.req-list li {
+  display: grid; grid-template-columns: 146px minmax(0, 1fr); gap: 14px;
+  padding: 10px 0; border-bottom: 1px solid #EEF3F8;
+  font-size: .92rem;
+}
+.req-list li:last-child { border-bottom: 0; }
+.req-list span { color: var(--muted); font-weight: 500; }
+.req-list strong { color: var(--navy); font-weight: 600; }
+.req-note { margin: 18px 0 0; font-size: .85rem; color: var(--muted); }
+
+/* 5. PRECIOS */
+.billing-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+  margin-bottom: 32px;
+}
+.toggle {
+  display: inline-flex;
+  background: var(--white);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 4px;
+}
+.toggle button {
+  border: 0; background: transparent; color: var(--ink-2);
+  font-family: var(--sans); font-size: .9rem; font-weight: 600;
+  padding: 9px 18px; border-radius: 6px; cursor: pointer;
+}
+.toggle button[aria-pressed="true"] {
+  background: var(--navy); color: #FFFFFF;
+}
+.billing-note { margin: 0; font-size: .9rem; color: var(--muted); }
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+.plan {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 32px 28px;
+  display: flex; flex-direction: column;
+}
+.plan.featured {
+  border-color: var(--blue);
+  box-shadow: inset 0 3px 0 0 var(--blue), var(--shadow-md);
+}
+.plan-label {
+  font-size: .8rem; font-weight: 600; color: var(--blue); margin: 0 0 8px;
+}
+.plan h3 { font-size: 1.38rem; margin-bottom: 6px; }
+.plan-sub { margin: 0 0 22px; font-size: .9rem; color: var(--muted); }
+.price-row {
+  display: flex; align-items: baseline; gap: 7px;
+  padding-top: 18px; border-top: 1px solid var(--border);
+}
+.price-amount {
+  font-family: var(--serif);
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1;
+}
+.price-per { font-size: .9rem; color: var(--muted); }
+.price-cop { font-size: .82rem; color: var(--teal); font-weight: 500; margin: 6px 0 0; }
+.plan-terms { margin: 14px 0 20px; font-size: .89rem; color: var(--ink-2); min-height: 44px; }
+.plan-list {
+  list-style: none; margin: 0 0 26px; padding: 16px 0 0;
+  border-top: 1px solid #EEF3F8;
+  display: flex; flex-direction: column; gap: 11px; flex: 1;
+}
+.plan-list li {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: .9rem; color: var(--ink-2);
+}
+.plan-list svg { flex: none; color: var(--teal); margin-top: 3px; }
+.plan-cta { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+.plan-venta-group { display: flex; flex-direction: column; gap: 8px; }
+.plan-link-muted { text-align: center; font-size: .84rem; color: var(--muted); }
+
+.pricing-notes {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 28px;
+}
+.note-box {
+  background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 22px 24px;
+}
+.note-box h3 { font-size: 1rem; margin-bottom: 6px; }
+.note-box p { margin: 0; font-size: .89rem; color: var(--ink-2); }
+
+/* 6. ACCESO ANTICIPADO (CTA final fuerte) */
+.waitlist-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  gap: 56px;
+  align-items: center;
+}
+.waitlist-list {
+  list-style: none; margin: 24px 0 0; padding: 0;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.waitlist-list li {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: .95rem; color: var(--ink-2);
+}
+.waitlist-list svg { flex: none; color: var(--teal); margin-top: 4px; }
+.waitlist-form {
+  background: var(--mist);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 34px;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.waitlist-form label {
+  display: block; font-size: .86rem; font-weight: 600; color: var(--navy); margin-bottom: 6px;
+}
+.waitlist-form input[type="text"],
+.waitlist-form input[type="email"],
+.waitlist-form select {
+  width: 100%; padding: 12px 14px;
+  border: 1px solid var(--border-strong); border-radius: 6px;
+  background: var(--white); font-family: var(--sans); font-size: .95rem; color: var(--ink);
+}
+.waitlist-form input:focus, .waitlist-form select:focus {
+  border-color: var(--blue); outline: none; box-shadow: 0 0 0 3px rgba(0, 90, 156, .12);
+}
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.consent {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: .84rem; color: var(--ink-2); font-weight: 400; margin: 0;
+}
+.consent input { width: 16px; height: 16px; margin-top: 3px; flex: none; }
+.form-msg { margin: 0; font-size: .88rem; color: var(--teal); font-weight: 600; min-height: 1.2em; }
+
+/* 7. FAQ */
+.faq-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 36px;
+}
+.faq-item {
+  border-top: 1px solid var(--border);
+  padding: 18px 0 4px;
+}
+.faq-item summary {
+  list-style: none; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  font-weight: 600; font-size: 1rem; color: var(--navy);
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; font-size: 1.2rem; color: var(--blue); flex: none; }
+.faq-item[open] summary::after { content: "−"; }
+.faq-item p { margin: 10px 0 8px; font-size: .92rem; color: var(--ink-2); line-height: 1.6; }
+
+/* Footer institucional */
+footer.site {
+  background: var(--band-dark);
+  color: #C2D5E6;
+  padding: 58px 0 44px;
+  font-size: .88rem;
+}
+.footer-top {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px;
+  padding-bottom: 28px; border-bottom: 1px solid rgba(255, 255, 255, .14);
+}
+.footer-links { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; }
+.footer-links a { color: #DCEAF5; text-decoration: none; font-weight: 500; }
+.footer-links a:hover { color: #FFFFFF; text-decoration: underline; }
+.legal {
+  margin-top: 26px;
+  padding: 18px 20px;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 8px;
+  font-size: .82rem; line-height: 1.62; color: #C2D5E6;
+}
+.legal strong { color: #FFFFFF; }
+.copy {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+  margin-top: 24px; font-size: .8rem; color: #96B3CA;
+}
+
+/* Toast */
+.toast {
+  position: fixed; right: 20px; bottom: 20px; z-index: 300;
+  background: var(--navy); color: #fff;
+  padding: 12px 18px; border-radius: 6px;
+  font-size: .88rem; max-width: 360px;
+  box-shadow: var(--shadow-md);
+  opacity: 0; pointer-events: none; transform: translateY(8px);
+  transition: opacity .2s ease, transform .2s ease;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* Responsive */
+@media (max-width: 1040px) {
+  .win-body-3col { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .win-rail { display: none; }
+  .consult-intro, .module-panel.active, .waitlist-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+  .workflow-strip, .module-directory, .pricing-grid { grid-template-columns: minmax(0, 1fr); }
+  .privacy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .req-grid, .pricing-notes, .faq-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 780px) {
+  .container { padding: 0 18px; }
+  .nav-links, .nav-actions { display: none; }
+  .nav-toggle { display: inline-flex; }
+  /* Menú abierto: marca a la izquierda y Menú a la derecha en la primera fila; debajo el <nav> a ancho completo y luego las acciones. */
+  header.site.open .nav-row { flex-wrap: wrap; padding-top: 12px; padding-bottom: 12px; }
+  header.site.open .brand { order: 1; }
+  header.site.open .nav-toggle { order: 2; margin-left: auto; }
+  header.site.open .nav-row > nav { order: 3; flex: 0 0 100%; width: 100%; }
+  header.site.open .nav-actions { order: 4; display: flex; width: 100%; padding-bottom: 8px; }
+  header.site.open .nav-links {
+    display: flex; flex-direction: column; align-items: flex-start;
+    width: 100%; gap: 14px; padding: 16px 0 8px;
+    border-top: 1px solid var(--border);
+  }
+  .hero { padding: 44px 0 58px; }
+  .hero-intro { text-align: left; margin-bottom: 34px; }
+  .hero-actions { flex-wrap: wrap; justify-content: flex-start; }
+  .hero-trust { justify-content: flex-start; }
+  .win-body-3col { grid-template-columns: minmax(0, 1fr); }
+  .win-pane-mid { border-right: 0; border-bottom: 1px solid var(--border); }
+  .win-pane { padding: 18px; }
+  .win-topbar { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .win-draft-notice { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .section { padding: 64px 0; }
+  .privacy-grid, .rad-grid { grid-template-columns: minmax(0, 1fr); }
+  .req-list li { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  .waitlist-form { padding: 22px; }
+}
+</style>
+</head>
+<body data-mode="preventa">
+<a class="skip-link" href="#contenido">Ir al contenido principal</a>
+
+<header class="site">
+  <div class="container nav-row">
+    <a class="brand" href="#inicio" aria-label="MedLocal, inicio">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <path d="M7.2 2.2h3.6v5h5v3.6h-5v5H7.2v-5h-5V7.2h5v-5Z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-name">MedLocal</span>
+    </a>
+
+    <nav aria-label="Navegación principal">
+      <ul class="nav-links">
+        <li><a href="#como-trabaja">Cómo trabaja</a></li>
+        <li><a href="#especialidades">Especialidades</a></li>
+        <li><a href="#privacidad">Privacidad</a></li>
+        <li><a href="#requisitos">Requisitos</a></li>
+        <li><a href="#precios">Precios</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm only-preventa" href="#acceso-anticipado" data-checkout="acceso-anticipado">Acceso anticipado</a>
+      <a class="btn btn-primary btn-sm only-venta" href="#" data-checkout="trial-download">Descargar prueba</a>
+    </div>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Abrir menú">Menú</button>
+  </div>
+</header>
+
+<main id="contenido">
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="container">
+      <div class="hero-intro">
+        <span class="section-label">Software de escritorio · 100 % sin conexión · Windows 10 y 11</span>
+        <h1>Apoyo clínico en su consultorio, sin nube y sin internet.</h1>
+        <p class="lead">
+          MedLocal asiste a médicos de <strong>Medicina Interna</strong>, <strong>Cirugía General</strong> y <strong>Radiología</strong> con diagnósticos diferenciales fundamentados, verificación de signos de alarma y borradores de notas e informes. Todo se procesa dentro de su propio computador.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg only-preventa" href="#acceso-anticipado" data-checkout="acceso-anticipado">Solicitar acceso anticipado</a>
+          <a class="btn btn-primary btn-lg only-venta" href="#" data-checkout="trial-download">Descargar versión de prueba</a>
+          <a class="btn btn-secondary btn-lg" href="#especialidades">Ver las tres especialidades</a>
+        </div>
+
+        <div class="hero-trust" aria-label="Características principales">
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            Los datos no salen del computador
+          </span>
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            Citas directas a guías locales
+          </span>
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            Borradores editables en PDF y DOCX
+          </span>
+        </div>
+      </div>
+
+      <!-- Escenario amplio de producto (3 columnas de aplicación de escritorio) -->
+      <div class="desktop-stage" aria-label="Ilustración de la ventana de escritorio de MedLocal">
+        <div class="win-topbar">
+          <div class="win-topbar-left">
+            <span class="win-icon" aria-hidden="true">
+              <svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M6.5 2h3v4.5H14v3H9.5V14h-3V9.5H2v-3h4.5V2Z" fill="currentColor"/></svg>
+            </span>
+            <span>MedLocal · Estación Clínica — Medicina Interna</span>
+          </div>
+          <span class="win-status"><span class="win-dot" aria-hidden="true"></span>Operación local · Sin conexión a internet</span>
+        </div>
+
+        <div class="win-body-3col">
+          <aside class="win-rail" aria-hidden="true">
+            <div class="win-rail-heading">Especialidades</div>
+            <div class="win-rail-item active">Medicina Interna</div>
+            <div class="win-rail-item">Cirugía General</div>
+            <div class="win-rail-item">Radiología</div>
+            <div class="win-rail-divider"></div>
+            <div class="win-rail-heading">Casos locales</div>
+            <div class="win-rail-meta"><b>Dolor torácico agudo</b>Caso ficticio · Cifrado</div>
+            <div class="win-rail-meta"><b>Disnea en EPOC</b>Caso ficticio · Cifrado</div>
+          </aside>
+
+          <div class="win-pane win-pane-mid">
+            <div class="win-draft-notice">
+              <span>Borrador clínico — pendiente de revisión médica</span>
+              <span>Caso ficticio</span>
+            </div>
+
+            <div class="pane-block">
+              <p class="pane-title">Resumen del caso</p>
+              <p class="pane-text">Hombre de 58 años. Dolor torácico opresivo retroesternal de 40 minutos irradiado al brazo izquierdo, acompañado de diaforesis. Antecedente de hipertensión arterial y tabaquismo activo.</p>
+            </div>
+
+            <div class="pane-block">
+              <p class="pane-title">Abordaje inicial sugerido</p>
+              <p class="pane-text">Realizar ECG de 12 derivaciones en menos de 10 minutos, solicitar troponinas de alta sensibilidad seriadas, asegurar acceso venoso y monitorización continua. Precisar hora exacta de inicio y disnea asociada.</p>
+            </div>
+
+            <div class="pane-block">
+              <p class="pane-title">Fuentes consultadas en su equipo</p>
+              <ul class="ref-list">
+                <li>[1] Guía clínica local · Dolor torácico agudo y síndrome coronario (secc. 2.1)</li>
+                <li>[2] Protocolo institucional · Descarte de causas potencialmente letales</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="win-pane win-pane-right">
+            <p class="pane-title">Diagnósticos diferenciales priorizados</p>
+
+            <div class="dx-item prio-high">
+              <div>
+                <strong>1. Síndrome coronario agudo</strong>
+                <span>Dolor opresivo típico con irradiación, diaforesis y factores de riesgo cardiovascular.</span>
+              </div>
+              <span class="dx-level">Prioritario</span>
+            </div>
+
+            <div class="dx-item prio-med">
+              <div>
+                <strong>2. Disección aórtica aguda</strong>
+                <span>Descartar por gravedad; evaluar asimetría de pulsos, presión arterial bilateral e irradiación dorsal.</span>
+              </div>
+              <span class="dx-level">Descartar</span>
+            </div>
+
+            <div class="dx-item prio-low">
+              <div>
+                <strong>3. Tromboembolismo pulmonar</strong>
+                <span>Valorar disnea, saturación de oxígeno, taquicardia y probabilidad clínica pretest.</span>
+              </div>
+              <span class="dx-level">Valorar</span>
+            </div>
+
+            <div class="alert-clinical">
+              <strong>Signos de alarma identificados por reglas clínicas</strong>
+              <p>Dolor torácico opresivo irradiado + diaforesis + factores de riesgo cardiovascular. Priorizar ECG inmediato y valoración de urgencias.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="stage-caption">Ilustración de la interfaz de escritorio con un caso ficticio. MedLocal se encuentra en desarrollo inicial (Fase 0); no corresponde a una captura del producto final.</p>
+    </div>
+  </section>
+
+  <!-- 1. UTILIDAD CLÍNICA (Flujo real de consulta + foto humana) -->
+  <section class="section" id="como-trabaja">
+    <div class="container">
+      <div class="consult-intro">
+        <div class="consult-photo">
+          <img src="assets/medico-consulta.jpg" alt="Médico revisando notas clínicas en su estación de trabajo de consultorio" width="1280" height="720">
+        </div>
+        <div>
+          <span class="section-label">Utilidad clínica en consulta</span>
+          <h2>Diseñado para el ritmo real de una consulta médica.</h2>
+          <p class="lead">
+            Un médico no necesita un chat genérico que escriba párrafos sin sustento. MedLocal organiza cada valoración en una estructura clínica verificable: qué hipótesis priorizar, qué banderas rojas no pasar por alto y qué estudios o notas preparar.
+          </p>
+          <ul class="consult-points">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Siempre bajo criterio médico:</strong> toda salida es un borrador editable que usted valida y firma.</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Alertas que no dependen solo de texto generado:</strong> un conjunto de reglas clínicas locales revisa signos de alarma críticos en paralelo.</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Transparencia en las fuentes:</strong> cita de qué guía local proviene cada punto y advierte si no encuentra respaldo en su biblioteca.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="workflow-strip">
+        <div class="workflow-step">
+          <div class="workflow-num">01</div>
+          <h3>Ingrese el caso o cargue la imagen</h3>
+          <p>Capture el motivo de consulta, antecedentes y hallazgos relevantes, o abra un estudio radiológico en formato DICOM, PNG o JPG directamente desde su computador.</p>
+        </div>
+        <div class="workflow-step">
+          <div class="workflow-num">02</div>
+          <h3>Contraste diferenciales y signos de alarma</h3>
+          <p>Reciba diagnósticos diferenciales ordenados con argumentos a favor, datos faltantes por indagar, alertas de alto riesgo y referencias a sus guías clínicas locales.</p>
+        </div>
+        <div class="workflow-step">
+          <div class="workflow-num">03</div>
+          <h3>Edite y exporte el borrador</h3>
+          <p>Ajuste el borrador de nota clínica o informe radiológico según su criterio y expórtelo en formato PDF o DOCX para incorporarlo a su historia clínica.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. MÓDULOS POR ESPECIALIDAD -->
+  <section class="section section-mist" id="especialidades">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-label section-label-teal">Módulos clínicos especializados</span>
+        <h2>Tres especialidades, cada una con su flujo y formato de salida.</h2>
+        <p class="lead">Adquiera solo la especialidad que ejerce o trabaje con las tres en la suite completa. Seleccione un módulo para ver un ejemplo ilustrativo con caso ficticio.</p>
+      </div>
+
+      <div class="tab-bar" role="tablist" aria-label="Especialidades de MedLocal">
+        <button class="tab-btn" type="button" role="tab" aria-selected="true" data-spec-tab="interna">Medicina Interna</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-spec-tab="cirugia">Cirugía General</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-spec-tab="radiologia">Radiología</button>
+      </div>
+
+      <!-- Medicina Interna -->
+      <div class="module-panel active" data-spec-panel="interna">
+        <div class="module-copy">
+          <h3>Medicina Interna</h3>
+          <p>Apoyo estructurado para pacientes pluripatológicos, síndromes complejos y seguimiento en consulta externa o sala de hospitalización.</p>
+          <ul class="module-list">
+            <li><strong>Síntesis del caso:</strong> ordena comorbilidades, medicación habitual y hallazgos relevantes.</li>
+            <li><strong>Diagnósticos diferenciales:</strong> separa causas probables de diagnósticos de descarte obligado.</li>
+            <li><strong>Abordaje inicial:</strong> propone paraclínicos y preguntas clave con citas a guías locales.</li>
+            <li><strong>Borrador exportable:</strong> nota estructurada lista para revisar y exportar a PDF o DOCX.</li>
+          </ul>
+        </div>
+
+        <div class="desktop-stage">
+          <div class="win-topbar">
+            <span>Medicina Interna · Nota de valoración</span>
+            <span class="win-status">Caso ficticio · Ilustración</span>
+          </div>
+          <div class="win-pane">
+            <div class="pane-block">
+              <p class="pane-title">Presentación clínica</p>
+              <p class="pane-text">Mujer de 72 años con EPOC y fibrilación auricular. Consulta por disnea progresiva de 4 días, ortopnea, edema bimaleolar y aumento de 3 kg de peso. SpO2 89 % aire ambiente, crepitantes bibasales.</p>
+            </div>
+            <div class="pane-block">
+              <p class="pane-title">Diferenciales a considerar</p>
+              <div class="dx-item prio-high">
+                <div><strong>Descompensación de insuficiencia cardiaca</strong><span>Ortopnea, aumento ponderal, edema y crepitantes bibasales.</span></div>
+                <span class="dx-level">Alta prob.</span>
+              </div>
+              <div class="dx-item prio-low">
+                <div><strong>Exacerbación de EPOC o infección respiratoria</strong><span>Indagar cambios en esputo, fiebre y sibilancias.</span></div>
+                <span class="dx-level">Valorar</span>
+              </div>
+              <div class="dx-item prio-med">
+                <div><strong>Tromboembolismo pulmonar</strong><span>Considerar si hay hipoxemia desproporcionada o escasa respuesta inicial.</span></div>
+                <span class="dx-level">Descartar</span>
+              </div>
+            </div>
+            <div class="alert-clinical">
+              <strong>Signos de alarma · Reglas clínicas locales</strong>
+              <p>Hipoxemia (SpO2 &lt; 90 %) con signos de congestión pulmonar. Valorar oxigenoterapia controlada en EPOC, ECG para respuesta ventricular de FA, gases arteriales, péptidos natriuréticos, creatinina/electrolitos y Rx de tórax.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cirugía General -->
+      <div class="module-panel" data-spec-panel="cirugia">
+        <div class="module-copy">
+          <h3>Cirugía General</h3>
+          <p>Enfocado en la valoración de abdomen agudo, priorización de signos de alarma quirúrgica y organización de la conducta preoperatoria y postoperatoria.</p>
+          <ul class="module-list">
+            <li><strong>Abdomen agudo por cuadrante:</strong> ordena evolución del dolor, signos peritoneales y repercusión sistémica.</li>
+            <li><strong>Alertas quirúrgicas:</strong> resalta irritación peritoneal, sepsis o inestabilidad hemodinámica.</li>
+            <li><strong>Estudios dirigidos y preparación:</strong> apoya la selección de imágenes y verificaciones preoperatorias.</li>
+            <li><strong>Borradores de seguimiento:</strong> notas de valoración, evolución y signos de alarma al egreso en PDF o DOCX.</li>
+          </ul>
+        </div>
+
+        <div class="desktop-stage">
+          <div class="win-topbar">
+            <span>Cirugía General · Valoración de abdomen agudo</span>
+            <span class="win-status">Caso ficticio · Ilustración</span>
+          </div>
+          <div class="win-pane">
+            <div class="pane-block">
+              <p class="pane-title">Presentación del caso</p>
+              <p class="pane-text">Mujer de 34 años. Dolor abdominal migratorio de epigastrio a fosa ilíaca derecha de 18 horas, fiebre de 38,2 °C, hiporexia y náuseas. Defensa localizada y signo de Blumberg positivo en FID.</p>
+            </div>
+            <div class="pane-block">
+              <p class="pane-title">Diagnósticos diferenciales</p>
+              <div class="dx-item prio-high">
+                <div><strong>Apendicitis aguda</strong><span>Migración clásica del dolor, fiebre e irritación peritoneal en FID.</span></div>
+                <span class="dx-level">Prioritario</span>
+              </div>
+              <div class="dx-item prio-med">
+                <div><strong>Patología anexial o embarazo ectópico</strong><span>Descartar siempre en mujer en edad fértil (solicitar β-hCG).</span></div>
+                <span class="dx-level">Descartar</span>
+              </div>
+              <div class="dx-item prio-low">
+                <div><strong>Diverticulitis cecal o ileítis terminal</strong><span>Correlacionar con hallazgos de ecografía o TC abdominal.</span></div>
+                <span class="dx-level">Valorar</span>
+              </div>
+            </div>
+            <div class="alert-clinical">
+              <strong>Signos de alarma quirúrgica</strong>
+              <p>Irritación peritoneal localizada con fiebre. Mantener vía oral suspendida, hidratación IV, confirmar β-hCG y definir imagen dirigida o valoración quirúrgica prioritaria.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Radiología -->
+      <div class="module-panel" data-spec-panel="radiologia">
+        <div class="module-copy">
+          <h3>Radiología</h3>
+          <p>Trabaja con estudios DICOM, PNG y JPG almacenados en su disco local para redactar borradores de informe estructurado y marcar hallazgos que requieren revisión prioritaria.</p>
+          <ul class="module-list">
+            <li><strong>Lectura 100 % local:</strong> abre archivos DICOM, PNG y JPG sin subir imágenes a internet.</li>
+            <li><strong>Borrador estructurado:</strong> separa técnica, hallazgos por sistema e impresión diagnóstica.</li>
+            <li><strong>Marcado de casos urgentes:</strong> señala hallazgos que ameritan revisión prioritaria o aviso oportuno.</li>
+            <li><strong>Validación obligatoria:</strong> cada informe se entrega como borrador pendiente de revisión y firma del radiólogo.</li>
+          </ul>
+        </div>
+
+        <div class="desktop-stage">
+          <div class="win-topbar">
+            <span>Radiología · Borrador de informe estructurado</span>
+            <span class="win-status">DICOM local · Caso ficticio</span>
+          </div>
+          <div class="win-pane">
+            <div class="win-draft-notice">
+              <span>Borrador de informe — requiere revisión y firma del radiólogo</span>
+              <span>Rx de tórax PA</span>
+            </div>
+            <div class="rad-grid">
+              <div class="rad-viewer">
+                <img src="assets/radiologia-workstation.jpg" alt="Estación de trabajo radiológica con radiografía de tórax PA" width="1280" height="720">
+                <div class="rad-viewer-cap">
+                  <b>estudio_0418.dcm</b>
+                  Lectura local en disco<br>
+                  Indicación: Tos febril 5 días
+                </div>
+              </div>
+              <div>
+                <p class="pane-title">Hallazgos e impresión (borrador)</p>
+                <p class="pane-text"><strong>Hallazgos:</strong> Opacidad alveolar con broncograma aéreo en lóbulo inferior derecho, compatible con consolidación parenquimatosa. Borramiento leve del seno costofrénico ipsilateral que sugiere derrame pleural mínimo asociado. Sin neumotórax evidente.</p>
+                <p class="pane-text" style="margin-top:8px"><strong>Impresión sugerida:</strong> Consolidación en lóbulo inferior derecho con mínimo derrame pleural asociado; correlacionar con clínica y oximetría.</p>
+                <div class="alert-clinical">
+                  <strong>Marca de revisión prioritaria</strong>
+                  <p>Compromiso parenquimatoso con derrame ipsilateral. Confirmar hallazgos en visor DICOM antes de emitir el informe final.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Directorio rápido de las 3 especialidades -->
+      <div class="module-directory">
+        <div class="dir-card">
+          <h3>Medicina Interna</h3>
+          <p>Razonamiento diferencial en consulta y hospitalización, comorbilidades, alertas y paraclínicos iniciales.</p>
+          <button class="dir-link" type="button" data-jump-spec="interna">Ver ejemplo de Medicina Interna ↑</button>
+        </div>
+        <div class="dir-card">
+          <h3>Cirugía General</h3>
+          <p>Valoración de abdomen agudo, banderas rojas quirúrgicas, estudios dirigidos y notas de evolución.</p>
+          <button class="dir-link" type="button" data-jump-spec="cirugia">Ver ejemplo de Cirugía General ↑</button>
+        </div>
+        <div class="dir-card">
+          <h3>Radiología</h3>
+          <p>Lectura local de DICOM, PNG y JPG, borradores de informe estructurado y marcado de casos urgentes.</p>
+          <button class="dir-link" type="button" data-jump-spec="radiologia">Ver ejemplo de Radiología ↑</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PRIVACIDAD LOCAL (Única banda de contraste institucional, explicada para médicos) -->
+  <section class="section section-band" id="privacidad">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-label section-label-light">Privacidad y custodia de la historia clínica</span>
+        <h2>Los datos de sus pacientes nunca salen de su computador.</h2>
+        <p class="lead">MedLocal no usa nube ni envía consultas, nombres ni imágenes médicas a servidores externos. La privacidad no depende de un contrato de terceros: es la forma en que funciona el programa.</p>
+      </div>
+
+      <div class="privacy-grid">
+        <div class="privacy-item">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M1 1l22 22"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.58 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+          <h3>Trabaja sin internet</h3>
+          <p>Una vez instalado en su equipo, puede desconectar la red durante toda su jornada. Internet solo se usa para descargar el instalador o actualizaciones manuales.</p>
+        </div>
+
+        <div class="privacy-item">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <h3>Información cifrada en disco</h3>
+          <p>Sus borradores, casos y consultas locales se almacenan cifrados directamente en el disco de su computador, protegidos frente a accesos no autorizados.</p>
+        </div>
+
+        <div class="privacy-item">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+          <h3>Licencia verificada offline</h3>
+          <p>Su archivo de licencia se valida localmente en su computador, sin depender de servidores externos de activación cada vez que abre la aplicación.</p>
+        </div>
+
+        <div class="privacy-item">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <h3>Custodia bajo su control</h3>
+          <p>Al no existir terceros procesando historias clínicas o estudios DICOM, usted y su institución mantienen la custodia física y normativa de la información.</p>
+        </div>
+      </div>
+
+      <p class="tech-note">
+        <strong>Detalle técnico para áreas de sistemas:</strong> aplicación de escritorio nativa para Windows 10/11 de 64 bits (macOS Apple Silicon previsto después), ejecución local mediante llama.cpp, base clínica cifrada con SQLCipher, recuperación documental local en SQLite + sqlite-vec y archivo de licencia offline firmado criptográficamente (Ed25519).
+      </p>
+    </div>
+  </section>
+
+  <!-- 4. REQUISITOS DE EQUIPO -->
+  <section class="section" id="requisitos">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-label">Requisitos del equipo</span>
+        <h2>Pensado para el computador de su consultorio.</h2>
+        <p class="lead">Como todo el procesamiento ocurre en su equipo, el rendimiento depende del hardware instalado. Estos son los perfiles de diseño iniciales (Fase 0), que se confirmarán con mediciones antes del lanzamiento.</p>
+      </div>
+
+      <div class="req-grid">
+        <article class="req-card">
+          <div class="req-card-head">
+            <h3>Perfil básico</h3>
+            <span class="req-tag">16 GB RAM · Solo CPU</span>
+          </div>
+          <ul class="req-list">
+            <li><span>Sistema operativo</span><strong>Windows 10 / 11 de 64 bits</strong></li>
+            <li><span>Memoria RAM</span><strong>16 GB (no requiere tarjeta gráfica dedicada)</strong></li>
+            <li><span>Procesador</span><strong>Multinúcleo moderno de 64 bits</strong></li>
+            <li><span>Almacenamiento</span><strong>Espacio libre para la aplicación y los modelos locales (varios GB)</strong></li>
+            <li><span>Conexión</span><strong>Solo para instalación y actualizaciones manuales</strong></li>
+          </ul>
+        </article>
+
+        <article class="req-card highlight">
+          <div class="req-card-head">
+            <h3>Perfil recomendado</h3>
+            <span class="req-tag">32 GB RAM · Mayor fluidez</span>
+          </div>
+          <ul class="req-list">
+            <li><span>Sistema operativo</span><strong>Windows 10 / 11 x64 · macOS (Apple Silicon) previsto después</strong></li>
+            <li><span>Memoria RAM</span><strong>32 GB para tiempos de respuesta más ágiles</strong></li>
+            <li><span>Tarjeta gráfica</span><strong>Opcional: GPU dedicada con 8 GB de VRAM o más</strong></li>
+            <li><span>Almacenamiento</span><strong>Unidad SSD recomendada</strong></li>
+            <li><span>Conexión</span><strong>Uso clínico diario 100 % sin internet</strong></li>
+          </ul>
+        </article>
+      </div>
+      <p class="req-note">Nota: MedLocal se encuentra en fase de desarrollo inicial (Fase 0). Los tiempos de respuesta exactos por perfil se publicarán tras las pruebas de rendimiento.</p>
+    </div>
+  </section>
+
+  <!-- 5. PRECIOS -->
+  <section class="section section-mist" id="precios">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-label">Licenciamiento propuesto</span>
+        <h2>Planes claros, sin cobros por paciente ni por consulta.</h2>
+        <p class="lead">Elija entre suscripción anual o licencia perpetua de pago único. Los valores corresponden a la propuesta comercial de preventa y están sujetos a confirmación al lanzamiento.</p>
+      </div>
+
+      <div class="billing-bar">
+        <div class="toggle" role="group" aria-label="Modalidad de licencia">
+          <button type="button" data-billing="anual" aria-pressed="true">Suscripción anual</button>
+          <button type="button" data-billing="perpetua" aria-pressed="false">Licencia perpetua</button>
+        </div>
+        <p class="billing-note" data-billing-note>Pago anual. Incluye actualizaciones mientras la suscripción esté activa.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="plan">
+          <p class="plan-label">Un módulo clínico</p>
+          <h3>Por especialidad</h3>
+          <p class="plan-sub">Para el médico que ejerce en una sola especialidad.</p>
+          <div class="price-row">
+            <span class="price-amount" data-price="especialidad">USD 490</span>
+            <span class="price-per" data-per="especialidad">/ año</span>
+          </div>
+          <p class="price-cop" data-cop="especialidad">≈ COP 1.690.000 / año</p>
+          <p class="plan-terms" data-terms="especialidad">Un módulo a elegir: Medicina Interna, Cirugía General o Radiología.</p>
+          <ul class="plan-list">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Instalación 100 % offline en 1 equipo</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Diferenciales con citas locales y reglas de alarma</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Almacenamiento local cifrado en disco</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Exportación de borradores a PDF y DOCX</span></li>
+          </ul>
+          <div class="plan-cta">
+            <a class="btn btn-secondary btn-block only-preventa" href="#acceso-anticipado" data-checkout="acceso-anticipado" data-plan="especialidad">Solicitar acceso anticipado</a>
+            <div class="plan-venta-group only-venta">
+              <a class="btn btn-secondary btn-block" href="#" data-checkout="especialidad-medicina-interna-anual" data-plan-prefix>Comprar Medicina Interna</a>
+              <a class="btn btn-secondary btn-block" href="#" data-checkout="especialidad-cirugia-general-anual" data-plan-prefix>Comprar Cirugía General</a>
+              <a class="btn btn-secondary btn-block" href="#" data-checkout="especialidad-radiologia-anual" data-plan-prefix>Comprar Radiología</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="plan featured">
+          <p class="plan-label">Los tres módulos</p>
+          <h3>Suite completa</h3>
+          <p class="plan-sub">Medicina Interna, Cirugía General y Radiología en un mismo equipo.</p>
+          <div class="price-row">
+            <span class="price-amount" data-price="suite">USD 990</span>
+            <span class="price-per" data-per="suite">/ año</span>
+          </div>
+          <p class="price-cop" data-cop="suite">≈ COP 3.410.000 / año</p>
+          <p class="plan-terms" data-terms="suite">Los tres módulos por menos que el precio de dos especialidades por separado.</p>
+          <ul class="plan-list">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Acceso completo a los tres módulos clínicos</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Lectura local de estudios DICOM, PNG y JPG</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Licencia offline verificada en su computador</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Exportación de notas e informes a PDF y DOCX</span></li>
+          </ul>
+          <div class="plan-cta">
+            <a class="btn btn-primary btn-block only-preventa" href="#acceso-anticipado" data-checkout="acceso-anticipado" data-plan="suite">Solicitar acceso anticipado</a>
+            <a class="btn btn-primary btn-block only-venta" href="#" data-checkout="suite-anual" data-plan-prefix>Comprar Suite completa</a>
+          </div>
+        </article>
+
+        <article class="plan">
+          <p class="plan-label">Clínicas, IPS y hospitales</p>
+          <h3>Institucional</h3>
+          <p class="plan-sub">Hasta 5 estaciones locales equipadas con los tres módulos.</p>
+          <div class="price-row">
+            <span class="price-amount" data-price="institucional">USD 3.900</span>
+            <span class="price-per" data-per="institucional">/ año</span>
+          </div>
+          <p class="price-cop" data-cop="institucional">≈ COP 13.440.000 / año</p>
+          <p class="plan-terms" data-terms="institucional">Hasta 5 equipos con los tres módulos.</p>
+          <ul class="plan-list">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Licencias offline para hasta 5 estaciones de trabajo</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Los tres módulos incluidos en cada estación</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Despliegue local sin exposición a servicios externos</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Cotización a medida para más de 5 equipos</span></li>
+          </ul>
+          <div class="plan-cta">
+            <a class="btn btn-secondary btn-block only-preventa" href="#acceso-anticipado" data-checkout="acceso-anticipado" data-plan="institucional">Solicitar información institucional</a>
+            <a class="btn btn-secondary btn-block only-venta" href="#" data-checkout="institucional-5-anual" data-plan-prefix>Comprar licencia (5 equipos)</a>
+            <a class="plan-link-muted only-venta" href="#" data-checkout="institucional-contacto">¿Necesita más de 5 equipos? Solicitar cotización</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="pricing-notes">
+        <div class="note-box">
+          <h3>Propuesta de preventa y versión de prueba</h3>
+          <p class="only-preventa">Estos precios son una propuesta comercial pendiente de confirmación al lanzamiento. Quienes se registren en acceso anticipado recibirán aviso prioritario cuando la primera versión de prueba esté lista.</p>
+          <p class="only-venta">Antes de adquirir una licencia puede evaluar MedLocal en su propio computador mediante la versión de prueba.</p>
+        </div>
+        <div class="note-box">
+          <h3>Pago y entrega de licencia</h3>
+          <p class="only-preventa">Cuando se abra la venta, el pago se realizará en una pasarela segura y recibirá por correo el instalador junto con su archivo de licencia offline. Valores en COP aproximados según TRM del 19/12/2026 (3.445,69 COP/USD).</p>
+          <p class="only-venta">El pago se realiza en la pasarela segura y recibirá el instalador junto con su licencia offline por correo electrónico. Valores en COP aproximados según TRM del 19/12/2026 (3.445,69 COP/USD); el cobro final depende de la moneda e impuestos aplicables.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. ACCESO ANTICIPADO (solo preventa) -->
+  <section class="section only-preventa" id="acceso-anticipado">
+    <div class="container waitlist-grid">
+      <div>
+        <span class="section-label section-label-teal">Acceso anticipado</span>
+        <h2>Reciba aviso cuando esté lista la primera versión para evaluar.</h2>
+        <p class="lead">MedLocal está en desarrollo inicial (Fase 0). Déjenos sus datos para avisarle cuando se habilite el instalador de prueba para Windows y las condiciones de lanzamiento.</p>
+        <ul class="waitlist-list">
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Sin pago previo ni compromiso comercial.</span></li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Prioridad para probar el módulo de su especialidad.</span></li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Abierto a médicos independientes, clínicas, IPS y hospitales.</span></li>
+        </ul>
+      </div>
+
+      <!--
+        Formulario de lista de espera.
+        - Si MEDLOCAL_LINKS["waitlist-form"] tiene una URL, el formulario se envía allí por POST.
+        - Si está vacío, abre mailto hacia MEDLOCAL_LINKS["contact-email"].
+      -->
+      <form class="waitlist-form" id="waitlist-form" method="post" action="#" novalidate>
+        <div>
+          <label for="wl-name">Nombre completo</label>
+          <input id="wl-name" name="nombre" type="text" autocomplete="name" placeholder="Dra. / Dr. Nombre Apellido" required>
+        </div>
+        <div>
+          <label for="wl-email">Correo electrónico</label>
+          <input id="wl-email" name="email" type="email" autocomplete="email" placeholder="nombre@consultorio.com" required>
+        </div>
+        <div>
+          <label for="wl-role">Especialidad o perfil</label>
+          <select id="wl-role" name="perfil">
+            <option>Medicina Interna</option>
+            <option>Cirugía General</option>
+            <option>Radiología</option>
+            <option>Otra especialidad</option>
+            <option>Institución (clínica, hospital, IPS)</option>
+          </select>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="wl-hp">No llenar</label>
+          <input id="wl-hp" name="_gotcha" tabindex="-1" autocomplete="off">
+        </div>
+        <label class="consent">
+          <input type="checkbox" name="autorizacion" required>
+          <span>Autorizo el uso de mis datos únicamente para recibir información sobre la disponibilidad de MedLocal.</span>
+        </label>
+        <button class="btn btn-primary btn-lg btn-block" type="submit" data-checkout="waitlist-form">Solicitar acceso anticipado</button>
+        <p class="form-msg" id="wl-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- 7. PREGUNTAS FRECUENTES -->
+  <section class="section section-mist" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-label">Preguntas frecuentes</span>
+        <h2>Respuestas claras antes de instalar MedLocal.</h2>
+      </div>
+
+      <div class="faq-grid">
+        <details class="faq-item" open>
+          <summary>¿Realmente funciona sin internet?</summary>
+          <p>Sí. Solo necesita conexión para descargar el instalador inicial y aplicar actualizaciones manuales cuando usted decida hacerlo. Todo el apoyo en consulta, la búsqueda en guías locales y la generación de borradores ocurren en su computador.</p>
+        </details>
+        <details class="faq-item" open>
+          <summary>¿MedLocal reemplaza mi criterio médico?</summary>
+          <p>No. MedLocal es una herramienta de apoyo a la decisión clínica. Toda salida es un borrador que puede contener errores u omisiones y debe ser revisado y validado por el profesional antes de cualquier conducta diagnóstica o terapéutica.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Dónde quedan las historias clínicas e imágenes DICOM?</summary>
+          <p>Exclusivamente en su equipo. Ningún caso ni archivo radiológico sale hacia servidores externos, y la base de datos local permanece cifrada en disco.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Necesito un computador con tarjeta gráfica costosa?</summary>
+          <p>No es obligatorio. El perfil básico está diseñado para Windows 10/11 de 64 bits con 16 GB de RAM usando solo CPU. Un equipo con 32 GB de RAM o GPU dedicada de 8 GB de VRAM ofrece mayor velocidad.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Qué diferencia hay entre suscripción anual y licencia perpetua?</summary>
+          <p>La anual incluye actualizaciones mientras la suscripción esté activa. La perpetua es un pago único que incluye 12 meses de actualizaciones; pasado ese año puede seguir usando la versión adquirida o renovar actualizaciones de forma opcional.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿En qué etapa se encuentra el proyecto actualmente?</summary>
+          <p>MedLocal se encuentra en fase de desarrollo inicial (Fase 0). Esta página presenta la propuesta del producto y habilita el registro de acceso anticipado; todavía no existe un instalador comercial disponible para descarga.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <strong style="font-size:1.15rem;color:#FFFFFF;letter-spacing:-.01em">MedLocal</strong>
+        <p style="margin:6px 0 0;max-width:46ch">Software de escritorio de apoyo clínico 100 % sin conexión para Medicina Interna, Cirugía General y Radiología.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#como-trabaja">Cómo trabaja</a>
+        <a href="#especialidades">Especialidades</a>
+        <a href="#privacidad">Privacidad</a>
+        <a href="#requisitos">Requisitos</a>
+        <a href="#precios">Precios</a>
+        <span>Contacto: [correo de contacto]</span>
+      </div>
+    </div>
+
+    <div class="legal">
+      <strong>Aviso importante:</strong> MedLocal es una herramienta de apoyo a la decisión clínica dirigida exclusivamente a profesionales de la salud. No sustituye el criterio, la experiencia ni el juicio clínico del profesional, ni la relación médico-paciente. Toda salida es un borrador generado por software que puede contener errores u omisiones y debe ser verificado antes de tomar cualquier decisión diagnóstica o terapéutica. No es un dispositivo de diagnóstico autónomo ni está destinado al uso por pacientes o al autodiagnóstico. El profesional y la institución usuaria son responsables del uso de la información y del cumplimiento de la normativa aplicable sobre historia clínica y protección de datos personales. <span style="opacity:.8">[Texto sujeto a revisión legal y regulatoria.]</span>
+    </div>
+
+    <div class="copy">
+      <span>© 2026 MedLocal · [Razón social] · [NIT]</span>
+      <span>Software clínico local · [DOMINIO]</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   ENLACES CONFIGURABLES
+   Pegue aquí la URL de cada destino. Si un valor queda vacío:
+   - en modo "venta", el botón muestra "Checkout pendiente de conectar";
+   - "institucional-contacto" abre el correo de contacto;
+   - "waitlist-form" usa mailto hacia contact-email.
+   ===================================================================== */
+var MEDLOCAL_LINKS = {
+  "contact-email": "",                 // p. ej. "contacto@tudominio.com"
+  "waitlist-form": "",                 // p. ej. "https://formspree.io/f/xxxxxxx"
+  "trial-download": "",                // URL del instalador de prueba
+  "especialidad-medicina-interna-anual": "",
+  "especialidad-medicina-interna-perpetua": "",
+  "especialidad-cirugia-general-anual": "",
+  "especialidad-cirugia-general-perpetua": "",
+  "especialidad-radiologia-anual": "",
+  "especialidad-radiologia-perpetua": "",
+  "suite-anual": "",
+  "suite-perpetua": "",
+  "institucional-5-anual": "",
+  "institucional-5-perpetua": "",
+  "institucional-contacto": ""         // formulario de cotización (opcional)
+};
+
+(function () {
+  // Menú móvil
+  var header = document.querySelector('header.site');
+  var toggle = document.querySelector('.nav-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      var open = header.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.querySelectorAll('.nav-links a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        header.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // Selector de especialidades
+  function activateSpec(key) {
+    document.querySelectorAll('[data-spec-tab]').forEach(function (btn) {
+      btn.setAttribute('aria-selected', btn.getAttribute('data-spec-tab') === key ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-spec-panel]').forEach(function (panel) {
+      panel.classList.toggle('active', panel.getAttribute('data-spec-panel') === key);
+    });
+  }
+  document.querySelectorAll('[data-spec-tab]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      activateSpec(btn.getAttribute('data-spec-tab'));
+    });
+  });
+  document.querySelectorAll('[data-jump-spec]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      activateSpec(btn.getAttribute('data-jump-spec'));
+      var sec = document.getElementById('especialidades');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // Modo comercial: <body data-mode="preventa|venta">, o ?modo=venta en la URL para previsualizar
+  var modeParam = new URLSearchParams(location.search).get('modo');
+  if (modeParam === 'venta' || modeParam === 'preventa') {
+    document.body.setAttribute('data-mode', modeParam);
+  }
+
+  // Precios: suscripción anual vs licencia perpetua (PROPUESTA)
+  var PRICES = {
+    anual: {
+      especialidad:  { amount: 'USD 490',   per: '/ año',      cop: '≈ COP 1.690.000 / año',  terms: 'Un módulo a elegir: Medicina Interna, Cirugía General o Radiología.', note: 'Pago anual. Incluye actualizaciones mientras la suscripción esté activa.' },
+      suite:         { amount: 'USD 990',   per: '/ año',      cop: '≈ COP 3.410.000 / año',  terms: 'Los tres módulos por menos que el precio de dos especialidades por separado.' },
+      institucional: { amount: 'USD 3.900', per: '/ año',      cop: '≈ COP 13.440.000 / año', terms: 'Hasta 5 equipos con los tres módulos.' }
+    },
+    perpetua: {
+      especialidad:  { amount: 'USD 990',   per: 'pago único', cop: '≈ COP 3.410.000',        terms: 'Un módulo a elegir. Incluye 12 meses de actualizaciones; renovación opcional: USD 190 / año.', note: 'Pago único. Incluye 12 meses de actualizaciones; después puede seguir usando la versión adquirida.' },
+      suite:         { amount: 'USD 1.890', per: 'pago único', cop: '≈ COP 6.510.000',        terms: 'Los tres módulos. Incluye 12 meses de actualizaciones; renovación opcional: USD 390 / año.' },
+      institucional: { amount: 'USD 7.400', per: 'pago único', cop: '≈ COP 25.500.000',       terms: 'Hasta 5 equipos con los tres módulos. Incluye 12 meses de actualizaciones; renovación opcional por confirmar.' }
+    }
+  };
+
+  var billing = 'anual';
+  function renderPrices() {
+    var set = PRICES[billing];
+    Object.keys(set).forEach(function (plan) {
+      var d = set[plan];
+      var elAmount = document.querySelector('[data-price="' + plan + '"]');
+      var elPer = document.querySelector('[data-per="' + plan + '"]');
+      var elCop = document.querySelector('[data-cop="' + plan + '"]');
+      var elTerms = document.querySelector('[data-terms="' + plan + '"]');
+      if (elAmount) elAmount.textContent = d.amount;
+      if (elPer) elPer.textContent = d.per;
+      if (elCop) elCop.textContent = d.cop;
+      if (elTerms) elTerms.textContent = d.terms;
+    });
+    var noteEl = document.querySelector('[data-billing-note]');
+    if (noteEl) noteEl.textContent = set.especialidad.note;
+    document.querySelectorAll('[data-plan-prefix]').forEach(function (btn) {
+      var base = btn.getAttribute('data-checkout-base') || btn.getAttribute('data-checkout');
+      btn.setAttribute('data-checkout-base', base);
+      btn.setAttribute('data-checkout', base.replace(/-(anual|perpetua)$/, '') + '-' + billing);
+    });
+    document.querySelectorAll('.toggle button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-billing') === billing ? 'true' : 'false');
+    });
+  }
+  document.querySelectorAll('.toggle button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      billing = b.getAttribute('data-billing');
+      renderPrices();
+    });
+  });
+  renderPrices();
+
+  function mailtoContact(subject, body) {
+    var email = MEDLOCAL_LINKS['contact-email'];
+    if (!email) return '';
+    var q = '?subject=' + encodeURIComponent(subject || 'Consulta MedLocal');
+    if (body) q += '&body=' + encodeURIComponent(body);
+    return 'mailto:' + email + q;
+  }
+
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 3600);
+  }
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-checkout]');
+    if (!btn) return;
+    var id = btn.getAttribute('data-checkout');
+    if (id === 'waitlist-form') return;
+    if (id === 'acceso-anticipado') {
+      var plan = btn.getAttribute('data-plan');
+      if (plan === 'institucional') {
+        var sel = document.getElementById('wl-role');
+        if (sel) sel.value = 'Institución (clínica, hospital, IPS)';
+      }
+      return;
+    }
+    var href = btn.getAttribute('href');
+    if (href && href !== '#') return;
+    e.preventDefault();
+    var url = MEDLOCAL_LINKS[id];
+    if (url) { window.location.href = url; return; }
+    if (id === 'institucional-contacto') {
+      var m = mailtoContact('Cotización institucional MedLocal (más de 5 equipos)');
+      if (m) { window.location.href = m; return; }
+    }
+    showToast(id === 'trial-download'
+      ? 'Descarga de la versión de prueba: enlace pendiente de configurar.'
+      : 'Checkout pendiente de conectar (' + id + ').');
+    if (window.console) console.info('[enlace pendiente]', id);
+  });
+
+  var form = document.getElementById('waitlist-form');
+  if (form) {
+    var endpoint = MEDLOCAL_LINKS['waitlist-form'];
+    if (endpoint) form.setAttribute('action', endpoint);
+    form.addEventListener('submit', function (e) {
+      var msg = document.getElementById('wl-msg');
+      if (!form.checkValidity()) { e.preventDefault(); form.reportValidity(); return; }
+      if (endpoint) return;
+      e.preventDefault();
+      var data = new FormData(form);
+      if (data.get('_gotcha')) return;
+      var body = 'Nombre: ' + data.get('nombre') + '\nCorreo: ' + data.get('email') + '\nPerfil: ' + data.get('perfil');
+      var m = mailtoContact('Acceso anticipado MedLocal', body);
+      if (m) {
+        window.location.href = m;
+        if (msg) msg.textContent = 'Se abrirá su correo para enviar la solicitud.';
+      } else {
+        if (msg) msg.textContent = 'Formulario pendiente de configurar (ver PUBLICAR.md).';
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>

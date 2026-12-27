@@ -26,6 +26,7 @@ knowledge-base/      # sources e indexes
 docs/                # arquitectura, radiología y colaboración
 packaging/           # instaladores
 tools/               # licencias, modelos, llama-server
+web/                 # landing estática de MedLocal (Vercel)
 ```
 
 ## Arranque rápido
@@ -49,6 +50,7 @@ Sin modelo: `python tools/run_dev.py --mock-llm`.
 - [Especificación del módulo de Radiología](docs/modulo-radiologia-mvp.md)
 - [Cómo contribuyen los bots del equipo](docs/colaboracion-bots.md)
 - [Instalación y modelos](docs/INSTALACION.md)
+- [Landing de presentación y despliegue en Vercel](web/README.md)
 
 ## Aviso clínico
 
