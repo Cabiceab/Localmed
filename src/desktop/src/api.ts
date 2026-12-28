@@ -92,21 +92,65 @@ export const api = {
     const res = await fetch(`${API}/api/v1/radiology/images/${imageId}/pixels?frame=${frame}`, {
       headers: { "X-Localmed-Token": token },
     });
-    if (!res.ok) throw new Error(await res.text());
+    if (!res.ok) throw new Error(await res.text() || "No se pudieron leer los píxeles de la imagen");
     const buffer = await res.arrayBuffer();
+    if (buffer.byteLength < 4 || buffer.byteLength % 4 !== 0) {
+      throw new Error("El bloque de píxeles recibido está incompleto o es inválido");
+    }
+    const headerNumber = (name: string) => {
+      const raw = res.headers.get(name);
+      if (raw == null || raw === "") return null;
+      const value = Number(raw);
+      return Number.isFinite(value) ? value : null;
+    };
+    let rows = headerNumber("X-Rows") || 0;
+    let columns = headerNumber("X-Cols") || 0;
+    let photometric = res.headers.get("X-Photometric") || "MONOCHROME2";
+    let window_center = headerNumber("X-Window-Center");
+    let window_width = headerNumber("X-Window-Width");
+    let pixel_min = headerNumber("X-Min");
+    let pixel_max = headerNumber("X-Max");
+    let frames = headerNumber("X-Frames") || 1;
+    let source_type = res.headers.get("X-Source-Type") || "";
+    let pixel_spacing_row = headerNumber("X-Pixel-Spacing-Row");
+    let pixel_spacing_col = headerNumber("X-Pixel-Spacing-Col");
+    let pixels = new Float32Array(buffer);
+    if (rows < 1 || columns < 1) {
+      const meta = await request(`/api/v1/radiology/pixels/${studyId}/${imageId}`);
+      rows = Number(meta.rows) || 0;
+      columns = Number(meta.columns) || 0;
+      photometric = meta.photometric || photometric;
+      window_center = meta.window_center ?? window_center;
+      window_width = meta.window_width ?? window_width;
+      pixel_min = meta.pixel_min ?? pixel_min;
+      pixel_max = meta.pixel_max ?? pixel_max;
+      source_type = meta.source_type || source_type;
+      if ((!pixels.length || pixels.length < rows * columns) && meta.pixels_b64) {
+        const binary = atob(meta.pixels_b64);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+        pixels = new Float32Array(bytes.buffer);
+      }
+    }
+    if (rows < 1 || columns < 1) {
+      throw new Error("No se pudieron determinar las dimensiones de la imagen para la vista previa");
+    }
+    if (pixels.length < rows * columns) {
+      throw new Error("Los píxeles de la imagen están incompletos");
+    }
     return {
-      rows: Number(res.headers.get("X-Rows") || 0),
-      columns: Number(res.headers.get("X-Cols") || 0),
-      photometric: res.headers.get("X-Photometric") || "MONOCHROME2",
-      window_center: res.headers.get("X-Window-Center") ? Number(res.headers.get("X-Window-Center")) : null,
-      window_width: res.headers.get("X-Window-Width") ? Number(res.headers.get("X-Window-Width")) : null,
-      pixel_min: Number(res.headers.get("X-Min") || 0),
-      pixel_max: Number(res.headers.get("X-Max") || 255),
-      frames: Number(res.headers.get("X-Frames") || 1),
-      source_type: res.headers.get("X-Source-Type") || "",
-      pixel_spacing_row: res.headers.get("X-Pixel-Spacing-Row") ? Number(res.headers.get("X-Pixel-Spacing-Row")) : null,
-      pixel_spacing_col: res.headers.get("X-Pixel-Spacing-Col") ? Number(res.headers.get("X-Pixel-Spacing-Col")) : null,
-      pixels: new Float32Array(buffer),
+      rows,
+      columns,
+      photometric,
+      window_center,
+      window_width,
+      pixel_min: pixel_min ?? 0,
+      pixel_max: pixel_max ?? 255,
+      frames,
+      source_type,
+      pixel_spacing_row,
+      pixel_spacing_col,
+      pixels,
       studyId,
     };
   },

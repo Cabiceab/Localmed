@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { analyzeStream, api, bootstrap, downloadResponse } from "./api";
 import ConsultFlow from "./ConsultFlow";
 import ModelManager from "./ModelManager";
+import RadiologyErrorBoundary from "./RadiologyErrorBoundary";
 import RadiologyStation from "./RadiologyStation";
 
 type View = "license" | "home" | "case" | "radiology" | "settings" | "result" | "models";
@@ -153,7 +154,11 @@ export default function App() {
             }}
           />
         )}
-        {view === "radiology" && <RadiologyStation initialStudyId={moduleId === "radiologia" && caseId ? caseId : undefined} />}
+        {view === "radiology" && (
+          <RadiologyErrorBoundary>
+            <RadiologyStation initialStudyId={moduleId === "radiologia" && caseId ? caseId : undefined} />
+          </RadiologyErrorBoundary>
+        )}
         {view === "result" && result && (
           <ResultView
             moduleId={moduleId}

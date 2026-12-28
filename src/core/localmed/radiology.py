@@ -39,15 +39,23 @@ def load_image(path: Path) -> tuple[np.ndarray, dict[str, Any], str]:
     suffix = path.suffix.lower()
     if suffix in {".dcm", ".dicom"} or _looks_like_dicom(path):
         return _load_dicom(path)
-    if suffix in {".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff"}:
-        image = Image.open(path)
-        array = np.array(image.convert("L"))
+    if suffix in {".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff", ".webp"}:
+        try:
+            with Image.open(path) as image:
+                gray = image.convert("L")
+                array = np.array(gray)
+                mode = image.mode
+        except Exception as exc:
+            raise ValueError(f"No se pudo abrir la imagen {path.name}: {exc}") from exc
+        if array.ndim != 2 or array.size == 0:
+            raise ValueError(f"La imagen {path.name} no tiene un mapa de píxeles 2D válido")
         meta = {
             "source_type": "raster",
             "format": suffix.lstrip("."),
             "rows": int(array.shape[0]),
             "columns": int(array.shape[1]),
-            "mode": image.mode,
+            "mode": mode,
+            "photometric": "MONOCHROME2",
             "warning": "Imagen no DICOM: posible pérdida de rango dinámico o metadatos",
         }
         return array, meta, "raster"
@@ -112,13 +120,30 @@ def _load_dicom(path: Path) -> tuple[np.ndarray, dict[str, Any], str]:
         pass
     volume = np.asarray(pixels, dtype=np.float32)
     frames = 1
-    if volume.ndim == 3 and volume.shape[-1] not in {3, 4}:
-        frames = int(volume.shape[0])
-        array = volume[0]
-    elif volume.ndim == 3:
-        array = volume[..., 0]
-    else:
+    if volume.ndim == 2:
         array = volume
+    elif volume.ndim == 3 and volume.shape[-1] in {3, 4}:
+        rgb = volume[..., :3]
+        array = 0.299 * rgb[..., 0] + 0.587 * rgb[..., 1] + 0.114 * rgb[..., 2]
+    elif volume.ndim == 3:
+        frames = int(volume.shape[0])
+        first = volume[0]
+        if first.ndim == 3 and first.shape[-1] in {3, 4}:
+            rgb = first[..., :3]
+            array = 0.299 * rgb[..., 0] + 0.587 * rgb[..., 1] + 0.114 * rgb[..., 2]
+        else:
+            array = first
+    elif volume.ndim == 4 and volume.shape[-1] in {3, 4}:
+        frames = int(volume.shape[0])
+        rgb = volume[0][..., :3]
+        array = 0.299 * rgb[..., 0] + 0.587 * rgb[..., 1] + 0.114 * rgb[..., 2]
+    else:
+        array = np.squeeze(volume)
+        if array.ndim != 2:
+            raise ValueError(f"El DICOM tiene una forma de píxeles no soportada: {tuple(volume.shape)}")
+    array = np.asarray(array, dtype=np.float32)
+    if array.ndim != 2 or array.size == 0:
+        raise ValueError("El DICOM no contiene un fotograma 2D válido")
     spacing = getattr(ds, "PixelSpacing", None) or getattr(ds, "ImagerPixelSpacing", None)
     meta = {
         "source_type": "dicom",
@@ -128,8 +153,8 @@ def _load_dicom(path: Path) -> tuple[np.ndarray, dict[str, Any], str]:
         "view_position": str(getattr(ds, "ViewPosition", "") or ""),
         "laterality": str(getattr(ds, "ImageLaterality", getattr(ds, "Laterality", "")) or ""),
         "body_part": str(getattr(ds, "BodyPartExamined", "") or ""),
-        "rows": int(getattr(ds, "Rows", array.shape[0])),
-        "columns": int(getattr(ds, "Columns", array.shape[1])),
+        "rows": int(array.shape[0]),
+        "columns": int(array.shape[1]),
         "photometric": str(getattr(ds, "PhotometricInterpretation", "") or ""),
         "window_center": _first_number(getattr(ds, "WindowCenter", None)),
         "window_width": _first_number(getattr(ds, "WindowWidth", None)),
@@ -236,9 +261,11 @@ def load_pixels(path: Path, rows: int, cols: int) -> np.ndarray:
 
 
 def apply_window(array: np.ndarray, center: float, width: float, invert: bool = False) -> np.ndarray:
-    width = max(float(width), 1.0)
-    low = float(center) - width / 2.0
+    width = max(float(width) if np.isfinite(width) else 1.0, 1.0)
+    center = float(center) if np.isfinite(center) else 0.0
+    low = center - width / 2.0
     scaled = (array.astype(np.float32) - low) / width
+    scaled = np.nan_to_num(scaled, nan=0.0, posinf=1.0, neginf=0.0)
     scaled = np.clip(scaled, 0.0, 1.0)
     if invert:
         scaled = 1.0 - scaled
@@ -246,8 +273,15 @@ def apply_window(array: np.ndarray, center: float, width: float, invert: bool = 
 
 
 def default_window(array: np.ndarray, meta: dict[str, Any]) -> tuple[float, float]:
-    if meta.get("window_center") is not None and meta.get("window_width"):
-        return float(meta["window_center"]), float(meta["window_width"])
+    center = meta.get("window_center")
+    width = meta.get("window_width")
+    if center is not None and width not in (None, 0, 0.0):
+        try:
+            center_f, width_f = float(center), float(width)
+            if np.isfinite(center_f) and np.isfinite(width_f) and width_f > 0:
+                return center_f, width_f
+        except (TypeError, ValueError):
+            pass
     finite = array[np.isfinite(array)]
     if finite.size == 0:
         return 128.0, 256.0

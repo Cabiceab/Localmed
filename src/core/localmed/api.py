@@ -192,6 +192,23 @@ def create_app() -> FastAPI:
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
+        # La app empaquetada (Tauri/WebView2) llama al núcleo en otro origen.
+        # Sin expose_headers el visor no puede leer X-Rows/X-Cols y createImageData(0,0) tumba la UI.
+        expose_headers=[
+            "X-Rows",
+            "X-Cols",
+            "X-Dtype",
+            "X-Min",
+            "X-Max",
+            "X-Photometric",
+            "X-Window-Center",
+            "X-Window-Width",
+            "X-Frames",
+            "X-Frame",
+            "X-Source-Type",
+            "X-Pixel-Spacing-Row",
+            "X-Pixel-Spacing-Col",
+        ],
     )
 
     @app.middleware("http")
@@ -525,32 +542,59 @@ def create_app() -> FastAPI:
             except DicomCodecError as exc:
                 images.append({"filename": stored.name, "error": str(exc), "status": 422})
                 continue
+            except Exception as exc:
+                images.append({
+                    "filename": stored.name,
+                    "error": f"No se pudo leer la imagen ({stored.name}): {exc}",
+                    "status": 422,
+                })
+                continue
             frames = meta.pop("_frames", None)
-            quality = quality_check(array, meta)
-            preview = stored.parent.parent / "preview" / (stored.stem + ".png")
-            pixels_path = stored.parent.parent / "pixels" / (stored.stem + ".f32")
-            to_preview_png(array, preview, meta)
-            save_pixels(array, pixels_path)
-            if frames is not None:
-                for idx in range(int(frames.shape[0])):
-                    save_pixels(np.asarray(frames[idx], dtype=np.float32), stored.parent.parent / "pixels" / f"{stored.stem}.f{idx}.f32")
-            stats = pixel_stats(array)
-            meta = {**meta, "pixel_path": str(pixels_path), "pixel_min": stats["min"], "pixel_max": stats["max"], "num_frames": int(meta.get("num_frames") or 1)}
+            try:
+                quality = quality_check(array, meta)
+                preview = stored.parent.parent / "preview" / (stored.stem + ".png")
+                pixels_path = stored.parent.parent / "pixels" / (stored.stem + ".f32")
+                to_preview_png(array, preview, meta)
+                save_pixels(array, pixels_path)
+                if frames is not None:
+                    for idx in range(int(frames.shape[0])):
+                        frame_arr = np.asarray(frames[idx], dtype=np.float32)
+                        if frame_arr.ndim == 3 and frame_arr.shape[-1] in {3, 4}:
+                            rgb = frame_arr[..., :3]
+                            frame_arr = 0.299 * rgb[..., 0] + 0.587 * rgb[..., 1] + 0.114 * rgb[..., 2]
+                        save_pixels(np.asarray(frame_arr, dtype=np.float32), stored.parent.parent / "pixels" / f"{stored.stem}.f{idx}.f32")
+                stats = pixel_stats(array)
+                meta = {
+                    **meta,
+                    "pixel_path": str(pixels_path),
+                    "pixel_min": stats["min"],
+                    "pixel_max": stats["max"],
+                    "num_frames": int(meta.get("num_frames") or 1),
+                    "rows": int(meta.get("rows") or array.shape[0]),
+                    "columns": int(meta.get("columns") or array.shape[1]),
+                }
+            except Exception as exc:
+                images.append({
+                    "filename": stored.name,
+                    "error": f"No se pudo preparar la vista previa de {stored.name}: {exc}",
+                    "status": 422,
+                })
+                continue
             image_id = stored.stem + "-" + sha256_file(stored)[:8]
             get_state().conn.execute(
                 """INSERT OR REPLACE INTO study_images
                    (id, study_id, filename, stored_path, preview_path, source_type, metadata_json, quality_json)
                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
                 (image_id, study_id, stored.name, str(working), str(preview), source_type,
-                 json.dumps(meta, ensure_ascii=False), json.dumps(quality, ensure_ascii=False)),
+                 json.dumps(_json_safe(meta), ensure_ascii=False), json.dumps(_json_safe(quality), ensure_ascii=False)),
             )
             images.append(
                 {
                     "image_id": image_id,
                     "filename": stored.name,
                     "source_type": source_type,
-                    "metadata": meta,
-                    "quality": quality,
+                    "metadata": _json_safe(meta),
+                    "quality": _json_safe(quality),
                     "preview_url": f"{API_PREFIX}/radiology/preview/{study_id}/{preview.name}",
                     "pixels_url": f"{API_PREFIX}/radiology/images/{image_id}/pixels?frame=0",
                     "num_frames": meta.get("num_frames") or 1,
@@ -599,9 +643,17 @@ def create_app() -> FastAPI:
         if not pixel_path.is_file():
             raise HTTPException(404, "Píxeles originales no encontrados")
         raw = pixel_path.read_bytes()
+        rows = int(meta.get("rows") or 0)
+        cols = int(meta.get("columns") or 0)
+        if rows <= 0 or cols <= 0:
+            count = len(raw) // 4
+            if rows <= 0 and cols > 0 and count % cols == 0:
+                rows = count // cols
+            elif cols <= 0 and rows > 0 and count % rows == 0:
+                cols = count // rows
         headers = {
-            "X-Rows": str(meta.get("rows") or 0),
-            "X-Cols": str(meta.get("columns") or 0),
+            "X-Rows": str(rows),
+            "X-Cols": str(cols),
             "X-Dtype": "float32-le",
             "X-Min": str(meta.get("pixel_min") or 0),
             "X-Max": str(meta.get("pixel_max") or 0),
@@ -1472,6 +1524,25 @@ def _module(module_id: str):
     if not module:
         raise HTTPException(404, f"Módulo no encontrado: {module_id}")
     return module
+
+
+def _json_safe(value: Any) -> Any:
+    if isinstance(value, dict):
+        return {str(key): _json_safe(item) for key, item in value.items() if not str(key).startswith("_")}
+    if isinstance(value, (list, tuple)):
+        return [_json_safe(item) for item in value]
+    if isinstance(value, np.ndarray):
+        return _json_safe(value.tolist())
+    if isinstance(value, (np.floating,)):
+        number = float(value)
+        return number if np.isfinite(number) else None
+    if isinstance(value, (np.integer,)):
+        return int(value)
+    if isinstance(value, (np.bool_,)):
+        return bool(value)
+    if isinstance(value, float) and not np.isfinite(value):
+        return None
+    return value
 
 
 def _require_module(module_id: str):
