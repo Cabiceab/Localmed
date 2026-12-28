@@ -9,7 +9,9 @@ import argparse
 from pathlib import Path
 from urllib.request import urlretrieve
 
+# small = Localmed Ligero (Qwen2.5 1.5B, Apache-2.0). No usar Qwen2.5 3B: licencia de investigación, no comercial.
 DEFAULT_LLM = "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf"
+# recommended = Localmed Estándar (Qwen2.5 7B, Apache-2.0).
 RECOMMENDED_LLM = "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GGUF/resolve/main/qwen2.5-7b-instruct-q4_k_m.gguf"
 E5_ONNX = "https://huggingface.co/Xenova/multilingual-e5-small/resolve/main/onnx/model.onnx"
 E5_TOK = "https://huggingface.co/Xenova/multilingual-e5-small/resolve/main/tokenizer.json"

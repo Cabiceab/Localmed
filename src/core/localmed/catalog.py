@@ -7,6 +7,15 @@ from typing import Any
 from localmed.hardware import detect_hardware, recommend_tier
 from localmed.paths import repo_root
 
+COMMERCIAL_LICENSE_IDS = {"apache-2.0", "mit", "llama3.2"}
+NON_COMMERCIAL_LICENSE_MARKERS = (
+    "research",
+    "non-commercial",
+    "noncommercial",
+    "no comercial",
+    "qwen-research",
+)
+
 
 def catalog_path() -> Path:
     candidates = [
@@ -42,29 +51,58 @@ def find_entry(model_id: str) -> dict[str, Any] | None:
     return None
 
 
+def is_commercially_usable(item: dict[str, Any] | None) -> bool:
+    if not item:
+        return False
+    if item.get("evaluation_only") is True:
+        return False
+    if item.get("commercial_ok") is False:
+        return False
+    license_id = str(item.get("license_id") or "").strip().lower()
+    license_name = str(item.get("license") or "").strip().lower()
+    if license_id and license_id not in COMMERCIAL_LICENSE_IDS:
+        return False
+    if any(marker in license_name or marker in license_id for marker in NON_COMMERCIAL_LICENSE_MARKERS):
+        return False
+    return bool(item.get("commercial_ok", True))
+
+
+def display_name_for(item: dict[str, Any] | None) -> str:
+    if not item:
+        return ""
+    return str(item.get("display_name") or item.get("name") or item.get("id") or "")
+
+
+def catalog_filenames_evaluation_only() -> set[str]:
+    names: set[str] = set()
+    for item in llm_entries():
+        if not is_commercially_usable(item):
+            filename = str(item.get("filename") or "").lower()
+            if filename:
+                names.add(filename)
+    return names
+
+
+def llama_offered() -> bool:
+    return any(item.get("built_with_llama") or "llama" in str(item.get("family") or "").lower() for item in llm_entries())
+
+
 def recommended_llm(hardware: dict[str, Any] | None = None) -> dict[str, Any] | None:
     hw = hardware or detect_hardware()
     tier = hw.get("recommended_tier") or recommend_tier(hw.get("ram_gb"), hw.get("gpu_available"))
     ram = float(hw.get("ram_gb") or 0)
-    ranked = []
+    ranked: list[tuple[int, float, int, dict[str, Any]]] = []
     for item in llm_entries():
+        if not is_commercially_usable(item):
+            continue
         required = float(item.get("ram_required_gb") or 0)
         if ram and required and ram + 0.4 < required:
             continue
-        score = 0
-        if item.get("tier") == tier:
-            score += 10
-        if item.get("quantization") == "Q4_K_M":
-            score += 2
-        if "qwen2.5" in str(item.get("family")):
-            score += 1
-        ranked.append((score, float(item.get("ram_recommended_gb") or 0), item))
+        tier_match = 1 if item.get("tier") == tier else 0
+        q4 = 1 if item.get("quantization") == "Q4_K_M" else 0
+        ranked.append((tier_match, float(item.get("ram_recommended_gb") or 0), q4, item))
     if not ranked:
-        entries = llm_entries()
-        return entries[0] if entries else None
-    ranked.sort(key=lambda row: (row[0], row[1]), reverse=True)
-    # Prefer the strongest model that still fits the recommended tier.
-    tier_matches = [row for row in ranked if row[2].get("tier") == tier]
-    pool = tier_matches or ranked
-    pool.sort(key=lambda row: (row[0], row[1]), reverse=True)
-    return pool[0][2]
+        commercial = [item for item in llm_entries() if is_commercially_usable(item)]
+        return commercial[0] if commercial else None
+    ranked.sort(key=lambda row: (row[0], row[1], row[2]), reverse=True)
+    return ranked[0][3]

@@ -5,7 +5,7 @@ import ModelManager from "./ModelManager";
 import RadiologyErrorBoundary from "./RadiologyErrorBoundary";
 import RadiologyStation from "./RadiologyStation";
 
-type View = "license" | "home" | "case" | "radiology" | "settings" | "result" | "models";
+type View = "license" | "home" | "case" | "radiology" | "settings" | "result" | "models" | "about";
 
 const emptyVitals = { bp_sys: null, bp_dia: null, hr: null, rr: null, spo2: null, temp: null, glucose: null, gcs: null };
 const vitalLabels: Record<string, string> = {
@@ -95,6 +95,7 @@ export default function App() {
           <button onClick={() => { setError(""); setView("models"); }}>Modelos locales</button>
           <button onClick={() => { setError(""); api.settings().then(setSettings); setView("settings"); }}>Ajustes</button>
           <button onClick={() => { setError(""); api.settings().then(setSettings); setView("settings"); }}>Fuentes</button>
+          <button onClick={() => { setError(""); setView("about"); }}>Acerca de</button>
         </nav>
       </header>
       <main>
@@ -103,6 +104,7 @@ export default function App() {
         {health?.llm_badge && view !== "license" && (
           <div className={`engine-banner ${health.mock_llm ? "demo" : "live"}`}>
             {health.llm_badge} · RAG {health.retrieval_mode || health.embedding_backend}
+            {health.built_with_llama ? ` · ${health.built_with_llama}` : ""}
           </div>
         )}
         {view === "home" && (
@@ -169,7 +171,8 @@ export default function App() {
             onBack={() => { refresh(); setView("home"); }}
           />
         )}
-        {view === "models" && <ModelManager onChanged={async () => { setHealth(await api.health()); }} />}
+        {view === "models" && <ModelManager onChanged={async () => { setHealth(await api.health()); }} onAbout={() => setView("about")} />}
+        {view === "about" && <AboutView />}
         {view === "settings" && <SettingsView settings={settings} onRebuild={async () => { await api.rebuild(); setSettings(await api.settings()); }} />}
       </main>
     </div>
@@ -492,6 +495,54 @@ function SettingsView({ settings, onRebuild }: any) {
           <li key={`${src.module}-${src.source_id}`}>{src.module}: {src.title} · {src.license} · {src.source_id}</li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+function AboutView() {
+  const [catalog, setCatalog] = useState<any>(null);
+  useEffect(() => { api.models().then(setCatalog).catch(() => setCatalog({ llm: [], embeddings: [] })); }, []);
+  const models = [...(catalog?.llm || []), ...(catalog?.embeddings || [])];
+  return (
+    <div className="card">
+      <h2>Acerca de Localmed</h2>
+      <p>Localmed es una herramienta de apoyo a la decisión clínica. Todo resultado es un borrador que el médico debe revisar.</p>
+      <p className="llama-badge" role="note">Built with Llama</p>
+      <p>Llama 3.2 is licensed under the Llama 3.2 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved.</p>
+      <p className="muted">Los nombres Localmed Ligero, Consultorio, Estándar y Pro identifican el producto. El modelo técnico, el tamaño, la cuantización y la licencia se listan abajo y en Modelos locales.</p>
+      <h3>Licencias de modelos de terceros</h3>
+      {!catalog && <p>Cargando catálogo…</p>}
+      <table className="worklist">
+        <thead>
+          <tr>
+            <th>Nombre Localmed</th>
+            <th>Modelo técnico</th>
+            <th>Licencia</th>
+            <th>Uso comercial</th>
+          </tr>
+        </thead>
+        <tbody>
+          {models.map((item: any) => (
+            <tr key={item.id} className={item.evaluation_only ? "eval-row" : ""}>
+              <td>{item.display_name || item.name}</td>
+              <td>{item.name}<div className="muted">{item.parameters || ""} {item.quantization || ""}</div></td>
+              <td>
+                {item.license}
+                {item.license_url && <div><a href={item.license_url} target="_blank" rel="noreferrer">Texto oficial</a></div>}
+              </td>
+              <td>{item.evaluation_only ? "solo evaluación / no comercial" : "sí, conservando avisos"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <h3>Textos que se conservan</h3>
+      <ul>
+        <li>Apache License 2.0 — Qwen2.5 1.5B, 7B y 14B; SmolVLM opcional; clasificador de RX opcional.</li>
+        <li>Llama 3.2 Community License y Acceptable Use Policy — Localmed Consultorio.</li>
+        <li>MIT — Localmed Índice (multilingual-e5-small).</li>
+        <li>Qwen RESEARCH LICENSE AGREEMENT — Localmed Evaluación 3B, solo evaluación / no comercial.</li>
+      </ul>
+      <p className="muted">Qwen2.5 72B no se ofrece: su licencia oficial no es Apache-2.0. El detalle está en docs/licencias-modelos.md.</p>
     </div>
   );
 }

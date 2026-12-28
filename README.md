@@ -52,6 +52,8 @@ Sin modelo: `python tools/run_dev.py --mock-llm`.
 - [Cómo contribuyen los bots del equipo](docs/colaboracion-bots.md)
 - [Instalación y modelos](docs/INSTALACION.md)
 - [Comercialización, firma y claves](docs/comercializacion-y-firma.md)
+- [Licencias de modelos de terceros](docs/licencias-modelos.md)
+- [Guion de videos de comercialización](docs/videos-comercializacion.md)
 
 ## Aviso clínico
 

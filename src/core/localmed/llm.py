@@ -118,6 +118,15 @@ def find_gguf_model() -> Path | None:
         if resolved not in seen:
             seen.add(resolved)
             unique.append(path)
+    try:
+        from localmed.catalog import catalog_filenames_evaluation_only
+
+        blocked = catalog_filenames_evaluation_only()
+    except Exception:
+        blocked = set()
+    commercial = [path for path in unique if path.name.lower() not in blocked]
+    if commercial:
+        return commercial[0]
     return unique[0] if unique else None
 
 

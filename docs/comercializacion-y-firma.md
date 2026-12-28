@@ -85,6 +85,8 @@ La verificación de licencia es local (Ed25519). El instalador firmado y la lice
 - El médico puede importar un `.gguf` desde USB (instalación 100 % offline).
 - El historial de consultas se cifra en reposo (Fernet). Por defecto la clave vive en el llavero del sistema o en un archivo local con permisos restringidos. En Ajustes se puede añadir una frase de cifrado.
 - No envíe bases `localmed.db` de pacientes a soporte sin un procedimiento de desidentificación.
+- Solo se recomiendan modelos con `commercial_ok`. Qwen2.5 3B es **solo evaluación / no comercial** (Qwen RESEARCH LICENSE AGREEMENT). Qwen2.5 72B no se ofrece.
+- En equipos de ~8 GB el modelo recomendado es **Localmed Consultorio** (Llama 3.2 3B). Hay que mostrar **Built with Llama** y conservar la Llama 3.2 Community License. Detalle: [licencias-modelos.md](licencias-modelos.md).
 
 ## 5. Lista de comprobación de release
 
@@ -93,5 +95,7 @@ La verificación de licencia es local (Ed25519). El instalador firmado y la lice
 3. Instalador Windows generado; si hay secretos, Authenticode válido (`Get-AuthenticodeSignature`).
 4. DMG macOS; si hay secretos, `codesign` + notarización + staple.
 5. Clave pública de producción distinta de la del prototipo.
-6. Catálogo `models_catalog.json` con SHA-256 vigentes.
-7. Aviso clínico visible: todo resultado es un borrador para revisión médica.
+6. Catálogo `models_catalog.json` con SHA-256 vigentes y licencias contrastadas con la fuente oficial.
+7. Ningún modelo recomendado o predeterminado con licencia no comercial.
+8. Avisos Apache-2.0, MIT y, si se ofrece Llama, **Built with Llama** más el texto de la Community License.
+9. Aviso clínico visible: todo resultado es un borrador para revisión médica.

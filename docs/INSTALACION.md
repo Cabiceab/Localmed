@@ -19,7 +19,7 @@
 | VLM opcional | `models/vlm/SmolVLM-500M-Instruct-Q8_0.gguf` y `models/vlm/mmproj-SmolVLM-500M-Instruct-Q8_0.gguf` |
 | llama-server | `vendor/llama/**/llama-server` o `LOCALMED_LLAMA_SERVER` |
 
-Sin embeddings, el RAG sigue funcionando en `lexical-fallback` (FTS5/BM25 + vector hash). Con ONNX el modo es `hybrid-semantic-onnx`. El catálogo curado está en `models_catalog.json`. En la app: **Modelos locales** permite descargar, verificar SHA-256, importar un `.gguf` desde USB, activar y probar inferencia.
+Sin embeddings, el RAG sigue funcionando en `lexical-fallback` (FTS5/BM25 + vector hash). Con ONNX el modo es `hybrid-semantic-onnx`. El catálogo curado está en `models_catalog.json`. En la app: **Modelos locales** muestra nombres Localmed (Ligero, Consultorio, Estándar, Pro), permite descargar, verificar SHA-256, importar un `.gguf` desde USB, activar y probar inferencia. El detalle técnico y la licencia quedan en cada ficha y en **Acerca de**. Qwen2.5 3B aparece como **Localmed Evaluación 3B** (solo evaluación / no comercial) y no se recomienda.
 Sin VLM, Radiología carga y previsualiza la imagen, pero no interpreta píxeles. El visor sí usa los píxeles originales para zoom, paneo y ventana/nivel.
 
 ## Códecs DICOM
