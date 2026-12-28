@@ -1,0 +1,13 @@
+{
+  "name": "localmed-record-demos",
+  "private": true,
+  "type": "module",
+  "description": "Graba videos comerciales de demostración de cada módulo de Localmed.",
+  "scripts": {
+    "record": "node record.mjs",
+    "compose": "python3 compose.py"
+  },
+  "dependencies": {
+    "playwright": "1.49.1"
+  }
+}
