@@ -20,19 +20,33 @@ type Point = { x: number; y: number };
 type Tool = "pan" | "measure" | "angle" | "ict" | "loupe";
 
 function percentileWindow(pixels: Float32Array): { center: number; width: number } {
-  const sample = Array.from(pixels).filter((v) => Number.isFinite(v)).sort((a, b) => a - b);
+  const step = Math.max(1, Math.floor(pixels.length / 50000));
+  const sample: number[] = [];
+  for (let i = 0; i < pixels.length; i += step) {
+    const value = pixels[i];
+    if (Number.isFinite(value)) sample.push(value);
+  }
+  sample.sort((a, b) => a - b);
   if (!sample.length) return { center: 128, width: 256 };
   const at = (p: number) => sample[Math.min(sample.length - 1, Math.max(0, Math.floor((p / 100) * (sample.length - 1))))];
   return { center: at(50), width: Math.max(at(98) - at(2), 1) };
 }
 
 function applyWindow(value: number, center: number, width: number, invert: boolean, brightness: number, contrast: number) {
-  const ww = Math.max(width, 1);
-  let scaled = (value - (center - ww / 2)) / ww;
+  const ww = Math.max(Number.isFinite(width) ? width : 1, 1);
+  const wc = Number.isFinite(center) ? center : 128;
+  const safe = Number.isFinite(value) ? value : 0;
+  let scaled = (safe - (wc - ww / 2)) / ww;
   scaled = (scaled - 0.5) * contrast + 0.5 + brightness;
   scaled = Math.min(1, Math.max(0, scaled));
   if (invert) scaled = 1 - scaled;
   return Math.round(scaled * 255);
+}
+
+function usableWindow(center: number | null | undefined, width: number | null | undefined, fallback: { center: number; width: number }) {
+  const nextCenter = center != null && Number.isFinite(center) ? center : fallback.center;
+  const nextWidth = width != null && Number.isFinite(width) && width > 0 ? width : fallback.width;
+  return { center: nextCenter, width: Math.max(nextWidth, 1) };
 }
 
 type Preset = { key: string; label: string; dicom: (wc0: number, ww0: number) => [number, number]; raster: [number, number] };
@@ -127,38 +141,66 @@ export default function RadiologyViewer({
     api.pixels(studyId, imageId, frame)
       .then((data: PixelPayload) => {
         if (cancelled) return;
+        if (!data?.pixels || data.rows < 1 || data.columns < 1) {
+          setPayload(null);
+          setPixels(null);
+          setError("No se pudieron leer las dimensiones o los píxeles de la imagen.");
+          return;
+        }
         setPayload(data);
         setPixels(data.pixels);
         if (!windowLocked.current) {
-          const fallback = percentileWindow(data.pixels);
-          setCenter(data.window_center ?? fallback.center);
-          setWidth(data.window_width ?? fallback.width);
+          const next = usableWindow(data.window_center, data.window_width, percentileWindow(data.pixels));
+          setCenter(next.center);
+          setWidth(next.width);
           setInvert((data.photometric || "").toUpperCase() === "MONOCHROME1");
           windowLocked.current = true;
         }
       })
-      .catch((err) => setError(String(err)));
+      .catch((err) => {
+        setPayload(null);
+        setPixels(null);
+        setError(String(err).replace(/^Error:\s*/, "") || "No se pudo cargar la vista previa.");
+      });
     return () => { cancelled = true; };
   }, [studyId, imageId, frame]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas || !payload || !pixels) return;
-    canvas.width = payload.columns;
-    canvas.height = payload.rows;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    const image = ctx.createImageData(payload.columns, payload.rows);
-    for (let i = 0; i < payload.rows * payload.columns; i += 1) {
-      const gray = applyWindow(pixels[i] ?? 0, center, width, invert, brightness, contrast);
-      const offset = i * 4;
-      image.data[offset] = gray;
-      image.data[offset + 1] = gray;
-      image.data[offset + 2] = gray;
-      image.data[offset + 3] = 255;
+    const rows = Number(payload.rows);
+    const columns = Number(payload.columns);
+    if (!Number.isFinite(rows) || !Number.isFinite(columns) || rows < 1 || columns < 1) {
+      setError("La imagen no tiene dimensiones válidas para previsualizar.");
+      return;
     }
-    ctx.putImageData(image, 0, 0);
-    drawOverlay();
+    if (rows * columns > 40_000_000) {
+      setError("La imagen es demasiado grande para previsualizarla en el visor.");
+      return;
+    }
+    try {
+      canvas.width = columns;
+      canvas.height = rows;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) {
+        setError("El visor no pudo inicializar el lienzo de dibujo.");
+        return;
+      }
+      const image = ctx.createImageData(columns, rows);
+      const total = rows * columns;
+      for (let i = 0; i < total; i += 1) {
+        const gray = applyWindow(pixels[i] ?? 0, center, width, invert, brightness, contrast);
+        const offset = i * 4;
+        image.data[offset] = gray;
+        image.data[offset + 1] = gray;
+        image.data[offset + 2] = gray;
+        image.data[offset + 3] = 255;
+      }
+      ctx.putImageData(image, 0, 0);
+      drawOverlay();
+    } catch (err) {
+      setError(`No se pudo dibujar la vista previa. ${String(err).replace(/^Error:\s*/, "")}`);
+    }
   }, [payload, pixels, center, width, invert, brightness, contrast, measure, angleText, ictText, shapes, tool]);
 
   useEffect(() => {
@@ -240,9 +282,9 @@ export default function RadiologyViewer({
 
   function reset() {
     if (!payload) return;
-    const fallback = pixels ? percentileWindow(pixels) : { center: 128, width: 256 };
-    setCenter(payload.window_center ?? fallback.center);
-    setWidth(payload.window_width ?? fallback.width);
+    const next = usableWindow(payload.window_center, payload.window_width, pixels ? percentileWindow(pixels) : { center: 128, width: 256 });
+    setCenter(next.center);
+    setWidth(next.width);
     setBrightness(0); setContrast(1);
     setInvert((payload.photometric || "").toUpperCase() === "MONOCHROME1");
     setMeasure(""); setAngleText(""); setIctText(""); setIctWarn(""); setShapes([]); points.current = [];
@@ -252,9 +294,9 @@ export default function RadiologyViewer({
 
   function applyPreset(preset: Preset) {
     if (!payload || !pixels) return;
-    const fallback = percentileWindow(pixels);
-    const wc0 = payload.window_center ?? fallback.center;
-    const ww0 = payload.window_width ?? fallback.width;
+    const base = usableWindow(payload.window_center, payload.window_width, percentileWindow(pixels));
+    const wc0 = base.center;
+    const ww0 = base.width;
     const raster = (payload.source_type || "").toLowerCase() !== "dicom";
     const [nextCenter, nextWidth] = raster ? preset.raster : preset.dicom(wc0, ww0);
     setCenter(nextCenter);

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { api, downloadResponse } from "./api";
+import RadiologyErrorBoundary from "./RadiologyErrorBoundary";
 import RadiologyViewer from "./RadiologyViewer";
 
 const reportLabels: Record<string, string> = {
@@ -97,6 +98,7 @@ function StudyWorkspace({ studyId, onBack }: { studyId: string; onBack: () => vo
   const [scaleResults, setScaleResults] = useState<Record<string, any>>({});
   const [ack, setAck] = useState(false);
   const [signedMsg, setSignedMsg] = useState("");
+  const [uploadError, setUploadError] = useState("");
   const [amendReason, setAmendReason] = useState("");
   const [versions, setVersions] = useState<any[]>([]);
   const [comm, setComm] = useState({ notified_physician: "", channel: "telefono", notified_at: "", read_back_confirmed: false, notes: "" });
@@ -137,10 +139,34 @@ function StudyWorkspace({ studyId, onBack }: { studyId: string; onBack: () => vo
   const criticalRequired = flags.some((flag: any) => String(flag.severity) === "critica" || flag.requires_immediate_communication);
 
   async function upload() {
-    if (!files) return;
+    if (!files || files.length === 0) {
+      setUploadError("Seleccione un archivo PNG, JPG o DICOM antes de previsualizar.");
+      return;
+    }
     setBusy(true);
-    try { setIngest(await api.ingest(files, ingest?.study_id)); setImageIndex(0); }
-    finally { setBusy(false); }
+    setUploadError("");
+    try {
+      const data = await api.ingest(files, ingest?.study_id);
+      const images = Array.isArray(data?.images) ? data.images : [];
+      const failed = images.filter((img: any) => img?.error || !img?.image_id);
+      const loaded = images.filter((img: any) => img?.image_id && !img?.error);
+      if (!loaded.length) {
+        const detail = failed.map((img: any) => img.error || img.filename).filter(Boolean).join(" · ");
+        setUploadError(detail || "No se pudo cargar ninguna imagen para previsualizar.");
+        setIngest(null);
+        return;
+      }
+      setIngest({ ...data, images: loaded });
+      setImageIndex(0);
+      if (failed.length) {
+        setUploadError(failed.map((img: any) => img.error || `No se pudo cargar ${img.filename}`).join(" · "));
+      }
+    } catch (err) {
+      setIngest(null);
+      setUploadError(`No se pudo cargar o previsualizar el estudio. ${String(err).replace(/^Error:\s*/, "")}`);
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function analyze() {
@@ -223,12 +249,17 @@ function StudyWorkspace({ studyId, onBack }: { studyId: string; onBack: () => vo
       {split && <label className="muted">Ancho del visor {splitPct}% <input type="range" min={35} max={70} value={splitPct} onChange={(e) => setSplitPct(Number(e.target.value))} /></label>}
       <div className={split ? "split-workspace" : ""}>
         <div className="split-left" style={leftStyle}>
-          <input type="file" multiple accept=".dcm,.png,.jpg,.jpeg" onChange={(e) => setFiles(e.target.files)} />
+          <input type="file" multiple accept=".dcm,.dicom,.png,.jpg,.jpeg,.bmp,.webp,.tif,.tiff" onChange={(e) => setFiles(e.target.files)} />
           <p><button className="secondary" onClick={upload} disabled={busy}>Cargar y previsualizar</button></p>
+          {uploadError && <p className="error">{uploadError}</p>}
           {ingest?.images?.length > 1 && (
             <p>{ingest.images.map((img: any, idx: number) => <button key={img.image_id} className={idx === imageIndex ? "primary" : "secondary"} onClick={() => setImageIndex(idx)}>{img.filename}</button>)}</p>
           )}
-          {current && <RadiologyViewer studyId={ingest.study_id} imageId={current.image_id} studyType={form.study_type} projection={form.projection} label={`${current.filename} · ${current.source_type}`} onInsertFinding={insertFinding} />}
+          {current?.image_id && (
+            <RadiologyErrorBoundary onReset={() => setImageIndex(0)}>
+              <RadiologyViewer studyId={ingest.study_id} imageId={current.image_id} studyType={form.study_type} projection={form.projection} label={`${current.filename} · ${current.source_type || "imagen"}`} onInsertFinding={insertFinding} />
+            </RadiologyErrorBoundary>
+          )}
           {current && <ul>{(current.quality?.notes || []).map((n: string) => <li key={n}>{n}</li>)}</ul>}
         </div>
         <div className="split-right" style={rightStyle}>
