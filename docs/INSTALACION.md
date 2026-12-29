@@ -62,7 +62,7 @@ La instalación habitual queda en `C:\Program Files\Localmed\`. El núcleo empaq
 El DMG se genera en GitHub Actions. El artefacto principal se llama `localmed-macos-dmg`.
 
 - Apple Silicon (M1 y posteriores): use `Localmed-macos-arm64.dmg`. Es un binario **arm64**.
-- Intel: si el runner arm64 no estuvo disponible, la CI publica `Localmed-macos-x86_64.dmg` (también dentro de `localmed-macos-dmg` y en `localmed-macos-dmg-x86_64`).
+- Intel: si el job arm64 no produjo DMG, la CI publica `Localmed-macos-x86_64.dmg` (también dentro de `localmed-macos-dmg` y en `localmed-macos-dmg-x86_64`).
 - Esta beta **no incluye un DMG universal**. Descargue el archivo que coincida con su Mac.
 
 Los modelos se copian después junto a la app o en la carpeta `models/` del directorio de recursos.

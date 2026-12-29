@@ -296,8 +296,10 @@ jobs:
     name: macos-intel
     runs-on: macos-15-intel
     timeout-minutes: 90
-    needs: test
-    if: github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+    needs: [test, macos]
+    # Solo si arm64 no produjo DMG. Un runner Intel sin asignar cancela el job
+    # y deja el workflow en rojo aunque el DMG arm64 ya esté publicado.
+    if: always() && needs.test.result == 'success' && needs.macos.result != 'success' && (github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request' || github.ref == 'refs/heads/main')
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
