@@ -6,9 +6,14 @@ on:
   pull_request:
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,6 +40,7 @@ jobs:
 
   windows:
     runs-on: windows-latest
+    timeout-minutes: 50
     needs: test
     steps:
       - uses: actions/checkout@v4
@@ -168,9 +174,12 @@ jobs:
           if-no-files-found: warn
 
   macos:
-    runs-on: macos-latest
+    name: macos-arm64
+    runs-on: macos-15
+    timeout-minutes: 75
+    continue-on-error: true
     needs: test
-    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -229,8 +238,129 @@ jobs:
           dmg=$(ls src/desktop/src-tauri/target/release/bundle/dmg/*.dmg | head -n 1)
           xcrun notarytool submit "$dmg" --apple-id "$APPLE_ID" --password "$APPLE_APP_PASSWORD" --team-id "$APPLE_TEAM_ID" --wait
           xcrun stapler staple "$dmg"
+      - name: Name DMG artifact
+        run: |
+          mkdir -p dist-macos
+          dmg=$(ls src/desktop/src-tauri/target/release/bundle/dmg/*.dmg | head -n 1)
+          cp "$dmg" dist-macos/Localmed-macos-arm64.dmg
+          ls -lh dist-macos src/desktop/src-tauri/target/release/bundle/dmg
+          file dist-macos/Localmed-macos-arm64.dmg || true
+      - name: Smoke test DMG, modules and Radiology preview
+        run: python tools/smoke_macos_dmg.py
       - uses: actions/upload-artifact@v4
         with:
           name: localmed-macos-dmg
-          path: src/desktop/src-tauri/target/release/bundle/dmg/*.dmg
+          path: |
+            dist-macos/Localmed-macos-arm64.dmg
+            src/desktop/src-tauri/target/release/bundle/dmg/*.dmg
           if-no-files-found: error
+
+  macos-intel:
+    name: macos-intel
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    continue-on-error: true
+    needs: [test, macos]
+    if: always() && needs.test.result == 'success' && needs.macos.result != 'success' && (github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request' || github.ref == 'refs/heads/main')
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install Python deps
+        run: python -m pip install -e "./src/core[packaging]"
+      - name: Fetch llama-server
+        run: python tools/fetch_llama_server.py --out vendor/llama
+      - name: Build core (PyInstaller onedir)
+        run: |
+          pyinstaller packaging/pyinstaller/localmed-core.spec --noconfirm
+      - name: Smoke test frozen core
+        run: |
+          LOCALMED_MOCK_LLM=1 ./dist/localmed-core/localmed-core --port 8799 &
+          core_pid=$!
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:8799/api/v1/health && break; sleep 1; done
+          curl -sf http://127.0.0.1:8799/api/v1/health
+          kill "$core_pid" || true
+          pkill -f localmed-core || true
+      - name: Stage desktop resources
+        run: |
+          python tools/stage_desktop_resources.py
+      - name: Build DMG
+        working-directory: src/desktop
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          npm install
+          if [ -z "${APPLE_CERTIFICATE}" ] || [ -z "${APPLE_SIGNING_IDENTITY}" ]; then
+            echo "Secretos de firma Apple ausentes: se genera un DMG sin Developer ID."
+            unset APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD APPLE_SIGNING_IDENTITY APPLE_ID APPLE_PASSWORD APPLE_TEAM_ID
+          fi
+          npm run tauri build -- --bundles dmg
+      - name: Notarize macOS DMG
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          if [ -z "${APPLE_CERTIFICATE}" ] || [ -z "${APPLE_ID}" ] || [ -z "${APPLE_APP_PASSWORD}" ] || [ -z "${APPLE_TEAM_ID}" ]; then
+            echo "Secretos de notarización Apple ausentes: se omite notarytool."
+            exit 0
+          fi
+          dmg=$(ls src/desktop/src-tauri/target/release/bundle/dmg/*.dmg | head -n 1)
+          xcrun notarytool submit "$dmg" --apple-id "$APPLE_ID" --password "$APPLE_APP_PASSWORD" --team-id "$APPLE_TEAM_ID" --wait
+          xcrun stapler staple "$dmg"
+      - name: Name DMG artifact
+        run: |
+          mkdir -p dist-macos
+          dmg=$(ls src/desktop/src-tauri/target/release/bundle/dmg/*.dmg | head -n 1)
+          cp "$dmg" dist-macos/Localmed-macos-x86_64.dmg
+          ls -lh dist-macos src/desktop/src-tauri/target/release/bundle/dmg
+          file dist-macos/Localmed-macos-x86_64.dmg || true
+      - name: Smoke test DMG, modules and Radiology preview
+        run: python tools/smoke_macos_dmg.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: localmed-macos-dmg
+          path: |
+            dist-macos/Localmed-macos-x86_64.dmg
+            src/desktop/src-tauri/target/release/bundle/dmg/*.dmg
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: localmed-macos-dmg-x86_64
+          path: dist-macos/Localmed-macos-x86_64.dmg
+          if-no-files-found: error
+
+  macos-ready:
+    name: macos-ready
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: [test, macos, macos-intel]
+    if: always() && (github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request' || github.ref == 'refs/heads/main')
+    steps:
+      - name: Require a successful macOS DMG
+        run: |
+          echo "test=${{ needs.test.result }}"
+          echo "macos-arm64=${{ needs.macos.result }}"
+          echo "macos-intel=${{ needs.macos-intel.result }}"
+          if [ "${{ needs.test.result }}" != "success" ]; then
+            echo "Los tests previos no pasaron."
+            exit 1
+          fi
+          if [ "${{ needs.macos.result }}" = "success" ] || [ "${{ needs.macos-intel.result }}" = "success" ]; then
+            echo "Hay un DMG de macOS disponible."
+            exit 0
+          fi
+          echo "Ningún job de macOS produjo un DMG. Reintente el workflow si GitHub no asignó runner."
+          exit 1
