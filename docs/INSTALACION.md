@@ -47,6 +47,16 @@ Sin ese par GGUF + mmproj, el informe declara que la imagen no fue leída.
 
 El instalador NSIS se genera en GitHub Actions (`windows-latest`). Los modelos se copian después junto a la app o en la carpeta `models/` del directorio de recursos.
 
+Si Windows SmartScreen avisa que el editor no se reconoce, pulse **Más información** y **Ejecutar de todas formas**. El instalador de CI no está firmado mientras no haya certificado Authenticode.
+
+La aplicación abre el núcleo en `127.0.0.1:8765`. El primer arranque puede tardar mientras Defender revisa `localmed-core.exe` y sus DLL. Si la ventana dice que no se pudo cargar el núcleo, use **Reintentar** y revise:
+
+- `%LOCALAPPDATA%\com.localmed.desktop\logs\core.log`
+- `%LOCALAPPDATA%\com.localmed.desktop\logs\core-launch.log`
+- `%LOCALAPPDATA%\com.localmed.desktop\logs\core-boot.log`
+
+La instalación habitual queda en `C:\Program Files\Localmed\`. El núcleo empaquetado es `localmed-core\localmed-core.exe`.
+
 ## macOS
 
 El DMG se genera en GitHub Actions. El artefacto principal se llama `localmed-macos-dmg`.

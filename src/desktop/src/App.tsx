@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { analyzeStream, api, bootstrap, downloadResponse } from "./api";
+import { analyzeStream, api, bootstrap, downloadResponse, readCoreDiagnostics, retryCore } from "./api";
 import ConsultFlow from "./ConsultFlow";
 import ModelManager from "./ModelManager";
 import RadiologyErrorBoundary from "./RadiologyErrorBoundary";
@@ -53,6 +53,22 @@ export default function App() {
   const [busy, setBusy] = useState(false);
   const [settings, setSettings] = useState<any>(null);
   const [health, setHealth] = useState<any>(null);
+  const [coreLogs, setCoreLogs] = useState<string>("");
+  const [retrying, setRetrying] = useState(false);
+
+  async function connectCore() {
+    setError("");
+    setReady(false);
+    try {
+      await bootstrap();
+      await refresh();
+      setReady(true);
+    } catch (err) {
+      const diag = await readCoreDiagnostics();
+      setCoreLogs(diag ? `${diag.core_log}\n${diag.launch_log}\n${diag.boot_log}` : "");
+      setError(String(err));
+    }
+  }
 
   async function refresh() {
     const lic = await api.license();
@@ -71,17 +87,49 @@ export default function App() {
   }
 
   useEffect(() => {
-    bootstrap()
-      .then(refresh)
-      .then(() => setReady(true))
-      .catch((err) => setError(String(err)));
+    connectCore();
   }, []);
 
   if (!ready) {
     return (
       <div className="app">
         <header><h1>Localmed</h1></header>
-        <main><div className="card">{error || "Conectando con el núcleo local…"}</div></main>
+        <main>
+          <div className="card">
+            {error ? (
+              <>
+                <p><strong>No se pudo cargar el núcleo local.</strong></p>
+                <p>{error}</p>
+                {coreLogs && (
+                  <p className="muted" style={{ whiteSpace: "pre-wrap" }}>
+                    Registros:{`\n`}{coreLogs}
+                  </p>
+                )}
+                <p className="muted">
+                  En Windows el registro suele estar en %LOCALAPPDATA%\com.localmed.desktop\logs.
+                  Si SmartScreen o Defender bloquearon localmed-core.exe, permita la aplicación y reintente.
+                </p>
+                <button
+                  disabled={retrying}
+                  onClick={async () => {
+                    setRetrying(true);
+                    try {
+                      await retryCore();
+                    } catch {
+                      // Si el comando no está disponible, igual se reintenta la conexión.
+                    }
+                    await connectCore();
+                    setRetrying(false);
+                  }}
+                >
+                  {retrying ? "Reintentando…" : "Reintentar"}
+                </button>
+              </>
+            ) : (
+              "Conectando con el núcleo local…"
+            )}
+          </div>
+        </main>
       </div>
     );
   }

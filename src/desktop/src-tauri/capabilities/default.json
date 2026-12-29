@@ -4,6 +4,8 @@
   "description": "Capacidad por defecto de Localmed",
   "windows": ["main"],
   "permissions": [
-    "core:default"
+    "core:default",
+    "allow-core-diagnostics",
+    "allow-retry-core"
   ]
 }

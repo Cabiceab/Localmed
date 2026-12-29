@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import secrets
+import threading
 import uuid
 from pathlib import Path
 from typing import Any
@@ -117,18 +118,42 @@ class SettingsState:
         self.llama = LocalGGUFLLM()
         self.vision = LlamaServer()
         self.llama_started = False
+        self.llama_starting = False
         self.vision_started = False
-        if not self.mock:
-            self.llama_started = self.llama.start()
-            if not self.llama_started:
-                # Sin GGUF o sidecar: modo demostración explícito, apto para CI.
-                self.mock = True
         for module_id in self.modules:
             try:
                 ensure_index(module_id, embedder=self.embedder)
             except Exception:
                 pass
-        self.orchestrator = Orchestrator(self.modules, self.llama, mock=self.mock, vision_runtime=None)
+        self.orchestrator = Orchestrator(self.modules, self.llama, mock=True, vision_runtime=None)
+        if not self.mock:
+            # No bloquear /health ni /session: en un portátil con GGUF, llama-server
+            # puede tardar más que el tiempo de espera de la interfaz (sobre todo
+            # en el primer arranque, con Defender revisando las DLL).
+            self.llama_starting = True
+            self.mock = True
+            threading.Thread(target=self._boot_llm, name="localmed-llm-boot", daemon=True).start()
+
+    def _boot_llm(self) -> None:
+        try:
+            started = self.llama.start()
+            self.llama_started = started
+            if started:
+                self.mock = False
+                self.orchestrator = Orchestrator(
+                    self.modules,
+                    self.llama,
+                    mock=False,
+                    vision_runtime=self.orchestrator.vision_runtime,
+                )
+            else:
+                self.mock = True
+        except Exception as exc:  # noqa: BLE001
+            self.llama_started = False
+            self.mock = True
+            self.llama.last_error = str(exc)
+        finally:
+            self.llama_starting = False
 
     def reload_llm(self) -> dict[str, Any]:
         self.llama.stop()
@@ -247,6 +272,7 @@ def create_app() -> FastAPI:
             "app": APP_NAME,
             "offline": True,
             "mock_llm": state.mock,
+            "llm_starting": bool(getattr(state, "llama_starting", False)),
             "llm_backend": "demo" if state.mock else "gguf-local",
             "llm_badge": (
                 "Modo demostración (sin modelo GGUF instalado)"
