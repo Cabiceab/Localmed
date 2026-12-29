@@ -1,0 +1,109 @@
+{
+  "id": "ped_kocher",
+  "name": "Criterios de Kocher para cadera irritable",
+  "kind": "sum",
+  "citation": "Kocher MS, Zurakowski D, Kasser JR. Differentiating between septic arthritis and transient synovitis of the hip in children. J Bone Joint Surg Am. 1999;81(12):1662-1670. Validación: Kocher et al. J Bone Joint Surg Am. 2004;86(8):1629-1635. PMID 15292409. Predictores: fiebre, no apoyo, VSG ≥ 40 mm/h, leucocitos > 12 000/mm³.",
+  "population": "Niños con cadera irritable aguda, para diferenciar artritis séptica de sinovitis transitoria",
+  "inputs": [
+    {
+      "id": "fever",
+      "label": "Antecedente de fiebre > 38,5 °C",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "non_weight_bearing",
+      "label": "No apoya el miembro",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "esr_ge_40",
+      "label": "VSG ≥ 40 mm/h",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "wbc_gt_12000",
+      "label": "Leucocitos > 12 000/mm³",
+      "type": "boolean",
+      "required": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "fever",
+      "label": "Fiebre (1)",
+      "points": 1,
+      "when": {
+        "field": "fever",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "non_weight_bearing",
+      "label": "No apoya (1)",
+      "points": 1,
+      "when": {
+        "field": "non_weight_bearing",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "esr_ge_40",
+      "label": "VSG ≥ 40 (1)",
+      "points": 1,
+      "when": {
+        "field": "esr_ge_40",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "wbc_gt_12000",
+      "label": "Leucocitos > 12 000 (1)",
+      "points": 1,
+      "when": {
+        "field": "wbc_gt_12000",
+        "op": "truthy"
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 0,
+      "severity": "low",
+      "interpretation": "Kocher 0: probabilidad baja de artritis séptica en la cohorte original (< 1 %). La validación 2004 encontró ~2 %.",
+      "action": "No usar el puntaje solo para dar de alta si el niño luce enfermo o no apoya."
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "severity": "moderate",
+      "interpretation": "Kocher 1: probabilidad intermedia-baja (3 % original; 9,5 % en la validación).",
+      "action": "Reevaluar y considerar laboratorio e imagen."
+    },
+    {
+      "min": 2,
+      "max": 2,
+      "severity": "moderate",
+      "interpretation": "Kocher 2: probabilidad intermedia (~40 % original; 35 % en la validación).",
+      "action": "Remisión para estudio de cadera; no asumir sinovitis."
+    },
+    {
+      "min": 3,
+      "max": 3,
+      "severity": "high",
+      "interpretation": "Kocher 3: probabilidad alta (93 % original; 73 % en la validación).",
+      "action": "Remisión urgente a ortopedia para posible punción articular."
+    },
+    {
+      "min": 4,
+      "max": 4,
+      "severity": "critical",
+      "interpretation": "Kocher 4: probabilidad muy alta (99,6 % original; 93 % en la validación).",
+      "action": "Artritis séptica hasta demostrar lo contrario: remisión inmediata."
+    }
+  ],
+  "notes": "Las probabilidades bajaron en la validación prospectiva; el puntaje no reemplaza el juicio. Si no hay laboratorio, no se puede completar. Opcional. Pendiente de revisión médica."
+}
