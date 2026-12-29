@@ -268,6 +268,7 @@ def create_app() -> FastAPI:
             "vision_error": state.vision.last_error,
             "hardware": detect_hardware(),
             "modules_loaded": list(state.modules),
+            "built_with_llama": "Built with Llama",
         }
 
     @app.get(f"{API_PREFIX}/session")

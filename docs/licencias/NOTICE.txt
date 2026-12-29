@@ -1,0 +1,17 @@
+Localmed — avisos de modelos de terceros
+
+Llama 3.2 is licensed under the Llama 3.2 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved.
+
+Built with Llama
+
+Qwen2.5 1.5B, 7B y 14B Instruct: Apache License 2.0. Copyright Alibaba Cloud.
+
+Qwen2.5 3B Instruct: Qwen RESEARCH LICENSE AGREEMENT, Copyright (c) Alibaba Cloud. All Rights Reserved.
+Uso permitido solo para investigación o evaluación. No comercial.
+
+multilingual-e5-small: MIT License. Copyright (c) Microsoft Corporation y autores de intfloat/multilingual-e5-small.
+
+SmolVLM-500M-Instruct (visión opcional): Apache License 2.0.
+
+TorchXRayVision densenet121-res224-nih (clasificador opcional de RX de tórax): Apache License 2.0.
+Atribución NIH ChestX-ray14: NIH Clinical Center. Wang et al., ChestX-ray8, IEEE CVPR 2017.

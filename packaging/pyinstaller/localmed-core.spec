@@ -13,6 +13,8 @@ a = Analysis(
         (str(ROOT / "knowledge-base"), "knowledge-base"),
         (str(CORE / "localmed" / "keys" / "public.pem"), "keys"),
         (str(ROOT / "models_catalog.json"), "."),
+        (str(ROOT / "docs" / "licencias-modelos.md"), "docs"),
+        (str(ROOT / "docs" / "licencias"), "docs/licencias"),
     ],
     hiddenimports=[
         # uvicorn importa la app por nombre ("localmed.api:app"), así que hay que

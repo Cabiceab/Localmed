@@ -102,6 +102,22 @@ main { max-width: 1480px; }
 .badge-ok { background: #e5f6ec; color: #1d4d38; }
 .status-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
 .recommended-row { background: #eef7f6; }
+.eval-row { background: #fff6ea; }
+.badge-eval { background: #f4d7b0; color: #6a3b00; margin-top: 4px; }
+.llama-badge {
+  display: inline-block;
+  background: #12343b;
+  color: white;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 8px 0;
+}
+.recommended-label { display: block; margin-top: 6px; color: var(--accent); font-weight: 700; }
+.model-details { margin-top: 6px; font-size: 0.9rem; }
+.model-details summary { cursor: pointer; color: var(--accent); }
+.model-details ul { margin: 6px 0 0; }
 .download-progress { margin-top: 10px; }
 .download-progress progress { width: 100%; height: 12px; }
 input[type="file"][hidden] { display: none; }

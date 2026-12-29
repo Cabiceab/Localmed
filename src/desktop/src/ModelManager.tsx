@@ -15,7 +15,24 @@ const TIER_LABELS: Record<string, string> = {
   imported: "Importado",
 };
 
-export default function ModelManager({ onChanged }: { onChanged?: () => void }) {
+function ModelDetails({ item }: { item: any }) {
+  return (
+    <details className="model-details">
+      <summary>Detalles técnicos y licencia</summary>
+      <ul>
+        <li>Nombre técnico: {item.name}</li>
+        <li>Archivo: {item.filename || "—"}</li>
+        <li>Tamaño: {item.parameters || "—"} · cuantización {item.quantization || "—"}</li>
+        <li>Licencia: {item.license || "desconocida"}{item.license_url ? <> · <a href={item.license_url} target="_blank" rel="noreferrer">fuente oficial</a></> : null}</li>
+        <li>Uso comercial: {item.evaluation_only ? "solo evaluación / no comercial" : item.commercial_ok === false ? "no" : "sí, con avisos de licencia"}</li>
+        {item.attribution && <li>Atribución: {item.attribution}</li>}
+        {item.sha256 && <li>SHA-256: <code>{item.sha256}</code></li>}
+      </ul>
+    </details>
+  );
+}
+
+export default function ModelManager({ onChanged, onAbout }: { onChanged?: () => void; onAbout?: () => void }) {
   const [data, setData] = useState<any>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState("");
@@ -54,11 +71,17 @@ export default function ModelManager({ onChanged }: { onChanged?: () => void }) 
     }, 600);
   }
 
-  async function download(id: string) {
+  async function download(item: any) {
+    if (item.evaluation_only) {
+      const ok = window.confirm(
+        `${item.display_name || item.name} es solo evaluación / no comercial. No debe usarse en una instalación vendida. ¿Descargar de todos modos para pruebas internas?`
+      );
+      if (!ok) return;
+    }
     setError("");
-    setBusy(id);
+    setBusy(item.id);
     try {
-      const started = await api.modelDownload(id);
+      const started = await api.modelDownload(item.id);
       setJob(started);
       watch(started.id);
     } catch (err) {
@@ -73,11 +96,17 @@ export default function ModelManager({ onChanged }: { onChanged?: () => void }) 
     await api.modelDownloadCancel(job.id);
   }
 
-  async function activate(id: string) {
-    setBusy(id);
+  async function activate(item: any) {
+    if (item.evaluation_only) {
+      const ok = window.confirm(
+        `${item.display_name || item.name} es solo evaluación / no comercial. Localmed no lo recomienda para uso clínico comercial. ¿Activar solo para evaluación?`
+      );
+      if (!ok) return;
+    }
+    setBusy(item.id);
     setError("");
     try {
-      await api.modelActivate(id);
+      await api.modelActivate(item.id);
       await refresh();
       onChanged?.();
     } catch (err) {
@@ -127,11 +156,15 @@ export default function ModelManager({ onChanged }: { onChanged?: () => void }) 
 
   if (!data) return <div className="card">Cargando modelos locales…</div>;
   const hw = data.hardware || {};
+  const activeItem = (data.llm || []).find((item: any) => item.active);
   return (
     <>
       <div className="card">
         <h2>Modelos locales</h2>
-        <p className="muted">Instale un GGUF y los embeddings ONNX para la beta cerrada. Todo permanece en este equipo.</p>
+        <p className="muted">Instale un modelo Localmed y los embeddings de índice. Todo permanece en este equipo. Los nombres comerciales ocultan el detalle técnico; ábralo en cada ficha.</p>
+        {data.built_with_llama && (
+          <p className="llama-badge" role="note">Built with Llama</p>
+        )}
         {error && <p className="error">{error}</p>}
         <div className="status-grid">
           <div>
@@ -140,18 +173,20 @@ export default function ModelManager({ onChanged }: { onChanged?: () => void }) 
             <p>RAM: {hw.ram_gb ?? "—"} GB · GPU: {hw.gpu}</p>
             <p>Disco libre: {hw.disk_free_gb ?? "—"} GB</p>
             <p>Nivel recomendado: <strong>{TIER_LABELS[data.recommended_tier] || data.recommended_tier}</strong></p>
+            <p>Modelo sugerido: <strong>{data.recommended_display_name || "—"}</strong></p>
           </div>
           <div>
             <strong>Motores activos</strong>
             <p>LLM: <span className={`badge ${data.llm_backend === "demo" ? "badge-demo" : "badge-ok"}`}>{data.llm_badge}</span></p>
             <p>RAG: <span className="badge">{data.retrieval_mode}</span> · {data.embedding_backend}</p>
-            <p>Modelo activo: {data.active?.filename || "ninguno"}</p>
+            <p>Modelo activo: {activeItem?.display_name || data.active?.filename || "ninguno"}</p>
             {data.llama_error && <p className="muted">{data.llama_error}</p>}
           </div>
         </div>
         <p>
           <button className="primary" onClick={runProbe} disabled={busy === "probe"}>Probar inferencia local</button>{" "}
-          <button className="secondary" onClick={() => fileRef.current?.click()}>Importar archivo .gguf local</button>
+          <button className="secondary" onClick={() => fileRef.current?.click()}>Importar archivo .gguf local</button>{" "}
+          {onAbout && <button className="secondary" onClick={onAbout}>Licencias de terceros</button>}
           <input
             ref={fileRef}
             type="file"
@@ -177,7 +212,7 @@ export default function ModelManager({ onChanged }: { onChanged?: () => void }) 
         )}
       </div>
       <div className="card">
-        <h3>Catálogo GGUF</h3>
+        <h3>Catálogo Localmed</h3>
         <table className="worklist">
           <thead>
             <tr>
@@ -191,11 +226,13 @@ export default function ModelManager({ onChanged }: { onChanged?: () => void }) 
           </thead>
           <tbody>
             {(data.llm || []).map((item: any) => (
-              <tr key={item.id} className={item.recommended ? "recommended-row" : ""}>
+              <tr key={item.id} className={`${item.recommended ? "recommended-row" : ""} ${item.evaluation_only ? "eval-row" : ""}`}>
                 <td>
-                  <strong>{item.name}</strong>
-                  <div className="muted">{item.filename}</div>
-                  {item.recommended && <small>Recomendado para este equipo</small>}
+                  <strong>{item.display_name || item.name}</strong>
+                  {item.evaluation_only && <div className="badge badge-eval">solo evaluación / no comercial</div>}
+                  {item.built_with_llama && <div className="badge badge-ok">Built with Llama</div>}
+                  {item.recommended && <small className="recommended-label">Recomendado para este equipo</small>}
+                  <ModelDetails item={item} />
                 </td>
                 <td>{TIER_LABELS[item.tier] || item.tier}</td>
                 <td>{item.ram_required_gb ? `${item.ram_required_gb}–${item.ram_recommended_gb} GB` : "—"}</td>
@@ -203,10 +240,10 @@ export default function ModelManager({ onChanged }: { onChanged?: () => void }) 
                 <td>{item.active ? "activo" : item.installed ? "instalado" : "no instalado"}</td>
                 <td>
                   {!item.installed && item.source && (
-                    <button className="primary" disabled={!!busy} onClick={() => download(item.id)}>Descargar</button>
+                    <button className="primary" disabled={!!busy} onClick={() => download(item)}>Descargar</button>
                   )}
                   {item.installed && !item.active && (
-                    <button className="primary" disabled={!!busy} onClick={() => activate(item.id)}>Activar</button>
+                    <button className="primary" disabled={!!busy} onClick={() => activate(item)}>Activar</button>
                   )}
                   {item.installed && (
                     <button className="secondary" disabled={!!busy} onClick={() => remove(item.id)}>Eliminar</button>
@@ -218,14 +255,15 @@ export default function ModelManager({ onChanged }: { onChanged?: () => void }) 
         </table>
       </div>
       <div className="card">
-        <h3>Embeddings RAG</h3>
+        <h3>Índice RAG</h3>
         {(data.embeddings || []).map((item: any) => (
           <div key={item.id} className="scale-card">
-            <strong>{item.name}</strong>
+            <strong>{item.display_name || item.name}</strong>
             <p className="muted">{item.clinical_notes}</p>
             <p>Estado: {item.installed ? "instalado · hybrid-semantic-onnx" : "no instalado · lexical-fallback"}</p>
+            <ModelDetails item={item} />
             {!item.installed && (
-              <button className="primary" onClick={() => download(item.id)}>Descargar embeddings ONNX</button>
+              <button className="primary" onClick={() => download(item)}>Descargar embeddings ONNX</button>
             )}
           </div>
         ))}

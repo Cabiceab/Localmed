@@ -12,7 +12,16 @@ from pathlib import Path
 from typing import Any
 from urllib.request import Request, urlopen
 
-from localmed.catalog import embedding_entries, find_entry, llm_entries, load_catalog, recommended_llm
+from localmed.catalog import (
+    display_name_for,
+    embedding_entries,
+    find_entry,
+    is_commercially_usable,
+    llama_offered,
+    llm_entries,
+    load_catalog,
+    recommended_llm,
+)
 from localmed.hardware import detect_hardware
 from localmed.llm import find_gguf_model, find_llama_server, validate_gguf
 from localmed.paths import data_dir, models_dir
@@ -100,6 +109,7 @@ def list_models() -> dict[str, Any]:
                 "id": f"local:{path.name}",
                 "kind": "llm",
                 "name": path.name,
+                "display_name": path.name,
                 "filename": path.name,
                 "tier": "imported",
                 "installed": True,
@@ -108,6 +118,8 @@ def list_models() -> dict[str, Any]:
                 "disk_bytes": path.stat().st_size,
                 "active": bool(active_path and path.resolve() == Path(active_path).resolve()),
                 "sha256": None,
+                "commercial_ok": None,
+                "evaluation_only": False,
             }
         )
     embed_items = []
@@ -115,6 +127,8 @@ def list_models() -> dict[str, Any]:
         embed_items.append(
             {
                 **{k: entry[k] for k in entry if k != "files"},
+                "display_name": display_name_for(entry),
+                "commercial_ok": is_commercially_usable(entry),
                 "installed": embeddings_installed(),
                 "path": str(embeddings_dir()) if embeddings_installed() else None,
             }
@@ -123,7 +137,11 @@ def list_models() -> dict[str, Any]:
         "hardware": hardware,
         "recommended_tier": hardware.get("recommended_tier"),
         "recommended_model_id": (recommended or {}).get("id"),
+        "recommended_display_name": display_name_for(recommended),
+        "llama_attribution_required": llama_offered(),
+        "built_with_llama": "Built with Llama" if llama_offered() else None,
         "catalog_version": catalog.get("version"),
+        "catalog_notes": catalog.get("notes"),
         "llama_server": str(find_llama_server()) if find_llama_server() else None,
         "active": {
             "id": active.get("id"),
@@ -141,6 +159,7 @@ def _public_llm(entry: dict[str, Any], path: Path | None, active_path: Path | No
         "id": entry["id"],
         "kind": "llm",
         "name": entry["name"],
+        "display_name": display_name_for(entry),
         "filename": entry["filename"],
         "tier": entry["tier"],
         "parameters": entry.get("parameters"),
@@ -151,6 +170,14 @@ def _public_llm(entry: dict[str, Any], path: Path | None, active_path: Path | No
         "disk_gb": entry.get("disk_gb"),
         "sha256": entry.get("sha256"),
         "license": entry.get("license"),
+        "license_id": entry.get("license_id"),
+        "license_url": entry.get("license_url"),
+        "license_file": entry.get("license_file"),
+        "commercial_ok": is_commercially_usable(entry),
+        "evaluation_only": bool(entry.get("evaluation_only") or not is_commercially_usable(entry)),
+        "usage_label": entry.get("usage_label"),
+        "attribution": entry.get("attribution"),
+        "built_with_llama": bool(entry.get("built_with_llama")),
         "clinical_notes": entry.get("clinical_notes"),
         "languages": entry.get("languages"),
         "source": entry.get("source"),

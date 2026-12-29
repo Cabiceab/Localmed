@@ -42,6 +42,8 @@
       "../../../src/core/localmed/keys/public.pem": "keys/public.pem",
       "../../../tools/license-issuer/samples/trial.lic": "licenses/trial.lic",
       "../../../models_catalog.json": "models_catalog.json",
+      "../../../docs/licencias-modelos.md": "docs/licencias-modelos.md",
+      "../../../docs/licencias": "docs/licencias",
       "resources/localmed-core/": "localmed-core/",
       "resources/llama/": "llama/"
     },
