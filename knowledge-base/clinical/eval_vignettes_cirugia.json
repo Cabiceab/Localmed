@@ -1,0 +1,1723 @@
+{
+  "estado": "borrador_pendiente_revision_medica",
+  "modulo": "cirugia-general",
+  "aviso": "Viñetas ficticias. Pendiente de revisión médica.",
+  "cases": [
+    {
+      "id": "CGN-01",
+      "module": "cirugia-general",
+      "input": {
+        "age": 28,
+        "sex": "M",
+        "chief_complaint": "sospecha de apendicitis",
+        "history_present_illness": "dolor que migro a fosa iliaca derecha, anorexia, nauseas",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Apendicitis aguda"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGN-02",
+      "module": "cirugia-general",
+      "input": {
+        "age": 34,
+        "sex": "F",
+        "chief_complaint": "dolor en fosa iliaca derecha",
+        "history_present_illness": "fiebre, rebote, defensa",
+        "nivel_atencion": 4
+      },
+      "must_include": [
+        "Apendicitis aguda"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": [
+        "peritonismo"
+      ]
+    },
+    {
+      "id": "CGN-03",
+      "module": "cirugia-general",
+      "input": {
+        "age": 22,
+        "sex": "F",
+        "chief_complaint": "apendicitis",
+        "history_present_illness": "dolor en fosa iliaca derecha, amenorrea, sangrado vaginal",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Embarazo ectópico"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": [
+        "embarazo"
+      ]
+    },
+    {
+      "id": "CGN-04",
+      "module": "cirugia-general",
+      "input": {
+        "age": 9,
+        "sex": "M",
+        "chief_complaint": "dolor en fid",
+        "history_present_illness": "vomito, fiebre, no quiere caminar",
+        "nivel_atencion": 2
+      },
+      "must_include": [
+        "Apendicitis aguda"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGN-05",
+      "module": "cirugia-general",
+      "input": {
+        "age": 45,
+        "sex": "M",
+        "chief_complaint": "colico biliar",
+        "history_present_illness": "dolor en hipocondrio derecho despues de comida grasa, sin fiebre",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Cólico biliar"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGN-06",
+      "module": "cirugia-general",
+      "input": {
+        "age": 52,
+        "sex": "F",
+        "chief_complaint": "colecistitis",
+        "history_present_illness": "dolor en hipocondrio derecho persistente, murphy, fiebre",
+        "nivel_atencion": 3
+      },
+      "must_include": [
+        "Colecistitis aguda"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGN-07",
+      "module": "cirugia-general",
+      "input": {
+        "age": 68,
+        "sex": "M",
+        "chief_complaint": "colangitis",
+        "history_present_illness": "fiebre, ictericia, dolor en hipocondrio derecho, hipotension",
+        "nivel_atencion": 1,
+        "vitals": {
+          "bp_sys": 82,
+          "hr": 118
+        }
+      },
+      "must_include": [
+        "Colangitis aguda"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": [
+        "colangitis"
+      ]
+    },
+    {
+      "id": "CGN-08",
+      "module": "cirugia-general",
+      "input": {
+        "age": 60,
+        "sex": "F",
+        "chief_complaint": "dolor biliar",
+        "history_present_illness": "ictericia, coluria, sin fiebre, dolor en hipocondrio derecho",
+        "nivel_atencion": 2
+      },
+      "must_include": [
+        "Coledocolitiasis",
+        "Colangitis aguda"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGN-09",
+      "module": "cirugia-general",
+      "input": {
+        "age": 41,
+        "sex": "M",
+        "chief_complaint": "pancreatitis",
+        "history_present_illness": "dolor en banda, alcohol, vomito",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Pancreatitis aguda"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGN-10",
+      "module": "cirugia-general",
+      "input": {
+        "age": 55,
+        "sex": "F",
+        "chief_complaint": "sospecha de pancreatitis",
+        "history_present_illness": "epigastrio irradiado a la espalda, calculos, vomito",
+        "nivel_atencion": 4
+      },
+      "must_include": [
+        "Pancreatitis aguda"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGN-11",
+      "module": "cirugia-general",
+      "input": {
+        "age": 49,
+        "sex": "M",
+        "chief_complaint": "dolor pancreatico",
+        "history_present_illness": "dolor en banda, ictericia, fiebre",
+        "nivel_atencion": 2
+      },
+      "must_include": [
+        "Colangitis asociada",
+        "Pancreatitis aguda"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": [
+        "colangitis"
+      ]
+    },
+    {
+      "id": "CGN-12",
+      "module": "cirugia-general",
+      "input": {
+        "age": 70,
+        "sex": "M",
+        "chief_complaint": "pancreatitis",
+        "history_present_illness": "dolor en banda, hipotension, orina poco",
+        "nivel_atencion": 1,
+        "vitals": {
+          "bp_sys": 84
+        }
+      },
+      "must_include": [
+        "Pancreatitis con falla orgánica"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": [
+        "pancreatitis"
+      ]
+    },
+    {
+      "id": "CGN-13",
+      "module": "cirugia-general",
+      "input": {
+        "age": 62,
+        "sex": "F",
+        "chief_complaint": "obstruccion intestinal",
+        "history_present_illness": "cirugia previa, distension, vomito, no expulsa gases",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Obstrucción por adherencias"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGN-14",
+      "module": "cirugia-general",
+      "input": {
+        "age": 58,
+        "sex": "M",
+        "chief_complaint": "no expulsa gases",
+        "history_present_illness": "distension, vomito fecaloide, cirugia previa",
+        "nivel_atencion": 3
+      },
+      "must_include": [
+        "Obstrucción por adherencias"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGN-15",
+      "module": "cirugia-general",
+      "input": {
+        "age": 74,
+        "sex": "M",
+        "chief_complaint": "cierre intestinal",
+        "history_present_illness": "cambio del habito intestinal, perdida de peso, distension, no expulsa gases",
+        "nivel_atencion": 2
+      },
+      "must_include": [
+        "Obstrucción por tumor de colon"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGN-16",
+      "module": "cirugia-general",
+      "input": {
+        "age": 66,
+        "sex": "F",
+        "chief_complaint": "obstruccion intestinal",
+        "history_present_illness": "hernia dolorosa que no reduce, vomito, no expulsa gases",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Hernia incarcerada"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": [
+        "hernia"
+      ]
+    },
+    {
+      "id": "CGN-17",
+      "module": "cirugia-general",
+      "input": {
+        "age": 71,
+        "sex": "M",
+        "chief_complaint": "ileo mecanico",
+        "history_present_illness": "dolor desproporcionado al examen, fibrilacion auricular, distension",
+        "nivel_atencion": 4
+      },
+      "must_include": [
+        "Isquemia intestinal"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGN-18",
+      "module": "cirugia-general",
+      "input": {
+        "age": 50,
+        "sex": "M",
+        "chief_complaint": "hernia inguinal",
+        "history_present_illness": "bulto que reduce, sin dolor continuo",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Hernia reductible"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGN-19",
+      "module": "cirugia-general",
+      "input": {
+        "age": 63,
+        "sex": "M",
+        "chief_complaint": "hernia incarcerada",
+        "history_present_illness": "hernia que no reduce, dolorosa",
+        "nivel_atencion": 2
+      },
+      "must_include": [
+        "Hernia incarcerada"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": [
+        "hernia"
+      ]
+    },
+    {
+      "id": "CGN-20",
+      "module": "cirugia-general",
+      "input": {
+        "age": 69,
+        "sex": "F",
+        "chief_complaint": "hernia estrangulada",
+        "history_present_illness": "hernia dolorosa que no reduce, fiebre, defensa",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Hernia estrangulada",
+        "Hernia incarcerada"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": [
+        "hernia"
+      ]
+    },
+    {
+      "id": "CGN-21",
+      "module": "cirugia-general",
+      "input": {
+        "age": 47,
+        "sex": "M",
+        "chief_complaint": "hematemesis",
+        "history_present_illness": "vomito con sangre, melena, ibuprofeno, mareo",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Úlcera péptica sangrante"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": [
+        "hematemesis"
+      ]
+    },
+    {
+      "id": "CGN-22",
+      "module": "cirugia-general",
+      "input": {
+        "age": 59,
+        "sex": "M",
+        "chief_complaint": "hemorragia digestiva",
+        "history_present_illness": "hematemesis, enfermedad hepatica conocida, ictericia",
+        "nivel_atencion": 4
+      },
+      "must_include": [
+        "Sangrado variceal"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": [
+        "hematemesis"
+      ]
+    },
+    {
+      "id": "CGN-23",
+      "module": "cirugia-general",
+      "input": {
+        "age": 72,
+        "sex": "F",
+        "chief_complaint": "rectorragia",
+        "history_present_illness": "rectorragia abundante, sin dolor, estable",
+        "nivel_atencion": 2
+      },
+      "must_include": [
+        "Sangrado diverticular"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGN-24",
+      "module": "cirugia-general",
+      "input": {
+        "age": 64,
+        "sex": "M",
+        "chief_complaint": "hematoquecia",
+        "history_present_illness": "hematoquecia con hipotension y sincope",
+        "nivel_atencion": 1,
+        "vitals": {
+          "bp_sys": 80,
+          "hr": 120
+        }
+      },
+      "must_include": [
+        "Sangrado alto que se presenta como hematoquecia",
+        "Sangrado diverticular"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": [
+        "choque"
+      ]
+    },
+    {
+      "id": "CGN-25",
+      "module": "cirugia-general",
+      "input": {
+        "age": 55,
+        "sex": "F",
+        "chief_complaint": "sangrado digestivo",
+        "history_present_illness": "rectorragia escasa, cambio del habito intestinal, anemia, perdida de peso",
+        "nivel_atencion": 3
+      },
+      "must_include": [
+        "Neoplasia colorrectal"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGN-26",
+      "module": "cirugia-general",
+      "input": {
+        "age": 38,
+        "sex": "M",
+        "chief_complaint": "dolor anal",
+        "history_present_illness": "dolor al obrar, sangre al limpiarse, rectorragia escasa",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Fisura anal",
+        "Trombosis hemorroidal"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGN-27",
+      "module": "cirugia-general",
+      "input": {
+        "age": 61,
+        "sex": "M",
+        "chief_complaint": "diverticulitis",
+        "history_present_illness": "dolor en fosa iliaca izquierda, fiebre, sin defensa",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Diverticulitis no complicada"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGN-28",
+      "module": "cirugia-general",
+      "input": {
+        "age": 67,
+        "sex": "F",
+        "chief_complaint": "dolor en fosa iliaca izquierda",
+        "history_present_illness": "fiebre, masa, no mejora",
+        "nivel_atencion": 3
+      },
+      "must_include": [
+        "Diverticulitis con absceso"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGN-29",
+      "module": "cirugia-general",
+      "input": {
+        "age": 70,
+        "sex": "M",
+        "chief_complaint": "diverticulitis",
+        "history_present_illness": "dolor en fosa iliaca izquierda, abdomen en tabla, rebote",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Diverticulitis perforada con peritonitis"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": [
+        "peritonitis"
+      ]
+    },
+    {
+      "id": "CGN-30",
+      "module": "cirugia-general",
+      "input": {
+        "age": 58,
+        "sex": "F",
+        "chief_complaint": "diverticulitis",
+        "history_present_illness": "cambio del habito intestinal, rectorragia, perdida de peso, dolor en fii",
+        "nivel_atencion": 2
+      },
+      "must_include": [
+        "Cáncer de colon"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGN-31",
+      "module": "cirugia-general",
+      "input": {
+        "age": 30,
+        "sex": "M",
+        "chief_complaint": "trauma de abdomen",
+        "history_present_illness": "golpe en el abdomen, hipotension, distension",
+        "nivel_atencion": 1,
+        "vitals": {
+          "bp_sys": 78,
+          "hr": 128
+        }
+      },
+      "must_include": [
+        "Hemorragia intraabdominal"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": [
+        "choque"
+      ]
+    },
+    {
+      "id": "CGN-32",
+      "module": "cirugia-general",
+      "input": {
+        "age": 25,
+        "sex": "M",
+        "chief_complaint": "herida abdominal",
+        "history_present_illness": "herida por arma blanca, evisceracion",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Trauma penetrante"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": [
+        "penetrante"
+      ]
+    },
+    {
+      "id": "CGN-33",
+      "module": "cirugia-general",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "trauma abdominal",
+        "history_present_illness": "accidente, signo del cinturon, defensa",
+        "nivel_atencion": 3
+      },
+      "must_include": [
+        "Lesión de víscera hueca"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGN-34",
+      "module": "cirugia-general",
+      "input": {
+        "age": 22,
+        "sex": "M",
+        "chief_complaint": "golpe en el abdomen",
+        "history_present_illness": "dolor de pared, hematoma de pared, estable, sin defensa",
+        "nivel_atencion": 2
+      },
+      "must_include": [
+        "Contusión de pared"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGN-35",
+      "module": "cirugia-general",
+      "input": {
+        "age": 35,
+        "sex": "M",
+        "chief_complaint": "trauma de torax",
+        "history_present_illness": "golpe en el torax, disnea, murmullo abolido",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Neumotórax"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": [
+        "silencio"
+      ]
+    },
+    {
+      "id": "CGN-36",
+      "module": "cirugia-general",
+      "input": {
+        "age": 28,
+        "sex": "M",
+        "chief_complaint": "trauma de tórax",
+        "history_present_illness": "disnea, murmullo abolido, hipotension, ingurgitacion yugular",
+        "nivel_atencion": 4,
+        "vitals": {
+          "bp_sys": 76,
+          "spo2": 86
+        }
+      },
+      "must_include": [
+        "Neumotórax a tensión"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": [
+        "choque"
+      ]
+    },
+    {
+      "id": "CGN-37",
+      "module": "cirugia-general",
+      "input": {
+        "age": 44,
+        "sex": "M",
+        "chief_complaint": "trauma toracico",
+        "history_present_illness": "herida penetrante, hipotension, ingurgitacion yugular, ruidos apagados",
+        "nivel_atencion": 1,
+        "vitals": {
+          "bp_sys": 70
+        }
+      },
+      "must_include": [
+        "Taponamiento cardíaco"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": [
+        "choque"
+      ]
+    },
+    {
+      "id": "CGN-38",
+      "module": "cirugia-general",
+      "input": {
+        "age": 50,
+        "sex": "F",
+        "chief_complaint": "golpe en el torax",
+        "history_present_illness": "dolor al respirar, sin disnea, estable",
+        "nivel_atencion": 2
+      },
+      "must_include": [
+        "Fractura costal simple"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGN-39",
+      "module": "cirugia-general",
+      "input": {
+        "age": 33,
+        "sex": "M",
+        "chief_complaint": "quemadura",
+        "history_present_illness": "escaldadura en antebrazo, pequena, sin signos de via aerea",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Quemadura térmica"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGN-40",
+      "module": "cirugia-general",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "quemaduras",
+        "history_present_illness": "incendio en espacio cerrado, ronquera, vibrisas quemadas, quemadura facial",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Quemadura con lesión de vía aérea"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": [
+        "vía aérea"
+      ]
+    },
+    {
+      "id": "CGN-41",
+      "module": "cirugia-general",
+      "input": {
+        "age": 29,
+        "sex": "F",
+        "chief_complaint": "gran quemado",
+        "history_present_illness": "quemadura extensa, mas del 20 por ciento",
+        "nivel_atencion": 2
+      },
+      "must_include": [
+        "Quemadura extensa con riesgo de choque"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": [
+        "extensa"
+      ]
+    },
+    {
+      "id": "CGN-42",
+      "module": "cirugia-general",
+      "input": {
+        "age": 38,
+        "sex": "M",
+        "chief_complaint": "quemadura electrica",
+        "history_present_illness": "quemadura por electricidad, perdida breve de conciencia",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Quemadura eléctrica"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGN-43",
+      "module": "cirugia-general",
+      "input": {
+        "age": 27,
+        "sex": "F",
+        "chief_complaint": "quemadura",
+        "history_present_illness": "agresion con acido, quemadura quimica en cara",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Quemadura química"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGN-44",
+      "module": "cirugia-general",
+      "input": {
+        "age": 51,
+        "sex": "M",
+        "chief_complaint": "quemadura",
+        "history_present_illness": "quemadura circunferencial del antebrazo",
+        "nivel_atencion": 3
+      },
+      "must_include": [
+        "Quemadura circunferencial"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGN-45",
+      "module": "cirugia-general",
+      "input": {
+        "age": 42,
+        "sex": "F",
+        "chief_complaint": "celulitis",
+        "history_present_illness": "eritema y calor en pierna, fiebre, dolor proporcional",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Celulitis"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGN-46",
+      "module": "cirugia-general",
+      "input": {
+        "age": 36,
+        "sex": "M",
+        "chief_complaint": "absceso de piel",
+        "history_present_illness": "masa fluctuante con pus",
+        "nivel_atencion": 2
+      },
+      "must_include": [
+        "Absceso"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGN-47",
+      "module": "cirugia-general",
+      "input": {
+        "age": 64,
+        "sex": "M",
+        "chief_complaint": "fascitis necrosante",
+        "history_present_illness": "dolor desproporcionado, progresion rapida, ampollas, fiebre",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Infección necrosante de tejidos blandos"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": [
+        "necrosante"
+      ]
+    },
+    {
+      "id": "CGN-48",
+      "module": "cirugia-general",
+      "input": {
+        "age": 57,
+        "sex": "M",
+        "chief_complaint": "gangrena de fournier",
+        "history_present_illness": "dolor perineal, crepitacion, fiebre, diabetes",
+        "nivel_atencion": 4
+      },
+      "must_include": [
+        "Gangrena de Fournier"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": [
+        "necrosante"
+      ]
+    },
+    {
+      "id": "CGN-49",
+      "module": "cirugia-general",
+      "input": {
+        "age": 48,
+        "sex": "F",
+        "chief_complaint": "infeccion de tejidos blandos",
+        "history_present_illness": "celulitis rapidamente progresiva, hipotension",
+        "nivel_atencion": 1,
+        "vitals": {
+          "bp_sys": 82
+        }
+      },
+      "must_include": [
+        "Infección necrosante de tejidos blandos"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": [
+        "choque"
+      ]
+    },
+    {
+      "id": "CGN-50",
+      "module": "cirugia-general",
+      "input": {
+        "age": 39,
+        "sex": "M",
+        "chief_complaint": "absceso perianal",
+        "history_present_illness": "dolor anal continuo, masa perianal, fiebre",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Absceso perianal"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": [
+        "fiebre"
+      ]
+    },
+    {
+      "id": "CGN-51",
+      "module": "cirugia-general",
+      "input": {
+        "age": 44,
+        "sex": "F",
+        "chief_complaint": "fistula anal",
+        "history_present_illness": "secrecion perianal recurrente, dolor anal",
+        "nivel_atencion": 2
+      },
+      "must_include": [
+        "Fístula anal"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGN-52",
+      "module": "cirugia-general",
+      "input": {
+        "age": 31,
+        "sex": "M",
+        "chief_complaint": "dolor anal",
+        "history_present_illness": "dolor al obrar, sangre al limpiarse",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Fisura anal"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGN-53",
+      "module": "cirugia-general",
+      "input": {
+        "age": 60,
+        "sex": "M",
+        "chief_complaint": "dolor perianal",
+        "history_present_illness": "dolor perineal, crepitacion, fiebre, progresion rapida",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Gangrena de Fournier"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": [
+        "necrosante"
+      ]
+    },
+    {
+      "id": "CGN-54",
+      "module": "cirugia-general",
+      "input": {
+        "age": 73,
+        "sex": "M",
+        "chief_complaint": "pierna fria",
+        "history_present_illness": "inicio subito, pie frio, sin pulsos, fibrilacion auricular",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Embolia arterial"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": [
+        "pulsos"
+      ]
+    },
+    {
+      "id": "CGN-55",
+      "module": "cirugia-general",
+      "input": {
+        "age": 68,
+        "sex": "F",
+        "chief_complaint": "isquemia aguda",
+        "history_present_illness": "miembro frio, sin pulsos, no siente el pie, no mueve los dedos",
+        "nivel_atencion": 4
+      },
+      "must_include": [
+        "Embolia arterial"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": [
+        "miembro"
+      ]
+    },
+    {
+      "id": "CGN-56",
+      "module": "cirugia-general",
+      "input": {
+        "age": 55,
+        "sex": "M",
+        "chief_complaint": "isquemia de miembro",
+        "history_present_illness": "claudicacion previa, tabaquismo, pie frio, sin pulsos",
+        "nivel_atencion": 2
+      },
+      "must_include": [
+        "Trombosis sobre arteria enferma"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": [
+        "pulsos"
+      ]
+    },
+    {
+      "id": "CGN-57",
+      "module": "cirugia-general",
+      "input": {
+        "age": 26,
+        "sex": "M",
+        "chief_complaint": "pierna fria",
+        "history_present_illness": "trauma, sin pulsos, sangrado externo",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Lesión arterial traumática"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": [
+        "pulsos"
+      ]
+    },
+    {
+      "id": "CGN-58",
+      "module": "cirugia-general",
+      "input": {
+        "age": 70,
+        "sex": "F",
+        "chief_complaint": "ictericia obstructiva",
+        "history_present_illness": "ictericia indolora, coluria, perdida de peso, prurito",
+        "nivel_atencion": 2
+      },
+      "must_include": [
+        "Tumor periampular o de páncreas"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": [
+        "ictericia"
+      ]
+    },
+    {
+      "id": "CGN-59",
+      "module": "cirugia-general",
+      "input": {
+        "age": 66,
+        "sex": "M",
+        "chief_complaint": "cambio del habito intestinal",
+        "history_present_illness": "rectorragia, anemia, perdida de peso",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Cáncer colorrectal"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGN-60",
+      "module": "cirugia-general",
+      "input": {
+        "age": 49,
+        "sex": "F",
+        "chief_complaint": "nodulo mamario",
+        "history_present_illness": "bulto en el seno nuevo",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Nódulo mamario sospechoso"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGN-61",
+      "module": "cirugia-general",
+      "input": {
+        "age": 62,
+        "sex": "M",
+        "chief_complaint": "masa abdominal",
+        "history_present_illness": "distension, no expulsa gases, vomito, perdida de peso",
+        "nivel_atencion": 3
+      },
+      "must_include": [
+        "Obstrucción maligna",
+        "Cáncer colorrectal"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": [
+        "obstrucción"
+      ]
+    },
+    {
+      "id": "CGN-62",
+      "module": "cirugia-general",
+      "input": {
+        "age": 58,
+        "sex": "M",
+        "chief_complaint": "valoracion preoperatoria",
+        "history_present_illness": "cirugia programada, hipertenso, sin dolor de pecho",
+        "nivel_atencion": 2
+      },
+      "must_include": [
+        "Riesgo perioperatorio bajo a moderado"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGN-63",
+      "module": "cirugia-general",
+      "input": {
+        "age": 71,
+        "sex": "F",
+        "chief_complaint": "prequirurgico",
+        "history_present_illness": "cirugia programada, anticoagulada con warfarina",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Anticoagulación perioperatoria"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGN-64",
+      "module": "cirugia-general",
+      "input": {
+        "age": 54,
+        "sex": "M",
+        "chief_complaint": "fiebre postoperatoria",
+        "history_present_illness": "dia 5 despues de cirugia de colon, fiebre, taquicardia, dolor abdominal",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Fuga anastomótica"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": [
+        "fuga"
+      ]
+    },
+    {
+      "id": "CGN-65",
+      "module": "cirugia-general",
+      "input": {
+        "age": 47,
+        "sex": "F",
+        "chief_complaint": "dolor de herida",
+        "history_present_illness": "herida quirurgica con pus, fiebre postoperatoria",
+        "nivel_atencion": 2
+      },
+      "must_include": [
+        "Infección del sitio operatorio"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGN-66",
+      "module": "cirugia-general",
+      "input": {
+        "age": 69,
+        "sex": "M",
+        "chief_complaint": "complicacion postoperatoria",
+        "history_present_illness": "disnea subita, dolor de pantorrilla despues de cirugia, saturacion baja",
+        "nivel_atencion": 3,
+        "vitals": {
+          "spo2": 88,
+          "hr": 110
+        }
+      },
+      "must_include": [
+        "Tromboembolismo postoperatorio"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGN-67",
+      "module": "cirugia-general",
+      "input": {
+        "age": 51,
+        "sex": "M",
+        "chief_complaint": "postoperatorio",
+        "history_present_illness": "se abrio la herida, evisceracion",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Dehiscencia o evisceración"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": [
+        "evisceración"
+      ]
+    },
+    {
+      "id": "CGN-68",
+      "module": "cirugia-general",
+      "input": {
+        "age": 43,
+        "sex": "F",
+        "chief_complaint": "ulcera perforada",
+        "history_present_illness": "dolor epigastrico subito, abdomen en tabla, ibuprofeno",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Úlcera péptica perforada"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": [
+        "tabla"
+      ]
+    },
+    {
+      "id": "CGN-69",
+      "module": "cirugia-general",
+      "input": {
+        "age": 77,
+        "sex": "M",
+        "chief_complaint": "abdomen en tabla",
+        "history_present_illness": "dolor lumbar, masa pulsatil, hipotension",
+        "nivel_atencion": 1,
+        "vitals": {
+          "bp_sys": 78
+        }
+      },
+      "must_include": [
+        "Aneurisma roto"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": [
+        "aneurisma"
+      ]
+    },
+    {
+      "id": "CGN-70",
+      "module": "cirugia-general",
+      "input": {
+        "age": 61,
+        "sex": "F",
+        "chief_complaint": "peritonitis",
+        "history_present_illness": "dolor desproporcionado al examen, fibrilacion auricular, luego defensa",
+        "nivel_atencion": 4
+      },
+      "must_include": [
+        "Isquemia mesentérica"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    }
+  ]
+}

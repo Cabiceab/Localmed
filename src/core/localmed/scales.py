@@ -313,6 +313,12 @@ try:
     FORMULAS.update(MI_FORMULAS)
 except ImportError:
     pass
+try:
+    from localmed.cirugia_formulas import CIRUGIA_FORMULAS
+
+    FORMULAS.update(CIRUGIA_FORMULAS)
+except ImportError:
+    pass
 
 
 def compute_scale(scale_id: str, inputs: dict[str, Any] | None = None) -> dict[str, Any]:
