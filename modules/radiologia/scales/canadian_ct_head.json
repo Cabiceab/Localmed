@@ -1,0 +1,80 @@
+{
+  "id": "canadian_ct_head",
+  "name": "Regla canadiense de TC de cráneo",
+  "kind": "formula",
+  "formula": "canadian_ct_head",
+  "citation": "Stiell IG et al. The Canadian CT Head Rule for patients with minor head injury. Lancet. 2001;357:1391-1396. No aplicable si edad < 16 años, Glasgow < 13, anticoagulante o coagulopatía, o fractura abierta evidente.",
+  "inputs": [
+    {
+      "id": "age",
+      "label": "Edad (años)",
+      "type": "number"
+    },
+    {
+      "id": "gcs",
+      "label": "Glasgow",
+      "type": "number"
+    },
+    {
+      "id": "vomiting_two_or_more",
+      "label": "Vómito en 2 o más ocasiones",
+      "type": "bool"
+    },
+    {
+      "id": "suspected_open_or_depressed_fracture",
+      "label": "Sospecha de fractura abierta o deprimida",
+      "type": "bool"
+    },
+    {
+      "id": "basal_skull_fracture_sign",
+      "label": "Signo de fractura de base de cráneo",
+      "type": "bool"
+    },
+    {
+      "id": "amnesia_before_impact_30min",
+      "label": "Amnesia ≥ 30 minutos antes del impacto",
+      "type": "bool"
+    },
+    {
+      "id": "dangerous_mechanism",
+      "label": "Mecanismo peligroso (peatón, eyección, caída ≥ 3 pies o 5 escalones)",
+      "type": "bool"
+    },
+    {
+      "id": "anticoagulant_or_bleeding",
+      "label": "Anticoagulante o coagulopatía",
+      "type": "bool"
+    },
+    {
+      "id": "obvious_open_fracture",
+      "label": "Fractura abierta evidente",
+      "type": "bool"
+    }
+  ],
+  "bands": [
+    {
+      "id": "tc_indicada_alto_riesgo",
+      "severity": "high",
+      "interpretation": "Criterio de alto riesgo para intervención neurológica.",
+      "action": "TC de cráneo. En primer nivel, estabilizar y remitir si no hay tomógrafo."
+    },
+    {
+      "id": "tc_indicada_riesgo_medio",
+      "severity": "moderate",
+      "interpretation": "Criterio de riesgo medio para lesión cerebral en TC.",
+      "action": "TC de cráneo para descartar lesión clínicamente importante."
+    },
+    {
+      "id": "tc_no_indicada_por_regla",
+      "severity": "low",
+      "interpretation": "Sin criterios de la regla.",
+      "action": "La regla no indica TC; el juicio clínico prevalece si hay deterioro."
+    },
+    {
+      "id": "no_aplicable",
+      "severity": "info",
+      "interpretation": "La regla no aplica a este paciente.",
+      "action": "Usar criterio clínico o NICE NG232 / PECARN según edad."
+    }
+  ]
+}

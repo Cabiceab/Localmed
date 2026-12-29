@@ -1,0 +1,3634 @@
+{
+  "version": "0.1",
+  "estado": "borrador_pendiente_revision_medica",
+  "idioma": "es",
+  "modulo": "radiologia",
+  "aviso": "Síntesis original para apoyo radiológico offline. Pendiente de revisión médica.",
+  "complaints": [
+    {
+      "id": "rx_torax",
+      "label": "Radiografía de tórax",
+      "synonyms": [
+        "radiografia de torax",
+        "rx de torax",
+        "placa de torax",
+        "rx torax",
+        "radiografia de torax portatil",
+        "radiografia de torax en uci",
+        "radiografia de torax pediatrica"
+      ],
+      "differentials": [
+        {
+          "id": "nac",
+          "name": "Neumonía",
+          "kind": "common",
+          "base": 3.4,
+          "supports": [
+            {
+              "finding": "fiebre",
+              "weight": 1.8,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "tos",
+              "weight": 1.4,
+              "reason": "Tos"
+            },
+            {
+              "finding": "consolidacion",
+              "weight": 2.2,
+              "reason": "Consolidación"
+            },
+            {
+              "finding": "spo2_baja",
+              "weight": 1.0,
+              "reason": "Hipoxemia"
+            }
+          ],
+          "against": [
+            {
+              "finding": "congestion_pulmonar",
+              "weight": 0.8,
+              "reason": "La congestión bilateral aleja una neumonía lobar aislada"
+            }
+          ],
+          "reasoning": "Fiebre, tos y consolidación.",
+          "suggested_test": "SpO2 y radiografía; antibiótico según gravedad y nivel."
+        },
+        {
+          "id": "icc",
+          "name": "Edema pulmonar",
+          "kind": "common",
+          "base": 2.6,
+          "supports": [
+            {
+              "finding": "congestion_pulmonar",
+              "weight": 2.4,
+              "reason": "Congestión"
+            },
+            {
+              "finding": "ortopnea",
+              "weight": 1.6,
+              "reason": "Ortopnea"
+            },
+            {
+              "finding": "antecedente_ic",
+              "weight": 1.6,
+              "reason": "Falla cardíaca"
+            },
+            {
+              "finding": "edema",
+              "weight": 1.0,
+              "reason": "Edema"
+            }
+          ],
+          "against": [],
+          "reasoning": "Disnea con signos de congestión.",
+          "suggested_test": "Oxígeno y diurético si hay congestión e inestabilidad; no atribuir a neumonía sin fiebre."
+        },
+        {
+          "id": "derrame",
+          "name": "Derrame pleural",
+          "kind": "common",
+          "base": 2.4,
+          "supports": [
+            {
+              "finding": "derrame_pleural",
+              "weight": 2.6,
+              "reason": "Borramiento del ángulo o derrame"
+            }
+          ],
+          "against": [],
+          "reasoning": "Derrame pleural.",
+          "suggested_test": "Ecografía o radiografía en decúbito; toracentesis si hay indicación y recurso."
+        },
+        {
+          "id": "nptx",
+          "name": "Neumotórax",
+          "kind": "cant_miss",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "neumotorax",
+              "weight": 3.0,
+              "reason": "Neumotórax"
+            },
+            {
+              "finding": "dolor_pleuritico",
+              "weight": 1.2,
+              "reason": "Dolor pleurítico"
+            },
+            {
+              "finding": "disnea",
+              "weight": 1.0,
+              "reason": "Disnea"
+            }
+          ],
+          "against": [],
+          "reasoning": "Aire pleural.",
+          "suggested_test": "No retrasar descompresión si hay inestabilidad."
+        },
+        {
+          "id": "nptx_t",
+          "name": "Neumotórax a tensión",
+          "kind": "cant_miss",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "neumotorax_tension",
+              "weight": 3.6,
+              "reason": "Desviación mediastinal o tensión"
+            },
+            {
+              "finding": "hipotension",
+              "weight": 1.6,
+              "reason": "Hipotensión"
+            },
+            {
+              "finding": "spo2_baja",
+              "weight": 1.2,
+              "reason": "Hipoxemia"
+            }
+          ],
+          "against": [],
+          "reasoning": "Neumotórax con compromiso hemodinámico.",
+          "suggested_test": "Descompresión inmediata; la radiografía no debe retrasar el tratamiento si el cuadro es clínico."
+        },
+        {
+          "id": "tep",
+          "name": "Tromboembolismo pulmonar",
+          "kind": "cant_miss",
+          "base": 1.8,
+          "supports": [
+            {
+              "finding": "disnea",
+              "weight": 1.2,
+              "reason": "Disnea"
+            },
+            {
+              "finding": "dolor_pleuritico",
+              "weight": 1.2,
+              "reason": "Dolor pleurítico"
+            },
+            {
+              "finding": "tvp_signos",
+              "weight": 1.4,
+              "reason": "Signos de TVP"
+            }
+          ],
+          "against": [],
+          "reasoning": "La radiografía puede ser normal.",
+          "suggested_test": "Angio-TC si está disponible y el paciente está estable."
+        },
+        {
+          "id": "ca_pulmon",
+          "name": "Cáncer de pulmón",
+          "kind": "cant_miss",
+          "base": 1.7,
+          "supports": [
+            {
+              "finding": "masa_pulmonar",
+              "weight": 2.4,
+              "reason": "Masa o nódulo"
+            },
+            {
+              "finding": "hemoptisis",
+              "weight": 1.8,
+              "reason": "Hemoptisis"
+            },
+            {
+              "finding": "perdida_peso",
+              "weight": 1.2,
+              "reason": "Pérdida de peso"
+            },
+            {
+              "finding": "tabaquismo",
+              "weight": 1.0,
+              "reason": "Tabaquismo"
+            }
+          ],
+          "against": [],
+          "reasoning": "Masa, hemoptisis o pérdida de peso.",
+          "suggested_test": "TC de tórax y remisión."
+        },
+        {
+          "id": "tb",
+          "name": "Tuberculosis",
+          "kind": "cant_miss",
+          "base": 1.6,
+          "supports": [
+            {
+              "finding": "contacto_tb",
+              "weight": 2.2,
+              "reason": "Contacto o antecedente de tuberculosis"
+            },
+            {
+              "finding": "tos_cronica",
+              "weight": 1.4,
+              "reason": "Tos crónica"
+            },
+            {
+              "finding": "sudoracion_nocturna",
+              "weight": 1.2,
+              "reason": "Sudoración nocturna"
+            },
+            {
+              "finding": "perdida_peso",
+              "weight": 1.0,
+              "reason": "Pérdida de peso"
+            }
+          ],
+          "against": [],
+          "reasoning": "Tos prolongada con síntomas constitucionales.",
+          "suggested_test": "Baciloscopia o prueba molecular; aislamiento si hay sospecha."
+        },
+        {
+          "id": "tet",
+          "name": "Mala posición de tubo endotraqueal",
+          "kind": "cant_miss",
+          "base": 1.5,
+          "supports": [
+            {
+              "finding": "tubo_mal_posicionado",
+              "weight": 3.2,
+              "reason": "Tubo en bronquio o mala posición"
+            }
+          ],
+          "against": [],
+          "reasoning": "Dispositivo en vía aérea mal posicionado.",
+          "suggested_test": "Reposicionar de inmediato y controlar con radiografía."
+        },
+        {
+          "id": "sca_rx",
+          "name": "Síndrome coronario agudo",
+          "kind": "cant_miss",
+          "base": 1.6,
+          "supports": [
+            {
+              "finding": "dolor_opresivo",
+              "weight": 2.2,
+              "reason": "Dolor opresivo"
+            },
+            {
+              "finding": "diaforesis",
+              "weight": 1.6,
+              "reason": "Diaforesis"
+            }
+          ],
+          "against": [],
+          "reasoning": "Una radiografía sin neumonía no descarta isquemia.",
+          "suggested_test": "ECG inmediato."
+        },
+        {
+          "id": "cea",
+          "name": "Cuerpo extraño en vía aérea",
+          "kind": "cant_miss",
+          "base": 1.4,
+          "supports": [
+            {
+              "finding": "cuerpo_extrano_via",
+              "weight": 3.0,
+              "reason": "Atragantamiento o sibilancias unilaterales"
+            }
+          ],
+          "against": [],
+          "reasoning": "Sospecha de aspiración.",
+          "suggested_test": "Vía aérea y remisión para broncoscopia; la radiografía puede ser normal."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-RX-TENSION",
+          "label": "Neumotórax a tensión",
+          "findings": [
+            "neumotorax_tension",
+            "hipotension"
+          ],
+          "reason": "Neumotórax con desviación o choque.",
+          "action": "Descompresión y traslado.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-RX-NPTX",
+          "label": "Neumotórax",
+          "findings": [
+            "neumotorax"
+          ],
+          "reason": "Aire en pleura.",
+          "action": "Oxígeno, valorar drenaje y remitir si no hay recurso.",
+          "severity": "alta",
+          "match": "any"
+        },
+        {
+          "id": "RF-RX-TET",
+          "label": "Mala posición de tubo endotraqueal",
+          "findings": [
+            "tubo_mal_posicionado"
+          ],
+          "reason": "Tubo endotraqueal mal posicionado.",
+          "action": "Reposicionar y controlar.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-RX-TB",
+          "label": "Sospecha de tuberculosis",
+          "findings": [
+            "contacto_tb",
+            "tos_cronica"
+          ],
+          "reason": "Tuberculosis posible.",
+          "action": "Aislamiento respiratorio y estudio microbiológico.",
+          "severity": "alta",
+          "match": "any"
+        },
+        {
+          "id": "RF-RX-HEMO",
+          "label": "Hemoptisis",
+          "findings": [
+            "hemoptisis"
+          ],
+          "reason": "Hemoptisis.",
+          "action": "Vía aérea, cuantificar y remitir.",
+          "severity": "alta",
+          "match": "any"
+        },
+        {
+          "id": "RF-RX-VA",
+          "label": "Cuerpo extraño en vía aérea",
+          "findings": [
+            "cuerpo_extrano_via"
+          ],
+          "reason": "Obstrucción de vía aérea.",
+          "action": "No explorar a ciegas; remitir.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-RX-HIPOX",
+          "label": "Hipoxemia en estudio de tórax",
+          "findings": [
+            "spo2_baja"
+          ],
+          "reason": "Hipoxemia: la radiografía no debe retrasar oxígeno y valoración de la causa.",
+          "action": "Oxígeno y remisión si no hay recurso.",
+          "severity": "alta",
+          "match": "any"
+        },
+        {
+          "id": "RF-RX-SCA",
+          "label": "Dolor coronario con radiografía no diagnóstica",
+          "findings": [
+            "dolor_opresivo",
+            "diaforesis"
+          ],
+          "reason": "Posible síndrome coronario.",
+          "action": "ECG y traslado.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "fleischner_2017",
+          "reason": "Si el hallazgo es un nódulo incidental en TC, Fleischner 2017 orienta el seguimiento. Opcional.",
+          "when": [
+            "nodulo_incidental",
+            "masa_pulmonar"
+          ],
+          "modules": [
+            "radiologia"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Hay fiebre, hipoxemia o inestabilidad?",
+        "¿La placa es PA o portátil?",
+        "¿Hay dispositivos y están bien posicionados?",
+        "¿Hay contacto con tuberculosis o hemoptisis?"
+      ],
+      "management": {
+        "now": [
+          "Lea la radiografía de forma sistemática: calidad, vía aérea, pulmones, pleura, mediastino, diafragma, huesos y dispositivos.",
+          "Mida SpO2 y signos vitales antes de atribuir el cuadro a un hallazgo menor."
+        ],
+        "level1": [
+          "En primer nivel: oxígeno si hay hipoxemia, tratar neumotórax a tensión si el cuadro es clínico, y remitir si hace falta TC o drenaje que no puede hacerse."
+        ],
+        "level4": [
+          "En cuarto nivel: TC, drenaje, broncoscopia o UCI según el hallazgo crítico."
+        ],
+        "workup_basic": [
+          "Signos vitales y SpO2",
+          "Radiografía PA y lateral si el paciente puede sostenerse"
+        ],
+        "workup_imaging": [
+          "TC de tórax si la radiografía no explica hipoxemia, masa o trauma"
+        ],
+        "refer": [
+          "Remita neumotórax a tensión, tubo mal posicionado, hipoxemia grave, masa sospechosa o sospecha de tuberculosis si no puede aislar y estudiar."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "Pleural disease guideline",
+          "organizacion": "British Thoracic Society",
+          "anio": 2023,
+          "url": "https://www.brit-thoracic.org.uk/quality-improvement/guidelines/pleural-disease/",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "WHO consolidated guidelines on tuberculosis",
+          "organizacion": "OMS",
+          "anio": 2022,
+          "url": "https://www.who.int/publications/i/item/9789240048126",
+          "licencia": "Documento público OMS (síntesis original)"
+        },
+        {
+          "nombre": "ACR Appropriateness Criteria",
+          "organizacion": "American College of Radiology",
+          "anio": 2025,
+          "url": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Appropriateness-Criteria",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "Guidelines for Management of Incidental Pulmonary Nodules Detected on CT Images: Fleischner Society 2017",
+          "organizacion": "Fleischner Society",
+          "anio": 2017,
+          "url": "https://pubs.rsna.org/doi/10.1148/radiol.2017161659",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "radiologia"
+      ],
+      "fields": []
+    },
+    {
+      "id": "rx_abdomen",
+      "label": "Radiografía o imagen de abdomen agudo",
+      "synonyms": [
+        "radiografia de abdomen",
+        "rx de abdomen",
+        "placa de abdomen",
+        "tomografia de abdomen",
+        "tc de abdomen"
+      ],
+      "differentials": [
+        {
+          "id": "npt",
+          "name": "Neumoperitoneo",
+          "kind": "cant_miss",
+          "base": 2.8,
+          "supports": [
+            {
+              "finding": "neumoperitoneo",
+              "weight": 3.2,
+              "reason": "Aire libre"
+            },
+            {
+              "finding": "defensa",
+              "weight": 1.6,
+              "reason": "Abdomen en tabla"
+            },
+            {
+              "finding": "rebote",
+              "weight": 1.2,
+              "reason": "Rebote"
+            }
+          ],
+          "against": [],
+          "reasoning": "Aire libre o peritonismo.",
+          "suggested_test": "Cirugía; en primer nivel sonda, líquidos y traslado."
+        },
+        {
+          "id": "obstr",
+          "name": "Obstrucción intestinal",
+          "kind": "cant_miss",
+          "base": 2.6,
+          "supports": [
+            {
+              "finding": "obstruccion_rx",
+              "weight": 2.8,
+              "reason": "Niveles o falta de deposición"
+            },
+            {
+              "finding": "vomito",
+              "weight": 1.0,
+              "reason": "Vómito"
+            },
+            {
+              "finding": "cirugia_reciente",
+              "weight": 0.6,
+              "reason": "Cirugía previa"
+            }
+          ],
+          "against": [],
+          "reasoning": "Patrón obstructivo.",
+          "suggested_test": "Sonda nasogástrica, líquidos y remisión."
+        },
+        {
+          "id": "volv",
+          "name": "Vólvulo",
+          "kind": "cant_miss",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "volvulo",
+              "weight": 3.2,
+              "reason": "Grano de café o vólvulo"
+            }
+          ],
+          "against": [],
+          "reasoning": "Vólvulo.",
+          "suggested_test": "Descompresión o cirugía según sitio; remisión."
+        },
+        {
+          "id": "ce",
+          "name": "Cuerpo extraño",
+          "kind": "cant_miss",
+          "base": 1.8,
+          "supports": [
+            {
+              "finding": "cuerpo_extrano",
+              "weight": 3.0,
+              "reason": "Cuerpo extraño o pila"
+            }
+          ],
+          "against": [],
+          "reasoning": "Cuerpo extraño radiopaco.",
+          "suggested_test": "Pila de botón: remisión urgente."
+        },
+        {
+          "id": "apend",
+          "name": "Apendicitis",
+          "kind": "common",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "apendicitis_img",
+              "weight": 2.2,
+              "reason": "Fosa ilíaca derecha"
+            },
+            {
+              "finding": "fid",
+              "weight": 1.4,
+              "reason": "FID"
+            }
+          ],
+          "against": [],
+          "reasoning": "Dolor migratorio a FID.",
+          "suggested_test": "Ecografía o TC según edad y disponibilidad."
+        },
+        {
+          "id": "panc",
+          "name": "Pancreatitis",
+          "kind": "common",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "pancreatitis_img",
+              "weight": 2.2,
+              "reason": "Pancreatitis"
+            },
+            {
+              "finding": "epigastrio",
+              "weight": 1.2,
+              "reason": "Epigastrio"
+            },
+            {
+              "finding": "alcohol",
+              "weight": 0.8,
+              "reason": "Alcohol"
+            }
+          ],
+          "against": [],
+          "reasoning": "Dolor en banda.",
+          "suggested_test": "Lipasa si hay laboratorio; TC no de rutina al inicio."
+        },
+        {
+          "id": "aaa",
+          "name": "Aneurisma de aorta abdominal roto",
+          "kind": "cant_miss",
+          "base": 1.6,
+          "supports": [
+            {
+              "finding": "masa_pulsatil",
+              "weight": 3.2,
+              "reason": "Aneurisma o masa pulsátil"
+            },
+            {
+              "finding": "hipotension",
+              "weight": 1.6,
+              "reason": "Hipotensión"
+            },
+            {
+              "finding": "dolor_lumbar",
+              "weight": 1.0,
+              "reason": "Dolor lumbar"
+            }
+          ],
+          "against": [],
+          "reasoning": "Dolor y choque con masa pulsátil.",
+          "suggested_test": "No demorar traslado a centro con cirugía vascular."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-ABD-NPT",
+          "label": "Neumoperitoneo",
+          "findings": [
+            "neumoperitoneo",
+            "defensa"
+          ],
+          "reason": "Posible víscera perforada.",
+          "action": "Nada por boca, líquidos y traslado quirúrgico.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-ABD-OBS",
+          "label": "Obstrucción intestinal",
+          "findings": [
+            "obstruccion_rx"
+          ],
+          "reason": "Patrón obstructivo.",
+          "action": "Sonda, líquidos y remisión.",
+          "severity": "alta",
+          "match": "any"
+        },
+        {
+          "id": "RF-ABD-VOLV",
+          "label": "Vólvulo",
+          "findings": [
+            "volvulo"
+          ],
+          "reason": "Vólvulo.",
+          "action": "Remisión quirúrgica.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-ABD-PILA",
+          "label": "Pila de botón u otro cuerpo extraño de alto riesgo",
+          "findings": [
+            "cuerpo_extrano"
+          ],
+          "reason": "Cuerpo extraño de alto riesgo.",
+          "action": "Remisión urgente; la pila en esófago es emergencia.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-ABD-AAA",
+          "label": "Aneurisma de aorta abdominal roto",
+          "findings": [
+            "masa_pulsatil"
+          ],
+          "reason": "Sospecha de aneurisma roto.",
+          "action": "Reanimación y traslado inmediato.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "questions": [
+        "¿Hay peritonismo o aire libre?",
+        "¿Deposita y elimina flatos?",
+        "¿Hubo cirugía previa?",
+        "¿Hay masa pulsátil o hipotensión?"
+      ],
+      "management": {
+        "now": [
+          "Nada por boca si hay abdomen agudo.",
+          "Busque aire libre bajo el diafragma en bipedestación o en radiografía de tórax si no tolera la bipedestación."
+        ],
+        "level1": [
+          "En primer nivel: vía venosa, sonda si hay vómito u obstrucción, y remisión ante neumoperitoneo, obstrucción, vólvulo o choque."
+        ],
+        "workup_imaging": [
+          "TC de abdomen si el paciente está estable y el diagnóstico cambia la conducta"
+        ],
+        "refer": [
+          "Remita perforación, obstrucción, vólvulo, aneurisma roto o cuerpo extraño de alto riesgo."
+        ],
+        "level4": [
+          "En cuarto nivel: TC, cirugía y manejo de choque."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "ACR Appropriateness Criteria",
+          "organizacion": "American College of Radiology",
+          "anio": 2025,
+          "url": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Appropriateness-Criteria",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "radiologia"
+      ],
+      "fields": [],
+      "scales": []
+    },
+    {
+      "id": "vesicula_via_biliar",
+      "label": "Ecografía de vesícula y vía biliar",
+      "synonyms": [
+        "ecografia de vesicula",
+        "ecografia hepatobiliar",
+        "dolor en hipocondrio derecho"
+      ],
+      "differentials": [
+        {
+          "id": "cole",
+          "name": "Colecistitis",
+          "kind": "common",
+          "base": 3.2,
+          "supports": [
+            {
+              "finding": "hipocondrio_derecho",
+              "weight": 1.6,
+              "reason": "Hipocondrio derecho"
+            },
+            {
+              "finding": "murphy",
+              "weight": 2.2,
+              "reason": "Murphy o colecistitis"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.2,
+              "reason": "Fiebre"
+            }
+          ],
+          "against": [],
+          "reasoning": "Dolor en hipocondrio derecho con Murphy.",
+          "suggested_test": "Ecografía; antibiótico y cirugía según gravedad."
+        },
+        {
+          "id": "colang",
+          "name": "Colangitis",
+          "kind": "cant_miss",
+          "base": 2.4,
+          "supports": [
+            {
+              "finding": "ictericia",
+              "weight": 2.0,
+              "reason": "Ictericia"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.6,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "via_biliar_dilatada",
+              "weight": 2.0,
+              "reason": "Vía biliar dilatada"
+            },
+            {
+              "finding": "hipocondrio_derecho",
+              "weight": 1.0,
+              "reason": "Dolor biliar"
+            }
+          ],
+          "against": [],
+          "reasoning": "Tríada o pentada biliar.",
+          "suggested_test": "Antibiótico y drenaje urgente; remisión."
+        },
+        {
+          "id": "colico",
+          "name": "Cólico biliar",
+          "kind": "common",
+          "base": 2.4,
+          "supports": [
+            {
+              "finding": "hipocondrio_derecho",
+              "weight": 1.8,
+              "reason": "Dolor biliar"
+            },
+            {
+              "finding": "vomito",
+              "weight": 0.8,
+              "reason": "Vómito"
+            }
+          ],
+          "against": [
+            {
+              "finding": "fiebre",
+              "weight": 1.0,
+              "reason": "La fiebre aleja un cólico simple"
+            }
+          ],
+          "reasoning": "Dolor posprandial sin fiebre.",
+          "suggested_test": "Analgesia y ecografía electiva si no hay alarma."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-VES-COLANG",
+          "label": "Colangitis",
+          "findings": [
+            "ictericia",
+            "fiebre",
+            "via_biliar_dilatada"
+          ],
+          "reason": "Colangitis posible.",
+          "action": "Antibiótico si está disponible y remisión para drenaje.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-VES-COLE",
+          "label": "Colecistitis",
+          "findings": [
+            "murphy",
+            "fiebre"
+          ],
+          "reason": "Colecistitis.",
+          "action": "Nada por boca, analgesia y remisión quirúrgica.",
+          "severity": "alta",
+          "match": "any"
+        }
+      ],
+      "questions": [
+        "¿Hay fiebre o ictericia?",
+        "¿El dolor sigue a comida grasa?",
+        "¿Hay Murphy?"
+      ],
+      "management": {
+        "now": [
+          "Ecografía de hipocondrio derecho si está disponible.",
+          "Si hay fiebre e ictericia, no demore la remisión aunque no haya ecografía."
+        ],
+        "level1": [
+          "En primer nivel: analgesia, hidratación y remisión si hay fiebre, ictericia o sospecha de colecistitis."
+        ],
+        "refer": [
+          "Remita colangitis, colecistitis o ictericia obstructiva."
+        ],
+        "level4": [
+          "En cuarto nivel: antibiótico, CPRE o cirugía según Tokyo y disponibilidad."
+        ],
+        "workup_imaging": [
+          "Ecografía hepatobiliar"
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "Tokyo Guidelines 2018",
+          "organizacion": "TG18",
+          "anio": 2018,
+          "url": "https://www.jshbps.jp/",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "ACR Appropriateness Criteria",
+          "organizacion": "American College of Radiology",
+          "anio": 2025,
+          "url": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Appropriateness-Criteria",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "radiologia"
+      ],
+      "fields": [],
+      "scales": []
+    },
+    {
+      "id": "colico_renal",
+      "label": "Cólico renal e imagen urinaria",
+      "synonyms": [
+        "dolor de costado para imagen",
+        "colico renal",
+        "ecografia renal"
+      ],
+      "differentials": [
+        {
+          "id": "lito",
+          "name": "Litiasis ureteral",
+          "kind": "common",
+          "base": 3.4,
+          "supports": [
+            {
+              "finding": "colico_renal",
+              "weight": 2.2,
+              "reason": "Cólico o flanco"
+            },
+            {
+              "finding": "hematuria",
+              "weight": 1.6,
+              "reason": "Hematuria"
+            },
+            {
+              "finding": "flanco",
+              "weight": 1.2,
+              "reason": "Flanco"
+            }
+          ],
+          "against": [],
+          "reasoning": "Cólico con hematuria.",
+          "suggested_test": "Analgesia; TC sin contraste es el estándar si está disponible. Ecografía si hay embarazo o no hay TC."
+        },
+        {
+          "id": "pielo",
+          "name": "Pielonefritis",
+          "kind": "common",
+          "base": 2.4,
+          "supports": [
+            {
+              "finding": "pielonefritis_img",
+              "weight": 2.2,
+              "reason": "Pielonefritis"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.6,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "disuria",
+              "weight": 1.0,
+              "reason": "Disuria"
+            }
+          ],
+          "against": [],
+          "reasoning": "Infección urinaria alta.",
+          "suggested_test": "Urocultivo y antibiótico; imagen si no mejora o hay obstrucción."
+        },
+        {
+          "id": "aaa2",
+          "name": "Aneurisma de aorta abdominal roto",
+          "kind": "cant_miss",
+          "base": 1.3,
+          "supports": [
+            {
+              "finding": "masa_pulsatil",
+              "weight": 2.4,
+              "reason": "Aneurisma"
+            },
+            {
+              "finding": "hipotension",
+              "weight": 1.4,
+              "reason": "Hipotensión"
+            },
+            {
+              "finding": "edad_mayor_50",
+              "weight": 1.0,
+              "reason": "Edad"
+            }
+          ],
+          "against": [],
+          "reasoning": "El cólico en mayor de 50 años con choque puede ser aneurisma.",
+          "suggested_test": "No atribuir a litiasis un dolor con hipotensión."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-REN-OBS",
+          "label": "Litiasis con fiebre o anuria",
+          "findings": [
+            "fiebre",
+            "oliguria"
+          ],
+          "reason": "Obstrucción infectada.",
+          "action": "Antibiótico y descompresión urgente.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-REN-AAA",
+          "label": "Dolor de flanco con hipotensión",
+          "findings": [
+            "hipotension"
+          ],
+          "reason": "Puede ser aneurisma y no un cólico.",
+          "action": "Reanimación y traslado.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "questions": [
+        "¿Hay fiebre?",
+        "¿Orina?",
+        "¿Está embarazada?",
+        "¿El dolor es cólico o desgarrante?"
+      ],
+      "management": {
+        "now": [
+          "Analgesia: AINE si no hay contraindicación; en Colombia suele haber dipirona o diclofenaco según disponibilidad local.",
+          "Busque fiebre, anuria y signos de choque."
+        ],
+        "level1": [
+          "En primer nivel: analgesia, tira reactiva si hay, y remisión si hay fiebre, riñón único, embarazo o dolor incontrolable."
+        ],
+        "workup_imaging": [
+          "TC sin contraste si está disponible; ecografía si no hay TC o hay embarazo"
+        ],
+        "refer": [
+          "Remita cólico infectado, anuria, embarazo con sospecha de litiasis complicada o sospecha de aneurisma."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "ACR Appropriateness Criteria",
+          "organizacion": "American College of Radiology",
+          "anio": 2025,
+          "url": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Appropriateness-Criteria",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "radiologia"
+      ],
+      "fields": [],
+      "scales": []
+    },
+    {
+      "id": "trauma_craneo",
+      "label": "Trauma de cráneo e indicación de TC",
+      "synonyms": [
+        "trauma de craneo",
+        "tc de craneo por trauma",
+        "trauma craneal pediatrico",
+        "trauma de craneo en lactante"
+      ],
+      "differentials": [
+        {
+          "id": "epid",
+          "name": "Hematoma epidural",
+          "kind": "cant_miss",
+          "base": 2.4,
+          "supports": [
+            {
+              "finding": "trauma",
+              "weight": 1.6,
+              "reason": "Trauma"
+            },
+            {
+              "finding": "vomito",
+              "weight": 1.2,
+              "reason": "Vómito"
+            },
+            {
+              "finding": "alteracion_conciencia",
+              "weight": 1.6,
+              "reason": "Alteración de conciencia"
+            }
+          ],
+          "against": [],
+          "reasoning": "Trauma con vómito o deterioro.",
+          "suggested_test": "TC urgente si hay criterio; en primer nivel estabilizar y remitir."
+        },
+        {
+          "id": "subd",
+          "name": "Hematoma subdural",
+          "kind": "cant_miss",
+          "base": 2.3,
+          "supports": [
+            {
+              "finding": "trauma",
+              "weight": 1.4,
+              "reason": "Trauma"
+            },
+            {
+              "finding": "anticoagulacion",
+              "weight": 2.0,
+              "reason": "Anticoagulación"
+            },
+            {
+              "finding": "edad_mayor_50",
+              "weight": 1.0,
+              "reason": "Edad"
+            },
+            {
+              "finding": "cefalea",
+              "weight": 0.8,
+              "reason": "Cefalea"
+            }
+          ],
+          "against": [],
+          "reasoning": "Trauma en anticoagulado o adulto mayor.",
+          "suggested_test": "TC; NICE NG232 considera anticoagulación aunque la regla canadiense original la excluye."
+        },
+        {
+          "id": "lct",
+          "name": "Lesión cerebral traumática",
+          "kind": "cant_miss",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "trauma",
+              "weight": 1.6,
+              "reason": "Trauma"
+            },
+            {
+              "finding": "alteracion_conciencia",
+              "weight": 1.4,
+              "reason": "Glasgow bajo"
+            },
+            {
+              "finding": "vomito",
+              "weight": 1.0,
+              "reason": "Vómito"
+            },
+            {
+              "finding": "convulsion",
+              "weight": 1.2,
+              "reason": "Convulsión"
+            }
+          ],
+          "against": [],
+          "reasoning": "Trauma con signos de alarma.",
+          "suggested_test": "ABC, glucemia y TC o remisión."
+        },
+        {
+          "id": "conmocion",
+          "name": "Conmoción sin criterio de TC",
+          "kind": "common",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "trauma",
+              "weight": 1.2,
+              "reason": "Trauma"
+            }
+          ],
+          "against": [
+            {
+              "finding": "vomito",
+              "weight": 1.0,
+              "reason": "Vómito repetido"
+            },
+            {
+              "finding": "alteracion_conciencia",
+              "weight": 1.4,
+              "reason": "Glasgow bajo"
+            }
+          ],
+          "reasoning": "Trauma menor sin banderas.",
+          "suggested_test": "Observación e instrucciones de alarma."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-TCE-VOM",
+          "label": "Vómito tras trauma de cráneo",
+          "findings": [
+            "vomito"
+          ],
+          "reason": "Vómito repetido tras trauma: criterio de TC en adulto según NICE si hay más de un episodio.",
+          "action": "TC o remisión.",
+          "severity": "alta",
+          "match": "any"
+        },
+        {
+          "id": "RF-TCE-GCS",
+          "label": "Glasgow menor de 15 tras trauma",
+          "findings": [
+            "alteracion_conciencia"
+          ],
+          "reason": "Alteración de conciencia.",
+          "action": "Vía aérea, TC y neurocirugía si hay recurso; si no, traslado.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-TCE-ACO",
+          "label": "Trauma craneal anticoagulado",
+          "findings": [
+            "anticoagulacion"
+          ],
+          "reason": "Anticoagulación tras trauma.",
+          "action": "TC aunque el Glasgow sea 15.",
+          "severity": "alta",
+          "match": "any"
+        },
+        {
+          "id": "RF-TCE-EDAD",
+          "label": "Adulto mayor con trauma de cráneo",
+          "findings": [
+            "edad_mayor_65"
+          ],
+          "reason": "Edad de riesgo para hematoma.",
+          "action": "TC según regla canadiense y NICE.",
+          "severity": "alta",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "canadian_ct_head",
+          "reason": "La regla canadiense orienta TC en trauma menor del adulto. No aplica si hay anticoagulante. Opcional.",
+          "when": [
+            "trauma"
+          ],
+          "modules": [
+            "radiologia"
+          ]
+        },
+        {
+          "id": "pecarn_head",
+          "reason": "PECARN orienta TC en menores de 18 años con Glasgow 14–15. Opcional.",
+          "when": [
+            "trauma",
+            "nino"
+          ],
+          "modules": [
+            "radiologia"
+          ]
+        },
+        {
+          "id": "glasgow_coma",
+          "reason": "Glasgow documenta la conciencia. Opcional.",
+          "when": [
+            "alteracion_conciencia",
+            "trauma"
+          ],
+          "modules": [
+            "radiologia"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Cuál es el Glasgow ahora y a las 2 horas?",
+        "¿Cuántos vómitos?",
+        "¿Toma anticoagulante?",
+        "¿Hay signos de fractura de base?"
+      ],
+      "management": {
+        "now": [
+          "ABC, collarín si hay mecanismo de riesgo cervical, y glucemia si hay alteración de conciencia.",
+          "No retrase el traslado esperando una radiografía de cráneo: la radiografía simple no descarta lesión intracraneal."
+        ],
+        "level1": [
+          "En primer nivel sin tomógrafo: estabilice y remita si hay criterio de TC."
+        ],
+        "workup_imaging": [
+          "TC de cráneo sin contraste si hay criterio"
+        ],
+        "refer": [
+          "Remita Glasgow < 15, vómito repetido, convulsión, anticoagulante, déficit o signos de fractura."
+        ],
+        "level4": [
+          "En cuarto nivel: TC en la primera hora si hay criterio de alto riesgo NICE, e informe provisional rápido."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "Head injury: assessment and early management (NG232)",
+          "organizacion": "NICE",
+          "anio": 2023,
+          "url": "https://www.nice.org.uk/guidance/ng232",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "Canadian CT Head Rule for patients with minor head injury",
+          "organizacion": "Stiell et al., Lancet",
+          "anio": 2001,
+          "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(00)04561-X/abstract",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "PECARN prediction rules for clinically-important brain injury",
+          "organizacion": "Kuppermann et al., Lancet",
+          "anio": 2009,
+          "url": "https://www.pecarn.org/",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "radiologia"
+      ],
+      "fields": []
+    },
+    {
+      "id": "acv_imagen",
+      "label": "Sospecha de ataque cerebrovascular e imagen",
+      "synonyms": [
+        "sospecha de acv",
+        "tc de craneo",
+        "tc de craneo simple",
+        "deficit neurologico subito"
+      ],
+      "differentials": [
+        {
+          "id": "isq",
+          "name": "Ataque cerebrovascular isquémico",
+          "kind": "cant_miss",
+          "base": 3.2,
+          "supports": [
+            {
+              "finding": "deficit_focal",
+              "weight": 2.4,
+              "reason": "Déficit focal"
+            },
+            {
+              "finding": "acv_clinico",
+              "weight": 2.0,
+              "reason": "Sospecha de ACV"
+            },
+            {
+              "finding": "disartria",
+              "weight": 0.4,
+              "reason": "Disartria"
+            }
+          ],
+          "against": [],
+          "reasoning": "Déficit súbito.",
+          "suggested_test": "TC sin contraste lo antes posible; meta AHA de imagen en 20 minutos y lectura en 45 minutos donde haya sistema de código ACV. No bajar la presión de rutina."
+        },
+        {
+          "id": "hic",
+          "name": "Hemorragia intracerebral",
+          "kind": "cant_miss",
+          "base": 2.4,
+          "supports": [
+            {
+              "finding": "hic_clinica",
+              "weight": 2.4,
+              "reason": "Sospecha de hemorragia"
+            },
+            {
+              "finding": "hipertension",
+              "weight": 1.4,
+              "reason": "Hipertensión"
+            },
+            {
+              "finding": "deficit_focal",
+              "weight": 1.4,
+              "reason": "Déficit"
+            },
+            {
+              "finding": "cefalea",
+              "weight": 0.8,
+              "reason": "Cefalea"
+            }
+          ],
+          "against": [],
+          "reasoning": "Déficit con presión muy alta.",
+          "suggested_test": "TC; no trombolizar."
+        },
+        {
+          "id": "hsa",
+          "name": "Hemorragia subaracnoidea",
+          "kind": "cant_miss",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "inicio_thunderclap",
+              "weight": 3.0,
+              "reason": "Trueno"
+            },
+            {
+              "finding": "vomito",
+              "weight": 1.0,
+              "reason": "Vómito"
+            },
+            {
+              "finding": "cefalea",
+              "weight": 1.0,
+              "reason": "Cefalea"
+            }
+          ],
+          "against": [],
+          "reasoning": "Cefalea en trueno.",
+          "suggested_test": "TC; si es negativa y la sospecha es alta, punción según nivel."
+        },
+        {
+          "id": "hipo",
+          "name": "Hipoglucemia",
+          "kind": "cant_miss",
+          "base": 1.8,
+          "supports": [
+            {
+              "finding": "hipoglucemia",
+              "weight": 3.0,
+              "reason": "Hipoglucemia"
+            },
+            {
+              "finding": "alteracion_conciencia",
+              "weight": 1.0,
+              "reason": "Confusión"
+            }
+          ],
+          "against": [],
+          "reasoning": "Puede imitar un ACV.",
+          "suggested_test": "Glucometría inmediata."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-ACV-DEF",
+          "label": "Déficit neurológico súbito",
+          "findings": [
+            "deficit_focal"
+          ],
+          "reason": "Posible ACV.",
+          "action": "Hora de inicio, glucemia, TC urgente y código ACV.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-ACV-TRUENO",
+          "label": "Cefalea en trueno",
+          "findings": [
+            "inicio_thunderclap"
+          ],
+          "reason": "Posible hemorragia subaracnoidea.",
+          "action": "TC urgente.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "aspects",
+          "reason": "ASPECTS cuantifica cambios tempranos en territorio de arteria cerebral media. No decide solo la reperfusión. Opcional.",
+          "when": [
+            "deficit_focal",
+            "acv_clinico"
+          ],
+          "modules": [
+            "radiologia"
+          ]
+        },
+        {
+          "id": "glasgow_coma",
+          "reason": "Glasgow si hay compromiso de conciencia. Opcional.",
+          "when": [
+            "alteracion_conciencia"
+          ],
+          "modules": [
+            "radiologia"
+          ]
+        }
+      ],
+      "questions": [
+        "¿A qué hora se le vio bien por última vez?",
+        "¿Hay glucemia?",
+        "¿Toma anticoagulante?"
+      ],
+      "management": {
+        "now": [
+          "Anote la hora de inicio, mida glucemia y presión, y active traslado a centro con TC.",
+          "No administre aspirina antes de descartar hemorragia con imagen."
+        ],
+        "level1": [
+          "En primer nivel: glucemia, vía aérea y remisión inmediata. No espere laboratorio para trasladar."
+        ],
+        "workup_imaging": [
+          "TC de cráneo sin contraste; angio-TC si hay sospecha de oclusión de gran vaso y ventana de trombectomía"
+        ],
+        "refer": [
+          "Remita todo déficit súbito. El tiempo es cerebro."
+        ],
+        "level4": [
+          "En cuarto nivel: TC inmediata, código ACV y decisión de reperfusión según ventana y contraindicaciones."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "2019 Update to the 2018 Guidelines for the Early Management of Acute Ischemic Stroke",
+          "organizacion": "AHA/ASA",
+          "anio": 2019,
+          "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000211",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "Head injury: assessment and early management (NG232)",
+          "organizacion": "NICE",
+          "anio": 2023,
+          "url": "https://www.nice.org.uk/guidance/ng232",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "radiologia"
+      ],
+      "fields": []
+    },
+    {
+      "id": "fast_trauma",
+      "label": "FAST o eFAST en trauma",
+      "synonyms": [
+        "fast en trauma",
+        "efast",
+        "ecografia fast",
+        "fast"
+      ],
+      "differentials": [
+        {
+          "id": "hemo",
+          "name": "Hemoperitoneo",
+          "kind": "cant_miss",
+          "base": 3.0,
+          "supports": [
+            {
+              "finding": "fast_positivo",
+              "weight": 2.6,
+              "reason": "Líquido libre"
+            },
+            {
+              "finding": "hipotension",
+              "weight": 1.6,
+              "reason": "Hipotensión"
+            },
+            {
+              "finding": "trauma",
+              "weight": 1.4,
+              "reason": "Trauma"
+            }
+          ],
+          "against": [],
+          "reasoning": "Líquido libre tras trauma.",
+          "suggested_test": "Cirugía si está inestable; un FAST negativo no descarta lesión."
+        },
+        {
+          "id": "nptx2",
+          "name": "Neumotórax",
+          "kind": "cant_miss",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "neumotorax",
+              "weight": 2.6,
+              "reason": "Sin deslizamiento pleural"
+            },
+            {
+              "finding": "disnea",
+              "weight": 1.0,
+              "reason": "Disnea"
+            }
+          ],
+          "against": [],
+          "reasoning": "eFAST puede ver neumotórax mejor que la radiografía en decúbito.",
+          "suggested_test": "Descompresión si hay tensión."
+        },
+        {
+          "id": "tamp",
+          "name": "Taponamiento cardíaco",
+          "kind": "cant_miss",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "taponamiento",
+              "weight": 3.0,
+              "reason": "Líquido pericárdico"
+            },
+            {
+              "finding": "hipotension",
+              "weight": 1.6,
+              "reason": "Hipotensión"
+            }
+          ],
+          "against": [],
+          "reasoning": "Líquido pericárdico con choque.",
+          "suggested_test": "Traslado a centro con cirugía; no demorar por más imágenes si está inestable."
+        },
+        {
+          "id": "estable",
+          "name": "Trauma sin líquido libre en FAST",
+          "kind": "common",
+          "base": 1.8,
+          "supports": [
+            {
+              "finding": "trauma",
+              "weight": 1.0,
+              "reason": "Trauma"
+            }
+          ],
+          "against": [
+            {
+              "finding": "fast_positivo",
+              "weight": 1.6,
+              "reason": "Líquido libre"
+            },
+            {
+              "finding": "hipotension",
+              "weight": 1.4,
+              "reason": "Hipotensión"
+            }
+          ],
+          "reasoning": "FAST negativo en paciente estable.",
+          "suggested_test": "Repetir FAST; el negativo no excluye lesión."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-FAST-CHOQUE",
+          "label": "Trauma con hipotensión",
+          "findings": [
+            "hipotension"
+          ],
+          "reason": "Choque traumático.",
+          "action": "ABC, control de hemorragia y traslado o cirugía.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-FAST-NPTX",
+          "label": "Neumotórax en eFAST",
+          "findings": [
+            "neumotorax"
+          ],
+          "reason": "Neumotórax.",
+          "action": "Valorar descompresión.",
+          "severity": "alta",
+          "match": "any"
+        }
+      ],
+      "questions": [
+        "¿Está estable?",
+        "¿Hay líquido en pericardio, abdomen o pleura?",
+        "¿Hay deslizamiento pleural?"
+      ],
+      "management": {
+        "now": [
+          "El FAST no retrasa el ABC ni el traslado del inestable.",
+          "Busque líquido en pericardio, cuadrante superior derecho, izquierdo y pelvis, y deslizamiento pleural."
+        ],
+        "level1": [
+          "En primer nivel: si el FAST es positivo y hay inestabilidad, remita de inmediato. Si es negativo, reevalúe; no da de alta solo por FAST negativo."
+        ],
+        "refer": [
+          "Remita FAST positivo, inestabilidad o sospecha de taponamiento."
+        ],
+        "level4": [
+          "En cuarto nivel: TC si está estable; cirugía si está inestable con FAST positivo."
+        ],
+        "workup_imaging": [
+          "eFAST",
+          "TC de trauma si está estable y hay tomógrafo"
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "AIUM Practice Parameter for the Performance of EFAST",
+          "organizacion": "AIUM",
+          "anio": 2022,
+          "url": "https://doi.org/10.1002/jum.16027",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "ACR Appropriateness Criteria",
+          "organizacion": "American College of Radiology",
+          "anio": 2025,
+          "url": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Appropriateness-Criteria",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "radiologia"
+      ],
+      "fields": [],
+      "scales": []
+    },
+    {
+      "id": "nodulo_tiroideo",
+      "label": "Nódulo tiroideo",
+      "synonyms": [
+        "nodulo tiroideo",
+        "nodulo tiroideo incidental",
+        "ecografia de tiroides"
+      ],
+      "differentials": [
+        {
+          "id": "tirads_sosp",
+          "name": "Nódulo tiroideo sospechoso",
+          "kind": "cant_miss",
+          "base": 3.0,
+          "supports": [
+            {
+              "finding": "tirads_sospechoso",
+              "weight": 2.4,
+              "reason": "Rasgos TI-RADS sospechosos"
+            },
+            {
+              "finding": "nodulo_tiroideo",
+              "weight": 1.4,
+              "reason": "Nódulo"
+            }
+          ],
+          "against": [],
+          "reasoning": "Nódulo con rasgos de sospecha.",
+          "suggested_test": "Ecografía dedicada y ACR TI-RADS; PAAF según nivel y tamaño."
+        },
+        {
+          "id": "tirads_ben",
+          "name": "Nódulo tiroideo incidental",
+          "kind": "common",
+          "base": 2.4,
+          "supports": [
+            {
+              "finding": "nodulo_tiroideo",
+              "weight": 1.6,
+              "reason": "Nódulo"
+            }
+          ],
+          "against": [
+            {
+              "finding": "tirads_sospechoso",
+              "weight": 1.2,
+              "reason": "Rasgos sospechosos"
+            }
+          ],
+          "reasoning": "Nódulo sin rasgos de alta sospecha.",
+          "suggested_test": "El incidentaloma en TC se estudia con ecografía si mide ≥ 1 cm en menores de 35 años o ≥ 1,5 cm desde los 35, según el white paper ACR 2015."
+        },
+        {
+          "id": "bocio",
+          "name": "Bocio multinodular",
+          "kind": "common",
+          "base": 1.8,
+          "supports": [
+            {
+              "finding": "nodulo_tiroideo",
+              "weight": 1.0,
+              "reason": "Nódulo"
+            }
+          ],
+          "against": [],
+          "reasoning": "Tiroides multinodular.",
+          "suggested_test": "TSH y ecografía."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-TIR-COMP",
+          "label": "Nódulo con compresión o adenopatía sospechosa",
+          "findings": [
+            "disnea",
+            "disfagia"
+          ],
+          "reason": "Posible compresión.",
+          "action": "Remisión.",
+          "severity": "alta",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "acr_tirads",
+          "reason": "ACR TI-RADS 2017 puntúa composición, ecogenicidad, forma, margen y focos ecogénicos. Opcional.",
+          "when": [
+            "nodulo_tiroideo",
+            "siempre"
+          ],
+          "modules": [
+            "radiologia"
+          ]
+        }
+      ],
+      "questions": [
+        "¿El nódulo es sólido, más alto que ancho o tiene microcalcificaciones?",
+        "¿Hay adenopatías?",
+        "¿Qué edad tiene?"
+      ],
+      "management": {
+        "now": [
+          "La ecografía es el estudio de elección del nódulo.",
+          "No puncione solo por el tamaño si el patrón es claramente benigno."
+        ],
+        "level1": [
+          "En primer nivel: palpe tiroides y ganglios, y remita a ecografía si el nódulo es palpable o incidental con criterio de estudio."
+        ],
+        "workup_imaging": [
+          "Ecografía de tiroides con TI-RADS"
+        ],
+        "refer": [
+          "Remita TI-RADS 4 o 5 que alcance umbral de PAAF, adenopatía sospechosa o síntomas compresivos."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "ACR TI-RADS white paper",
+          "organizacion": "American College of Radiology",
+          "anio": 2017,
+          "url": "https://www.jacr.org/article/S1546-1440(17)30186-2/fulltext",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "Managing Incidental Thyroid Nodules Detected on Imaging",
+          "organizacion": "American College of Radiology",
+          "anio": 2015,
+          "url": "https://www.jacr.org/article/S1546-1440(14)00627-9/abstract",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "radiologia"
+      ],
+      "fields": []
+    },
+    {
+      "id": "masa_mamaria",
+      "label": "Masa mamaria e imagen de mama",
+      "synonyms": [
+        "masa mamaria",
+        "ecografia mamaria",
+        "bulto en mama"
+      ],
+      "differentials": [
+        {
+          "id": "ca_mama",
+          "name": "Cáncer de mama",
+          "kind": "cant_miss",
+          "base": 2.8,
+          "supports": [
+            {
+              "finding": "masa_mama",
+              "weight": 1.8,
+              "reason": "Masa"
+            },
+            {
+              "finding": "piel_naranja",
+              "weight": 2.2,
+              "reason": "Piel de naranja"
+            },
+            {
+              "finding": "masa",
+              "weight": 0.8,
+              "reason": "Bulto"
+            }
+          ],
+          "against": [],
+          "reasoning": "Masa con signos cutáneos o adenopatía.",
+          "suggested_test": "Imagen según edad: ecografía en menores de 30 años; mamografía con o sin ecografía desde los 30–40, según práctica y GPC colombiana de detección."
+        },
+        {
+          "id": "quiste",
+          "name": "Quiste mamario",
+          "kind": "common",
+          "base": 2.6,
+          "supports": [
+            {
+              "finding": "masa_mama_ciclica",
+              "weight": 2.0,
+              "reason": "Cambia con el ciclo"
+            },
+            {
+              "finding": "masa_mama",
+              "weight": 1.0,
+              "reason": "Masa"
+            }
+          ],
+          "against": [
+            {
+              "finding": "piel_naranja",
+              "weight": 1.4,
+              "reason": "Signos cutáneos"
+            }
+          ],
+          "reasoning": "Masa quística probable.",
+          "suggested_test": "Ecografía; un quiste simple no requiere biopsia."
+        },
+        {
+          "id": "fibro",
+          "name": "Fibroadenoma",
+          "kind": "common",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "masa_mama",
+              "weight": 1.4,
+              "reason": "Masa"
+            },
+            {
+              "finding": "mujer",
+              "weight": 0.6,
+              "reason": "Mujer joven"
+            }
+          ],
+          "against": [
+            {
+              "finding": "piel_naranja",
+              "weight": 1.2,
+              "reason": "Piel de naranja"
+            }
+          ],
+          "reasoning": "Masa móvil en mujer joven.",
+          "suggested_test": "Ecografía y seguimiento o biopsia según BI-RADS."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-MAMA-SOS",
+          "label": "Masa mamaria con signos de sospecha",
+          "findings": [
+            "piel_naranja",
+            "masa_mama"
+          ],
+          "reason": "Masa mamaria que requiere estudio.",
+          "action": "Remisión a imagen diagnóstica y cirugía de mama.",
+          "severity": "alta",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "acr_birads",
+          "reason": "BI-RADS asigna categoría y conducta. La versión vigente es el manual v2025. Opcional.",
+          "when": [
+            "masa_mama",
+            "siempre"
+          ],
+          "modules": [
+            "radiologia"
+          ]
+        }
+      ],
+      "questions": [
+        "¿La masa es nueva, dura o fija?",
+        "¿Hay secreción sanguinolenta o retracción?",
+        "¿Qué edad tiene?"
+      ],
+      "management": {
+        "now": [
+          "Examine ambas mamas y axilas.",
+          "Una masa palpable se estudia aunque la tamización no corresponda por edad."
+        ],
+        "level1": [
+          "En primer nivel: examen clínico y remisión a mamografía o ecografía. La GPC colombiana recomienda mamografía cada dos años entre 50 y 69 años en tamización organizada, y estudio de toda mujer sintomática."
+        ],
+        "workup_imaging": [
+          "Ecografía y/o mamografía según edad; BI-RADS"
+        ],
+        "refer": [
+          "Remita BI-RADS 4 o 5, masa fija, piel de naranja o adenopatía axilar."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "ACR BI-RADS v2025 Manual",
+          "organizacion": "American College of Radiology",
+          "anio": 2025,
+          "url": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/BI-RADS",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "GPC detección temprana, tratamiento y seguimiento del cáncer de mama, Guía No. 19, actualización 2017",
+          "organizacion": "MinSalud / IETS Colombia",
+          "anio": 2017,
+          "url": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/INEC/IETS/GPC_Prof_Sal_Mama.pdf",
+          "licencia": "Documento público gubernamental Colombia (síntesis original)"
+        }
+      ],
+      "modules": [
+        "radiologia"
+      ],
+      "fields": []
+    },
+    {
+      "id": "eco_obstetrica",
+      "label": "Ecografía obstétrica",
+      "synonyms": [
+        "ecografia obstetrica",
+        "ecografia de embarazo",
+        "ecografia obstetrica de primer trimestre"
+      ],
+      "differentials": [
+        {
+          "id": "ectop",
+          "name": "Embarazo ectópico",
+          "kind": "cant_miss",
+          "base": 3.0,
+          "supports": [
+            {
+              "finding": "embarazo",
+              "weight": 2.0,
+              "reason": "Embarazo"
+            },
+            {
+              "finding": "dolor_pelvico",
+              "weight": 1.4,
+              "reason": "Dolor pélvico"
+            },
+            {
+              "finding": "sangrado_vaginal",
+              "weight": 1.2,
+              "reason": "Sangrado"
+            },
+            {
+              "finding": "sin_saco_intra",
+              "weight": 2.4,
+              "reason": "Sin saco intrauterino"
+            }
+          ],
+          "against": [],
+          "reasoning": "Embarazo sin saco intrauterino y dolor o sangrado.",
+          "suggested_test": "No dar de alta; remisión. El ectópico roto es emergencia."
+        },
+        {
+          "id": "viu",
+          "name": "Embarazo intrauterino viable",
+          "kind": "common",
+          "base": 2.6,
+          "supports": [
+            {
+              "finding": "saco_con_latido",
+              "weight": 2.6,
+              "reason": "Saco con embrión y latido"
+            },
+            {
+              "finding": "embarazo",
+              "weight": 1.2,
+              "reason": "Embarazo"
+            }
+          ],
+          "against": [
+            {
+              "finding": "sin_saco_intra",
+              "weight": 1.6,
+              "reason": "Sin saco"
+            }
+          ],
+          "reasoning": "Saco intrauterino con latido.",
+          "suggested_test": "Control prenatal."
+        },
+        {
+          "id": "obito",
+          "name": "Óbito fetal",
+          "kind": "cant_miss",
+          "base": 1.8,
+          "supports": [
+            {
+              "finding": "no_siente_bebe",
+              "weight": 2.4,
+              "reason": "No siente movimientos"
+            },
+            {
+              "finding": "embarazo",
+              "weight": 1.4,
+              "reason": "Embarazo"
+            },
+            {
+              "finding": "sangrado_vaginal",
+              "weight": 0.8,
+              "reason": "Sangrado"
+            }
+          ],
+          "against": [],
+          "reasoning": "Ausencia de movimientos en el tercer trimestre.",
+          "suggested_test": "Confirmar vitalidad con ecografía y remitir a obstetricia."
+        },
+        {
+          "id": "aborto",
+          "name": "Aborto o embarazo de localización incierta",
+          "kind": "common",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "sangrado_vaginal",
+              "weight": 1.4,
+              "reason": "Sangrado"
+            },
+            {
+              "finding": "embarazo",
+              "weight": 1.4,
+              "reason": "Embarazo"
+            }
+          ],
+          "against": [
+            {
+              "finding": "saco_con_latido",
+              "weight": 1.4,
+              "reason": "Latido presente"
+            }
+          ],
+          "reasoning": "Sangrado del primer trimestre.",
+          "suggested_test": "Ecografía seriada y beta-hCG si hay laboratorio."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-OBS-ECT",
+          "label": "Sospecha de embarazo ectópico",
+          "findings": [
+            "sin_saco_intra",
+            "dolor_pelvico",
+            "sangrado_vaginal"
+          ],
+          "reason": "Ectópico posible.",
+          "action": "Vía venosa y remisión; si hay choque, traslado inmediato.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-OBS-EMB",
+          "label": "Alarma en el embarazo",
+          "findings": [
+            "embarazo",
+            "no_siente_bebe",
+            "sangrado_vaginal"
+          ],
+          "reason": "Sangrado o ausencia de movimientos.",
+          "action": "Valoración obstétrica el mismo día.",
+          "severity": "alta",
+          "match": "any"
+        }
+      ],
+      "questions": [
+        "¿Hay saco intrauterino?",
+        "¿Hay latido?",
+        "¿Hay dolor, sangrado o hipotensión?",
+        "¿Siente movimientos?"
+      ],
+      "management": {
+        "now": [
+          "En mujer en edad fértil con dolor o sangrado, confirme embarazo.",
+          "La ecografía transvaginal es preferible en el primer trimestre si está disponible."
+        ],
+        "level1": [
+          "En primer nivel: prueba de embarazo, signos vitales y remisión si no se ve embarazo intrauterino y hay dolor o sangrado."
+        ],
+        "refer": [
+          "Remita ectópico, inestabilidad, óbito o sangrado del tercer trimestre."
+        ],
+        "workup_imaging": [
+          "Ecografía obstétrica"
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "ACR Appropriateness Criteria",
+          "organizacion": "American College of Radiology",
+          "anio": 2025,
+          "url": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Appropriateness-Criteria",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "radiologia"
+      ],
+      "fields": [],
+      "scales": []
+    },
+    {
+      "id": "masa_anexial",
+      "label": "Masa o quiste anexial",
+      "synonyms": [
+        "masa anexial",
+        "quiste de ovario",
+        "masa ovarica"
+      ],
+      "differentials": [
+        {
+          "id": "ca_ov",
+          "name": "Cáncer de ovario",
+          "kind": "cant_miss",
+          "base": 2.4,
+          "supports": [
+            {
+              "finding": "masa_anexial",
+              "weight": 1.6,
+              "reason": "Masa"
+            },
+            {
+              "finding": "ascitis_anexial",
+              "weight": 2.4,
+              "reason": "Ascitis o papilas"
+            }
+          ],
+          "against": [],
+          "reasoning": "Masa con rasgos de alto riesgo.",
+          "suggested_test": "O-RADS y remisión a ginecología oncológica."
+        },
+        {
+          "id": "quiste_s",
+          "name": "Quiste ovárico simple",
+          "kind": "common",
+          "base": 3.0,
+          "supports": [
+            {
+              "finding": "quiste_simple_ovario",
+              "weight": 2.6,
+              "reason": "Quiste simple"
+            },
+            {
+              "finding": "masa_anexial",
+              "weight": 0.8,
+              "reason": "Quiste"
+            }
+          ],
+          "against": [
+            {
+              "finding": "ascitis_anexial",
+              "weight": 1.6,
+              "reason": "Ascitis"
+            }
+          ],
+          "reasoning": "Quiste simple.",
+          "suggested_test": "O-RADS 2: seguimiento según tamaño y menopausia."
+        },
+        {
+          "id": "tors",
+          "name": "Torsión anexial",
+          "kind": "cant_miss",
+          "base": 1.8,
+          "supports": [
+            {
+              "finding": "dolor_pelvico",
+              "weight": 1.8,
+              "reason": "Dolor"
+            },
+            {
+              "finding": "vomito",
+              "weight": 1.0,
+              "reason": "Vómito"
+            },
+            {
+              "finding": "masa_anexial",
+              "weight": 1.2,
+              "reason": "Masa"
+            }
+          ],
+          "against": [],
+          "reasoning": "Dolor súbito con masa.",
+          "suggested_test": "Ecografía Doppler y remisión urgente; el Doppler normal no excluye torsión."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-ANEX-ALTO",
+          "label": "Masa anexial de alto riesgo",
+          "findings": [
+            "ascitis_anexial",
+            "masa_anexial"
+          ],
+          "reason": "Masa anexial sospechosa.",
+          "action": "Remisión a ginecología.",
+          "severity": "alta",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "orads_us",
+          "reason": "O-RADS US v2022 estratifica riesgo de malignidad. Opcional.",
+          "when": [
+            "masa_anexial",
+            "siempre"
+          ],
+          "modules": [
+            "radiologia"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Es simple o tiene componente sólido?",
+        "¿Hay ascitis?",
+        "¿Está en menopausia?",
+        "¿El dolor es súbito?"
+      ],
+      "management": {
+        "now": [
+          "Describa tamaño, uni o multiloculado, componente sólido, papilas, sombra y Doppler.",
+          "Descarte embarazo y torsión si hay dolor agudo."
+        ],
+        "level1": [
+          "En primer nivel: ecografía si hay, y remisión si la masa es compleja, hay ascitis o dolor agudo."
+        ],
+        "refer": [
+          "Remita O-RADS 4–5, torsión o masa en posmenopáusica."
+        ],
+        "workup_imaging": [
+          "Ecografía pélvica; RM si O-RADS 3–4 y está disponible"
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "O-RADS US v2022",
+          "organizacion": "American College of Radiology",
+          "anio": 2022,
+          "url": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/O-RADS/Ultrasound",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "radiologia"
+      ],
+      "fields": []
+    },
+    {
+      "id": "nodulo_pulmonar",
+      "label": "Nódulo pulmonar",
+      "synonyms": [
+        "nodulo pulmonar incidental",
+        "tamizaje de cancer de pulmon",
+        "nodulo pulmonar"
+      ],
+      "differentials": [
+        {
+          "id": "nod_inc",
+          "name": "Nódulo pulmonar incidental",
+          "kind": "common",
+          "base": 3.0,
+          "supports": [
+            {
+              "finding": "nodulo_incidental",
+              "weight": 2.2,
+              "reason": "Nódulo incidental"
+            },
+            {
+              "finding": "masa_pulmonar",
+              "weight": 1.0,
+              "reason": "Nódulo"
+            }
+          ],
+          "against": [],
+          "reasoning": "Nódulo hallado fuera de cribado.",
+          "suggested_test": "Fleischner 2017 si no es cribado, no hay inmunosupresión ni cáncer conocido."
+        },
+        {
+          "id": "lr4b",
+          "name": "Nódulo Lung-RADS 4B",
+          "kind": "cant_miss",
+          "base": 2.4,
+          "supports": [
+            {
+              "finding": "lung_rads_alto",
+              "weight": 2.4,
+              "reason": "Cribado o nódulo grande"
+            },
+            {
+              "finding": "tabaquismo",
+              "weight": 1.0,
+              "reason": "Tabaquismo"
+            }
+          ],
+          "against": [],
+          "reasoning": "Nódulo de cribado muy sospechoso.",
+          "suggested_test": "Lung-RADS v2022: sólido ≥ 15 mm en basal, o nuevo/creciente ≥ 8 mm, es 4B."
+        },
+        {
+          "id": "gran",
+          "name": "Granuloma",
+          "kind": "common",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "nodulo_incidental",
+              "weight": 1.0,
+              "reason": "Nódulo"
+            }
+          ],
+          "against": [],
+          "reasoning": "Nódulo calcificado benigno.",
+          "suggested_test": "Sin seguimiento si la calcificación es completa, central, en palomitas o laminar."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-NOD-4B",
+          "label": "Nódulo pulmonar de alta sospecha",
+          "findings": [
+            "lung_rads_alto",
+            "hemoptisis"
+          ],
+          "reason": "Nódulo de alta sospecha.",
+          "action": "TC diagnóstica y remisión.",
+          "severity": "alta",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "fleischner_2017",
+          "reason": "Fleischner 2017 para nódulo incidental. Opcional.",
+          "when": [
+            "nodulo_incidental"
+          ],
+          "modules": [
+            "radiologia"
+          ]
+        },
+        {
+          "id": "acr_lung_rads",
+          "reason": "Lung-RADS v2022 solo para cribado con TC de baja dosis. Opcional.",
+          "when": [
+            "lung_rads_alto"
+          ],
+          "modules": [
+            "radiologia"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Es cribado o hallazgo incidental?",
+        "¿Diámetro medio y tipo sólido o subsólido?",
+        "¿Hay TC previa?"
+      ],
+      "management": {
+        "now": [
+          "Mida el diámetro medio y compare con estudios previos.",
+          "No use Fleischner para cribado: use Lung-RADS."
+        ],
+        "level1": [
+          "En primer nivel: si la radiografía muestra nódulo o masa, remita a TC."
+        ],
+        "refer": [
+          "Remita nódulo ≥ 8 mm, crecimiento o hemoptisis."
+        ],
+        "workup_imaging": [
+          "TC de tórax con cortes finos"
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "Guidelines for Management of Incidental Pulmonary Nodules Detected on CT Images: Fleischner Society 2017",
+          "organizacion": "Fleischner Society",
+          "anio": 2017,
+          "url": "https://pubs.rsna.org/doi/10.1148/radiol.2017161659",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "Lung-RADS v2022",
+          "organizacion": "American College of Radiology",
+          "anio": 2022,
+          "url": "https://www.acr.org/Clinical-Resources/Reporting-and-Data-Systems/Lung-Rads",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "radiologia"
+      ],
+      "fields": []
+    },
+    {
+      "id": "hallazgo_incidental",
+      "label": "Hallazgo incidental abdominal",
+      "synonyms": [
+        "hallazgo incidental",
+        "lesion hepatica",
+        "quiste renal",
+        "masa renal solida",
+        "masa suprarrenal"
+      ],
+      "differentials": [
+        {
+          "id": "adenoma",
+          "name": "Adenoma suprarrenal",
+          "kind": "common",
+          "base": 2.6,
+          "supports": [
+            {
+              "finding": "incidentaloma_suprarrenal",
+              "weight": 2.2,
+              "reason": "Masa suprarrenal"
+            },
+            {
+              "finding": "hounsfield_bajo",
+              "weight": 2.0,
+              "reason": "≤ 10 UH"
+            }
+          ],
+          "against": [],
+          "reasoning": "Masa con atenuación baja.",
+          "suggested_test": "White paper ACR 2017: ≤ 10 UH en TC sin contraste es casi siempre adenoma rico en lípidos; no requiere más imagen."
+        },
+        {
+          "id": "hcc",
+          "name": "Hepatocarcinoma",
+          "kind": "cant_miss",
+          "base": 2.4,
+          "supports": [
+            {
+              "finding": "lesion_hepatica",
+              "weight": 1.6,
+              "reason": "Lesión hepática"
+            },
+            {
+              "finding": "lavado_arterial",
+              "weight": 2.2,
+              "reason": "Realce arterial y lavado"
+            },
+            {
+              "finding": "cancer",
+              "weight": 0.6,
+              "reason": "Hepatopatía"
+            }
+          ],
+          "against": [],
+          "reasoning": "Lesión en hígado cirrótico.",
+          "suggested_test": "LI-RADS CT/MRI v2018 si hay alto riesgo de HCC."
+        },
+        {
+          "id": "bos4",
+          "name": "Masa renal Bosniak IV",
+          "kind": "cant_miss",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "quiste_renal",
+              "weight": 1.4,
+              "reason": "Masa quística"
+            },
+            {
+              "finding": "bosniak_alto",
+              "weight": 2.6,
+              "reason": "Nódulo que realza"
+            }
+          ],
+          "against": [],
+          "reasoning": "Nódulo realzado en masa quística.",
+          "suggested_test": "Bosniak 2019 clase IV; remisión a urología."
+        },
+        {
+          "id": "ccr",
+          "name": "Carcinoma de células renales",
+          "kind": "cant_miss",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "masa_renal_solida",
+              "weight": 2.6,
+              "reason": "Masa sólida"
+            },
+            {
+              "finding": "hematuria",
+              "weight": 1.4,
+              "reason": "Hematuria"
+            }
+          ],
+          "against": [],
+          "reasoning": "Masa renal sólida.",
+          "suggested_test": "TC o RM con protocolo de masa renal y urología."
+        },
+        {
+          "id": "quiste_simple_renal",
+          "name": "Quiste renal simple",
+          "kind": "common",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "quiste_renal",
+              "weight": 1.6,
+              "reason": "Quiste"
+            }
+          ],
+          "against": [
+            {
+              "finding": "bosniak_alto",
+              "weight": 1.6,
+              "reason": "Nódulo"
+            }
+          ],
+          "reasoning": "Quiste simple Bosniak I.",
+          "suggested_test": "Sin seguimiento si es simple."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-INC-CCR",
+          "label": "Hematuria con masa renal",
+          "findings": [
+            "hematuria",
+            "masa_renal_solida"
+          ],
+          "reason": "Masa renal y hematuria.",
+          "action": "Remisión a urología.",
+          "severity": "alta",
+          "match": "any"
+        },
+        {
+          "id": "RF-INC-HCC",
+          "label": "Lesión hepática en cirrosis",
+          "findings": [
+            "lesion_hepatica",
+            "lavado_arterial"
+          ],
+          "reason": "Posible HCC.",
+          "action": "Estudio multifásico y comité.",
+          "severity": "alta",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "bosniak_2019",
+          "reason": "Bosniak 2019 clasifica masas renales quísticas. Opcional.",
+          "when": [
+            "quiste_renal"
+          ],
+          "modules": [
+            "radiologia"
+          ]
+        },
+        {
+          "id": "li_rads",
+          "reason": "LI-RADS v2018 si el paciente tiene alto riesgo de HCC. Opcional.",
+          "when": [
+            "lesion_hepatica"
+          ],
+          "modules": [
+            "radiologia"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Hay cirrosis o hematuria?",
+        "¿La masa suprarrenal mide ≤ 10 UH?",
+        "¿El quiste renal tiene nódulo?"
+      ],
+      "management": {
+        "now": [
+          "No ignore un incidentaloma: clasifíquelo y deje conducta escrita.",
+          "Separe hallazgo benigno ya caracterizado de lesión indeterminada."
+        ],
+        "level1": [
+          "En primer nivel: remita masas sólidas, quistes complejos, lesiones hepáticas en cirrosis e incidentalomas suprarrenales no caracterizados."
+        ],
+        "refer": [
+          "Remita Bosniak III–IV, masa sólida renal, LR-4/5 y masa suprarrenal > 4 cm o con rasgos sospechosos."
+        ],
+        "workup_imaging": [
+          "TC o RM con protocolo según el órgano"
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "Management of Incidental Adrenal Masses: ACR Incidental Findings Committee",
+          "organizacion": "American College of Radiology",
+          "anio": 2017,
+          "url": "https://www.jacr.org/article/S1546-1440(17)30551-3/fulltext",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "CT/MRI LI-RADS v2018 Core",
+          "organizacion": "American College of Radiology",
+          "anio": 2018,
+          "url": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/LI-RADS",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "Bosniak Classification of Cystic Renal Masses, Version 2019",
+          "organizacion": "Silverman et al., Radiology",
+          "anio": 2019,
+          "url": "https://pubs.rsna.org/doi/10.1148/radiol.2019182646",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "radiologia"
+      ],
+      "fields": []
+    },
+    {
+      "id": "seguridad_contraste",
+      "label": "Seguridad del medio de contraste",
+      "synonyms": [
+        "reaccion al contraste",
+        "contraste y rinon",
+        "toma metformina y contraste",
+        "resonancia con gadolinio",
+        "extraccion de contraste",
+        "extravasacion de contraste"
+      ],
+      "differentials": [
+        {
+          "id": "anafil",
+          "name": "Anafilaxia por contraste",
+          "kind": "cant_miss",
+          "base": 3.2,
+          "supports": [
+            {
+              "finding": "reaccion_contraste",
+              "weight": 2.0,
+              "reason": "Reacción"
+            },
+            {
+              "finding": "hipotension",
+              "weight": 1.6,
+              "reason": "Hipotensión"
+            },
+            {
+              "finding": "sibilancias",
+              "weight": 1.2,
+              "reason": "Sibilancias"
+            },
+            {
+              "finding": "urticaria_contraste",
+              "weight": 1.0,
+              "reason": "Urticaria"
+            }
+          ],
+          "against": [],
+          "reasoning": "Reacción alérgica grave.",
+          "suggested_test": "Adrenalina intramuscular 0,3 mg (1 mg/mL) en adulto, repetible cada 5–15 min; en niño 0,01 mg/kg, máximo 0,3 mg por dosis, según manual ACR."
+        },
+        {
+          "id": "renal",
+          "name": "Riesgo de lesión renal asociada a contraste",
+          "kind": "common",
+          "base": 2.6,
+          "supports": [
+            {
+              "finding": "egfr_bajo",
+              "weight": 2.4,
+              "reason": "Filtración baja"
+            },
+            {
+              "finding": "antecedente_diabetes",
+              "weight": 0.6,
+              "reason": "Diabetes"
+            }
+          ],
+          "against": [],
+          "reasoning": "Función renal reducida.",
+          "suggested_test": "Manual ACR 2025: el umbral de mayor evidencia es eGFR < 30 o IRA. Hidratar con solución salina si se usa contraste y el riesgo de sobrecarga lo permite."
+        },
+        {
+          "id": "metf",
+          "name": "Metformina y contraste yodado",
+          "kind": "common",
+          "base": 2.4,
+          "supports": [
+            {
+              "finding": "metformina",
+              "weight": 2.6,
+              "reason": "Metformina"
+            },
+            {
+              "finding": "egfr_bajo",
+              "weight": 1.4,
+              "reason": "Filtración baja"
+            }
+          ],
+          "against": [],
+          "reasoning": "Metformina y riesgo renal.",
+          "suggested_test": "Categoría II ACR: si hay IRA o eGFR < 30, suspender metformina en el procedimiento y 48 horas, y reiniciar solo si la función renal se reevaluó."
+        },
+        {
+          "id": "gad",
+          "name": "Gadolinio en el embarazo",
+          "kind": "cant_miss",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "gadolinio",
+              "weight": 2.2,
+              "reason": "Gadolinio"
+            },
+            {
+              "finding": "embarazo",
+              "weight": 2.0,
+              "reason": "Embarazo"
+            }
+          ],
+          "against": [],
+          "reasoning": "Gadolinio en gestante.",
+          "suggested_test": "Evitar salvo que el beneficio supere el riesgo; decisión compartida. El manual ACR desaconseja el uso rutinario."
+        },
+        {
+          "id": "extra",
+          "name": "Extravasación de contraste",
+          "kind": "common",
+          "base": 2.4,
+          "supports": [
+            {
+              "finding": "extravasacion",
+              "weight": 3.0,
+              "reason": "Extravasación"
+            }
+          ],
+          "against": [],
+          "reasoning": "Salida de contraste al tejido.",
+          "suggested_test": "Detener la inyección, elevar, vigilar piel y compartimento; cirugía si hay dolor intenso, parestesias o flictenas."
+        },
+        {
+          "id": "urticaria",
+          "name": "Reacción alérgica leve al contraste",
+          "kind": "common",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "urticaria_contraste",
+              "weight": 2.0,
+              "reason": "Urticaria"
+            },
+            {
+              "finding": "reaccion_contraste",
+              "weight": 1.2,
+              "reason": "Contraste"
+            }
+          ],
+          "against": [
+            {
+              "finding": "hipotension",
+              "weight": 1.4,
+              "reason": "Hipotensión"
+            }
+          ],
+          "reasoning": "Urticaria sin compromiso sistémico.",
+          "suggested_test": "Observar; antihistamínico si está disponible. No es adrenalina de entrada si no hay anafilaxia."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-CTR-ANA",
+          "label": "Anafilaxia por contraste",
+          "findings": [
+            "hipotension",
+            "sibilancias",
+            "reaccion_contraste"
+          ],
+          "reason": "Reacción grave al contraste.",
+          "action": "Adrenalina intramuscular, oxígeno, líquidos y traslado.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-CTR-EMB",
+          "label": "Gadolinio solicitado en el embarazo",
+          "findings": [
+            "embarazo",
+            "gadolinio"
+          ],
+          "reason": "Exposición fetal a gadolinio.",
+          "action": "Reconsiderar la indicación.",
+          "severity": "alta",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "contrast_egfr_risk",
+          "reason": "Estima riesgo renal con eGFR según el manual ACR. Opcional.",
+          "when": [
+            "egfr_bajo",
+            "metformina",
+            "siempre"
+          ],
+          "modules": [
+            "radiologia"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Hubo reacción previa al contraste?",
+        "¿Cuál es la eGFR?",
+        "¿Toma metformina?",
+        "¿Está embarazada o lactando?"
+      ],
+      "management": {
+        "now": [
+          "Antes de inyectar: indicación, reacción previa, función renal y embarazo.",
+          "Tenga oxígeno, adrenalina y vía venosa donde se inyecta contraste."
+        ],
+        "level1": [
+          "En primer nivel sin tomógrafo contrastado: no administre contraste. Si ocurre una reacción tras un estudio externo, trate anafilaxia y remita."
+        ],
+        "refer": [
+          "Remita anafilaxia, extravasación grave o deterioro renal tras contraste."
+        ],
+        "level4": [
+          "En cuarto nivel: protocolo de reacción, carro de paro y registro del evento."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "ACR Manual on Contrast Media",
+          "organizacion": "American College of Radiology",
+          "anio": 2025,
+          "url": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Contrast-Manual",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "radiologia"
+      ],
+      "fields": []
+    },
+    {
+      "id": "seguridad_radiacion",
+      "label": "Radiación y pertinencia del estudio",
+      "synonyms": [
+        "radiografia y posible embarazo",
+        "posible embarazo",
+        "solicitud de radiografia"
+      ],
+      "differentials": [
+        {
+          "id": "fetal",
+          "name": "Exposición fetal a radiación",
+          "kind": "cant_miss",
+          "base": 2.8,
+          "supports": [
+            {
+              "finding": "posible_embarazo_rx",
+              "weight": 2.4,
+              "reason": "Posible embarazo"
+            },
+            {
+              "finding": "mujer",
+              "weight": 0.8,
+              "reason": "Mujer"
+            }
+          ],
+          "against": [],
+          "reasoning": "Estudio ionizante con posible embarazo.",
+          "suggested_test": "Preguntar fecha de última regla y hacer prueba si hay duda antes de radiografía de abdomen o pelvis, salvo emergencia vital."
+        },
+        {
+          "id": "justificado",
+          "name": "Estudio justificado con protección",
+          "kind": "common",
+          "base": 2.0,
+          "supports": [],
+          "against": [],
+          "reasoning": "El beneficio supera el riesgo.",
+          "suggested_test": "Colimar, evitar repeticiones y proteger según protocolo local. No negar un estudio urgente necesario."
+        },
+        {
+          "id": "no_indicado",
+          "name": "Estudio no indicado",
+          "kind": "common",
+          "base": 1.8,
+          "supports": [],
+          "against": [],
+          "reasoning": "La imagen no cambia la conducta.",
+          "suggested_test": "Aplicar criterios de pertinencia ACR y reglas de decisión."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-RAD-EMB",
+          "label": "Radiación ionizante con posible embarazo",
+          "findings": [
+            "posible_embarazo_rx"
+          ],
+          "reason": "Posible exposición fetal.",
+          "action": "Confirmar embarazo y elegir alternativa sin radiación si es equivalente.",
+          "severity": "alta",
+          "match": "any"
+        }
+      ],
+      "questions": [
+        "¿Hay posibilidad de embarazo?",
+        "¿El estudio cambia la conducta?",
+        "¿Hay alternativa sin radiación?"
+      ],
+      "management": {
+        "now": [
+          "Justifique el estudio: ¿el resultado cambia el manejo?",
+          "En trauma o abdomen agudo vital, el estudio necesario no se retrasa por una prueba de embarazo, pero se documenta."
+        ],
+        "level1": [
+          "En primer nivel: evite radiografías de rutina que no cambian la conducta; use Ottawa, NEXUS o PECARN cuando apliquen."
+        ],
+        "refer": [
+          "Remita si el estudio indicado no está disponible y el resultado es necesario ahora."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "ACR Appropriateness Criteria",
+          "organizacion": "American College of Radiology",
+          "anio": 2025,
+          "url": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Appropriateness-Criteria",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "ACR Manual on Contrast Media",
+          "organizacion": "American College of Radiology",
+          "anio": 2025,
+          "url": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Contrast-Manual",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "radiologia"
+      ],
+      "fields": [],
+      "scales": []
+    },
+    {
+      "id": "columna_cervical",
+      "label": "Trauma de columna cervical",
+      "synonyms": [
+        "trauma de columna cervical",
+        "dolor cervical tras trauma",
+        "columna cervical"
+      ],
+      "differentials": [
+        {
+          "id": "lcc",
+          "name": "Lesión de columna cervical",
+          "kind": "cant_miss",
+          "base": 3.0,
+          "supports": [
+            {
+              "finding": "columna_cervical",
+              "weight": 1.6,
+              "reason": "Dolor cervical"
+            },
+            {
+              "finding": "parestesias",
+              "weight": 2.0,
+              "reason": "Parestesias"
+            },
+            {
+              "finding": "deficit_focal",
+              "weight": 1.6,
+              "reason": "Déficit"
+            },
+            {
+              "finding": "trauma",
+              "weight": 1.2,
+              "reason": "Trauma"
+            }
+          ],
+          "against": [],
+          "reasoning": "Trauma con dolor en línea media o déficit.",
+          "suggested_test": "Inmovilizar e imagen si no es bajo riesgo."
+        },
+        {
+          "id": "esg_c",
+          "name": "Esguince cervical sin criterio de imagen",
+          "kind": "common",
+          "base": 2.4,
+          "supports": [
+            {
+              "finding": "cspine_bajo_riesgo",
+              "weight": 2.4,
+              "reason": "Bajo riesgo clínico"
+            },
+            {
+              "finding": "columna_cervical",
+              "weight": 0.8,
+              "reason": "Dolor cervical"
+            }
+          ],
+          "against": [
+            {
+              "finding": "parestesias",
+              "weight": 1.6,
+              "reason": "Parestesias"
+            },
+            {
+              "finding": "deficit_focal",
+              "weight": 1.6,
+              "reason": "Déficit"
+            }
+          ],
+          "reasoning": "Trauma menor que cumple bajo riesgo.",
+          "suggested_test": "NEXUS o regla canadiense si el paciente está alerta."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-CX-NEURO",
+          "label": "Trauma cervical con déficit o dolor en línea media",
+          "findings": [
+            "parestesias",
+            "deficit_focal",
+            "columna_cervical"
+          ],
+          "reason": "Posible lesión cervical.",
+          "action": "Inmovilización e imagen o remisión.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "nexus_cspine",
+          "reason": "NEXUS: si cumple los 5 criterios, la imagen puede omitirse. Opcional.",
+          "when": [
+            "columna_cervical",
+            "trauma"
+          ],
+          "modules": [
+            "radiologia"
+          ]
+        },
+        {
+          "id": "canadian_cspine",
+          "reason": "Regla canadiense en paciente alerta y estable. Opcional.",
+          "when": [
+            "columna_cervical",
+            "trauma"
+          ],
+          "modules": [
+            "radiologia"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Hay dolor en línea media?",
+        "¿Hay déficit o parestesias?",
+        "¿Puede rotar 45°?",
+        "¿Glasgow 15?"
+      ],
+      "management": {
+        "now": [
+          "Mantenga alineación si hay mecanismo de riesgo o déficit.",
+          "No retire el collarín solo porque la radiografía sea normal si la sospecha es alta: la TC es más sensible."
+        ],
+        "level1": [
+          "En primer nivel: inmovilice y remita si no es bajo riesgo o no hay imagen."
+        ],
+        "workup_imaging": [
+          "TC cervical si hay alto riesgo; radiografía solo si la TC no está disponible y el paciente está estable"
+        ],
+        "refer": [
+          "Remita déficit, dolor en línea media con mecanismo peligroso o imagen no disponible."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "NEXUS low-risk criteria for cervical spine imaging",
+          "organizacion": "Hoffman et al., NEJM",
+          "anio": 2000,
+          "url": "https://www.nejm.org/doi/full/10.1056/NEJM200007133430203",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "Canadian C-Spine Rule",
+          "organizacion": "Stiell et al., JAMA",
+          "anio": 2001,
+          "url": "https://jamanetwork.com/journals/jama/fullarticle/194296",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "ACR Appropriateness Criteria",
+          "organizacion": "American College of Radiology",
+          "anio": 2025,
+          "url": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Appropriateness-Criteria",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "radiologia"
+      ],
+      "fields": []
+    },
+    {
+      "id": "trauma_tobillo_oseo",
+      "label": "Trauma de tobillo, muñeca o codo",
+      "synonyms": [
+        "esguince de tobillo",
+        "dolor de tobillo",
+        "radiografia de muneca",
+        "dolor en tabaquera anatomica",
+        "radiografia de codo"
+      ],
+      "differentials": [
+        {
+          "id": "fx_tob",
+          "name": "Fractura de tobillo",
+          "kind": "common",
+          "base": 2.8,
+          "supports": [
+            {
+              "finding": "tobillo_ottawa",
+              "weight": 1.4,
+              "reason": "Dolor de tobillo"
+            },
+            {
+              "finding": "no_camina_4",
+              "weight": 2.0,
+              "reason": "No da 4 pasos"
+            }
+          ],
+          "against": [],
+          "reasoning": "Criterio de Ottawa positivo.",
+          "suggested_test": "Radiografía de tobillo."
+        },
+        {
+          "id": "esg_tob",
+          "name": "Esguince de tobillo",
+          "kind": "common",
+          "base": 2.8,
+          "supports": [
+            {
+              "finding": "camina_4",
+              "weight": 1.6,
+              "reason": "Camina"
+            },
+            {
+              "finding": "tobillo_ottawa",
+              "weight": 1.0,
+              "reason": "Torcedura"
+            }
+          ],
+          "against": [
+            {
+              "finding": "no_camina_4",
+              "weight": 1.6,
+              "reason": "No apoya"
+            }
+          ],
+          "reasoning": "Ottawa negativo.",
+          "suggested_test": "Manejo sintomático y control si no mejora en 5–7 días."
+        },
+        {
+          "id": "radio",
+          "name": "Fractura de radio distal",
+          "kind": "common",
+          "base": 2.6,
+          "supports": [
+            {
+              "finding": "muneca_fx",
+              "weight": 2.4,
+              "reason": "Muñeca o caída"
+            },
+            {
+              "finding": "trauma",
+              "weight": 0.8,
+              "reason": "Caída"
+            }
+          ],
+          "against": [],
+          "reasoning": "Caída con deformidad de muñeca.",
+          "suggested_test": "Radiografía AP y lateral; estado neurovascular."
+        },
+        {
+          "id": "escaf",
+          "name": "Fractura de escafoides",
+          "kind": "cant_miss",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "escafoides",
+              "weight": 3.0,
+              "reason": "Tabaquera o escafoides"
+            }
+          ],
+          "against": [],
+          "reasoning": "Dolor en tabaquera con radiografía inicial normal.",
+          "suggested_test": "Inmovilizar y repetir imagen o TC/RM; no dar de alta como esguince simple."
+        },
+        {
+          "id": "supra",
+          "name": "Fractura supracondílea",
+          "kind": "cant_miss",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "codo_nino",
+              "weight": 2.4,
+              "reason": "Codo pediátrico"
+            },
+            {
+              "finding": "nino",
+              "weight": 1.0,
+              "reason": "Niño"
+            }
+          ],
+          "against": [],
+          "reasoning": "Codo de niño con almohadilla grasa.",
+          "suggested_test": "Radiografía; valorar pulso y perfusión; remisión a ortopedia."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-OSEO-NV",
+          "label": "Fractura con compromiso neurovascular",
+          "findings": [
+            "muneca_fx",
+            "codo_nino"
+          ],
+          "reason": "Trauma óseo que exige examen distal.",
+          "action": "Pulsos, llenado capilar y sensibilidad.",
+          "severity": "alta",
+          "match": "any"
+        },
+        {
+          "id": "RF-OSEO-ESC",
+          "label": "Sospecha de fractura de escafoides",
+          "findings": [
+            "escafoides"
+          ],
+          "reason": "Fractura oculta posible.",
+          "action": "Inmovilizar aunque la radiografía sea normal.",
+          "severity": "alta",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "ottawa_ankle",
+          "reason": "Ottawa decide radiografía de tobillo o pie en adultos. Opcional.",
+          "when": [
+            "tobillo_ottawa"
+          ],
+          "modules": [
+            "radiologia"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Puede dar 4 pasos?",
+        "¿Hay dolor óseo maleolar o en mediopié?",
+        "¿Hay dolor en tabaquera?",
+        "¿Cómo está la perfusión distal?"
+      ],
+      "management": {
+        "now": [
+          "Examine piel, deformidad y estado neurovascular.",
+          "Inmovilice si hay sospecha de fractura."
+        ],
+        "level1": [
+          "En primer nivel: radiografía si Ottawa es positivo o hay deformidad; si no hay rayos X, inmovilice y remita."
+        ],
+        "refer": [
+          "Remita fractura desplazada, herida abierta, compromiso vascular o escafoides sospechoso sin imagen avanzada."
+        ],
+        "workup_imaging": [
+          "Radiografía de la región; TC si la radiografía no explica el dolor de escafoides"
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "Implementation of the Ottawa Ankle Rules",
+          "organizacion": "Stiell et al., JAMA",
+          "anio": 1994,
+          "url": "https://jamanetwork.com/journals/jama/fullarticle/368365",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "ACR Appropriateness Criteria",
+          "organizacion": "American College of Radiology",
+          "anio": 2025,
+          "url": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Appropriateness-Criteria",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "radiologia"
+      ],
+      "fields": []
+    },
+    {
+      "id": "tep_tvp_imagen",
+      "label": "Sospecha de tromboembolismo e imagen",
+      "synonyms": [
+        "sospecha de tromboembolismo pulmonar",
+        "ecografia de pierna",
+        "tep"
+      ],
+      "differentials": [
+        {
+          "id": "tep2",
+          "name": "Tromboembolismo pulmonar",
+          "kind": "cant_miss",
+          "base": 3.2,
+          "supports": [
+            {
+              "finding": "tep_img",
+              "weight": 2.2,
+              "reason": "Sospecha de TEP"
+            },
+            {
+              "finding": "disnea",
+              "weight": 1.2,
+              "reason": "Disnea"
+            },
+            {
+              "finding": "dolor_pleuritico",
+              "weight": 1.2,
+              "reason": "Dolor pleurítico"
+            },
+            {
+              "finding": "tvp_signos",
+              "weight": 1.4,
+              "reason": "TVP"
+            },
+            {
+              "finding": "cancer",
+              "weight": 1.0,
+              "reason": "Cáncer"
+            }
+          ],
+          "against": [],
+          "reasoning": "Disnea súbita con factores trombóticos.",
+          "suggested_test": "Angio-TC si está estable y hay tomógrafo. La radiografía de tórax no descarta TEP."
+        },
+        {
+          "id": "tvp2",
+          "name": "Trombosis venosa profunda",
+          "kind": "cant_miss",
+          "base": 2.8,
+          "supports": [
+            {
+              "finding": "tvp_img",
+              "weight": 2.2,
+              "reason": "Pierna hinchada"
+            },
+            {
+              "finding": "edema_unilateral",
+              "weight": 1.8,
+              "reason": "Edema unilateral"
+            }
+          ],
+          "against": [],
+          "reasoning": "Una pierna hinchada.",
+          "suggested_test": "Ecografía Doppler venosa."
+        },
+        {
+          "id": "cel",
+          "name": "Celulitis",
+          "kind": "common",
+          "base": 1.8,
+          "supports": [
+            {
+              "finding": "fiebre",
+              "weight": 1.2,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "edema_unilateral",
+              "weight": 1.0,
+              "reason": "Edema"
+            }
+          ],
+          "against": [],
+          "reasoning": "Pierna roja y caliente.",
+          "suggested_test": "No todo edema unilateral es TVP; si la duda persiste, Doppler."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-TEP-INEST",
+          "label": "Sospecha de TEP con hipoxemia o hipotensión",
+          "findings": [
+            "spo2_baja",
+            "hipotension",
+            "sincope"
+          ],
+          "reason": "TEP de alto riesgo.",
+          "action": "Oxígeno y traslado; no demorar por radiografía normal.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "questions": [
+        "¿La disnea fue súbita?",
+        "¿Hay una pierna hinchada?",
+        "¿Cáncer, cirugía o viaje reciente?"
+      ],
+      "management": {
+        "now": [
+          "SpO2 y signos vitales.",
+          "Una radiografía normal no descarta TEP."
+        ],
+        "level1": [
+          "En primer nivel: oxígeno y remisión si la sospecha es intermedia o alta."
+        ],
+        "workup_imaging": [
+          "Angio-TC de tórax o Doppler venoso según el cuadro"
+        ],
+        "refer": [
+          "Remita sospecha de TEP o TVP si no hay imagen ni anticoagulación segura."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "ACR Appropriateness Criteria",
+          "organizacion": "American College of Radiology",
+          "anio": 2025,
+          "url": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Appropriateness-Criteria",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "radiologia"
+      ],
+      "fields": [],
+      "scales": []
+    },
+    {
+      "id": "dolor_toracico_imagen",
+      "label": "Dolor torácico e imagen de aorta",
+      "synonyms": [
+        "dolor toracico desgarrante",
+        "sindrome aortico"
+      ],
+      "differentials": [
+        {
+          "id": "aorta",
+          "name": "Síndrome aórtico agudo",
+          "kind": "cant_miss",
+          "base": 3.2,
+          "supports": [
+            {
+              "finding": "dolor_desgarrante",
+              "weight": 2.6,
+              "reason": "Dolor desgarrante"
+            },
+            {
+              "finding": "asimetria_pulsos",
+              "weight": 2.0,
+              "reason": "Asimetría de pulsos"
+            },
+            {
+              "finding": "hipertension",
+              "weight": 0.8,
+              "reason": "Hipertensión"
+            }
+          ],
+          "against": [],
+          "reasoning": "Dolor desgarrante o déficit de pulsos.",
+          "suggested_test": "Angio-TC de aorta si está estable. La radiografía puede mostrar mediastino ancho, pero una placa normal no lo descarta."
+        },
+        {
+          "id": "sca2",
+          "name": "Síndrome coronario agudo",
+          "kind": "cant_miss",
+          "base": 2.4,
+          "supports": [
+            {
+              "finding": "dolor_opresivo",
+              "weight": 2.0,
+              "reason": "Dolor opresivo"
+            },
+            {
+              "finding": "diaforesis",
+              "weight": 1.4,
+              "reason": "Diaforesis"
+            }
+          ],
+          "against": [],
+          "reasoning": "Dolor isquémico.",
+          "suggested_test": "ECG primero."
+        },
+        {
+          "id": "tep3",
+          "name": "Tromboembolismo pulmonar",
+          "kind": "cant_miss",
+          "base": 1.8,
+          "supports": [
+            {
+              "finding": "disnea",
+              "weight": 1.2,
+              "reason": "Disnea"
+            },
+            {
+              "finding": "dolor_pleuritico",
+              "weight": 1.2,
+              "reason": "Dolor pleurítico"
+            }
+          ],
+          "against": [],
+          "reasoning": "Dolor pleurítico.",
+          "suggested_test": "Angio-TC si corresponde."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-AO-IMG",
+          "label": "Sospecha de síndrome aórtico",
+          "findings": [
+            "dolor_desgarrante",
+            "asimetria_pulsos"
+          ],
+          "reason": "Posible disección o síndrome aórtico.",
+          "action": "Control tensional según protocolo y traslado a centro con angio-TC y cirugía.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "questions": [
+        "¿El dolor es desgarrante?",
+        "¿La presión es distinta en ambos brazos?",
+        "¿Hay déficit de pulsos?"
+      ],
+      "management": {
+        "now": [
+          "Mida presión en ambos brazos y haga ECG.",
+          "No atribuya el dolor a la radiografía si el cuadro es aórtico."
+        ],
+        "level1": [
+          "En primer nivel: estabilice y remita. No hay angio-TC."
+        ],
+        "refer": [
+          "Remita sospecha de síndrome aórtico de inmediato."
+        ],
+        "workup_imaging": [
+          "Angio-TC de aorta si el paciente está estable"
+        ],
+        "level4": [
+          "En cuarto nivel: angio-TC y cirugía cardiovascular."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "ACR Appropriateness Criteria",
+          "organizacion": "American College of Radiology",
+          "anio": 2025,
+          "url": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Appropriateness-Criteria",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "radiologia"
+      ],
+      "fields": [],
+      "scales": []
+    }
+  ]
+}

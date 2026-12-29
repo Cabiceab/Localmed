@@ -1,0 +1,79 @@
+{
+  "id": "canadian_cspine",
+  "name": "Regla canadiense de columna cervical",
+  "kind": "formula",
+  "formula": "canadian_cspine",
+  "citation": "Stiell IG et al. The Canadian C-Spine Rule for radiography in alert and stable trauma patients. JAMA. 2001;286:1841-1848. Aplica a pacientes alertas (Glasgow 15) y estables, de 16 años o más.",
+  "inputs": [
+    {
+      "id": "age",
+      "label": "Edad (años)",
+      "type": "number"
+    },
+    {
+      "id": "gcs",
+      "label": "Glasgow",
+      "type": "number"
+    },
+    {
+      "id": "dangerous_mechanism",
+      "label": "Mecanismo peligroso",
+      "type": "bool"
+    },
+    {
+      "id": "extremity_paresthesias",
+      "label": "Parestesias en extremidades",
+      "type": "bool"
+    },
+    {
+      "id": "simple_rear_end_mvc",
+      "label": "Choque por alcance simple",
+      "type": "bool"
+    },
+    {
+      "id": "sitting_in_ed",
+      "label": "Sentado en urgencias",
+      "type": "bool"
+    },
+    {
+      "id": "ambulatory_any_time",
+      "label": "Deambuló en algún momento",
+      "type": "bool"
+    },
+    {
+      "id": "delayed_neck_pain",
+      "label": "Dolor cervical de inicio tardío",
+      "type": "bool"
+    },
+    {
+      "id": "no_midline_tenderness",
+      "label": "Sin dolor en línea media",
+      "type": "bool"
+    },
+    {
+      "id": "rotates_45_both_sides",
+      "label": "Rota el cuello 45° a ambos lados",
+      "type": "bool"
+    }
+  ],
+  "bands": [
+    {
+      "id": "imagen_indicada",
+      "severity": "moderate",
+      "interpretation": "La regla indica imagen.",
+      "action": "Radiografía o TC de columna cervical según disponibilidad y sospecha."
+    },
+    {
+      "id": "sin_imagen",
+      "severity": "low",
+      "interpretation": "La regla no indica imagen.",
+      "action": "No se requiere radiografía por la regla; reevaluar si aparecen síntomas."
+    },
+    {
+      "id": "no_aplicable",
+      "severity": "info",
+      "interpretation": "La regla no aplica.",
+      "action": "Inmovilizar y obtener imagen según el cuadro."
+    }
+  ]
+}

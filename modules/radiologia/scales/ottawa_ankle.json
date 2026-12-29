@@ -1,0 +1,70 @@
+{
+  "id": "ottawa_ankle",
+  "name": "Reglas de Ottawa de tobillo y pie",
+  "kind": "formula",
+  "formula": "ottawa_ankle",
+  "citation": "Stiell IG et al. Implementation of the Ottawa Ankle Rules. JAMA. 1994;271:827-832. Serie de tobillo si hay dolor maleolar y dolor óseo en borde posterior o punta de maléolo, o incapacidad para dar 4 pasos. Serie de pie si hay dolor de mediopié y dolor en base del 5.º metatarsiano o navicular, o incapacidad para dar 4 pasos.",
+  "inputs": [
+    {
+      "id": "malleolar_zone_pain",
+      "label": "Dolor en zona maleolar",
+      "type": "bool"
+    },
+    {
+      "id": "lateral_malleolus_tenderness",
+      "label": "Dolor óseo en maléolo lateral",
+      "type": "bool"
+    },
+    {
+      "id": "medial_malleolus_tenderness",
+      "label": "Dolor óseo en maléolo medial",
+      "type": "bool"
+    },
+    {
+      "id": "midfoot_zone_pain",
+      "label": "Dolor en mediopié",
+      "type": "bool"
+    },
+    {
+      "id": "base_fifth_metatarsal_tenderness",
+      "label": "Dolor en base del 5.º metatarsiano",
+      "type": "bool"
+    },
+    {
+      "id": "navicular_tenderness",
+      "label": "Dolor en navicular",
+      "type": "bool"
+    },
+    {
+      "id": "cannot_bear_weight_four_steps",
+      "label": "No puede dar 4 pasos",
+      "type": "bool"
+    }
+  ],
+  "bands": [
+    {
+      "id": "rx_tobillo",
+      "severity": "moderate",
+      "interpretation": "Indicada serie de tobillo.",
+      "action": "Radiografía de tobillo."
+    },
+    {
+      "id": "rx_pie",
+      "severity": "moderate",
+      "interpretation": "Indicada serie de pie.",
+      "action": "Radiografía de pie."
+    },
+    {
+      "id": "rx_tobillo_y_pie",
+      "severity": "moderate",
+      "interpretation": "Indicadas series de tobillo y pie.",
+      "action": "Radiografías de tobillo y pie."
+    },
+    {
+      "id": "sin_radiografia",
+      "severity": "low",
+      "interpretation": "No cumple Ottawa.",
+      "action": "Radiografía no indicada por la regla; control si no mejora en 5–7 días."
+    }
+  ]
+}

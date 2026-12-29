@@ -1323,7 +1323,14 @@ def extract_findings(text: str) -> dict[str, str]:
     haystack = normalize(text)
     # Frases más largas primero para no marcar subcadenas de forma ambigua.
     pairs: list[tuple[str, str]] = []
-    for finding, phrases in FINDING_LEXICON.items():
+    lexicon = dict(FINDING_LEXICON)
+    try:
+        from localmed.radiology_lexicon import RADIOLOGY_FINDINGS
+    except ImportError:
+        RADIOLOGY_FINDINGS = {}
+    for finding, phrases in RADIOLOGY_FINDINGS.items():
+        lexicon[finding] = list(dict.fromkeys(list(lexicon.get(finding) or []) + list(phrases)))
+    for finding, phrases in lexicon.items():
         for phrase in phrases:
             if phrase:
                 pairs.append((normalize(phrase), finding))
