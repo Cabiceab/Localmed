@@ -14,7 +14,7 @@ Localmed sigue siendo una herramienta de apoyo a la decisión clínica. La firma
 
 La CI (`.github/workflows/windows-installer.yml`) firma **solo cuando los secretos están configurados**. Si faltan, el trabajo omite la firma y permanece verde. Eso permite desarrollar sin certificados.
 
-Si el DMG sale sin firmar, macOS lo trata como app de desarrollador no identificado. Las instrucciones para abrirlo (Privacidad y seguridad, o `xattr -dr com.apple.quarantine`) están en [INSTALACION.md](INSTALACION.md). El artefacto de CI se llama `localmed-macos-dmg`; el archivo interno indica la arquitectura (`Localmed-macos-arm64.dmg` o `Localmed-macos-x86_64.dmg`).
+Si faltan los secretos de Apple, la CI aplica firma ad-hoc a los binarios Mach-O del `.app` (núcleo PyInstaller y llama.cpp) para que macOS permita arrancar el núcleo. Esa firma no sustituye Developer ID ni la notarización: macOS sigue tratando la app como de desarrollador no identificado. Las instrucciones para abrirla (Privacidad y seguridad, o `xattr -dr com.apple.quarantine`) están en [INSTALACION.md](INSTALACION.md). El artefacto de CI se llama `localmed-macos-dmg`; el archivo interno indica la arquitectura (`Localmed-macos-arm64.dmg` o `Localmed-macos-x86_64.dmg`).
 
 ## 2. Secretos de GitHub Actions
 

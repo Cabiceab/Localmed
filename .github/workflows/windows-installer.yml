@@ -196,7 +196,7 @@ jobs:
 
   macos:
     name: macos-arm64
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 75
     needs: test
     if: github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
@@ -275,8 +275,15 @@ jobs:
           cp "$dmg" dist-macos/Localmed-macos-arm64.dmg
           ls -lh dist-macos src/desktop/src-tauri/target/release/bundle/dmg
           file dist-macos/Localmed-macos-arm64.dmg || true
+      - name: Ad-hoc sign nested macOS binaries
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+        run: |
+          bash tools/adhoc_sign_macos_dmg.sh dist-macos/Localmed-macos-arm64.dmg
+          cp dist-macos/Localmed-macos-arm64.dmg "$(ls src/desktop/src-tauri/target/release/bundle/dmg/*.dmg | head -n 1)"
       - name: Smoke test DMG, modules and Radiology preview
-        run: python tools/smoke_macos_dmg.py
+        run: python -u tools/smoke_macos_dmg.py
       - uses: actions/upload-artifact@v4
         with:
           name: localmed-macos-dmg
@@ -366,8 +373,15 @@ jobs:
           cp "$dmg" dist-macos/Localmed-macos-x86_64.dmg
           ls -lh dist-macos src/desktop/src-tauri/target/release/bundle/dmg
           file dist-macos/Localmed-macos-x86_64.dmg || true
+      - name: Ad-hoc sign nested macOS binaries
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+        run: |
+          bash tools/adhoc_sign_macos_dmg.sh dist-macos/Localmed-macos-x86_64.dmg
+          cp dist-macos/Localmed-macos-x86_64.dmg "$(ls src/desktop/src-tauri/target/release/bundle/dmg/*.dmg | head -n 1)"
       - name: Smoke test DMG, modules and Radiology preview
-        run: python tools/smoke_macos_dmg.py
+        run: python -u tools/smoke_macos_dmg.py
       - uses: actions/upload-artifact@v4
         with:
           name: localmed-macos-dmg-x86_64

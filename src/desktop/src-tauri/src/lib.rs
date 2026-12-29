@@ -136,24 +136,40 @@ fn find_core(resource_dir: &Path) -> Option<PathBuf> {
             candidates.push(dir.join("localmed-core").join(&name));
             candidates.push(dir.join("resources").join("localmed-core").join(&name));
             candidates.push(dir.join(&name));
+            // Bundle macOS: Contents/MacOS/<exe> -> Contents/Resources/localmed-core/
+            candidates.push(dir.join("..").join("Resources").join("localmed-core").join(&name));
+            candidates.push(dir.join("..").join("Resources").join(&name));
         }
     }
     candidates.into_iter().find(|p| p.is_file())
 }
 
 /// Busca la carpeta de llama.cpp (llama-server + sus bibliotecas) dentro de los recursos.
-fn find_llama_dir(resource_dir: &Path) -> Option<PathBuf> {
+fn llama_dir_if_present(base: &Path) -> Option<PathBuf> {
     let name = exe_name("llama-server");
-    let base = resource_dir.join("llama");
     if base.join(&name).is_file() {
-        return Some(base);
+        return Some(base.to_path_buf());
     }
     // Los tar.gz oficiales de Linux/macOS extraen en una subcarpeta llama-<build>/.
-    if let Ok(entries) = fs::read_dir(&base) {
+    if let Ok(entries) = fs::read_dir(base) {
         for entry in entries.flatten() {
             let p = entry.path();
             if p.is_dir() && p.join(&name).is_file() {
                 return Some(p);
+            }
+        }
+    }
+    None
+}
+
+fn find_llama_dir(resource_dir: &Path) -> Option<PathBuf> {
+    if let Some(found) = llama_dir_if_present(&resource_dir.join("llama")) {
+        return Some(found);
+    }
+    if let Ok(exe) = std::env::current_exe() {
+        if let Some(dir) = exe.parent() {
+            if let Some(found) = llama_dir_if_present(&dir.join("..").join("Resources").join("llama")) {
+                return Some(found);
             }
         }
     }
@@ -200,6 +216,19 @@ fn start_core(app: &tauri::AppHandle) -> Option<Child> {
             resource_dir.display()
         ),
     );
+
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        if let Ok(meta) = fs::metadata(&core) {
+            let mut perms = meta.permissions();
+            if perms.mode() & 0o111 == 0 {
+                perms.set_mode(perms.mode() | 0o755);
+                let _ = fs::set_permissions(&core, perms);
+                append_launch_log(&data_dir, "Se restauró el permiso de ejecución del núcleo");
+            }
+        }
+    }
 
     let mut cmd = Command::new(&core);
     if let Some(core_dir) = core.parent() {

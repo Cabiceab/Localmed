@@ -69,7 +69,7 @@ Los modelos se copian después junto a la app o en la carpeta `models/` del dire
 
 ### App sin firmar (Gatekeeper)
 
-Si la CI no tiene certificados de Apple, el DMG **no está firmado ni notarizado**. macOS puede bloquear la primera apertura.
+Si la CI no tiene certificados de Apple, el DMG lleva firma ad-hoc (no Developer ID ni notarización). macOS puede bloquear la primera apertura.
 
 1. Abra el DMG y arrastre `Localmed.app` a Aplicaciones.
 2. Intente abrir Localmed. Si aparece que no se puede verificar el desarrollador, vaya a **Ajustes del Sistema → Privacidad y seguridad** y pulse **Abrir de todos modos**.

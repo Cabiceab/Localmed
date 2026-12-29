@@ -45,10 +45,12 @@ def request(path: str, token: str | None = None, data: bytes | None = None, head
         return body
 
 
-def wait_health(timeout: int = 90) -> dict:
+def wait_health(timeout: int = 180, proc: subprocess.Popen | None = None) -> dict:
     deadline = time.time() + timeout
     last = None
     while time.time() < deadline:
+        if proc is not None and proc.poll() is not None:
+            raise SystemExit(f"La aplicación terminó antes de abrir {API} (código {proc.returncode})")
         try:
             return request("/api/v1/health")
         except Exception as exc:  # noqa: BLE001
@@ -73,10 +75,93 @@ def find_dmg() -> Path:
 
 def find_app_binary(app: Path) -> Path:
     macos = app / "Contents" / "MacOS"
+    preferred = macos / "localmed"
+    if preferred.is_file():
+        return preferred
     bins = [p for p in macos.iterdir() if p.is_file()]
     if not bins:
         raise SystemExit(f"No hay ejecutable en {macos}")
     return bins[0]
+
+
+def bundled_core(app: Path) -> Path:
+    core = app / "Contents" / "Resources" / "localmed-core" / "localmed-core"
+    if not core.is_file():
+        listing = []
+        resources = app / "Contents" / "Resources"
+        if resources.is_dir():
+            listing = sorted(str(p.relative_to(app)) for p in resources.rglob("*") if p.is_file())[:40]
+        raise SystemExit(f"No está el núcleo empaquetado en {core}. Recursos: {listing}")
+    return core
+
+
+def dump_text(path: Path, title: str) -> None:
+    print(f"--- {title}: {path} ---")
+    if path.is_file():
+        print(path.read_text(encoding="utf-8", errors="replace")[-8000:])
+    else:
+        print("(no existe)")
+
+
+def dump_failure(app: Path, work: Path, proc: subprocess.Popen | None, launch_log: Path) -> None:
+    print("Smoke macOS falló; diagnóstico:")
+    if proc is not None:
+        print(f" app pid={proc.pid} exit={proc.poll()}")
+    core = app / "Contents" / "Resources" / "localmed-core" / "localmed-core"
+    print(f" core exists={core.is_file()} executable={os.access(core, os.X_OK) if core.exists() else False}")
+    if core.is_file():
+        file_out = subprocess.run(["file", str(core)], check=False, text=True, capture_output=True)
+        print(" ", (file_out.stdout or file_out.stderr).strip())
+        sign = subprocess.run(["codesign", "-dv", str(core)], check=False, text=True, capture_output=True)
+        print(" ", (sign.stderr or sign.stdout).strip())
+    ps = subprocess.run(["ps", "aux"], check=False, text=True, capture_output=True)
+    for line in (ps.stdout or "").splitlines():
+        if "localmed" in line.lower() or "llama-server" in line:
+            print(" ", line)
+    dump_text(launch_log, "launch.log")
+    data_logs = Path.home() / "Library" / "Application Support" / "com.localmed.desktop" / "logs"
+    dump_text(data_logs / "core-launch.log", "core-launch.log")
+    dump_text(data_logs / "core.log", "core.log")
+    dump_text(data_logs / "core-boot.log", "core-boot.log")
+    dump_text(work / "bundled-core.log", "bundled-core.log")
+
+
+def smoke_bundled_core(core: Path, work: Path) -> None:
+    log_path = work / "bundled-core.log"
+    env = os.environ.copy()
+    env["LOCALMED_MOCK_LLM"] = "1"
+    env["LOCALMED_DATA"] = str(work / "core-data")
+    proc = subprocess.Popen(
+        [str(core), "--port", "8798"],
+        stdout=log_path.open("w"),
+        stderr=subprocess.STDOUT,
+        cwd=str(core.parent),
+        env=env,
+    )
+    try:
+        deadline = time.time() + 90
+        last = None
+        while time.time() < deadline:
+            if proc.poll() is not None:
+                dump_text(log_path, "bundled-core.log")
+                raise SystemExit(f"El núcleo dentro del .app terminó con código {proc.returncode}")
+            try:
+                req = urllib.request.Request("http://127.0.0.1:8798/api/v1/health")
+                with urllib.request.urlopen(req, timeout=5) as resp:
+                    print("bundled core health:", resp.read().decode())
+                    return
+            except Exception as exc:  # noqa: BLE001
+                last = exc
+                time.sleep(1)
+        dump_text(log_path, "bundled-core.log")
+        raise SystemExit(f"El núcleo dentro del .app no respondió: {last}")
+    finally:
+        if proc.poll() is None:
+            proc.terminate()
+            try:
+                proc.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                proc.kill()
 
 
 def png_bytes() -> bytes:
@@ -111,12 +196,17 @@ def main() -> int:
         shutil.copytree(src_app, dest_app, symlinks=True)
         subprocess.run(["xattr", "-cr", str(dest_app)], check=False)
         binary = find_app_binary(dest_app)
+        core = bundled_core(dest_app)
+        os.chmod(binary, 0o755)
+        os.chmod(core, 0o755)
         print(" binary:", binary)
+        print(" core:", core)
         file_out = subprocess.run(["file", str(binary)], check=False, text=True, capture_output=True)
         print(file_out.stdout.strip() or file_out.stderr.strip())
         lipo = subprocess.run(["lipo", "-info", str(binary)], check=False, text=True, capture_output=True)
         print((lipo.stdout or lipo.stderr).strip())
         print(" uname:", os.uname().machine)
+        smoke_bundled_core(core, work)
 
         log_path = work / "launch.log"
         proc = subprocess.Popen(
@@ -125,7 +215,11 @@ def main() -> int:
             stderr=subprocess.STDOUT,
             cwd=str(work),
         )
-        health = wait_health()
+        try:
+            health = wait_health(proc=proc)
+        except SystemExit:
+            dump_failure(dest_app, work, proc, log_path)
+            raise
         print("health:", health)
         if health.get("status") != "ok":
             raise SystemExit(f"Health inesperado: {health}")
