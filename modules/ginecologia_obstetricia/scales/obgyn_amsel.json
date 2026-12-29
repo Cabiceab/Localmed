@@ -1,0 +1,92 @@
+{
+  "id": "obgyn_amsel",
+  "name": "Criterios de Amsel (vaginosis bacteriana)",
+  "kind": "sum",
+  "citation": "Amsel R et al. Am J Med. 1983;74:14-22. Criterio clínico adoptado por CDC STI Treatment Guidelines 2021: al menos 3 de 4.",
+  "source_refs": [
+    "G40",
+    "G21"
+  ],
+  "population": "Mujeres con flujo vaginal en quienes se sospecha vaginosis bacteriana",
+  "inputs": [
+    {
+      "id": "discharge",
+      "label": "Flujo homogéneo, fino, que cubre las paredes vaginales",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "ph",
+      "label": "pH vaginal > 4.5",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "whiff",
+      "label": "Olor a aminas con KOH al 10 % (prueba de aminas)",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "clue",
+      "label": "Células guía en el extendido en fresco",
+      "type": "boolean",
+      "required": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "amsel_discharge",
+      "label": "Flujo característico",
+      "points": 1,
+      "when": {
+        "field": "discharge",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "amsel_ph",
+      "label": "pH > 4.5",
+      "points": 1,
+      "when": {
+        "field": "ph",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "amsel_whiff",
+      "label": "Prueba de aminas positiva",
+      "points": 1,
+      "when": {
+        "field": "whiff",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "amsel_clue",
+      "label": "Células guía",
+      "points": 1,
+      "when": {
+        "field": "clue",
+        "op": "truthy"
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 2,
+      "severity": "low",
+      "interpretation": "Menos de 3 criterios de Amsel: no cumple definición clínica de vaginosis bacteriana.",
+      "action": "Buscar candidiasis, tricomoniasis, cervicitis u otra causa de flujo."
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "severity": "moderate",
+      "interpretation": "3 o 4 criterios de Amsel: vaginosis bacteriana.",
+      "action": "Si hay síntomas: metronidazol 500 mg VO cada 12 horas por 7 días, o esquema vaginal según CDC 2021. En embarazo tratar si hay síntomas; evitar tinidazol."
+    }
+  ],
+  "notes": "La tinción de Gram con puntaje de Nugent es el estándar de laboratorio. No cultivar Gardnerella de rutina."
+}

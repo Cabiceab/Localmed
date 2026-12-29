@@ -1,0 +1,50 @@
+{
+  "id": "obgyn_naegele",
+  "name": "Edad gestacional por regla de Naegele",
+  "kind": "formula",
+  "formula": "obgyn_naegele",
+  "citation": "Regla de Naegele: fecha probable de parto = FUM + 7 días − 3 meses + 1 año. ACOG Committee Opinion No. 700 (2017): la ecografía del primer trimestre es el método más preciso para datar el embarazo.",
+  "source_refs": [
+    "G06",
+    "G08"
+  ],
+  "population": "Gestante con FUM conocida",
+  "inputs": [
+    {
+      "id": "fum",
+      "label": "Fecha de última menstruación (AAAA-MM-DD)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "fecha_consulta",
+      "label": "Fecha de consulta (AAAA-MM-DD)",
+      "type": "text",
+      "required": true
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 97,
+      "severity": "low",
+      "interpretation": "Menos de 14 semanas: primer trimestre.",
+      "action": "Confirmar con ecografía si la FUM es incierta o hay discordancia."
+    },
+    {
+      "min": 98,
+      "max": 195,
+      "severity": "low",
+      "interpretation": "14 a 27 semanas: segundo trimestre.",
+      "action": "Usar la edad ya confirmada para tamizajes y remisiones."
+    },
+    {
+      "min": 196,
+      "max": 320,
+      "severity": "moderate",
+      "interpretation": "28 semanas o más: tercer trimestre.",
+      "action": "Vigilar movimientos fetales, presión arterial y signos de trabajo de parto."
+    }
+  ],
+  "notes": "El resultado se expresa en días desde la FUM. No usar si la FUM es incierta."
+}

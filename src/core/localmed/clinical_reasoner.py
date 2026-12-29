@@ -30,7 +30,23 @@ def load_catalog() -> dict[str, Any]:
     path = repo_root() / "knowledge-base" / "clinical" / "chief_complaints.json"
     if not path.is_file():
         path = Path(__file__).resolve().parent / "clinical_data" / "chief_complaints.json"
-    return json.loads(path.read_text(encoding="utf-8"))
+    data = json.loads(path.read_text(encoding="utf-8"))
+    complaints = list(data.get("complaints") or [])
+    index = {item.get("id"): pos for pos, item in enumerate(complaints)}
+    # Catálogos por especialidad: un id repetido reemplaza la versión base.
+    for extra in sorted(path.parent.glob("chief_complaints_*.json")):
+        payload = json.loads(extra.read_text(encoding="utf-8"))
+        for item in payload.get("complaints") or []:
+            item_id = item.get("id")
+            if not item_id:
+                continue
+            if item_id in index:
+                complaints[index[item_id]] = item
+            else:
+                index[item_id] = len(complaints)
+                complaints.append(item)
+    data["complaints"] = complaints
+    return data
 
 
 def _complaints() -> list[dict[str, Any]]:
@@ -105,6 +121,15 @@ def detect_complaints(case: dict[str, Any], module_id: str | None = None) -> lis
             chief_hits.append(item)
     specific_chief = [item for item in chief_hits if item["id"] not in GENERIC_IDS]
     if specific_chief:
+        # El sinónimo más largo es el motivo más específico (p. ej. sangrado posmenopáusico antes que menopausia).
+        def _syn_len(item: dict[str, Any]) -> int:
+            best = 0
+            for synonym in item.get("synonyms") or []:
+                token = normalize(synonym)
+                if token and token in chief_text:
+                    best = max(best, len(token))
+            return best
+        specific_chief = sorted(specific_chief, key=_syn_len, reverse=True)
         selected = specific_chief[:2] + [item for item in selected if item not in specific_chief and item["id"] not in GENERIC_IDS]
     primary = selected[0]["id"] if selected else ""
     if primary and primary not in GENERIC_IDS:
@@ -144,6 +169,11 @@ def _context_flags(case: dict[str, Any], findings: dict[str, str]) -> dict[str, 
         findings = {**findings, "fiebre": "presente"}
     if sbp is not None and (sbp >= 180 or (dbp or 0) >= 120):
         findings = {**findings, "hipertension": "presente"}
+    # En embarazo o puerperio el umbral de hipertensión es 140/90 mmHg (ACOG PB 222 / ISSHP 2021).
+    if pregnant and sbp is not None and (sbp >= 140 or (dbp or 0) >= 90):
+        findings = {**findings, "hipertension": "presente"}
+    if pregnant and sbp is not None and (sbp >= 160 or (dbp or 0) >= 110):
+        findings = {**findings, "pa_severa_embarazo": "presente", "hipertension": "presente"}
     if sbp is not None and sbp < 90:
         findings = {**findings, "hipotension": "presente", "shock": "presente"}
     if gcs is not None and gcs < 15:
