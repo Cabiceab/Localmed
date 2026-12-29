@@ -37,13 +37,13 @@
       "icons/icon.icns"
     ],
     "resources": {
-      "../../../modules": "modules",
-      "../../../knowledge-base": "knowledge-base",
-      "../../../src/core/localmed/keys/public.pem": "keys/public.pem",
-      "../../../tools/license-issuer/samples/trial.lic": "licenses/trial.lic",
-      "../../../models_catalog.json": "models_catalog.json",
-      "../../../docs/licencias-modelos.md": "docs/licencias-modelos.md",
-      "../../../docs/licencias": "docs/licencias",
+      "resources/modules/": "modules/",
+      "resources/knowledge-base/": "knowledge-base/",
+      "resources/keys/public.pem": "keys/public.pem",
+      "resources/licenses/trial.lic": "licenses/trial.lic",
+      "resources/models_catalog.json": "models_catalog.json",
+      "resources/docs/licencias-modelos.md": "docs/licencias-modelos.md",
+      "resources/docs/licencias/": "docs/licencias/",
       "resources/localmed-core/": "localmed-core/",
       "resources/llama/": "llama/"
     },

@@ -14,6 +14,8 @@ Localmed sigue siendo una herramienta de apoyo a la decisión clínica. La firma
 
 La CI (`.github/workflows/windows-installer.yml`) firma **solo cuando los secretos están configurados**. Si faltan, el trabajo omite la firma y permanece verde. Eso permite desarrollar sin certificados.
 
+Si faltan los secretos de Apple, la CI aplica firma ad-hoc a los binarios Mach-O del `.app` (núcleo PyInstaller y llama.cpp) para que macOS permita arrancar el núcleo. Esa firma no sustituye Developer ID ni la notarización: macOS sigue tratando la app como de desarrollador no identificado. Las instrucciones para abrirla (Privacidad y seguridad, o `xattr -dr com.apple.quarantine`) están en [INSTALACION.md](INSTALACION.md). El artefacto de CI se llama `localmed-macos-dmg`; el archivo interno indica la arquitectura (`Localmed-macos-arm64.dmg` o `Localmed-macos-x86_64.dmg`).
+
 ## 2. Secretos de GitHub Actions
 
 Cree estos secretos en el repositorio (Settings → Secrets and variables → Actions). No los suba al código.
@@ -93,7 +95,7 @@ La verificación de licencia es local (Ed25519). El instalador firmado y la lice
 1. `src/core` pytest en verde con `LOCALMED_MOCK_LLM=1`.
 2. TypeScript del escritorio (`npx tsc --noEmit`).
 3. Instalador Windows generado; si hay secretos, Authenticode válido (`Get-AuthenticodeSignature`).
-4. DMG macOS; si hay secretos, `codesign` + notarización + staple.
+4. DMG macOS (`localmed-macos-dmg`); si hay secretos, `codesign` + notarización + staple. Si no hay firma, entregar las instrucciones de Gatekeeper de `docs/INSTALACION.md`.
 5. Clave pública de producción distinta de la del prototipo.
 6. Catálogo `models_catalog.json` con SHA-256 vigentes y licencias contrastadas con la fuente oficial.
 7. Ningún modelo recomendado o predeterminado con licencia no comercial.

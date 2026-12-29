@@ -51,6 +51,19 @@ def main() -> int:
     copy_tree(core, DEST / "localmed-core")
     print(f"Núcleo copiado a {DEST / 'localmed-core'}")
 
+    # Copias locales: en macOS, recursos con ../ pueden quedar fuera de Contents/Resources/modules.
+    copy_tree(ROOT / "modules", DEST / "modules")
+    copy_tree(ROOT / "knowledge-base", DEST / "knowledge-base")
+    (DEST / "keys").mkdir(parents=True, exist_ok=True)
+    shutil.copy2(ROOT / "src" / "core" / "localmed" / "keys" / "public.pem", DEST / "keys" / "public.pem")
+    (DEST / "licenses").mkdir(parents=True, exist_ok=True)
+    shutil.copy2(ROOT / "tools" / "license-issuer" / "samples" / "trial.lic", DEST / "licenses" / "trial.lic")
+    shutil.copy2(ROOT / "models_catalog.json", DEST / "models_catalog.json")
+    (DEST / "docs").mkdir(parents=True, exist_ok=True)
+    shutil.copy2(ROOT / "docs" / "licencias-modelos.md", DEST / "docs" / "licencias-modelos.md")
+    copy_tree(ROOT / "docs" / "licencias", DEST / "docs" / "licencias")
+    print(f"Módulos y base de conocimiento copiados a {DEST}")
+
     llama_dest = DEST / "llama"
     llama_dir = None if args.skip_llama else find_llama_dir(Path(args.llama))
     if llama_dir is None:

@@ -83,27 +83,75 @@ fn exe_name(base: &str) -> String {
     }
 }
 
+fn launch_log_path(data_dir: &Path) -> PathBuf {
+    data_dir.join("logs").join("core-launch.log")
+}
+
+fn append_launch_log(data_dir: &Path, message: &str) {
+    let log_dir = data_dir.join("logs");
+    let _ = fs::create_dir_all(&log_dir);
+    if let Ok(mut file) = OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(launch_log_path(data_dir))
+    {
+        use std::io::Write;
+        let _ = writeln!(file, "{message}");
+    }
+}
+
+fn default_data_dir() -> PathBuf {
+    if let Ok(explicit) = std::env::var("LOCALMED_DATA") {
+        return PathBuf::from(explicit);
+    }
+    #[cfg(windows)]
+    {
+        if let Ok(base) = std::env::var("LOCALAPPDATA") {
+            return PathBuf::from(base).join("com.localmed.desktop");
+        }
+    }
+    #[cfg(target_os = "macos")]
+    {
+        if let Ok(home) = std::env::var("HOME") {
+            return PathBuf::from(home)
+                .join("Library")
+                .join("Application Support")
+                .join("com.localmed.desktop");
+        }
+    }
+    std::env::temp_dir().join("com.localmed.desktop")
+}
+
 /// Busca el ejecutable del núcleo empaquetado (PyInstaller onedir) dentro de los recursos.
 fn find_core(resource_dir: &Path) -> Option<PathBuf> {
     let name = exe_name("localmed-core");
-    let candidates = [
+    let mut candidates = vec![
         resource_dir.join("localmed-core").join(&name),
         resource_dir.join("resources").join("localmed-core").join(&name),
         // Compatibilidad: sidecar de un solo archivo junto al ejecutable principal.
         resource_dir.join(&name),
     ];
+    if let Ok(exe) = std::env::current_exe() {
+        if let Some(dir) = exe.parent() {
+            candidates.push(dir.join("localmed-core").join(&name));
+            candidates.push(dir.join("resources").join("localmed-core").join(&name));
+            candidates.push(dir.join(&name));
+            // Bundle macOS: Contents/MacOS/<exe> -> Contents/Resources/localmed-core/
+            candidates.push(dir.join("..").join("Resources").join("localmed-core").join(&name));
+            candidates.push(dir.join("..").join("Resources").join(&name));
+        }
+    }
     candidates.into_iter().find(|p| p.is_file())
 }
 
 /// Busca la carpeta de llama.cpp (llama-server + sus bibliotecas) dentro de los recursos.
-fn find_llama_dir(resource_dir: &Path) -> Option<PathBuf> {
+fn llama_dir_if_present(base: &Path) -> Option<PathBuf> {
     let name = exe_name("llama-server");
-    let base = resource_dir.join("llama");
     if base.join(&name).is_file() {
-        return Some(base);
+        return Some(base.to_path_buf());
     }
     // Los tar.gz oficiales de Linux/macOS extraen en una subcarpeta llama-<build>/.
-    if let Ok(entries) = fs::read_dir(&base) {
+    if let Ok(entries) = fs::read_dir(base) {
         for entry in entries.flatten() {
             let p = entry.path();
             if p.is_dir() && p.join(&name).is_file() {
@@ -114,24 +162,116 @@ fn find_llama_dir(resource_dir: &Path) -> Option<PathBuf> {
     None
 }
 
-fn start_core(app: &tauri::App) -> Option<Child> {
-    let resource_dir = app.path().resource_dir().ok()?;
-    let core = match find_core(&resource_dir) {
-        Some(p) => p,
-        None => {
-            eprintln!("Localmed: no se encontró el núcleo en {}", resource_dir.display());
-            return None;
+fn find_llama_dir(resource_dir: &Path) -> Option<PathBuf> {
+    if let Some(found) = llama_dir_if_present(&resource_dir.join("llama")) {
+        return Some(found);
+    }
+    if let Ok(exe) = std::env::current_exe() {
+        if let Some(dir) = exe.parent() {
+            if let Some(found) = llama_dir_if_present(&dir.join("..").join("Resources").join("llama")) {
+                return Some(found);
+            }
         }
-    };
+    }
+    None
+}
 
-    // Datos escribibles del usuario (la carpeta de instalación puede ser de solo lectura).
+fn bundle_resources_dir() -> Option<PathBuf> {
+    let exe = std::env::current_exe().ok()?;
+    let dir = exe.parent()?;
+    let resources = dir.join("..").join("Resources");
+    let resources = resources.canonicalize().unwrap_or(resources);
+    if resources
+        .join("localmed-core")
+        .join(exe_name("localmed-core"))
+        .is_file()
+    {
+        Some(resources)
+    } else {
+        None
+    }
+}
+
+fn resolve_resource_dir(app: &tauri::AppHandle, data_dir: &Path) -> PathBuf {
+    // En el .app de macOS los módulos y el núcleo viven en Contents/Resources.
+    // Si resource_dir() apunta a Contents/MacOS, el núcleo arranca pero no carga módulos.
+    if let Some(resources) = bundle_resources_dir() {
+        return resources;
+    }
+    match app.path().resource_dir() {
+        Ok(path) if find_core(&path).is_some() || path.join("modules").is_dir() => path,
+        Ok(path) => {
+            append_launch_log(
+                data_dir,
+                &format!(
+                    "resource_dir {} no contiene el núcleo; se busca junto al ejecutable",
+                    path.display()
+                ),
+            );
+            std::env::current_exe()
+                .ok()
+                .and_then(|p| p.parent().map(|d| d.to_path_buf()))
+                .unwrap_or(path)
+        }
+        Err(err) => {
+            let fallback = std::env::current_exe()
+                .ok()
+                .and_then(|p| p.parent().map(|d| d.to_path_buf()))
+                .unwrap_or_else(|| PathBuf::from("."));
+            append_launch_log(
+                data_dir,
+                &format!("resource_dir no disponible ({err}); se usa {}", fallback.display()),
+            );
+            fallback
+        }
+    }
+}
+
+fn start_core(app: &tauri::AppHandle) -> Option<Child> {
     let data_dir = app
         .path()
         .app_local_data_dir()
-        .unwrap_or_else(|_| resource_dir.join("data"));
+        .unwrap_or_else(|_| default_data_dir());
     let _ = fs::create_dir_all(&data_dir);
+    let resource_dir = resolve_resource_dir(app, &data_dir);
+    let core = match find_core(&resource_dir) {
+        Some(p) => p,
+        None => {
+            let msg = format!(
+                "No se encontró localmed-core en {} ni junto a la aplicación",
+                resource_dir.display()
+            );
+            eprintln!("Localmed: {msg}");
+            append_launch_log(&data_dir, &msg);
+            return None;
+        }
+    };
+    append_launch_log(
+        &data_dir,
+        &format!(
+            "Iniciando núcleo {} resource_dir={}",
+            core.display(),
+            resource_dir.display()
+        ),
+    );
+
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        if let Ok(meta) = fs::metadata(&core) {
+            let mut perms = meta.permissions();
+            if perms.mode() & 0o111 == 0 {
+                perms.set_mode(perms.mode() | 0o755);
+                let _ = fs::set_permissions(&core, perms);
+                append_launch_log(&data_dir, "Se restauró el permiso de ejecución del núcleo");
+            }
+        }
+    }
 
     let mut cmd = Command::new(&core);
+    if let Some(core_dir) = core.parent() {
+        cmd.current_dir(core_dir);
+    }
     cmd.args(["--port", CORE_PORT])
         .env("LOCALMED_ROOT", &resource_dir)
         .env("LOCALMED_DATA", &data_dir)
@@ -201,12 +341,73 @@ fn start_core(app: &tauri::App) -> Option<Child> {
         Ok(child) => {
             #[cfg(windows)]
             bind_kill_on_close(&child);
+            append_launch_log(&data_dir, &format!("Núcleo iniciado pid={}", child.id()));
             Some(child)
         }
         Err(err) => {
-            eprintln!("Localmed: no se pudo iniciar el núcleo: {err}");
+            let msg = format!("No se pudo iniciar el núcleo {}: {err}", core.display());
+            eprintln!("Localmed: {msg}");
+            append_launch_log(&data_dir, &msg);
             None
         }
+    }
+}
+
+#[derive(serde::Serialize)]
+struct CoreDiagnostics {
+    log_dir: String,
+    core_log: String,
+    launch_log: String,
+    boot_log: String,
+    running: bool,
+}
+
+#[tauri::command]
+fn core_diagnostics(app: tauri::AppHandle, state: tauri::State<CoreProcess>) -> CoreDiagnostics {
+    let data_dir = app
+        .path()
+        .app_local_data_dir()
+        .unwrap_or_else(|_| default_data_dir());
+    let log_dir = data_dir.join("logs");
+    let running = state
+        .0
+        .lock()
+        .ok()
+        .and_then(|guard| guard.as_ref().map(|_| true))
+        .unwrap_or(false);
+    CoreDiagnostics {
+        log_dir: log_dir.display().to_string(),
+        core_log: log_dir.join("core.log").display().to_string(),
+        launch_log: launch_log_path(&data_dir).display().to_string(),
+        boot_log: log_dir.join("core-boot.log").display().to_string(),
+        running,
+    }
+}
+
+#[tauri::command]
+fn retry_core(app: tauri::AppHandle, state: tauri::State<CoreProcess>) -> Result<String, String> {
+    let data_dir = app
+        .path()
+        .app_local_data_dir()
+        .unwrap_or_else(|_| default_data_dir());
+    if let Ok(mut guard) = state.0.lock() {
+        if let Some(mut child) = guard.take() {
+            stop_core(&mut child);
+        }
+        let child = start_core(&app);
+        let started = child.is_some();
+        *guard = child;
+        if started {
+            append_launch_log(&data_dir, "Reintento de arranque del núcleo solicitado por la interfaz");
+            Ok(launch_log_path(&data_dir).display().to_string())
+        } else {
+            Err(format!(
+                "No se pudo reiniciar el núcleo. Revise {}",
+                launch_log_path(&data_dir).display()
+            ))
+        }
+    } else {
+        Err("No se pudo bloquear el estado del núcleo".into())
     }
 }
 
@@ -251,8 +452,9 @@ fn stop_core(child: &mut Child) {
 pub fn run() {
     tauri::Builder::default()
         .manage(CoreProcess(Mutex::new(None)))
+        .invoke_handler(tauri::generate_handler![core_diagnostics, retry_core])
         .setup(|app| {
-            let child = start_core(app);
+            let child = start_core(&app.handle());
             *app.state::<CoreProcess>().0.lock().unwrap() = child;
             Ok(())
         })

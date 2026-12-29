@@ -11,10 +11,13 @@ from pathlib import Path
 from urllib.request import urlopen
 
 TAG = "b13525"
+# llama.cpp dejó de publicar binarios macOS x64 a partir de b13190.
+INTEL_MAC_TAG = "b13171"
 ASSETS = {
     ("Windows", "AMD64"): f"https://github.com/ggml-org/llama.cpp/releases/download/{TAG}/llama-{TAG}-bin-win-cpu-x64.zip",
     ("Linux", "x86_64"): f"https://github.com/ggml-org/llama.cpp/releases/download/{TAG}/llama-{TAG}-bin-ubuntu-x64.tar.gz",
     ("Darwin", "arm64"): f"https://github.com/ggml-org/llama.cpp/releases/download/{TAG}/llama-{TAG}-bin-macos-arm64.tar.gz",
+    ("Darwin", "x86_64"): f"https://github.com/ggml-org/llama.cpp/releases/download/{INTEL_MAC_TAG}/llama-{INTEL_MAC_TAG}-bin-macos-x64.tar.gz",
 }
 
 

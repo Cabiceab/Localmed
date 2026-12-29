@@ -47,6 +47,43 @@ Sin ese par GGUF + mmproj, el informe declara que la imagen no fue leída.
 
 El instalador NSIS se genera en GitHub Actions (`windows-latest`). Los modelos se copian después junto a la app o en la carpeta `models/` del directorio de recursos.
 
+Si Windows SmartScreen avisa que el editor no se reconoce, pulse **Más información** y **Ejecutar de todas formas**. El instalador de CI no está firmado mientras no haya certificado Authenticode.
+
+La aplicación abre el núcleo en `127.0.0.1:8765`. El primer arranque puede tardar mientras Defender revisa `localmed-core.exe` y sus DLL. Si la ventana dice que no se pudo cargar el núcleo, use **Reintentar** y revise:
+
+- `%LOCALAPPDATA%\com.localmed.desktop\logs\core.log`
+- `%LOCALAPPDATA%\com.localmed.desktop\logs\core-launch.log`
+- `%LOCALAPPDATA%\com.localmed.desktop\logs\core-boot.log`
+
+La instalación habitual queda en `C:\Program Files\Localmed\`. El núcleo empaquetado es `localmed-core\localmed-core.exe`.
+
+## macOS
+
+El DMG se genera en GitHub Actions. El artefacto principal se llama `localmed-macos-dmg`.
+
+- Apple Silicon (M1 y posteriores): use `Localmed-macos-arm64.dmg`. Es un binario **arm64**.
+- Intel: si el job arm64 no produjo DMG, la CI publica `Localmed-macos-x86_64.dmg` (también dentro de `localmed-macos-dmg` y en `localmed-macos-dmg-x86_64`).
+- Esta beta **no incluye un DMG universal**. Descargue el archivo que coincida con su Mac.
+
+Los modelos se copian después junto a la app o en la carpeta `models/` del directorio de recursos.
+
+### App sin firmar (Gatekeeper)
+
+Si la CI no tiene certificados de Apple, el DMG lleva firma ad-hoc (no Developer ID ni notarización). macOS puede bloquear la primera apertura.
+
+1. Abra el DMG y arrastre `Localmed.app` a Aplicaciones.
+2. Intente abrir Localmed. Si aparece que no se puede verificar el desarrollador, vaya a **Ajustes del Sistema → Privacidad y seguridad** y pulse **Abrir de todos modos**.
+3. Si Gatekeeper sigue bloqueando la app descargada, quite la cuarentena y vuelva a abrirla:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Localmed.app
+open /Applications/Localmed.app
+```
+
+4. Active `tools/license-issuer/samples/trial.lic` o la licencia que le hayan entregado.
+
+La firma Developer ID y la notarización se describen en [comercializacion-y-firma.md](comercializacion-y-firma.md).
+
 ## Licencias
 
 La clave privada del emisor no se distribuye. Regenere el par antes de un uso comercial.

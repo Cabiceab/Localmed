@@ -8,20 +8,54 @@ let token = "";
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
+export type CoreDiagnostics = {
+  log_dir: string;
+  core_log: string;
+  launch_log: string;
+  boot_log: string;
+  running: boolean;
+};
+
+function defaultLogHint(): string {
+  const windows = typeof navigator !== "undefined" && /Windows/i.test(navigator.userAgent);
+  if (windows) {
+    return "%LOCALAPPDATA%\\com.localmed.desktop\\logs\\core.log";
+  }
+  return "~/Library/Application Support/com.localmed.desktop/logs/core.log";
+}
+
+export async function readCoreDiagnostics(): Promise<CoreDiagnostics | null> {
+  if (!IN_TAURI) return null;
+  try {
+    const { invoke } = await import("@tauri-apps/api/core");
+    return await invoke<CoreDiagnostics>("core_diagnostics");
+  } catch {
+    return null;
+  }
+}
+
+export async function retryCore(): Promise<void> {
+  if (!IN_TAURI) return;
+  const { invoke } = await import("@tauri-apps/api/core");
+  await invoke("retry_core");
+}
+
 export async function bootstrap(): Promise<void> {
-  // El núcleo (y el modelo) tardan unos segundos en arrancar después de abrir la
-  // app; se reintenta durante ~90 s antes de mostrar un error.
+  // El primer arranque en Windows puede tardar: Defender revisa el núcleo y,
+  // si hay un GGUF, llama-server carga el modelo. Se reintenta ~3 minutos.
   let res: Response | null = null;
-  const deadline = Date.now() + (IN_TAURI ? 90_000 : 5_000);
+  const deadline = Date.now() + (IN_TAURI ? 180_000 : 5_000);
   for (;;) {
     try {
       res = await fetch(`${API}/api/v1/session`);
       break;
     } catch (err) {
       if (Date.now() > deadline) {
+        const diag = await readCoreDiagnostics();
+        const logPath = diag?.core_log || defaultLogHint();
         throw new Error(
           IN_TAURI
-            ? "No se pudo conectar con el núcleo local (127.0.0.1:8765). Revise el registro en la carpeta de datos de Localmed (logs/core.log)."
+            ? `No se pudo conectar con el núcleo local (127.0.0.1:8765). Revise el registro: ${logPath}`
             : String(err)
         );
       }
