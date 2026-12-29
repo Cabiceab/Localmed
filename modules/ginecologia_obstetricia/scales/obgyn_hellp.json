@@ -1,0 +1,77 @@
+{
+  "id": "obgyn_hellp",
+  "name": "Criterios de Tennessee para síndrome HELLP",
+  "kind": "sum",
+  "citation": "Sibai BM. The HELLP syndrome: much ado about nothing? Am J Obstet Gynecol. 1990;162:311-316. Criterios de Tennessee: hemólisis, enzimas hepáticas elevadas y plaquetas bajas.",
+  "source_refs": [
+    "G01",
+    "G27"
+  ],
+  "population": "Gestante o puérpera con sospecha de preeclampsia o HELLP",
+  "inputs": [
+    {
+      "id": "hemolysis",
+      "label": "Hemólisis: LDH ≥ 600 UI/L, bilirrubina ≥ 1.2 mg/dL o frotis anormal",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "elevated_liver",
+      "label": "AST o ALT ≥ 70 UI/L",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "low_platelets",
+      "label": "Plaquetas < 100.000/μL",
+      "type": "boolean",
+      "required": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "hellp_h",
+      "label": "Hemólisis",
+      "points": 1,
+      "when": {
+        "field": "hemolysis",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "hellp_el",
+      "label": "Enzimas hepáticas elevadas",
+      "points": 1,
+      "when": {
+        "field": "elevated_liver",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "hellp_lp",
+      "label": "Plaquetas bajas",
+      "points": 1,
+      "when": {
+        "field": "low_platelets",
+        "op": "truthy"
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 2,
+      "severity": "moderate",
+      "interpretation": "HELLP incompleto (1 o 2 criterios de Tennessee). No descarta enfermedad grave.",
+      "action": "Repetir laboratorios, vigilar y manejar como preeclampsia con criterios de severidad si el cuadro clínico lo indica."
+    },
+    {
+      "min": 3,
+      "max": 3,
+      "severity": "critical",
+      "interpretation": "HELLP completo: los 3 criterios de Tennessee.",
+      "action": "Hospitalizar, sulfato de magnesio, estabilizar y planear la terminación del embarazo en un nivel con capacidad obstétrica y hematológica."
+    }
+  ],
+  "notes": "Los cortes de laboratorio pueden variar según el método local. Mississippi clasifica por plaquetas y no reemplaza Tennessee."
+}

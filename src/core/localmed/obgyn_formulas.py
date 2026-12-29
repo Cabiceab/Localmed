@@ -61,7 +61,104 @@ def obgyn_rmi1(inputs: dict[str, Any]) -> tuple[float | None, list[dict[str, Any
     return score, details, []
 
 
+def obgyn_naegele(inputs: dict[str, Any]) -> tuple[float | None, list[dict[str, Any]], list[str]]:
+    """Edad gestacional por regla de Naegele: FPP = FUM + 7 días − 3 meses + 1 año.
+
+    Devuelve días de gestación en la fecha de consulta. La FUM solo es fiable si los
+    ciclos son regulares; la ecografía del primer trimestre prevalece si hay discordancia
+    (ACOG Committee Opinion 700, 2017, reafirmada).
+    """
+    from datetime import date, timedelta
+
+    fum_raw = str(inputs.get("fum") or "").strip()
+    consulta_raw = str(inputs.get("fecha_consulta") or "").strip()
+    missing: list[str] = []
+    try:
+        fum = date.fromisoformat(fum_raw)
+    except ValueError:
+        fum = None
+        missing.append("Fecha de última menstruación (AAAA-MM-DD)")
+    try:
+        consulta = date.fromisoformat(consulta_raw) if consulta_raw else date.today()
+    except ValueError:
+        consulta = None
+        missing.append("Fecha de consulta (AAAA-MM-DD)")
+    if missing or fum is None or consulta is None:
+        return None, [], missing
+    if consulta < fum:
+        return None, [], ["La fecha de consulta es anterior a la FUM"]
+    # Regla de Naegele: FPP = FUM + 7 días, mes − 3, año + 1.
+    month = fum.month - 3
+    year = fum.year
+    if month <= 0:
+        month += 12
+        year -= 1
+    year += 1
+    day = fum.day
+    # Ajuste si el día no existe en el mes destino (p. ej. 31).
+    while True:
+        try:
+            fpp = date(year, month, day) + timedelta(days=7)
+            break
+        except ValueError:
+            day -= 1
+    dias = (consulta - fum).days
+    semanas = dias // 7
+    resto = dias % 7
+    details = [
+        {"label": "Días desde la FUM", "points": dias, "matched": True},
+        {"label": f"Edad gestacional {semanas}+{resto} semanas", "points": semanas, "matched": True},
+        {"label": f"Fecha probable de parto (Naegele): {fpp.isoformat()}", "points": 0, "matched": True},
+    ]
+    return float(dias), details, []
+
+
+def obgyn_iota_simple(inputs: dict[str, Any]) -> tuple[str | None, list[dict[str, Any]], list[str]]:
+    """Reglas simples IOTA (Timmerman 2008): benigna, maligna o no concluyente.
+
+    B1-B5 sugieren benignidad; M1-M5 sugieren malignidad.
+    Solo reglas B → benigna. Solo reglas M → maligna. Ambas o ninguna → no concluyente.
+    """
+    benign_keys = ["b1", "b2", "b3", "b4", "b5"]
+    malign_keys = ["m1", "m2", "m3", "m4", "m5"]
+    labels = {
+        "b1": "B1 lesión unilocular",
+        "b2": "B2 componente sólido < 7 mm",
+        "b3": "B3 sombra acústica",
+        "b4": "B4 tumor multilocular liso < 100 mm",
+        "b5": "B5 sin flujo Doppler",
+        "m1": "M1 tumor sólido irregular",
+        "m2": "M2 ascitis",
+        "m3": "M3 ≥ 4 estructuras papilares",
+        "m4": "M4 tumor multilocular sólido irregular ≥ 100 mm",
+        "m5": "M5 flujo Doppler muy intenso",
+    }
+
+    def truthy(value: Any) -> bool:
+        if isinstance(value, bool):
+            return value
+        return str(value or "").strip().lower() in {"1", "true", "si", "sí", "yes", "on"}
+
+    # Al menos una regla debe estar respondida; si todas faltan, no se clasifica.
+    answered = [key for key in benign_keys + malign_keys if inputs.get(key) not in (None, "")]
+    if not answered:
+        return None, [], ["Reglas ecográficas IOTA (B1–B5 y M1–M5)"]
+    b_hits = [key for key in benign_keys if truthy(inputs.get(key))]
+    m_hits = [key for key in malign_keys if truthy(inputs.get(key))]
+    details = [{"label": labels[key], "points": 1, "matched": True} for key in b_hits + m_hits]
+    if b_hits and not m_hits:
+        result = "benigna"
+    elif m_hits and not b_hits:
+        result = "maligna"
+    else:
+        result = "no_concluyente"
+    details.append({"label": f"Clasificación IOTA: {result}", "points": 0, "matched": True})
+    return result, details, []
+
+
 OBGYN_FORMULAS = {
     "obgyn_shock_index": obgyn_shock_index,
     "obgyn_rmi1": obgyn_rmi1,
+    "obgyn_naegele": obgyn_naegele,
+    "obgyn_iota_simple": obgyn_iota_simple,
 }

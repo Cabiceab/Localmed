@@ -1,0 +1,263 @@
+{
+  "id": "obgyn_vte_rcog",
+  "name": "Riesgo de TEV antenatal (RCOG Green-top 37a)",
+  "kind": "sum",
+  "citation": "RCOG Green-top Guideline No. 37a, 2015, enmienda 2023. Declaración interina de septiembre de 2026: IMC ≥ 50 puntúa 4. Puntaje ≥ 4: considerar HBPM desde el primer trimestre. Puntaje 3: considerar desde la semana 28.",
+  "source_refs": [
+    "G46"
+  ],
+  "population": "Gestantes en valoración de riesgo de tromboembolismo venoso",
+  "inputs": [
+    {
+      "id": "prev_vte",
+      "label": "TEV previo, excepto un evento único por cirugía mayor",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "prev_vte_surgery",
+      "label": "TEV previo provocado solo por cirugía mayor",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "high_thrombophilia",
+      "label": "Trombofilia de alto riesgo",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "comorbidity",
+      "label": "Comorbilidad médica (cáncer, falla cardíaca, LES activo, EII, síndrome nefrótico, anemia falciforme, uso de drogas IV)",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "family_vte",
+      "label": "Familiar de primer grado con TEV no provocado o asociado a estrógeno",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "low_thrombophilia",
+      "label": "Trombofilia de bajo riesgo sin TEV",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "age_35",
+      "label": "Edad mayor de 35 años",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "bmi_30",
+      "label": "IMC 30-39",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "bmi_40",
+      "label": "IMC 40-49",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "bmi_50",
+      "label": "IMC ≥ 50",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "parity_3",
+      "label": "Paridad ≥ 3",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "smoker",
+      "label": "Tabaquismo",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "varicose",
+      "label": "Várices gruesas",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "preeclampsia",
+      "label": "Preeclampsia en el embarazo actual",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "multiple",
+      "label": "Embarazo múltiple",
+      "type": "boolean",
+      "required": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "vte_prev_vte",
+      "label": "TEV previo, excepto un evento único por cirugía mayor",
+      "points": 4,
+      "when": {
+        "field": "prev_vte",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "vte_prev_vte_surgery",
+      "label": "TEV previo provocado solo por cirugía mayor",
+      "points": 3,
+      "when": {
+        "field": "prev_vte_surgery",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "vte_high_thrombophilia",
+      "label": "Trombofilia de alto riesgo",
+      "points": 3,
+      "when": {
+        "field": "high_thrombophilia",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "vte_comorbidity",
+      "label": "Comorbilidad médica (cáncer, falla cardíaca, LES activo, EII, síndrome nefrótico, anemia falciforme, uso de drogas IV)",
+      "points": 3,
+      "when": {
+        "field": "comorbidity",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "vte_family_vte",
+      "label": "Familiar de primer grado con TEV no provocado o asociado a estrógeno",
+      "points": 1,
+      "when": {
+        "field": "family_vte",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "vte_low_thrombophilia",
+      "label": "Trombofilia de bajo riesgo sin TEV",
+      "points": 1,
+      "when": {
+        "field": "low_thrombophilia",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "vte_age_35",
+      "label": "Edad mayor de 35 años",
+      "points": 1,
+      "when": {
+        "field": "age_35",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "vte_bmi_30",
+      "label": "IMC 30-39",
+      "points": 1,
+      "when": {
+        "field": "bmi_30",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "vte_bmi_40",
+      "label": "IMC 40-49",
+      "points": 2,
+      "when": {
+        "field": "bmi_40",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "vte_bmi_50",
+      "label": "IMC ≥ 50",
+      "points": 4,
+      "when": {
+        "field": "bmi_50",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "vte_parity_3",
+      "label": "Paridad ≥ 3",
+      "points": 1,
+      "when": {
+        "field": "parity_3",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "vte_smoker",
+      "label": "Tabaquismo",
+      "points": 1,
+      "when": {
+        "field": "smoker",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "vte_varicose",
+      "label": "Várices gruesas",
+      "points": 1,
+      "when": {
+        "field": "varicose",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "vte_preeclampsia",
+      "label": "Preeclampsia en el embarazo actual",
+      "points": 1,
+      "when": {
+        "field": "preeclampsia",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "vte_multiple",
+      "label": "Embarazo múltiple",
+      "points": 1,
+      "when": {
+        "field": "multiple",
+        "op": "truthy"
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 2,
+      "severity": "low",
+      "interpretation": "Puntaje antenatal ≤ 2: no alcanza el umbral de tromboprofilaxis de la guía.",
+      "action": "Reevaluar si hay ingreso, inmovilidad u otro factor nuevo."
+    },
+    {
+      "min": 3,
+      "max": 3,
+      "severity": "moderate",
+      "interpretation": "Puntaje antenatal 3: considerar HBPM desde la semana 28.",
+      "action": "Confirmar ausencia de contraindicación de anticoagulación y planear profilaxis posparto."
+    },
+    {
+      "min": 4,
+      "max": 30,
+      "severity": "high",
+      "interpretation": "Puntaje antenatal ≥ 4: considerar HBPM desde el primer trimestre.",
+      "action": "Remitir o iniciar profilaxis según disponibilidad de HBPM y riesgo de sangrado. Reevaluar en el parto y el puerperio."
+    }
+  ],
+  "notes": "No marcar a la vez IMC 30-39, 40-49 y ≥ 50. La guía completa incluye más factores intraparto y posparto. La declaración de 2026 es interina."
+}

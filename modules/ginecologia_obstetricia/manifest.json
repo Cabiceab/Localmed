@@ -1,7 +1,7 @@
 {
   "id": "ginecologia_obstetricia",
   "name": "Ginecología y Obstetricia",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Apoyo a la decisión clínica 100 % offline para Ginecología, Obstetricia y subespecialidades: control prenatal, urgencias gineco-obstétricas, banderas rojas maternas, escalas determinísticas, tamizaje oncológico, endocrinología reproductiva, uroginecología, mastología, climaterio, anticoncepción OMS MEC y cirugía ginecológica.",
   "license_feature": "module.ginecologia_obstetricia",
   "input_schema": "schemas/input.schema.json",
@@ -35,7 +35,17 @@
       "scales/obgyn_preeclampsia_severidad.json",
       "scales/obgyn_meows.json",
       "scales/obgyn_shock_index.json",
-      "scales/obgyn_rmi1.json"
+      "scales/obgyn_rmi1.json",
+      "scales/obgyn_puqe.json",
+      "scales/obgyn_amsel.json",
+      "scales/obgyn_apgar.json",
+      "scales/obgyn_hellp.json",
+      "scales/obgyn_iadpsg.json",
+      "scales/obgyn_ferriman.json",
+      "scales/obgyn_rotterdam.json",
+      "scales/obgyn_vte_rcog.json",
+      "scales/obgyn_naegele.json",
+      "scales/obgyn_iota.json"
     ],
     "checklists": [
       "checklists/obgyn_control_prenatal_3280.json",
