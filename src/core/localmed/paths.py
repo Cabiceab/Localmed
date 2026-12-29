@@ -11,22 +11,55 @@ def _frozen_root() -> Path | None:
     return None
 
 
+def _has_modules(path: Path) -> bool:
+    modules = path / "modules"
+    return modules.is_dir() and any(modules.glob("*/manifest.json"))
+
+
+def _root_with_modules(root: Path) -> Path:
+    """Si LOCALMED_ROOT no trae modules/, busca el onedir de PyInstaller o el bundle."""
+    root = root.expanduser().resolve()
+    if _has_modules(root):
+        return root
+    candidates = [
+        root / "_internal",
+        root / "localmed-core" / "_internal",
+        root / "localmed-core",
+        root / "Resources",
+        # Bundle macOS: LOCALMED_ROOT puede llegar como Contents/MacOS.
+        root / ".." / "Resources",
+        root.parent / "Resources",
+        root / ".." / "Resources" / "localmed-core" / "_internal",
+    ]
+    frozen = _frozen_root()
+    if frozen:
+        candidates.extend([frozen / "_internal", frozen, frozen.parent])
+        meipass = getattr(sys, "_MEIPASS", None)
+        if meipass:
+            candidates.append(Path(meipass))
+    if root.is_dir():
+        for manifest in root.glob("**/modules/*/manifest.json"):
+            candidates.append(manifest.parent.parent.parent)
+            break
+    for candidate in candidates:
+        try:
+            resolved = candidate.expanduser().resolve()
+        except OSError:
+            continue
+        if _has_modules(resolved):
+            return resolved
+    return root
+
+
 def repo_root() -> Path:
     env = os.environ.get("LOCALMED_ROOT")
     if env:
-        return Path(env).expanduser().resolve()
+        return _root_with_modules(Path(env))
     frozen = _frozen_root()
     if frozen:
         # PyInstaller onedir: resources live next to the binary, in _internal
         # (PyInstaller >= 6) or one level up.
-        meipass = getattr(sys, "_MEIPASS", None)
-        candidates = [frozen, frozen / "_internal", frozen.parent, frozen / "resources"]
-        if meipass:
-            candidates.insert(1, Path(meipass))
-        for candidate in candidates:
-            if (candidate / "modules").is_dir():
-                return candidate
-        return frozen
+        return _root_with_modules(frozen)
     # src/core/localmed/paths.py -> repo root
     return Path(__file__).resolve().parents[3]
 

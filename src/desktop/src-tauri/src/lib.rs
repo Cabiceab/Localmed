@@ -176,26 +176,64 @@ fn find_llama_dir(resource_dir: &Path) -> Option<PathBuf> {
     None
 }
 
-fn start_core(app: &tauri::AppHandle) -> Option<Child> {
-    let data_dir = app
-        .path()
-        .app_local_data_dir()
-        .unwrap_or_else(|_| default_data_dir());
-    let _ = fs::create_dir_all(&data_dir);
-    let resource_dir = match app.path().resource_dir() {
-        Ok(path) => path,
+fn bundle_resources_dir() -> Option<PathBuf> {
+    let exe = std::env::current_exe().ok()?;
+    let dir = exe.parent()?;
+    let resources = dir.join("..").join("Resources");
+    let resources = resources.canonicalize().unwrap_or(resources);
+    if resources
+        .join("localmed-core")
+        .join(exe_name("localmed-core"))
+        .is_file()
+    {
+        Some(resources)
+    } else {
+        None
+    }
+}
+
+fn resolve_resource_dir(app: &tauri::AppHandle, data_dir: &Path) -> PathBuf {
+    // En el .app de macOS los módulos y el núcleo viven en Contents/Resources.
+    // Si resource_dir() apunta a Contents/MacOS, el núcleo arranca pero no carga módulos.
+    if let Some(resources) = bundle_resources_dir() {
+        return resources;
+    }
+    match app.path().resource_dir() {
+        Ok(path) if find_core(&path).is_some() || path.join("modules").is_dir() => path,
+        Ok(path) => {
+            append_launch_log(
+                data_dir,
+                &format!(
+                    "resource_dir {} no contiene el núcleo; se busca junto al ejecutable",
+                    path.display()
+                ),
+            );
+            std::env::current_exe()
+                .ok()
+                .and_then(|p| p.parent().map(|d| d.to_path_buf()))
+                .unwrap_or(path)
+        }
         Err(err) => {
             let fallback = std::env::current_exe()
                 .ok()
                 .and_then(|p| p.parent().map(|d| d.to_path_buf()))
                 .unwrap_or_else(|| PathBuf::from("."));
             append_launch_log(
-                &data_dir,
+                data_dir,
                 &format!("resource_dir no disponible ({err}); se usa {}", fallback.display()),
             );
             fallback
         }
-    };
+    }
+}
+
+fn start_core(app: &tauri::AppHandle) -> Option<Child> {
+    let data_dir = app
+        .path()
+        .app_local_data_dir()
+        .unwrap_or_else(|_| default_data_dir());
+    let _ = fs::create_dir_all(&data_dir);
+    let resource_dir = resolve_resource_dir(app, &data_dir);
     let core = match find_core(&resource_dir) {
         Some(p) => p,
         None => {

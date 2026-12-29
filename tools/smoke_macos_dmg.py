@@ -221,8 +221,13 @@ def main() -> int:
             dump_failure(dest_app, work, proc, log_path)
             raise
         print("health:", health)
+        resources = dest_app / "Contents" / "Resources"
+        print(" resources:", sorted(p.name for p in resources.iterdir()) if resources.is_dir() else "(sin Resources)")
         if health.get("status") != "ok":
             raise SystemExit(f"Health inesperado: {health}")
+        if not health.get("modules_loaded"):
+            dump_failure(dest_app, work, proc, log_path)
+            raise SystemExit(f"El núcleo arrancó sin módulos: {health.get('modules_loaded')}")
 
         session = request("/api/v1/session")
         token = session["token"]
