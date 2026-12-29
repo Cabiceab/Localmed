@@ -1,0 +1,19 @@
+{
+  "id": "atlanta",
+  "name": "Atlanta revisada 2012 — gravedad",
+  "kind": "formula",
+  "formula": "atlanta",
+  "citation": "Banks PA et al. Gut. 2013;62:102-111. Leve: sin falla orgánica ni complicación. Moderadamente grave: falla orgánica transitoria (< 48 h) o complicación local. Grave: falla orgánica persistente (> 48 h).",
+  "inputs": [
+    {"id": "severity", "label": "Gravedad", "type": "select", "options": [
+      {"value": "LEVE", "label": "Leve"},
+      {"value": "MODERADA", "label": "Moderadamente grave"},
+      {"value": "GRAVE", "label": "Grave"}
+    ]}
+  ],
+  "bands": [
+    {"id": "LEVE", "severity": "low", "interpretation": "Pancreatitis leve.", "action": "Hidratación, analgesia y vía oral temprana si tolera."},
+    {"id": "MODERADA", "severity": "moderate", "interpretation": "Pancreatitis moderadamente grave.", "action": "Vigilancia estrecha. Imagen si no mejora en 48–72 h."},
+    {"id": "GRAVE", "severity": "critical", "interpretation": "Pancreatitis grave por falla orgánica persistente.", "action": "Nivel con cuidado intensivo. No antibiótico profiláctico de rutina (ACG 2024)."}
+  ]
+}

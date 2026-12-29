@@ -1,0 +1,20 @@
+{
+  "id": "lrinec",
+  "name": "LRINEC",
+  "kind": "formula",
+  "formula": "lrinec",
+  "citation": "Wong CH et al. Crit Care Med. 2004;32:1535-1541. WSES/SIS-E 2018: ≥ 6 eleva la sospecha y ≥ 8 es muy sugestivo, pero un puntaje bajo no descarta infección necrosante.",
+  "inputs": [
+    {"id": "crp_mg_l", "label": "PCR", "type": "number", "unit": "mg/L", "required": true},
+    {"id": "wbc_10e9", "label": "Leucocitos", "type": "number", "unit": "×10⁹/L", "required": true},
+    {"id": "hemoglobin_g_dl", "label": "Hemoglobina", "type": "number", "unit": "g/dL", "required": true},
+    {"id": "sodium_mmol_l", "label": "Sodio", "type": "number", "unit": "mmol/L", "required": true},
+    {"id": "creatinine_mg_dl", "label": "Creatinina", "type": "number", "unit": "mg/dL", "required": true},
+    {"id": "glucose_mg_dl", "label": "Glucosa", "type": "number", "unit": "mg/dL", "required": true}
+  ],
+  "bands": [
+    {"min": 0, "max": 5, "severity": "low", "interpretation": "LRINEC ≤ 5. Riesgo bajo según el puntaje, no descarta fascitis.", "action": "Si el dolor es desproporcionado o progresa, tratar como necrosante aunque el puntaje sea bajo."},
+    {"min": 6, "max": 7, "severity": "moderate", "interpretation": "LRINEC 6–7. Sospecha intermedia.", "action": "Valoración quirúrgica urgente. No retrasar la exploración por el laboratorio."},
+    {"min": 8, "max": 13, "severity": "high", "interpretation": "LRINEC ≥ 8. Alta sospecha de infección necrosante.", "action": "Control de foco quirúrgico lo antes posible, idealmente dentro de 12 h, y antibiótico con cobertura antitoxina."}
+  ]
+}
