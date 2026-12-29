@@ -1,0 +1,29 @@
+{
+  "id": "nyha",
+  "name": "Clase funcional NYHA",
+  "kind": "sum",
+  "citation": "New York Heart Association functional classification. Solo aplica a insuficiencia cardíaca conocida. Pendiente de revisión médica.",
+  "inputs": [
+    {
+      "id": "nyha_class",
+      "label": "Clase NYHA",
+      "type": "select",
+      "options": [
+        {"value": "1", "label": "I — sin limitación"},
+        {"value": "2", "label": "II — síntomas con actividad ordinaria"},
+        {"value": "3", "label": "III — síntomas con menos que actividad ordinaria"},
+        {"value": "4", "label": "IV — síntomas en reposo"}
+      ]
+    }
+  ],
+  "rules": [
+    {"id": "n1", "label": "NYHA I", "points": 1, "when": {"field": "nyha_class", "op": "eq", "value": "1"}},
+    {"id": "n2", "label": "NYHA II", "points": 2, "when": {"field": "nyha_class", "op": "eq", "value": "2"}},
+    {"id": "n3", "label": "NYHA III", "points": 3, "when": {"field": "nyha_class", "op": "eq", "value": "3"}},
+    {"id": "n4", "label": "NYHA IV", "points": 4, "when": {"field": "nyha_class", "op": "eq", "value": "4"}}
+  ],
+  "bands": [
+    {"min": 1, "max": 2, "severity": "low", "interpretation": "NYHA I–II.", "action": "Correlacionar con el cuadro de insuficiencia cardíaca."},
+    {"min": 3, "max": 4, "severity": "high", "interpretation": "NYHA III–IV.", "action": "Valorar descompensación y nivel de atención."}
+  ]
+}

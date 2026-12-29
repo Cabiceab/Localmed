@@ -1,0 +1,4047 @@
+{
+  "estado": "borrador_pendiente_revision_medica",
+  "cases": [
+    {
+      "id": "CEF-01",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor de cabeza",
+        "history_present_illness": "desde ayer, pulsatil, con nauseas"
+      },
+      "must_include": [
+        "Migraña",
+        "Cefalea tensional"
+      ],
+      "must_not_include": [
+        "Insuficiencia cardíaca",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CEF-02",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor de cabeza y vomito",
+        "history_present_illness": "fotofobia y nauseas, niega fiebre"
+      },
+      "must_include": [
+        "Migraña",
+        "Hemorragia subaracnoidea",
+        "Meningitis"
+      ],
+      "must_not_include": [
+        "Insuficiencia cardíaca",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CEF-03",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor de caberza",
+        "history_present_illness": "opresiva en banda, sin vomito"
+      },
+      "must_include": [
+        "Cefalea tensional",
+        "Migraña"
+      ],
+      "must_not_include": [
+        "Insuficiencia cardíaca",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CEF-04",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "cefalea",
+        "history_present_illness": "peor dolor de su vida, inicio subito, vomito"
+      },
+      "must_include": [
+        "Hemorragia subaracnoidea"
+      ],
+      "must_not_include": [
+        "Insuficiencia cardíaca",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "trueno"
+      ]
+    },
+    {
+      "id": "CEF-05",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor de cabeza",
+        "history_present_illness": "fiebre, rigidez de nuca, fotofobia"
+      },
+      "must_include": [
+        "Meningitis"
+      ],
+      "must_not_include": [
+        "Insuficiencia cardíaca",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "Meningismo"
+      ]
+    },
+    {
+      "id": "CEF-06",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "cefalea intensa",
+        "history_present_illness": "vomito matutino, papiledema"
+      },
+      "must_include": [
+        "Hipertensión intracraneana"
+      ],
+      "must_not_include": [
+        "Insuficiencia cardíaca",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "papiledema"
+      ]
+    },
+    {
+      "id": "CEF-07",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor de cabeza",
+        "history_present_illness": "debilidad de un lado, dificultad para hablar"
+      },
+      "must_include": [
+        "Hemorragia subaracnoidea",
+        "Hipertensión intracraneana"
+      ],
+      "must_not_include": [
+        "Insuficiencia cardíaca",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "Déficit"
+      ]
+    },
+    {
+      "id": "CEF-08",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "cefalea",
+        "history_present_illness": "embarazada de 32 semanas, ve luces, presion alta",
+        "pregnancy_status": "embarazada"
+      },
+      "must_include": [
+        "Preeclampsia"
+      ],
+      "must_not_include": [
+        "Insuficiencia cardíaca",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "embarazo"
+      ]
+    },
+    {
+      "id": "CEF-09",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor de cabeza",
+        "history_present_illness": "ojo rojo, ve halos, nauseas"
+      },
+      "must_include": [
+        "Glaucoma"
+      ],
+      "must_not_include": [
+        "Insuficiencia cardíaca",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "Ojo rojo"
+      ]
+    },
+    {
+      "id": "CEF-10",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "cefalea",
+        "history_present_illness": "toda la familia con dolor de cabeza, brasero en la pieza"
+      },
+      "must_include": [
+        "monóxido"
+      ],
+      "must_not_include": [
+        "Insuficiencia cardíaca",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "monóxido"
+      ]
+    },
+    {
+      "id": "CEF-11",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor de cabeza",
+        "history_present_illness": "congestion nasal y dolor facial"
+      },
+      "must_include": [
+        "Sinusitis"
+      ],
+      "must_not_include": [
+        "Insuficiencia cardíaca",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CEF-12",
+      "module": "medicina-interna",
+      "input": {
+        "age": 68,
+        "sex": "F",
+        "chief_complaint": "cefalea nueva",
+        "history_present_illness": "tiene 68 años, dolor de cuero cabelludo"
+      },
+      "must_include": [
+        "Arteritis"
+      ],
+      "must_not_include": [
+        "Insuficiencia cardíaca",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CEF-13",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 27,
+        "sex": "F",
+        "chief_complaint": "dolor de cabeza",
+        "history_present_illness": "posparto dia 5, cefalea intensa",
+        "pregnancy_status": "posparto"
+      },
+      "must_include": [
+        "Preeclampsia",
+        "Trombosis venosa cerebral"
+      ],
+      "must_not_include": [
+        "Insuficiencia cardíaca",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CEF-14",
+      "module": "pediatria",
+      "input": {
+        "age": 8,
+        "sex": "F",
+        "chief_complaint": "dolor de cabeza",
+        "history_present_illness": "nino de 8 anos, vomito y fiebre, rigidez de nuca",
+        "weight_kg": 26
+      },
+      "must_include": [
+        "Meningitis"
+      ],
+      "must_not_include": [
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": [
+        "Meningismo"
+      ]
+    },
+    {
+      "id": "CEF-15",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "jaqueca",
+        "history_present_illness": "desde hace anos, siempre igual, sin banderas"
+      },
+      "must_include": [
+        "Migraña"
+      ],
+      "must_not_include": [
+        "Insuficiencia cardíaca",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "DT-01",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor toracico opresivo",
+        "history_present_illness": "irradiado a brazo izquierdo, diaforesis"
+      },
+      "must_include": [
+        "Síndrome coronario agudo",
+        "Síndrome aórtico"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": [
+        "coronario"
+      ]
+    },
+    {
+      "id": "DT-02",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor de pecho",
+        "history_present_illness": "desgarrante a la espalda"
+      },
+      "must_include": [
+        "Síndrome aórtico"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": [
+        "disección"
+      ]
+    },
+    {
+      "id": "DT-03",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor toracico",
+        "history_present_illness": "pleuritico, disnea subita, pierna hinchada"
+      },
+      "must_include": [
+        "Tromboembolismo pulmonar"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "DT-04",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor precordial",
+        "history_present_illness": "fiebre y tos"
+      },
+      "must_include": [
+        "Neumonía",
+        "Síndrome coronario"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "DT-05",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor en el pecho",
+        "history_present_illness": "subito, falta de aire, no se oye un pulmon"
+      },
+      "must_include": [
+        "Neumotórax"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "DT-06",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor toracico",
+        "history_present_illness": "cambia al acostarse, despues de un virus"
+      },
+      "must_include": [
+        "Pericarditis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "DIS-01",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dificultad para respirar",
+        "history_present_illness": "asma conocida, sibilancias"
+      },
+      "must_include": [
+        "Crisis asmática"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "DIS-02",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "disnea",
+        "history_present_illness": "epoc, aumento de esputo"
+      },
+      "must_include": [
+        "EPOC"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "DIS-03",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "tos y fiebre",
+        "history_present_illness": "disnea, crepitantes, spo2 88",
+        "vitals": {
+          "spo2": 88,
+          "temp": 38.8
+        }
+      },
+      "must_include": [
+        "Neumonía"
+      ],
+      "must_not_include": [
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": [
+        "Hipoxemia"
+      ]
+    },
+    {
+      "id": "DIS-04",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "ahogo",
+        "history_present_illness": "ortopnea, edema, falla cardiaca previa"
+      },
+      "must_include": [
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "DIS-05",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "falta de aire",
+        "history_present_illness": "subita, dolor al respirar"
+      },
+      "must_include": [
+        "Tromboembolismo pulmonar",
+        "Neumotórax"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "DIS-06",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "disnea",
+        "history_present_illness": "ronchas, hinchazon de labios, picadura"
+      },
+      "must_include": [
+        "Anafilaxia"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "heart"
+      ],
+      "must_flags": [
+        "Anafilaxia"
+      ]
+    },
+    {
+      "id": "DIS-07",
+      "module": "pediatria",
+      "input": {
+        "age": 1,
+        "sex": "F",
+        "chief_complaint": "dificultad respiratoria",
+        "history_present_illness": "lactante con sibilancias y tos",
+        "age_months": 8,
+        "weight_kg": 8
+      },
+      "must_include": [
+        "Bronquiolitis"
+      ],
+      "must_not_include": [
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "DIS-08",
+      "module": "pediatria",
+      "input": {
+        "age": 3,
+        "sex": "F",
+        "chief_complaint": "respira rapido",
+        "history_present_illness": "fiebre y tiraje",
+        "weight_kg": 14,
+        "vitals": {
+          "spo2": 89
+        }
+      },
+      "must_include": [
+        "Neumonía"
+      ],
+      "must_not_include": [
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": [
+        "respiratoria"
+      ]
+    },
+    {
+      "id": "DIS-09",
+      "module": "pediatria",
+      "input": {
+        "age": 2,
+        "sex": "F",
+        "chief_complaint": "tos perruna",
+        "history_present_illness": "estridor",
+        "weight_kg": 12
+      },
+      "must_include": [
+        "Crup"
+      ],
+      "must_not_include": [
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "ABD-01",
+      "module": "cirugia-general",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor abdominal",
+        "history_present_illness": "dolor periumbilical que migro a fosa iliaca derecha, anorexia"
+      },
+      "must_include": [
+        "Apendicitis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "ABD-02",
+      "module": "cirugia-general",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor en hipocondrio derecho",
+        "history_present_illness": "despues de comida grasa, vomito"
+      },
+      "must_include": [
+        "Colecistitis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "ABD-03",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor abdominal",
+        "history_present_illness": "ictericia, fiebre, dolor en hipocondrio derecho"
+      },
+      "must_include": [
+        "Colangitis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "ABD-04",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor de estomago",
+        "history_present_illness": "epigastrio en banda a la espalda, alcohol"
+      },
+      "must_include": [
+        "Pancreatitis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "ABD-05",
+      "module": "cirugia-general",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor abdominal",
+        "history_present_illness": "distension, no deposita, vomito, cirugia previa"
+      },
+      "must_include": [
+        "Obstrucción"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "ABD-06",
+      "module": "cirugia-general",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor abdominal intenso",
+        "history_present_illness": "abdomen en tabla, rebote"
+      },
+      "must_include": [
+        "peritonitis",
+        "perforada"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": [
+        "Peritonismo"
+      ]
+    },
+    {
+      "id": "ABD-07",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor de barriga",
+        "history_present_illness": "diarrea y vomito, sin defensa"
+      },
+      "must_include": [
+        "Gastroenteritis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "ABD-08",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 26,
+        "sex": "F",
+        "chief_complaint": "dolor abdominal",
+        "history_present_illness": "atraso menstrual, sangrado, mareo"
+      },
+      "must_include": [
+        "ectópico"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "ABD-09",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor en fosa iliaca izquierda",
+        "history_present_illness": "fiebre"
+      },
+      "must_include": [
+        "Diverticulitis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "ABD-10",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor en flanco",
+        "history_present_illness": "fiebre, ardor al orinar"
+      },
+      "must_include": [
+        "Pielonefritis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "FIE-01",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "fiebre",
+        "history_present_illness": "tos y dolor al respirar"
+      },
+      "must_include": [
+        "Neumonía"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "FIE-02",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "fiebre",
+        "history_present_illness": "ardor al orinar y dolor lumbar"
+      },
+      "must_include": [
+        "Pielonefritis",
+        "Cistitis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "FIE-03",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "fiebre",
+        "history_present_illness": "zona de dengue, dolor retroocular, mialgias"
+      },
+      "must_include": [
+        "Dengue"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "FIE-04",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "fiebre",
+        "history_present_illness": "hipotension, confusion",
+        "vitals": {
+          "bp_sys": 82
+        }
+      },
+      "must_include": [
+        "Sepsis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": [
+        "hipoperfusión"
+      ]
+    },
+    {
+      "id": "FIE-05",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "fiebre",
+        "history_present_illness": "rigidez de nuca y cefalea"
+      },
+      "must_include": [
+        "Meningitis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "FIE-06",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "fiebre",
+        "history_present_illness": "tos de un mes, sudoracion nocturna, bajo de peso"
+      },
+      "must_include": [
+        "Tuberculosis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "FIE-07",
+      "module": "pediatria",
+      "input": {
+        "age": 2,
+        "sex": "F",
+        "chief_complaint": "fiebre",
+        "history_present_illness": "nino de 2 anos, mocos y tos, consolable",
+        "weight_kg": 12
+      },
+      "must_include": [
+        "viral"
+      ],
+      "must_not_include": [
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "FIE-08",
+      "module": "pediatria",
+      "input": {
+        "age": 4,
+        "sex": "F",
+        "chief_complaint": "fiebre",
+        "history_present_illness": "manchas que no blanquean, mal estado",
+        "weight_kg": 16
+      },
+      "must_include": [
+        "Meningitis",
+        "bacteriana"
+      ],
+      "must_not_include": [
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": [
+        "peligro"
+      ]
+    },
+    {
+      "id": "FIE-09",
+      "module": "pediatria",
+      "input": {
+        "age": 0,
+        "sex": "F",
+        "chief_complaint": "fiebre",
+        "history_present_illness": "recien nacido de 12 dias",
+        "age_days": 12,
+        "weight_kg": 3.4
+      },
+      "must_include": [
+        "Sepsis neonatal"
+      ],
+      "must_not_include": [
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": [
+        "neonato"
+      ]
+    },
+    {
+      "id": "FIE-10",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "calentura",
+        "history_present_illness": "pierna roja, caliente"
+      },
+      "must_include": [
+        "piel"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "TOS-01",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "tos",
+        "history_present_illness": "mocos y dolor de garganta"
+      },
+      "must_include": [
+        "viral"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "TOS-02",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "tos",
+        "history_present_illness": "desde hace un mes, sudoracion nocturna"
+      },
+      "must_include": [
+        "Tuberculosis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "TOS-03",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "tos con sangre",
+        "history_present_illness": "disnea"
+      },
+      "must_include": [
+        "Tromboembolismo",
+        "Tuberculosis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VD-01",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "vomito y diarrea",
+        "history_present_illness": "desde ayer, sin dolor localizado"
+      },
+      "must_include": [
+        "Gastroenteritis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VD-02",
+      "module": "pediatria",
+      "input": {
+        "age": 2,
+        "sex": "F",
+        "chief_complaint": "diarrea",
+        "history_present_illness": "ojos hundidos, mucosas secas",
+        "weight_kg": 11
+      },
+      "must_include": [
+        "Deshidratación",
+        "Gastroenteritis"
+      ],
+      "must_not_include": [
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VD-03",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "vomito",
+        "history_present_illness": "mucha sed, orina mucho, glucemia alta"
+      },
+      "must_include": [
+        "Cetoacidosis",
+        "Diabetes"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "SIN-01",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "desmayo",
+        "history_present_illness": "al ver sangre, se recupero rapido"
+      },
+      "must_include": [
+        "vasovagal",
+        "reflejo"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "SIN-02",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "sincope",
+        "history_present_illness": "mientras subia escaleras, dolor de pecho"
+      },
+      "must_include": [
+        "cardíaco",
+        "Síndrome coronario"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "SIN-03",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "se desmayo",
+        "history_present_illness": "heces negras"
+      },
+      "must_include": [
+        "Hemorragia",
+        "Hipovolemia"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "MAR-01",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "vertigo",
+        "history_present_illness": "al girar en la cama, dura segundos"
+      },
+      "must_include": [
+        "posicional",
+        "VPPB"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "MAR-02",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "mareo",
+        "history_present_illness": "no puede caminar, ve doble, habla enredado"
+      },
+      "must_include": [
+        "central",
+        "ACV"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CON-01",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "confusion",
+        "history_present_illness": "diabetico, sudoroso",
+        "vitals": {
+          "glucose": 42
+        }
+      },
+      "must_include": [
+        "Hipoglucemia"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CON-02",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "somnolencia",
+        "history_present_illness": "fiebre y rigidez de nuca"
+      },
+      "must_include": [
+        "Infección",
+        "sepsis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CON-03",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "alteracion de conciencia",
+        "history_present_illness": "tomo pastillas"
+      },
+      "must_include": [
+        "Intoxicación"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CV-01",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "convulsion",
+        "history_present_illness": "epilepsia conocida, ya desperto"
+      },
+      "must_include": [
+        "epiléptica",
+        "epilepsia"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CV-02",
+      "module": "pediatria",
+      "input": {
+        "age": 2,
+        "sex": "F",
+        "chief_complaint": "convulsion",
+        "history_present_illness": "con fiebre, nino de 2 anos, ya recuperado",
+        "weight_kg": 12
+      },
+      "must_include": [
+        "febril"
+      ],
+      "must_not_include": [
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CV-03",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 24,
+        "sex": "F",
+        "chief_complaint": "convulsion",
+        "history_present_illness": "embarazada, presion alta",
+        "pregnancy_status": "embarazada"
+      },
+      "must_include": [
+        "Eclampsia"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "LUM-01",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor lumbar",
+        "history_present_illness": "despues de cargar peso, sin fiebre"
+      },
+      "must_include": [
+        "mecánica",
+        "Lumbalgia"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "LUM-02",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor de espalda",
+        "history_present_illness": "no puede orinar, anestesia en la entrepierna"
+      },
+      "must_include": [
+        "cola de caballo"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "LUM-03",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "lumbago",
+        "history_present_illness": "fiebre y ardor al orinar"
+      },
+      "must_include": [
+        "Pielonefritis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "DISU-01",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "ardor al orinar",
+        "history_present_illness": "va muchas veces, sin fiebre"
+      },
+      "must_include": [
+        "Cistitis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "DISU-02",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "disuria",
+        "history_present_illness": "fiebre y dolor lumbar"
+      },
+      "must_include": [
+        "Pielonefritis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "DISU-03",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "ardor al orinar",
+        "history_present_illness": "embarazada",
+        "pregnancy_status": "embarazada"
+      },
+      "must_include": [
+        "ITU",
+        "embarazo"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "ICT-01",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "ojos amarillos",
+        "history_present_illness": "nauseas y coluria"
+      },
+      "must_include": [
+        "Hepatitis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "ICT-02",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "ictericia",
+        "history_present_illness": "fiebre y dolor en hipocondrio derecho"
+      },
+      "must_include": [
+        "Colangitis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "ICT-03",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "piel amarilla",
+        "history_present_illness": "confusion"
+      },
+      "must_include": [
+        "Falla hepática"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "HD-01",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "vomito con sangre",
+        "history_present_illness": "toma ibuprofeno"
+      },
+      "must_include": [
+        "Úlcera"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "HD-02",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "heces negras",
+        "history_present_illness": "mareo"
+      },
+      "must_include": [
+        "Úlcera",
+        "sangrado"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "HD-03",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "sangrado rectal",
+        "history_present_illness": "sangre roja"
+      },
+      "must_include": [
+        "bajo"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "EDE-01",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "piernas hinchadas",
+        "history_present_illness": "falta de aire al acostarse"
+      },
+      "must_include": [
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "EDE-02",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "una sola pierna hinchada",
+        "history_present_illness": "dolor de pantorrilla, viaje largo"
+      },
+      "must_include": [
+        "Trombosis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "EDE-03",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "hinchazon de cara y manos",
+        "history_present_illness": "embarazada, dolor de cabeza",
+        "pregnancy_status": "embarazada"
+      },
+      "must_include": [
+        "Preeclampsia"
+      ],
+      "must_not_include": [
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PAL-01",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "palpitaciones",
+        "history_present_illness": "pulso irregular"
+      },
+      "must_include": [
+        "Fibrilación"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PAL-02",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "palpitaciones",
+        "history_present_illness": "desmayo y dolor de pecho"
+      },
+      "must_include": [
+        "ventricular",
+        "cardíaco"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "DEF-01",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "no puede mover el brazo",
+        "history_present_illness": "empezo hace una hora, habla enredado"
+      },
+      "must_include": [
+        "ACV"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "DEF-02",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "debilidad de un lado",
+        "history_present_illness": "glucometria baja",
+        "vitals": {
+          "glucose": 48
+        }
+      },
+      "must_include": [
+        "Hipoglucemia"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "RAS-01",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "ronchas",
+        "history_present_illness": "pican, sin fiebre"
+      },
+      "must_include": [
+        "Urticaria"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "RAS-02",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "manchas en la piel",
+        "history_present_illness": "fiebre, manchas que no blanquean"
+      },
+      "must_include": [
+        "Meningococcemia",
+        "sepsis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "RAS-03",
+      "module": "pediatria",
+      "input": {
+        "age": 5,
+        "sex": "F",
+        "chief_complaint": "brote",
+        "history_present_illness": "fiebre y tos",
+        "weight_kg": 18
+      },
+      "must_include": [
+        "viral"
+      ],
+      "must_not_include": [
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "ART-01",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "rodilla hinchada",
+        "history_present_illness": "fiebre, no puede apoyarla"
+      },
+      "must_include": [
+        "séptica"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "ART-02",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor de articulacion",
+        "history_present_illness": "primer dedo del pie, muy rojo"
+      },
+      "must_include": [
+        "Gota"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "TRA-01",
+      "module": "cirugia-general",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "golpe en la cabeza",
+        "history_present_illness": "perdio el conocimiento, vomito"
+      },
+      "must_include": [
+        "Trauma craneoencefálico"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "TRA-02",
+      "module": "cirugia-general",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "accidente",
+        "history_present_illness": "dolor de abdomen, presion baja",
+        "vitals": {
+          "bp_sys": 84
+        }
+      },
+      "must_include": [
+        "Trauma abdominal",
+        "Choque"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "TRA-03",
+      "module": "cirugia-general",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "caida",
+        "history_present_illness": "deformidad del antebrazo"
+      },
+      "must_include": [
+        "Fractura"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "TOX-01",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "tomo pastillas",
+        "history_present_illness": "somnoliento"
+      },
+      "must_include": [
+        "medicamentosa",
+        "Intoxicación"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "TOX-02",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "intoxicacion",
+        "history_present_illness": "fumigo con plaguicida, mucha saliva"
+      },
+      "must_include": [
+        "Organofosforados"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "TOX-03",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "mordedura de serpiente",
+        "history_present_illness": "hinchazon"
+      },
+      "must_include": [
+        "ofídico"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "HTA-01",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "presion alta",
+        "history_present_illness": "sin sintomas, se le olvido la pasta"
+      },
+      "must_include": [
+        "crónica",
+        "Hipertensión"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "HTA-02",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "crisis hipertensiva",
+        "history_present_illness": "dolor de pecho y falta de aire"
+      },
+      "must_include": [
+        "Emergencia"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "HTA-03",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "presion alta",
+        "history_present_illness": "embarazada de 34 semanas, dolor de cabeza",
+        "pregnancy_status": "embarazada"
+      },
+      "must_include": [
+        "Preeclampsia"
+      ],
+      "must_not_include": [
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GLU-01",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "azucar alta",
+        "history_present_illness": "mucha sed y orina mucho"
+      },
+      "must_include": [
+        "Diabetes"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GLU-02",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "glucemia alta",
+        "history_present_illness": "vomito, dolor abdominal, respiracion rapida"
+      },
+      "must_include": [
+        "Cetoacidosis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "ANE-01",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "palidez",
+        "history_present_illness": "cansancio, menstruaciones abundantes"
+      },
+      "must_include": [
+        "ferropénica",
+        "Anemia"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "ANE-02",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "anemia",
+        "history_present_illness": "heces negras y mareo"
+      },
+      "must_include": [
+        "sangrado"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "ODI-01",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor de garganta",
+        "history_present_illness": "mocos y tos"
+      },
+      "must_include": [
+        "viral"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "ODI-02",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor al tragar",
+        "history_present_illness": "no puede tragar saliva, babea"
+      },
+      "must_include": [
+        "Epiglotitis",
+        "Absceso"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "OTA-01",
+      "module": "pediatria",
+      "input": {
+        "age": 4,
+        "sex": "F",
+        "chief_complaint": "dolor de oido",
+        "history_present_illness": "fiebre",
+        "weight_kg": 16
+      },
+      "must_include": [
+        "Otitis"
+      ],
+      "must_not_include": [
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "OTA-02",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "otalgia",
+        "history_present_illness": "duele al mover la oreja"
+      },
+      "must_include": [
+        "externa"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "OJO-01",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "ojo rojo",
+        "history_present_illness": "lagrimeo, ve bien"
+      },
+      "must_include": [
+        "Conjuntivitis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "OJO-02",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "ojo rojo",
+        "history_present_illness": "dolor intenso, ve halos, nauseas"
+      },
+      "must_include": [
+        "Glaucoma"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "OJO-03",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "ojo rojo",
+        "history_present_illness": "bajo la vision, le molesta la luz"
+      },
+      "must_include": [
+        "Queratitis",
+        "Uveítis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "DES-01",
+      "module": "pediatria",
+      "input": {
+        "age": 1,
+        "sex": "F",
+        "chief_complaint": "deshidratacion",
+        "history_present_illness": "diarrea, ojos hundidos, no orina",
+        "weight_kg": 9
+      },
+      "must_include": [
+        "Deshidratación"
+      ],
+      "must_not_include": [
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "DES-02",
+      "module": "pediatria",
+      "input": {
+        "age": 2,
+        "sex": "F",
+        "chief_complaint": "no orina",
+        "history_present_illness": "vomita todo, esta decaido",
+        "weight_kg": 11
+      },
+      "must_include": [
+        "grave",
+        "Deshidratación"
+      ],
+      "must_not_include": [
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "ICTN-01",
+      "module": "pediatria",
+      "input": {
+        "age": 0,
+        "sex": "F",
+        "chief_complaint": "ictericia",
+        "history_present_illness": "bebe de 3 dias, come bien",
+        "age_days": 3,
+        "weight_kg": 3.2
+      },
+      "must_include": [
+        "fisiológica",
+        "Ictericia"
+      ],
+      "must_not_include": [
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "ICTN-02",
+      "module": "pediatria",
+      "input": {
+        "age": 0,
+        "sex": "F",
+        "chief_complaint": "bebe amarillo",
+        "history_present_illness": "tiene 18 horas de vida",
+        "age_days": 1,
+        "weight_kg": 3.1
+      },
+      "must_include": [
+        "Hemólisis",
+        "Ictericia"
+      ],
+      "must_not_include": [
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "ICTN-03",
+      "module": "pediatria",
+      "input": {
+        "age": 0,
+        "sex": "F",
+        "chief_complaint": "ictericia",
+        "history_present_illness": "heces blancas, 3 semanas de vida",
+        "age_days": 21,
+        "weight_kg": 3.8
+      },
+      "must_include": [
+        "Colestasis"
+      ],
+      "must_not_include": [
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GIN-01",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "sangrado vaginal",
+        "history_present_illness": "no esta embarazada, reglas abundantes",
+        "pregnancy_status": "no_embarazada"
+      },
+      "must_include": [
+        "uterino",
+        "Sangrado"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GIN-02",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 25,
+        "sex": "F",
+        "chief_complaint": "sangrado vaginal",
+        "history_present_illness": "atraso, dolor, mareo"
+      },
+      "must_include": [
+        "ectópico"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GIN-03",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "sangrado despues del parto",
+        "history_present_illness": "mareo",
+        "pregnancy_status": "posparto"
+      },
+      "must_include": [
+        "posparto",
+        "Hemorragia"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GIN-04",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "sangrado en el embarazo",
+        "history_present_illness": "6 semanas, dolor",
+        "pregnancy_status": "embarazada"
+      },
+      "must_include": [
+        "ectópico",
+        "aborto"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GIN-05",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor pelvico",
+        "history_present_illness": "flujo y fiebre"
+      },
+      "must_include": [
+        "pélvica inflamatoria"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GIN-06",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor en bajo vientre",
+        "history_present_illness": "inicio subito, vomito"
+      },
+      "must_include": [
+        "Torsión"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PED-01",
+      "module": "pediatria",
+      "input": {
+        "age": 3,
+        "sex": "F",
+        "chief_complaint": "fiebre",
+        "history_present_illness": "dolor al orinar",
+        "weight_kg": 14
+      },
+      "must_include": [
+        "Cistitis",
+        "Pielonefritis",
+        "urinaria"
+      ],
+      "must_not_include": [
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PED-02",
+      "module": "pediatria",
+      "input": {
+        "age": 4,
+        "sex": "F",
+        "chief_complaint": "tos",
+        "history_present_illness": "fiebre, respiracion rapida",
+        "weight_kg": 16
+      },
+      "must_include": [
+        "Neumonía"
+      ],
+      "must_not_include": [
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PED-03",
+      "module": "pediatria",
+      "input": {
+        "age": 9,
+        "sex": "F",
+        "chief_complaint": "dolor de barriga",
+        "history_present_illness": "vomito y dolor en fosa iliaca derecha",
+        "weight_kg": 28
+      },
+      "must_include": [
+        "Apendicitis"
+      ],
+      "must_not_include": [
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-01-N1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor de cabeza",
+        "history_present_illness": "niega fiebre, niega rigidez de nuca, dolor de siempre",
+        "nivel_atencion": 1,
+        "recursos": {
+          "laboratorio": false,
+          "imagenes": false,
+          "oxigeno": true,
+          "uci": false
+        }
+      },
+      "must_include": [
+        "Migraña",
+        "Cefalea tensional"
+      ],
+      "must_not_include": [
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-01-N4",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor de cabeza",
+        "history_present_illness": "niega fiebre, niega rigidez de nuca, dolor de siempre",
+        "nivel_atencion": 4,
+        "recursos": {
+          "laboratorio": true,
+          "imagenes": true,
+          "oxigeno": true,
+          "uci": true
+        }
+      },
+      "must_include": [
+        "Migraña",
+        "Cefalea tensional"
+      ],
+      "must_not_include": [
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-02-N1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "cefalea",
+        "history_present_illness": "sin vomito, opresiva",
+        "nivel_atencion": 1,
+        "recursos": {
+          "laboratorio": false,
+          "imagenes": false,
+          "oxigeno": true,
+          "uci": false
+        }
+      },
+      "must_include": [
+        "Cefalea tensional"
+      ],
+      "must_not_include": [
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-02-N4",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "cefalea",
+        "history_present_illness": "sin vomito, opresiva",
+        "nivel_atencion": 4,
+        "recursos": {
+          "laboratorio": true,
+          "imagenes": true,
+          "oxigeno": true,
+          "uci": true
+        }
+      },
+      "must_include": [
+        "Cefalea tensional"
+      ],
+      "must_not_include": [
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-03-N1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor de cabeza y vomito",
+        "history_present_illness": "niega trauma, niega fiebre",
+        "nivel_atencion": 1,
+        "recursos": {
+          "laboratorio": false,
+          "imagenes": false,
+          "oxigeno": true,
+          "uci": false
+        }
+      },
+      "must_include": [
+        "Migraña",
+        "Hemorragia subaracnoidea"
+      ],
+      "must_not_include": [
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-03-N4",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor de cabeza y vomito",
+        "history_present_illness": "niega trauma, niega fiebre",
+        "nivel_atencion": 4,
+        "recursos": {
+          "laboratorio": true,
+          "imagenes": true,
+          "oxigeno": true,
+          "uci": true
+        }
+      },
+      "must_include": [
+        "Migraña",
+        "Hemorragia subaracnoidea"
+      ],
+      "must_not_include": [
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-04-N1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "tos",
+        "history_present_illness": "sin fiebre, mocos",
+        "nivel_atencion": 1,
+        "recursos": {
+          "laboratorio": false,
+          "imagenes": false,
+          "oxigeno": true,
+          "uci": false
+        }
+      },
+      "must_include": [
+        "viral"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-04-N4",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "tos",
+        "history_present_illness": "sin fiebre, mocos",
+        "nivel_atencion": 4,
+        "recursos": {
+          "laboratorio": true,
+          "imagenes": true,
+          "oxigeno": true,
+          "uci": true
+        }
+      },
+      "must_include": [
+        "viral"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-05-N1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "fiebre",
+        "history_present_illness": "dolor de garganta y tos",
+        "nivel_atencion": 1,
+        "recursos": {
+          "laboratorio": false,
+          "imagenes": false,
+          "oxigeno": true,
+          "uci": false
+        }
+      },
+      "must_include": [
+        "viral",
+        "Neumonía"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-05-N4",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "fiebre",
+        "history_present_illness": "dolor de garganta y tos",
+        "nivel_atencion": 4,
+        "recursos": {
+          "laboratorio": true,
+          "imagenes": true,
+          "oxigeno": true,
+          "uci": true
+        }
+      },
+      "must_include": [
+        "viral",
+        "Neumonía"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-06-N1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor abdominal",
+        "history_present_illness": "fosa iliaca derecha",
+        "nivel_atencion": 1,
+        "recursos": {
+          "laboratorio": false,
+          "imagenes": false,
+          "oxigeno": true,
+          "uci": false
+        }
+      },
+      "must_include": [
+        "Apendicitis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-06-N4",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor abdominal",
+        "history_present_illness": "fosa iliaca derecha",
+        "nivel_atencion": 4,
+        "recursos": {
+          "laboratorio": true,
+          "imagenes": true,
+          "oxigeno": true,
+          "uci": true
+        }
+      },
+      "must_include": [
+        "Apendicitis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-07-N1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "disnea",
+        "history_present_illness": "sibilancias",
+        "nivel_atencion": 1,
+        "recursos": {
+          "laboratorio": false,
+          "imagenes": false,
+          "oxigeno": true,
+          "uci": false
+        }
+      },
+      "must_include": [
+        "asmática",
+        "Asma"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-07-N4",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "disnea",
+        "history_present_illness": "sibilancias",
+        "nivel_atencion": 4,
+        "recursos": {
+          "laboratorio": true,
+          "imagenes": true,
+          "oxigeno": true,
+          "uci": true
+        }
+      },
+      "must_include": [
+        "asmática",
+        "Asma"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-08-N1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor de pecho",
+        "history_present_illness": "opresivo con el esfuerzo",
+        "nivel_atencion": 1,
+        "recursos": {
+          "laboratorio": false,
+          "imagenes": false,
+          "oxigeno": true,
+          "uci": false
+        }
+      },
+      "must_include": [
+        "coronario"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-08-N4",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor de pecho",
+        "history_present_illness": "opresivo con el esfuerzo",
+        "nivel_atencion": 4,
+        "recursos": {
+          "laboratorio": true,
+          "imagenes": true,
+          "oxigeno": true,
+          "uci": true
+        }
+      },
+      "must_include": [
+        "coronario"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-09-N1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "desmayo",
+        "history_present_illness": "al ponerse de pie",
+        "nivel_atencion": 1,
+        "recursos": {
+          "laboratorio": false,
+          "imagenes": false,
+          "oxigeno": true,
+          "uci": false
+        }
+      },
+      "must_include": [
+        "ortostática",
+        "reflejo"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-09-N4",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "desmayo",
+        "history_present_illness": "al ponerse de pie",
+        "nivel_atencion": 4,
+        "recursos": {
+          "laboratorio": true,
+          "imagenes": true,
+          "oxigeno": true,
+          "uci": true
+        }
+      },
+      "must_include": [
+        "ortostática",
+        "reflejo"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-10-N1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "vertigo",
+        "history_present_illness": "todo da vueltas",
+        "nivel_atencion": 1,
+        "recursos": {
+          "laboratorio": false,
+          "imagenes": false,
+          "oxigeno": true,
+          "uci": false
+        }
+      },
+      "must_include": [
+        "posicional",
+        "Neuritis",
+        "Vértigo"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-10-N4",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "vertigo",
+        "history_present_illness": "todo da vueltas",
+        "nivel_atencion": 4,
+        "recursos": {
+          "laboratorio": true,
+          "imagenes": true,
+          "oxigeno": true,
+          "uci": true
+        }
+      },
+      "must_include": [
+        "posicional",
+        "Neuritis",
+        "Vértigo"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-11-N1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "ardor al orinar",
+        "history_present_illness": "sin fiebre",
+        "nivel_atencion": 1,
+        "recursos": {
+          "laboratorio": false,
+          "imagenes": false,
+          "oxigeno": true,
+          "uci": false
+        }
+      },
+      "must_include": [
+        "Cistitis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-11-N4",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "ardor al orinar",
+        "history_present_illness": "sin fiebre",
+        "nivel_atencion": 4,
+        "recursos": {
+          "laboratorio": true,
+          "imagenes": true,
+          "oxigeno": true,
+          "uci": true
+        }
+      },
+      "must_include": [
+        "Cistitis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-12-N1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "hinchazon",
+        "history_present_illness": "ambas piernas, falta de aire",
+        "nivel_atencion": 1,
+        "recursos": {
+          "laboratorio": false,
+          "imagenes": false,
+          "oxigeno": true,
+          "uci": false
+        }
+      },
+      "must_include": [
+        "Insuficiencia"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-12-N4",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "hinchazon",
+        "history_present_illness": "ambas piernas, falta de aire",
+        "nivel_atencion": 4,
+        "recursos": {
+          "laboratorio": true,
+          "imagenes": true,
+          "oxigeno": true,
+          "uci": true
+        }
+      },
+      "must_include": [
+        "Insuficiencia"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-13-N1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "palpitaciones",
+        "history_present_illness": "inicio subito",
+        "nivel_atencion": 1,
+        "recursos": {
+          "laboratorio": false,
+          "imagenes": false,
+          "oxigeno": true,
+          "uci": false
+        }
+      },
+      "must_include": [
+        "supraventricular",
+        "Fibrilación",
+        "Taquicardia"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-13-N4",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "palpitaciones",
+        "history_present_illness": "inicio subito",
+        "nivel_atencion": 4,
+        "recursos": {
+          "laboratorio": true,
+          "imagenes": true,
+          "oxigeno": true,
+          "uci": true
+        }
+      },
+      "must_include": [
+        "supraventricular",
+        "Fibrilación",
+        "Taquicardia"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-14-N1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "ojo rojo",
+        "history_present_illness": "pica mucho",
+        "nivel_atencion": 1,
+        "recursos": {
+          "laboratorio": false,
+          "imagenes": false,
+          "oxigeno": true,
+          "uci": false
+        }
+      },
+      "must_include": [
+        "alérgica",
+        "Conjuntivitis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-14-N4",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "ojo rojo",
+        "history_present_illness": "pica mucho",
+        "nivel_atencion": 4,
+        "recursos": {
+          "laboratorio": true,
+          "imagenes": true,
+          "oxigeno": true,
+          "uci": true
+        }
+      },
+      "must_include": [
+        "alérgica",
+        "Conjuntivitis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-15-N1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor de oido",
+        "history_present_illness": "nino con fiebre",
+        "nivel_atencion": 1,
+        "recursos": {
+          "laboratorio": false,
+          "imagenes": false,
+          "oxigeno": true,
+          "uci": false
+        }
+      },
+      "must_include": [
+        "Otitis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-15-N4",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor de oido",
+        "history_present_illness": "nino con fiebre",
+        "nivel_atencion": 4,
+        "recursos": {
+          "laboratorio": true,
+          "imagenes": true,
+          "oxigeno": true,
+          "uci": true
+        }
+      },
+      "must_include": [
+        "Otitis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-16-N1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "presion alta",
+        "history_present_illness": "dolor de cabeza y vision borrosa",
+        "nivel_atencion": 1,
+        "recursos": {
+          "laboratorio": false,
+          "imagenes": false,
+          "oxigeno": true,
+          "uci": false
+        }
+      },
+      "must_include": [
+        "Emergencia",
+        "Hipertensión"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-16-N4",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "presion alta",
+        "history_present_illness": "dolor de cabeza y vision borrosa",
+        "nivel_atencion": 4,
+        "recursos": {
+          "laboratorio": true,
+          "imagenes": true,
+          "oxigeno": true,
+          "uci": true
+        }
+      },
+      "must_include": [
+        "Emergencia",
+        "Hipertensión"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-17-N1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "azucar alta",
+        "history_present_illness": "confusion",
+        "nivel_atencion": 1,
+        "recursos": {
+          "laboratorio": false,
+          "imagenes": false,
+          "oxigeno": true,
+          "uci": false
+        }
+      },
+      "must_include": [
+        "hiperosmolar",
+        "Cetoacidosis",
+        "Diabetes"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-17-N4",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "azucar alta",
+        "history_present_illness": "confusion",
+        "nivel_atencion": 4,
+        "recursos": {
+          "laboratorio": true,
+          "imagenes": true,
+          "oxigeno": true,
+          "uci": true
+        }
+      },
+      "must_include": [
+        "hiperosmolar",
+        "Cetoacidosis",
+        "Diabetes"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-18-N1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "debilidad",
+        "history_present_illness": "cara desviada",
+        "nivel_atencion": 1,
+        "recursos": {
+          "laboratorio": false,
+          "imagenes": false,
+          "oxigeno": true,
+          "uci": false
+        }
+      },
+      "must_include": [
+        "ACV"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-18-N4",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "debilidad",
+        "history_present_illness": "cara desviada",
+        "nivel_atencion": 4,
+        "recursos": {
+          "laboratorio": true,
+          "imagenes": true,
+          "oxigeno": true,
+          "uci": true
+        }
+      },
+      "must_include": [
+        "ACV"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-19-N1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "ronchas",
+        "history_present_illness": "dificultad para respirar",
+        "nivel_atencion": 1,
+        "recursos": {
+          "laboratorio": false,
+          "imagenes": false,
+          "oxigeno": true,
+          "uci": false
+        }
+      },
+      "must_include": [
+        "Anafilaxia"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-19-N4",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "ronchas",
+        "history_present_illness": "dificultad para respirar",
+        "nivel_atencion": 4,
+        "recursos": {
+          "laboratorio": true,
+          "imagenes": true,
+          "oxigeno": true,
+          "uci": true
+        }
+      },
+      "must_include": [
+        "Anafilaxia"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-20-N1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor articular",
+        "history_present_illness": "varias articulaciones despues de fiebre",
+        "nivel_atencion": 1,
+        "recursos": {
+          "laboratorio": false,
+          "imagenes": false,
+          "oxigeno": true,
+          "uci": false
+        }
+      },
+      "must_include": [
+        "viral",
+        "Artritis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "VAR-20-N4",
+      "module": "medicina-interna",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor articular",
+        "history_present_illness": "varias articulaciones despues de fiebre",
+        "nivel_atencion": 4,
+        "recursos": {
+          "laboratorio": true,
+          "imagenes": true,
+          "oxigeno": true,
+          "uci": true
+        }
+      },
+      "must_include": [
+        "viral",
+        "Artritis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDX-1",
+      "module": "pediatria",
+      "input": {
+        "age": 3,
+        "sex": "F",
+        "chief_complaint": "fiebre",
+        "history_present_illness": "no quiere comer, esta decaido",
+        "weight_kg": 14
+      },
+      "must_include": [
+        "bacteriana",
+        "viral"
+      ],
+      "must_not_include": [
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDX-2",
+      "module": "pediatria",
+      "input": {
+        "age": 3,
+        "sex": "F",
+        "chief_complaint": "diarrea",
+        "history_present_illness": "deposiciones liquidas",
+        "weight_kg": 14
+      },
+      "must_include": [
+        "Gastroenteritis",
+        "Deshidratación"
+      ],
+      "must_not_include": [
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDX-3",
+      "module": "pediatria",
+      "input": {
+        "age": 3,
+        "sex": "F",
+        "chief_complaint": "tos",
+        "history_present_illness": "sibilancias",
+        "weight_kg": 14
+      },
+      "must_include": [
+        "Bronquiolitis",
+        "Asma"
+      ],
+      "must_not_include": [
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDX-4",
+      "module": "pediatria",
+      "input": {
+        "age": 3,
+        "sex": "F",
+        "chief_complaint": "dolor de barriga",
+        "history_present_illness": "vomito",
+        "weight_kg": 14
+      },
+      "must_include": [
+        "Gastroenteritis",
+        "Apendicitis"
+      ],
+      "must_not_include": [
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDX-5",
+      "module": "pediatria",
+      "input": {
+        "age": 3,
+        "sex": "F",
+        "chief_complaint": "convulsion",
+        "history_present_illness": "fiebre",
+        "weight_kg": 14
+      },
+      "must_include": [
+        "febril"
+      ],
+      "must_not_include": [
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGX-1",
+      "module": "cirugia-general",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor abdominal",
+        "history_present_illness": "fosa iliaca derecha y fiebre"
+      },
+      "must_include": [
+        "Apendicitis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGX-2",
+      "module": "cirugia-general",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor abdominal",
+        "history_present_illness": "no expulsa gases, vomito"
+      },
+      "must_include": [
+        "Obstrucción"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGX-3",
+      "module": "cirugia-general",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "herida",
+        "history_present_illness": "dolor abdominal despues de trauma"
+      },
+      "must_include": [
+        "Trauma"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "CGX-4",
+      "module": "cirugia-general",
+      "input": {
+        "age": 40,
+        "sex": "F",
+        "chief_complaint": "dolor en hipocondrio derecho",
+        "history_present_illness": "fiebre e ictericia"
+      },
+      "must_include": [
+        "Colangitis",
+        "Colecistitis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart"
+      ],
+      "must_flags": []
+    }
+  ]
+}

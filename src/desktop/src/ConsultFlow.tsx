@@ -5,7 +5,7 @@ const STEPS = [
   ["motivo", "Motivo de consulta"],
   ["antecedentes", "Antecedentes"],
   ["examen", "Signos vitales y examen"],
-  ["escalas", "Escalas y listas"],
+  ["escalas", "Escalas sugeridas"],
   ["analisis", "Análisis"],
   ["plan", "Plan y documentación"],
 ];
@@ -16,6 +16,16 @@ const MODULE_LABELS: Record<string, string> = {
   pediatria: "Pediatría",
   radiologia: "Radiología",
   ginecologia_obstetricia: "Ginecología y Obstetricia",
+};
+
+const RESOURCE_LABELS: Record<string, string> = {
+  laboratorio: "Laboratorio",
+  imagenes: "Imágenes",
+  oxigeno: "Oxígeno",
+  especialistas: "Especialistas",
+  quirofano: "Quirófano",
+  uci: "UCI",
+  medicamentos_clave: "Medicamentos clave",
 };
 
 const emptyVitals = {
@@ -62,6 +72,17 @@ function initialForm(moduleId: string) {
     fetal_heart_rate_bpm: "" as number | string | null,
     gynecologic_obstetric_history: "",
     contraception_method: "",
+    nivel_atencion: 2,
+    recursos: {
+      laboratorio: true,
+      imagenes: false,
+      oxigeno: true,
+      especialistas: false,
+      quirofano: false,
+      uci: false,
+      medicamentos_clave: true,
+    },
+    hallazgos_contexto: {} as Record<string, string>,
     vitals: { ...emptyVitals },
   };
 }
@@ -72,6 +93,13 @@ function preparePayload(moduleId: string, form: any) {
     vitals[key] = emptyToNull(value);
   }
   const payload: any = { ...form, vitals };
+  const contextNotes = Object.entries(form.hallazgos_contexto || {})
+    .filter(([, value]) => value)
+    .map(([key, value]) => `${key}: ${value}`)
+    .join(". ");
+  if (contextNotes) {
+    payload.history_present_illness = [form.history_present_illness, contextNotes].filter(Boolean).join(". ");
+  }
   if (moduleId === "pediatria") {
     payload.age = emptyToNull(form.age);
     payload.age_days = emptyToNull(form.age_days);
@@ -94,16 +122,22 @@ function preparePayload(moduleId: string, form: any) {
   return payload;
 }
 
+function isBoolField(field: any) {
+  return field?.type === "bool" || field?.type === "boolean";
+}
+
 export default function ConsultFlow({ moduleId, busy, stream, onAnalyze }: any) {
   const pediatric = moduleId === "pediatria";
   const obgyn = moduleId === "ginecologia_obstetricia";
   const [step, setStep] = useState("motivo");
   const [caseId, setCaseId] = useState("");
   const [scales, setScales] = useState<any[]>([]);
-  const [lists, setLists] = useState<any[]>([]);
+  const [contextFields, setContextFields] = useState<any[]>([]);
+  const [contextQuestions, setContextQuestions] = useState<string[]>([]);
+  const [complaints, setComplaints] = useState<any[]>([]);
+  const [openScale, setOpenScale] = useState<string>("");
   const [scaleInputs, setScaleInputs] = useState<Record<string, any>>({});
   const [results, setResults] = useState<Record<string, any>>({});
-  const [checked, setChecked] = useState<Record<string, Record<string, boolean>>>({});
   const [alerts, setAlerts] = useState<any[]>([]);
   const [form, setForm] = useState<any>(() => initialForm(moduleId));
   useEffect(() => {
@@ -112,24 +146,36 @@ export default function ConsultFlow({ moduleId, busy, stream, onAnalyze }: any) 
     setStep("motivo");
     setScaleInputs({});
     setResults({});
-    setChecked({});
     setAlerts([]);
-    api.scales(moduleId).then((d) => setScales(d.scales || []));
-    api.checklists(moduleId).then((d) => setLists(d.checklists || []));
+    setScales([]);
+    setContextFields([]);
   }, [moduleId]);
   useEffect(() => {
     const t = setTimeout(() => {
-      api.evaluateAlerts({ module_id: moduleId, input: preparePayload(moduleId, form), scales: scaleInputs, checklists: checked }).then((d) => setAlerts(d.alerts || [])).catch(() => undefined);
+      const payload = preparePayload(moduleId, form);
+      api.evaluateAlerts({ module_id: moduleId, input: payload, scales: scaleInputs, checklists: {} }).then((d) => setAlerts(d.alerts || [])).catch(() => undefined);
+      if ((form.chief_complaint || "").trim().length >= 3) {
+        api.clinicalContext({ module_id: moduleId, input: payload }).then((d) => {
+          setScales(d.scales || []);
+          setContextFields(d.fields || []);
+          setContextQuestions(d.questions || []);
+          setComplaints(d.complaints || []);
+        }).catch(() => undefined);
+      } else {
+        setScales([]);
+        setContextFields([]);
+        setComplaints([]);
+      }
     }, 250);
     return () => clearTimeout(t);
-  }, [JSON.stringify(form), JSON.stringify(scaleInputs), JSON.stringify(checked), moduleId]);
+  }, [JSON.stringify(form), JSON.stringify(scaleInputs), moduleId]);
 
   function set(key: string, value: any) { setForm((f: any) => ({ ...f, [key]: value })); }
   async function persist() {
     const payload = preparePayload(moduleId, form);
     let id = caseId;
     if (!id) { id = (await api.createCase(moduleId, payload)).id; setCaseId(id); }
-    const encounter = await api.saveEncounter(id, { module_id: moduleId, input: payload, step, scales: scaleInputs, checklists: checked });
+    const encounter = await api.saveEncounter(id, { module_id: moduleId, input: payload, step, scales: scaleInputs, checklists: {} });
     return { id, encounter };
   }
   async function submit(e: FormEvent) {
@@ -137,37 +183,41 @@ export default function ConsultFlow({ moduleId, busy, stream, onAnalyze }: any) 
     const saved = await persist();
     onAnalyze(preparePayload(moduleId, form), saved.id);
   }
-  const missing = [];
-  if (!form.chief_complaint) missing.push("Motivo de consulta");
-  if (!form.allergies) missing.push("Alergias");
-  if (pediatric) {
-    if (form.age === "" || form.age == null) missing.push("Edad en años");
-    if (form.weight_kg === "" || form.weight_kg == null) missing.push("Peso (kg)");
-    if (form.vitals.spo2 == null) missing.push("SpO2");
-    if ((form.age === 0 || form.age === "0" || Number(form.age) < 1) && form.age_days === "" && form.age_months === "") {
-      missing.push("Edad en días o meses");
-    }
-  } else if (form.vitals.spo2 == null || form.vitals.bp_sys == null) {
-    missing.push("Signos vitales");
-  }
-  if (obgyn && !form.pregnancy_test_result) missing.push("Prueba de embarazo");
-  if (obgyn && (form.pregnancy_status === "embarazada" || form.pregnancy_status === "posparto") && !form.obstetric_formula) missing.push("Fórmula obstétrica");
-  if (obgyn && form.pregnancy_status === "embarazada" && (form.gestational_age_weeks === "" || form.gestational_age_weeks == null)) missing.push("Edad gestacional");
+  const recommended = [];
+  if (!form.chief_complaint) recommended.push("Motivo de consulta");
+  if (pediatric && (form.weight_kg === "" || form.weight_kg == null)) recommended.push("Peso (kg), recomendado para dosis");
+  if (pediatric && (form.age === "" || form.age == null) && form.age_days === "" && form.age_months === "") recommended.push("Edad");
 
   return (
     <form className="card" onSubmit={submit}>
       <h2>Consulta guiada · {MODULE_LABELS[moduleId] || moduleId}</h2>
-      <p className="banner">Borrador de apoyo. Escalas y alertas se calculan sin el modelo de lenguaje.</p>
+      <p className="banner">Borrador de apoyo. Las escalas son opcionales: si no las llena, el análisis no las usa.</p>
       <div className="steps">{STEPS.map(([id, label], i) => <button type="button" key={id} className={step === id ? "primary" : "secondary"} onClick={() => setStep(id)}>{i + 1}. {label}</button>)}</div>
-      {missing.length > 0 && <p className="error">Datos críticos pendientes: {missing.join(" · ")}</p>}
-      {alerts.map((alert) => <div className="flag" key={alert.id}><strong>{alert.severity}: {alert.title}</strong><div>{alert.reason}</div><div className="muted">Disparador: {JSON.stringify(alert.trigger)}</div></div>)}
+      {recommended.length > 0 && <p className="muted">Recomendado completar: {recommended.join(" · ")}. Puede analizar solo con el motivo de consulta.</p>}
+      {alerts.map((alert) => <div className="flag" key={alert.id}><strong>{alert.severity}: {alert.title}</strong><div>{alert.reason}</div><div className="muted">{alert.trigger_text || alert.action || "Alerta clínica"}</div></div>)}
       {step === "motivo" && <>
+        <div className="row">
+          <div>
+            <label>Nivel de atención</label>
+            <select value={form.nivel_atencion} onChange={(e) => set("nivel_atencion", Number(e.target.value))}>
+              <option value={1}>1 · Primer nivel (pocos recursos)</option>
+              <option value={2}>2 · Segundo nivel</option>
+              <option value={3}>3 · Tercer nivel</option>
+              <option value={4}>4 · Cuarto nivel (alta complejidad)</option>
+            </select>
+          </div>
+        </div>
+        <div className="resource-grid">
+          {Object.entries(RESOURCE_LABELS).map(([key, label]) => (
+            <label key={key}><input type="checkbox" checked={!!form.recursos?.[key]} onChange={(e) => setForm((f: any) => ({ ...f, recursos: { ...f.recursos, [key]: e.target.checked } }))} /> {label}</label>
+          ))}
+        </div>
         {pediatric ? (
           <>
             <div className="weight-panel">
-              <label>Peso actual (kg) — obligatorio para cualquier dosis</label>
+              <label>Peso actual (kg) — recomendado para cualquier dosis</label>
               <input type="number" min="0" step="0.01" value={form.weight_kg} onChange={(e) => set("weight_kg", e.target.value)} placeholder="Ej. 8.4" />
-              <p className="muted">Sin peso no se orienta ninguna dosis ponderal ni requerimiento de líquidos.</p>
+              <p className="muted">Sin peso no se orienta ninguna dosis. El análisis del cuadro sí puede continuar.</p>
             </div>
             <div className="row">
               <div><label>Edad (años cumplidos)</label><input type="number" min="0" max="18" value={form.age} onChange={(e) => set("age", e.target.value)} placeholder="Vacío hasta registrar" /></div>
@@ -180,8 +230,24 @@ export default function ConsultFlow({ moduleId, busy, stream, onAnalyze }: any) 
         ) : (
           <div className="row"><div><label>Edad</label><input type="number" value={form.age} onChange={(e) => set("age", Number(e.target.value))} /></div><div><label>Sexo</label><select value={form.sex} onChange={(e) => set("sex", e.target.value)}><option>M</option><option>F</option></select></div></div>
         )}
-        <label>Motivo de consulta</label><input required value={form.chief_complaint} onChange={(e) => set("chief_complaint", e.target.value)} />
-        <label>Enfermedad actual</label><textarea value={form.history_present_illness} onChange={(e) => set("history_present_illness", e.target.value)} />
+        <label>Motivo de consulta</label><input required value={form.chief_complaint} onChange={(e) => set("chief_complaint", e.target.value)} placeholder="Ej. dolor de cabeza y vómito" />
+        <label>Enfermedad actual</label><textarea value={form.history_present_illness} onChange={(e) => set("history_present_illness", e.target.value)} placeholder="Puede escribir lo que niega: niega fiebre, sin rigidez de nuca…" />
+        {complaints.length > 0 && <p className="muted">Motivo interpretado: {complaints.map((item) => item.label).join(" · ")}</p>}
+        {contextFields.length > 0 && <>
+          <h3>Preguntas según el motivo</h3>
+          {contextFields.map((field) => (
+            <div key={field.id}>
+              <label>{field.label}</label>
+              <select value={form.hallazgos_contexto?.[field.id] || ""} onChange={(e) => setForm((f: any) => ({ ...f, hallazgos_contexto: { ...(f.hallazgos_contexto || {}), [field.id]: e.target.value } }))}>
+                <option value="">Sin registrar</option>
+                <option value="sí">Sí</option>
+                <option value="no">No / niega</option>
+              </select>
+              <p className="muted">{field.why}</p>
+            </div>
+          ))}
+        </>}
+        {contextQuestions.length > 0 && <ul>{contextQuestions.slice(0, 6).map((q) => <li key={q}>{q}</li>)}</ul>}
         {obgyn && <>
           <div className="row">
             <div><label>Estado gestacional</label><select value={form.pregnancy_status} onChange={(e) => set("pregnancy_status", e.target.value)}><option value="embarazada">Embarazada</option><option value="posparto">Posparto</option><option value="no_embarazada">No embarazada</option><option value="desconocido">Desconocido</option></select></div>
@@ -191,12 +257,6 @@ export default function ConsultFlow({ moduleId, busy, stream, onAnalyze }: any) 
             <div><label>FUM</label><input value={form.lmp_date} onChange={(e) => set("lmp_date", e.target.value)} placeholder="YYYY-MM-DD" /></div>
             <div><label>Edad gestacional (semanas)</label><input type="number" value={form.gestational_age_weeks ?? ""} onChange={(e) => set("gestational_age_weeks", e.target.value === "" ? "" : Number(e.target.value))} /></div>
             <div><label>Fórmula obstétrica G-P-C-A-V</label><input value={form.obstetric_formula} onChange={(e) => set("obstetric_formula", e.target.value)} placeholder="G2P1C0A0V1" /></div>
-          </div>
-          <div className="row">
-            <div><label>Días posparto</label><input type="number" value={form.postpartum_days ?? ""} onChange={(e) => set("postpartum_days", e.target.value === "" ? "" : Number(e.target.value))} /></div>
-            <div><label>Estado menopáusico</label><select value={form.menopause_status} onChange={(e) => set("menopause_status", e.target.value)}><option value="premenopausica">Premenopáusica</option><option value="perimenopausica">Perimenopáusica</option><option value="posmenopausica">Posmenopáusica</option><option value="desconocido">Desconocido</option></select></div>
-            <div><label>Pérdida sanguínea estimada (mL)</label><input type="number" value={form.estimated_blood_loss_ml ?? ""} onChange={(e) => set("estimated_blood_loss_ml", e.target.value === "" ? "" : Number(e.target.value))} /></div>
-            <div><label>FCF (lpm)</label><input type="number" value={form.fetal_heart_rate_bpm ?? ""} onChange={(e) => set("fetal_heart_rate_bpm", e.target.value === "" ? "" : Number(e.target.value))} /></div>
           </div>
         </>}
       </>}
@@ -209,7 +269,7 @@ export default function ConsultFlow({ moduleId, busy, stream, onAnalyze }: any) 
         </>}
         {obgyn && <><label>Antecedentes gineco-obstétricos</label><textarea value={form.gynecologic_obstetric_history} onChange={(e) => set("gynecologic_obstetric_history", e.target.value)} /><label>Anticoncepción</label><input value={form.contraception_method} onChange={(e) => set("contraception_method", e.target.value)} /></>}
         <label>Medicamentos</label><textarea value={form.medications} onChange={(e) => set("medications", e.target.value)} />
-        <label>Alergias</label><input value={form.allergies} onChange={(e) => set("allergies", e.target.value)} />
+        <label>Alergias</label><input value={form.allergies} onChange={(e) => set("allergies", e.target.value)} placeholder="Recomendado, no bloquea el análisis" />
         {moduleId === "cirugia-general" && <><label>Fase</label><select value={form.fase} onChange={(e) => set("fase", e.target.value)}><option value="preoperatoria">Preoperatoria</option><option value="intraoperatoria">Intraoperatoria</option><option value="postoperatoria">Postoperatoria</option></select><label>Antecedentes quirúrgicos</label><textarea value={form.surgical_history} onChange={(e) => set("surgical_history", e.target.value)} /></>}
       </>}
       {step === "examen" && <>
@@ -235,22 +295,26 @@ export default function ConsultFlow({ moduleId, busy, stream, onAnalyze }: any) 
         {moduleId === "medicina-interna" && <><label>ECG</label><input value={form.ecg} onChange={(e) => set("ecg", e.target.value)} /></>}
       </>}
       {step === "escalas" && <>
-        <h3>Escalas</h3>
+        <h3>Escalas sugeridas</h3>
+        <p className="muted">Solo aparecen las escalas pertinentes a este motivo. Son opcionales y plegables. Si no las llena, no cambian el diagnóstico.</p>
+        {scales.length === 0 && <p>Para este motivo no hay una escala específica que haga falta. Puede analizar el caso sin escalas.</p>}
         {scales.map((scale) => <div className="scale-card" key={scale.id}>
-          <h4>{scale.name}</h4><p className="muted">{scale.citation}</p>
-          {(scale.inputs || []).map((field: any) => <div key={field.id}>
-            {field.type === "bool" && <label><input type="checkbox" checked={!!scaleInputs[scale.id]?.[field.id]} onChange={(e) => setScaleInputs((prev) => ({ ...prev, [scale.id]: { ...(prev[scale.id] || {}), [field.id]: e.target.checked } }))} /> {field.label}</label>}
-            {field.type === "number" && <><label>{field.label}</label><input value={scaleInputs[scale.id]?.[field.id] ?? ""} onChange={(e) => setScaleInputs((prev) => ({ ...prev, [scale.id]: { ...(prev[scale.id] || {}), [field.id]: e.target.value === "" ? "" : Number(e.target.value) } }))} /></>}
-            {field.type === "select" && <><label>{field.label}</label><select value={scaleInputs[scale.id]?.[field.id] ?? ""} onChange={(e) => setScaleInputs((prev) => ({ ...prev, [scale.id]: { ...(prev[scale.id] || {}), [field.id]: e.target.value } }))}><option value="">Seleccione</option>{(field.options || []).map((opt: any) => <option key={opt.value} value={opt.value}>{opt.label}</option>)}</select></>}
-          </div>)}
-          <button type="button" className="secondary" onClick={async () => { const result = await api.computeScale(scale.id, scaleInputs[scale.id] || {}); setResults((prev) => ({ ...prev, [scale.id]: result })); }}>Calcular {scale.name}</button>
-          {results[scale.id] && <div className="scale-result"><strong>{results[scale.id].complete || String(results[scale.id].score || "").startsWith("ingreso") ? `Resultado: ${results[scale.id].score}` : "Datos incompletos"}</strong><div>{results[scale.id].interpretation}</div><div>{results[scale.id].action}</div>{(results[scale.id].details || []).slice(0, 12).map((item: any, idx: number) => <div className="muted" key={idx}>{item.label}: {item.points}</div>)}</div>}
+          <button type="button" className="secondary" onClick={() => setOpenScale(openScale === scale.id ? "" : scale.id)}>{openScale === scale.id ? "Ocultar" : "Abrir"} {scale.name}</button>
+          <p className="muted">{scale.suggestion_reason}</p>
+          {openScale === scale.id && <>
+            <p className="muted">{scale.citation}</p>
+            {(scale.inputs || []).map((field: any) => <div key={field.id}>
+              {isBoolField(field) && <label><input type="checkbox" checked={!!scaleInputs[scale.id]?.[field.id]} onChange={(e) => setScaleInputs((prev) => ({ ...prev, [scale.id]: { ...(prev[scale.id] || {}), [field.id]: e.target.checked } }))} /> {field.label}</label>}
+              {field.type === "number" && <><label>{field.label}</label><input value={scaleInputs[scale.id]?.[field.id] ?? ""} onChange={(e) => setScaleInputs((prev) => ({ ...prev, [scale.id]: { ...(prev[scale.id] || {}), [field.id]: e.target.value === "" ? "" : Number(e.target.value) } }))} /></>}
+              {field.type === "select" && <><label>{field.label}</label><select value={scaleInputs[scale.id]?.[field.id] ?? ""} onChange={(e) => setScaleInputs((prev) => ({ ...prev, [scale.id]: { ...(prev[scale.id] || {}), [field.id]: e.target.value } }))}><option value="">Seleccione</option>{(field.options || []).map((opt: any) => <option key={opt.value} value={opt.value}>{opt.label}</option>)}</select></>}
+            </div>)}
+            <button type="button" className="secondary" onClick={async () => { const result = await api.computeScale(scale.id, scaleInputs[scale.id] || {}); setResults((prev) => ({ ...prev, [scale.id]: result })); }}>Calcular {scale.name}</button>
+            {results[scale.id] && <div className="scale-result"><strong>{results[scale.id].complete ? `Resultado: ${results[scale.id].score}` : "Datos incompletos: esta escala no se usará"}</strong><div>{results[scale.id].interpretation}</div></div>}
+          </>}
         </div>)}
-        <h3>Listas de verificación</h3>
-        {lists.map((list) => <div className="checklist" key={list.id}><h4>{list.name}</h4><p className="muted">{list.citation}</p>{(list.sections || []).map((section: any) => <div key={section.id}><strong>{section.title}</strong>{(section.items || []).map((item: any) => <label key={item.id}><input type="checkbox" checked={!!checked[list.id]?.[item.id]} onChange={(e) => setChecked((prev) => ({ ...prev, [list.id]: { ...(prev[list.id] || {}), [item.id]: e.target.checked } }))} /> {item.label}</label>)}</div>)}</div>)}
-        <button type="button" className="secondary" onClick={() => persist()}>Guardar escalas y listas</button>
+        <button type="button" className="secondary" onClick={() => persist()}>Guardar</button>
       </>}
-      {step === "analisis" && <><p><button className="primary" disabled={busy}>{busy ? "Analizando…" : "Analizar caso"}</button></p>{stream && <div className="stream">{stream}</div>}</>}
+      {step === "analisis" && <><p><button className="primary" disabled={busy || !form.chief_complaint}>{busy ? "Analizando…" : "Analizar caso"}</button></p>{stream && <div className="stream">{stream}</div>}</>}
       {step === "plan" && <p>El plan se documenta en el resultado después del análisis. Puede volver a cualquier paso.</p>}
     </form>
   );

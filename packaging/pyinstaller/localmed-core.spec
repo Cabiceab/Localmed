@@ -38,6 +38,8 @@ a = Analysis(
         "localmed.checklists",
         "localmed.alerts",
         "localmed.drafts",
+        "localmed.clinical_nlp",
+        "localmed.clinical_reasoner",
         "localmed.obgyn_formulas",
         "localmed.vision_onnx",
         "localmed.catalog",

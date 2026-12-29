@@ -9,6 +9,7 @@ Prototipo de escritorio **100 % offline** de apoyo a la decisión clínica para 
 ## Qué incluye
 
 - UI en español: licencia, selector de módulos, formularios, análisis, citas RAG, casos recientes, exportación y ajustes.
+- Razonamiento por motivo de consulta: diferenciales pertinentes, banderas rojas, preguntas clave y plan según nivel de atención. Las escalas se sugieren y nunca son obligatorias.
 - Núcleo Python FastAPI con módulos cargados por manifiesto.
 - RAG local híbrido: BM25/FTS5 + embeddings semánticos `multilingual-e5-small` ONNX (`hybrid-semantic-onnx`); si el ONNX no está descargado, `lexical-fallback`.
 - LLM local GGUF vía `LocalGGUFLLM` (`llama-server` o `llama-cpp-python`). Sin pesos: **Modo demostración (sin modelo GGUF instalado)**.

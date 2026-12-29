@@ -414,6 +414,24 @@ function ResultView({ moduleId, caseId, result, health, onChange, onBack }: any)
           <ul>{result.suggested_plan.map((x: any, i: number) => <li key={i}>{asText(x)}</li>)}</ul>
         </>
       )}
+      {result.que_hacer_ahora?.length > 0 && (
+        <>
+          <h3>Qué hacer ahora con lo disponible</h3>
+          <ul>{result.que_hacer_ahora.map((x: any, i: number) => <li key={i}>{asText(x)}</li>)}</ul>
+        </>
+      )}
+      {result.cuando_y_como_remitir?.length > 0 && (
+        <>
+          <h3>Cuándo y cómo remitir</h3>
+          <ul>{result.cuando_y_como_remitir.map((x: any, i: number) => <li key={i}>{asText(x)}</li>)}</ul>
+        </>
+      )}
+      {result.suggested_questions?.length > 0 && (
+        <>
+          <h3>Preguntas clave</h3>
+          <ul>{result.suggested_questions.map((x: any, i: number) => <li key={i}>{asText(x)}</li>)}</ul>
+        </>
+      )}
       {result.weight_based_dosing_notes?.length > 0 && (
         <>
           <h3>Orientación ponderal</h3>
