@@ -1,0 +1,96 @@
+{
+  "id": "li_rads",
+  "name": "LI-RADS CT/MRI v2018",
+  "kind": "formula",
+  "formula": "li_rads_ct_mri",
+  "citation": "American College of Radiology. CT/MRI LI-RADS v2018 Core. Tabla diagnóstica: hiperrealce arterial, tamaño y rasgos mayores (lavado no periférico, cápsula realzada, crecimiento umbral ≥ 50 % en ≤ 6 meses). El ACR mantiene v2018 como núcleo diagnóstico CT/MRI; hay actualizaciones de algoritmo de tratamiento 2024 que no cambian esta tabla.",
+  "inputs": [
+    {
+      "id": "size_mm",
+      "label": "Tamaño (mm)",
+      "type": "number"
+    },
+    {
+      "id": "aphe",
+      "label": "Hiperrealce arterial",
+      "type": "select",
+      "options": [
+        {
+          "value": "none",
+          "label": "Sin hiperrealce arterial no anular"
+        },
+        {
+          "value": "nonrim",
+          "label": "Hiperrealce arterial no anular"
+        }
+      ]
+    },
+    {
+      "id": "washout",
+      "label": "Lavado no periférico",
+      "type": "bool"
+    },
+    {
+      "id": "capsule",
+      "label": "Cápsula realzada",
+      "type": "bool"
+    },
+    {
+      "id": "threshold_growth",
+      "label": "Crecimiento umbral",
+      "type": "bool"
+    },
+    {
+      "id": "tumor_in_vein",
+      "label": "Tumor en vena",
+      "type": "bool"
+    },
+    {
+      "id": "definitely_benign",
+      "label": "Definitivamente benigno",
+      "type": "bool"
+    },
+    {
+      "id": "probably_benign",
+      "label": "Probablemente benigno",
+      "type": "bool"
+    },
+    {
+      "id": "targetoid_or_not_hcc_specific",
+      "label": "Aspecto en diana o maligno no específico de HCC",
+      "type": "bool"
+    }
+  ],
+  "bands": [
+    {
+      "id": "LR-5",
+      "severity": "high",
+      "interpretation": "LR-5: definitivamente carcinoma hepatocelular en paciente de alto riesgo.",
+      "action": "Manejo multidisciplinario; no exige biopsia para diagnóstico en el contexto LI-RADS."
+    },
+    {
+      "id": "LR-4",
+      "severity": "moderate",
+      "interpretation": "LR-4: probablemente HCC.",
+      "action": "Discusión multidisciplinaria."
+    },
+    {
+      "id": "LR-3",
+      "severity": "info",
+      "interpretation": "LR-3: probabilidad intermedia.",
+      "action": "Seguimiento o estudio adicional según el comité."
+    },
+    {
+      "id": "LR-M",
+      "severity": "high",
+      "interpretation": "LR-M: maligno, no específico de HCC.",
+      "action": "Estudio dirigido; no asumir HCC."
+    },
+    {
+      "id": "LR-TIV",
+      "severity": "high",
+      "interpretation": "LR-TIV: tumor en vena.",
+      "action": "Estadificación y remisión oncológica."
+    }
+  ]
+}

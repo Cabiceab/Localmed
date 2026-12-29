@@ -1,0 +1,77 @@
+{
+  "id": "aspects",
+  "name": "ASPECTS",
+  "kind": "formula",
+  "formula": "aspects_score",
+  "citation": "Barber PA et al. Validity and reliability of a quantitative computed tomography score in predicting outcome of hyperacute stroke before thrombolytic therapy. Lancet. 2000;355:1670-1674. Diez regiones ACM; se resta 1 punto por cada región con cambio isquémico temprano. Un puntaje ≤ 7 se asoció a peor pronóstico; no es un corte único para negar reperfusión.",
+  "inputs": [
+    {
+      "id": "caudate",
+      "label": "Caudado",
+      "type": "bool"
+    },
+    {
+      "id": "lentiform",
+      "label": "Lenticular",
+      "type": "bool"
+    },
+    {
+      "id": "internal_capsule",
+      "label": "Cápsula interna",
+      "type": "bool"
+    },
+    {
+      "id": "insula",
+      "label": "Ínsula",
+      "type": "bool"
+    },
+    {
+      "id": "m1",
+      "label": "M1",
+      "type": "bool"
+    },
+    {
+      "id": "m2",
+      "label": "M2",
+      "type": "bool"
+    },
+    {
+      "id": "m3",
+      "label": "M3",
+      "type": "bool"
+    },
+    {
+      "id": "m4",
+      "label": "M4",
+      "type": "bool"
+    },
+    {
+      "id": "m5",
+      "label": "M5",
+      "type": "bool"
+    },
+    {
+      "id": "m6",
+      "label": "M6",
+      "type": "bool"
+    }
+  ],
+  "bands": [
+    {
+      "id": "bajo",
+      "min": 0,
+      "max": 7,
+      "severity": "high",
+      "interpretation": "ASPECTS ≤ 7: mayor extensión de cambios isquémicos tempranos.",
+      "action": "Correlacionar con clínica y ventana; no usar el puntaje solo para negar tratamiento."
+    },
+    {
+      "id": "alto",
+      "min": 8,
+      "max": 10,
+      "severity": "info",
+      "interpretation": "ASPECTS 8–10.",
+      "action": "Cambios limitados o ausentes; la decisión de reperfusión sigue siendo clínica y temporal."
+    }
+  ]
+}
