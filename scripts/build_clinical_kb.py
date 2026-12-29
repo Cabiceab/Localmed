@@ -217,7 +217,7 @@ def add_more():
             "workup_basic": ["ECG de 12 derivaciones", "Signos vitales y SpO2", "Examen cardiopulmonar y de pulsos"],
             "workup_lab": ["Troponina seriada según protocolo", "Dímero D solo si la probabilidad de TEP es baja o intermedia"],
             "workup_imaging": ["Radiografía de tórax si hay disnea, fiebre o trauma", "Angio-TC si hay sospecha de TEP o disección y el paciente está estable"],
-            "refer": ["Remita todo dolor torácico con ECG isquémico, inestabilidad, sospecha de disección, TEP o neumotórax.", "En primer nivel no espere troponina para trasladar un SCA probable."],
+            "refer": ["Remita todo dolor torácico con ECG isquémico, inestabilidad, sospecha de disección, TEP o neumotórax.", "Si no hay troponina en este nivel, no espere ese resultado para trasladar un síndrome coronario probable."],
             "level1": ["En primer nivel: ECG si hay equipo, aspirina si procede, oxígeno si hay hipoxemia y remisión."],
             "level4": ["En cuarto nivel: código SCA, reperfusión según tiempos, y estudio de aorta o TEP si el cuadro lo sugiere."],
         },
@@ -355,7 +355,7 @@ def more_complaints():
         ],
         red_flags=[
             RF("RF-FN-PELIGRO", "Signos de peligro AIEPI", ["letargo", "convulsion", "incapaz_beber", "vomita_todo", "rigidez_nuca", "petequias"], "El niño febril tiene signos de peligro.", "Estabilizar y remitir.", "critica"),
-            RF("RF-FN-HIPOX", "Dificultad respiratoria o hipoxemia", ["tiraje", "spo2_baja", "cianosis", "estridor"], "Compromiso respiratorio.", "Oxígeno y traslado.", "critica"),
+            RF("RF-FN-HIPOX", "Dificultad respiratoria o hipoxemia", ["tiraje", "spo2_baja", "cianosis", "estridor", "disnea"], "Compromiso respiratorio.", "Oxígeno y traslado.", "critica"),
         ],
         scales=[
             SC("ped_wood_downes_ferres", "Si hay sibilancias o dificultad respiratoria. Opcional.", ["sibilancias", "disnea"], ["pediatria"]),

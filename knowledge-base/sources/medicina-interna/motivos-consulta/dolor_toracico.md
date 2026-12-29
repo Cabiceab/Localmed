@@ -75,7 +75,7 @@ idioma: es
 - Mida PA en ambos brazos, SpO2 y busque signos de hipoperfusión.
 - Si el cuadro es isquémico y no hay contraindicación, aspirina masticable y traslado.
 - Remisión: Remita todo dolor torácico con ECG isquémico, inestabilidad, sospecha de disección, TEP o neumotórax.
-- Remisión: En primer nivel no espere troponina para trasladar un SCA probable.
+- Remisión: Si no hay troponina en este nivel, no espere ese resultado para trasladar un síndrome coronario probable.
 
 ## Fuentes
 

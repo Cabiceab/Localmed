@@ -46,7 +46,7 @@ FINDING_LEXICON: dict[str, list[str]] = {
     "dolor_opresivo": ["opresivo", "opresion", "peso en el pecho", "aprieta"],
     "irradiacion_brazo": ["brazo izquierdo", "mandibula", "cuello", "irradiado"],
     "diaforesis": ["diaforesis", "sudoracion", "sudor frio"],
-    "disnea": ["disnea", "dificultad para respirar", "ahogo", "falta de aire", "disnea de reposo"],
+    "disnea": ["disnea", "dificultad para respirar", "ahogo", "falta de aire", "disnea de reposo", "respiracion rapida", "respira rapido"],
     "ortopnea": ["ortopnea", "almohadas para dormir"],
     "dolor_pleuritico": ["pleuritico", "aumenta al respirar", "dolor al inspirar"],
     "hemoptisis": ["hemoptisis", "tos con sangre"],

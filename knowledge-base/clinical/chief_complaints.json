@@ -1089,7 +1089,7 @@
         ],
         "refer": [
           "Remita todo dolor torácico con ECG isquémico, inestabilidad, sospecha de disección, TEP o neumotórax.",
-          "En primer nivel no espere troponina para trasladar un SCA probable."
+          "Si no hay troponina en este nivel, no espere ese resultado para trasladar un síndrome coronario probable."
         ],
         "level1": [
           "En primer nivel: ECG si hay equipo, aspirina si procede, oxígeno si hay hipoxemia y remisión."
@@ -2817,7 +2817,8 @@
             "tiraje",
             "spo2_baja",
             "cianosis",
-            "estridor"
+            "estridor",
+            "disnea"
           ],
           "reason": "Compromiso respiratorio.",
           "action": "Oxígeno y traslado.",

@@ -199,7 +199,16 @@ export default function ConsultFlow({ moduleId, busy, stream, onAnalyze }: any) 
         <div className="row">
           <div>
             <label>Nivel de atención</label>
-            <select value={form.nivel_atencion} onChange={(e) => set("nivel_atencion", Number(e.target.value))}>
+            <select value={form.nivel_atencion} onChange={(e) => {
+              const level = Number(e.target.value);
+              const defaults: Record<number, Record<string, boolean>> = {
+                1: { laboratorio: false, imagenes: false, oxigeno: true, especialistas: false, quirofano: false, uci: false, medicamentos_clave: true },
+                2: { laboratorio: true, imagenes: false, oxigeno: true, especialistas: false, quirofano: false, uci: false, medicamentos_clave: true },
+                3: { laboratorio: true, imagenes: true, oxigeno: true, especialistas: true, quirofano: true, uci: false, medicamentos_clave: true },
+                4: { laboratorio: true, imagenes: true, oxigeno: true, especialistas: true, quirofano: true, uci: true, medicamentos_clave: true },
+              };
+              setForm((f: any) => ({ ...f, nivel_atencion: level, recursos: defaults[level] || f.recursos }));
+            }}>
               <option value={1}>1 · Primer nivel (pocos recursos)</option>
               <option value={2}>2 · Segundo nivel</option>
               <option value={3}>3 · Tercer nivel</option>

@@ -408,7 +408,7 @@ function ResultView({ moduleId, caseId, result, health, onChange, onBack }: any)
           <ul>{result.suggested_workup.map((x: any, i: number) => <li key={i}>{asText(x)}</li>)}</ul>
         </>
       )}
-      {result.suggested_plan && (
+      {result.suggested_plan && !result.que_hacer_ahora?.length && (
         <>
           <h3>Plan sugerido</h3>
           <ul>{result.suggested_plan.map((x: any, i: number) => <li key={i}>{asText(x)}</li>)}</ul>

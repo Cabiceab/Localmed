@@ -406,14 +406,16 @@ def _plan(complaints: list[dict[str, Any]], ctx: dict[str, Any], flags: list[dic
         else:
             imaging = management.get("workup_imaging") or []
             if imaging:
-                refer.append("No hay imágenes en este nivel. Si persiste sospecha de " + ", ".join(imaging[:2]) + ", remita a un centro con ese recurso.")
+                refer.append("En este nivel no hay imágenes. Si el cuadro sugiere que hacen falta, remita a un centro que sí las tenga.")
+        if level <= 2 and (flags or complaint.get("id") in {"dolor_toracico", "deficit_focal", "trauma"}):
+            refer.append("El nivel de atención es limitado para confirmar o tratar este cuadro: estabilice y remita a un nivel superior.")
         if resources.get("oxigeno") and ctx.get("spo2") is not None and ctx["spo2"] < 92:
             now.append("Administre oxígeno titulado para SpO2 ≥ 92 % (88–92 % si hay riesgo de retención de CO2) y reevalúe.")
         elif ctx.get("spo2") is not None and ctx["spo2"] < 92:
             refer.append("Hay hipoxemia y no hay oxígeno disponible: remisión inmediata.")
         refer.extend(management.get("refer") or [])
-        if flags and level <= 2:
-            refer.append("Hay banderas rojas y el nivel de atención es limitado: estabilice lo posible y remita a un nivel superior.")
+        if level >= 3 and resources.get("imagenes"):
+            now.append("Hay imágenes disponibles en este nivel: solicite solo las que cambien la conducta y no retrasen una emergencia.")
         if level >= 4 and (management.get("level4") or []):
             now.extend(management.get("level4") or [])
         if level <= 1:
@@ -501,17 +503,15 @@ def reason(case: dict[str, Any], module_id: str) -> dict[str, Any]:
             seen_names.add(key)
             ranked.append(scored)
     ranked.sort(key=lambda item: (item["score"], 1 if item.get("kind") == "cant_miss" else 0), reverse=True)
-    # El top 5 combina los más probables con los que no se pueden omitir del motivo rector.
     primary_names = {normalize(diff["name"]) for diff in (complaints[0].get("differentials") or [])}
     primary_ranked = [item for item in ranked if normalize(item["name"]) in primary_names] or ranked
-    common = [item for item in primary_ranked if item.get("kind") != "cant_miss"][:2]
-    cant = [item for item in primary_ranked if item.get("kind") == "cant_miss"][:4]
-    top = []
-    for item in common + cant + primary_ranked:
-        if item not in top:
-            top.append(item)
-        if len(top) >= 6:
+    top = primary_ranked[:6]
+    # Si un no-omitible del motivo quedó fuera, entra al final del top sin desplazar al más probable.
+    for item in primary_ranked:
+        if item.get("kind") == "cant_miss" and item not in top:
+            top[-1] = item
             break
+    top.sort(key=lambda item: (item["score"], 1 if item.get("kind") == "cant_miss" else 0), reverse=True)
     flags = _red_flags(complaints, findings, ctx, case)
     scales = suggest_scales(case, module_id, complaints)
     plan = _plan(complaints, ctx, flags)
@@ -600,9 +600,20 @@ def apply_to_output(output: dict[str, Any], reasoned: dict[str, Any], module_id:
         output["syndrome"] = reasoned["complaints"][0]["id"]
         if module_id == "cirugia-general":
             output["sindrome"] = reasoned["complaints"][0]["id"]
-    missing = list(output.get("missing_information") or [])
-    for item in reasoned.get("missing_information") or []:
-        if item not in missing:
+    labels = ", ".join(item.get("label") or "" for item in (reasoned.get("complaints") or []))
+    if labels and output.get("case_summary"):
+        summary = str(output.get("case_summary"))
+        if "Síndrome de trabajo inferido:" in summary:
+            summary = summary.split("Síndrome de trabajo inferido:")[0].strip()
+        output["case_summary"] = (summary + f" Motivo interpretado: {labels}.").strip()
+    missing = []
+    seen_missing = set()
+    for item in list(output.get("missing_information") or []) + list(reasoned.get("missing_information") or []):
+        key = normalize(str(item.get("reason") if isinstance(item, dict) else item))
+        # Evita repetir el mismo faltante con redacciones distintas (p. ej. SpO2).
+        token = "spo2" if "spo2" in key or "saturacion" in key else key
+        if token not in seen_missing:
+            seen_missing.add(token)
             missing.append(item)
     output["missing_information"] = missing
     output["notes"] = (

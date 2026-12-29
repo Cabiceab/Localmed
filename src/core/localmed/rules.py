@@ -48,6 +48,21 @@ SYNDROME_HINTS = {
 }
 
 
+def _keyword_present(text: str, word: str) -> bool:
+    """True si la frase aparece y no está negada (niega, sin, no)."""
+    needle = _normalize_text(word)
+    haystack = _normalize_text(text)
+    start = 0
+    while True:
+        idx = haystack.find(needle, start)
+        if idx < 0:
+            return False
+        window = haystack[max(0, idx - 28) : idx]
+        if not any(cue in window for cue in ("niega", "niego", "sin ", "no presenta", "no refiere", "no tiene", "ausencia de")):
+            return True
+        start = idx + len(needle)
+
+
 def _normalize_text(text: str) -> str:
     text = (text or "").lower().replace("_", " ")
     return "".join(c for c in unicodedata.normalize("NFD", text) if unicodedata.category(c) != "Mn")
@@ -170,7 +185,7 @@ def enrich_case(case: dict[str, Any]) -> dict[str, Any]:
     }
     for field, keywords in inferences.items():
         if enriched.get(field) in (None, ""):
-            if any(_normalize_text(word) in text for word in keywords):
+            if any(_keyword_present(text, word) for word in keywords):
                 enriched[field] = True
 
     # Numeric extraction from free text when structured fields are absent.
@@ -287,7 +302,7 @@ def _match_clause(clause: dict[str, Any], case: dict[str, Any], flat: dict[str, 
     if "field" in clause:
         return _compare(_get_field(flat, clause["field"]), clause.get("op", "eq"), clause.get("value"))
     if "keywords" in clause:
-        return any(str(word).lower() in text for word in clause["keywords"])
+        return any(_keyword_present(text, str(word)) for word in clause["keywords"])
     if "regex" in clause:
         return re.search(clause["regex"], text, flags=re.IGNORECASE) is not None
     if "all" in clause:
@@ -331,7 +346,7 @@ def evaluate_rules(rules_doc: dict[str, Any], case: dict[str, Any]) -> dict[str,
             haystack = _normalize_text(
                 text + " " + json_dumps_safe(enriched.get("vision_findings")) + " " + json_dumps_safe(enriched.get("viewer_findings"))
             )
-            matched = any(_normalize_text(str(word)) in haystack for word in rule["trigger_keywords"])
+            matched = any(_keyword_present(haystack, str(word)) for word in rule["trigger_keywords"])
         if matched and rule.get("clinical_phase") == "fase_posterior_post_mvp":
             study_type = str(enriched.get("study_type") or "")
             if not study_type.startswith("TC"):
