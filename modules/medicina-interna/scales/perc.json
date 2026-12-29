@@ -1,0 +1,30 @@
+{
+  "id": "perc",
+  "name": "PERC",
+  "kind": "sum",
+  "citation": "Kline JA et al. J Thromb Haemost. 2004;2:1247-1255. Síntesis original; pendiente de revisión médica.",
+  "inputs": [
+    {"id": "age_ge_50", "label": "Edad ≥ 50 años", "type": "bool"},
+    {"id": "hr_ge_100", "label": "FC ≥ 100 lpm", "type": "bool"},
+    {"id": "spo2_lt_95", "label": "SpO2 < 95 %", "type": "bool"},
+    {"id": "hemoptysis", "label": "Hemoptisis", "type": "bool"},
+    {"id": "estrogen", "label": "Estrógenos", "type": "bool"},
+    {"id": "prior_vte", "label": "TVP o TEP previo", "type": "bool"},
+    {"id": "unilateral_leg", "label": "Edema unilateral de pierna", "type": "bool"},
+    {"id": "surgery_trauma", "label": "Cirugía o trauma reciente con hospitalización", "type": "bool"}
+  ],
+  "rules": [
+    {"id": "p1", "label": "Edad", "points": 1, "when": {"field": "age_ge_50", "op": "truthy"}},
+    {"id": "p2", "label": "FC", "points": 1, "when": {"field": "hr_ge_100", "op": "truthy"}},
+    {"id": "p3", "label": "SpO2", "points": 1, "when": {"field": "spo2_lt_95", "op": "truthy"}},
+    {"id": "p4", "label": "Hemoptisis", "points": 1, "when": {"field": "hemoptysis", "op": "truthy"}},
+    {"id": "p5", "label": "Estrógenos", "points": 1, "when": {"field": "estrogen", "op": "truthy"}},
+    {"id": "p6", "label": "TEV previo", "points": 1, "when": {"field": "prior_vte", "op": "truthy"}},
+    {"id": "p7", "label": "Pierna", "points": 1, "when": {"field": "unilateral_leg", "op": "truthy"}},
+    {"id": "p8", "label": "Cirugía/trauma", "points": 1, "when": {"field": "surgery_trauma", "op": "truthy"}}
+  ],
+  "bands": [
+    {"min": 0, "max": 0, "severity": "low", "interpretation": "PERC negativo: ningún criterio presente. Solo aplica si la probabilidad clínica ya es baja.", "action": "No descarta TEP si la sospecha clínica no es baja."},
+    {"min": 1, "max": 8, "severity": "moderate", "interpretation": "PERC positivo: no se puede usar para descartar TEP.", "action": "Continuar la estratificación según el nivel de atención."}
+  ]
+}

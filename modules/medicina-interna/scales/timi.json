@@ -1,0 +1,29 @@
+{
+  "id": "timi",
+  "name": "TIMI (SCASEST)",
+  "kind": "sum",
+  "citation": "Antman EM et al. JAMA. 2000;284:835-842. Síntesis original; pendiente de revisión médica.",
+  "inputs": [
+    {"id": "age_ge_65", "label": "Edad ≥ 65 años", "type": "bool"},
+    {"id": "risk_factors_ge_3", "label": "≥ 3 factores de riesgo coronario", "type": "bool"},
+    {"id": "known_cad", "label": "Estenosis coronaria conocida ≥ 50 %", "type": "bool"},
+    {"id": "asa_last_7d", "label": "Aspirina en los últimos 7 días", "type": "bool"},
+    {"id": "severe_angina", "label": "≥ 2 episodios de angina en 24 h", "type": "bool"},
+    {"id": "st_deviation", "label": "Desviación del ST ≥ 0,5 mm", "type": "bool"},
+    {"id": "marker_elevated", "label": "Marcador cardíaco elevado", "type": "bool"}
+  ],
+  "rules": [
+    {"id": "t1", "label": "Edad", "points": 1, "when": {"field": "age_ge_65", "op": "truthy"}},
+    {"id": "t2", "label": "Factores de riesgo", "points": 1, "when": {"field": "risk_factors_ge_3", "op": "truthy"}},
+    {"id": "t3", "label": "EAC conocida", "points": 1, "when": {"field": "known_cad", "op": "truthy"}},
+    {"id": "t4", "label": "Aspirina", "points": 1, "when": {"field": "asa_last_7d", "op": "truthy"}},
+    {"id": "t5", "label": "Angina reciente", "points": 1, "when": {"field": "severe_angina", "op": "truthy"}},
+    {"id": "t6", "label": "ST", "points": 1, "when": {"field": "st_deviation", "op": "truthy"}},
+    {"id": "t7", "label": "Marcador", "points": 1, "when": {"field": "marker_elevated", "op": "truthy"}}
+  ],
+  "bands": [
+    {"min": 0, "max": 2, "severity": "low", "interpretation": "TIMI 0–2: riesgo bajo a intermedio bajo.", "action": "Correlacionar con ECG y troponina; no sustituye el juicio clínico."},
+    {"min": 3, "max": 4, "severity": "moderate", "interpretation": "TIMI 3–4: riesgo intermedio.", "action": "Observación y estratificación hospitalaria."},
+    {"min": 5, "max": 7, "severity": "high", "interpretation": "TIMI 5–7: riesgo alto.", "action": "Manejo hospitalario y valoración cardiológica."}
+  ]
+}

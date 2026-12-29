@@ -1041,6 +1041,35 @@ def create_app() -> FastAPI:
         _module(module_id)
         return {"scales": [public_scale(item) for item in load_scale_defs(module_id)]}
 
+    @app.post(f"{API_PREFIX}/clinical/context")
+    def clinical_context(body: AlertBody) -> dict[str, Any]:
+        from localmed.clinical_reasoner import contextual_fields, detect_complaints, reason, suggest_scales
+        from localmed.scales import get_scale
+
+        _module(body.module_id)
+        payload = dict(body.input or {})
+        if body.module_id == "cirugia-general":
+            payload = _normalize_cg_input(payload, payload.get("case_id") or "CONTEXTO")
+        reasoned = reason(payload, body.module_id)
+        scales = []
+        for item in reasoned.get("suggested_scales") or []:
+            defn = get_scale(item["id"])
+            if not defn:
+                continue
+            public = public_scale(defn)
+            public["suggestion_reason"] = item.get("reason")
+            public["optional"] = True
+            scales.append(public)
+        return {
+            "complaints": reasoned.get("complaints") or detect_complaints(payload, body.module_id),
+            "fields": reasoned.get("contextual_fields") or contextual_fields(payload, body.module_id),
+            "scales": scales,
+            "questions": reasoned.get("suggested_questions") or [],
+            "red_flags": reasoned.get("red_flags") or [],
+            "care_level": reasoned.get("care_level"),
+            "disclaimer": "Las escalas son sugerencias opcionales. Si no se llenan, el análisis no las usa.",
+        }
+
     @app.post(f"{API_PREFIX}/scales/compute")
     def scales_compute(body: ScaleComputeBody) -> dict[str, Any]:
         try:
@@ -1059,13 +1088,21 @@ def create_app() -> FastAPI:
     @app.post(f"{API_PREFIX}/alerts/evaluate")
     def alerts_evaluate(body: AlertBody) -> dict[str, Any]:
         module = _module(body.module_id)
+        payload = dict(body.input or {})
+        if body.module_id == "cirugia-general":
+            payload = _normalize_cg_input(payload, payload.get("case_id") or "ALERTA")
         results = []
         for scale_id, inputs in (body.scales or {}).items():
+            # Una escala vacía o incompleta no genera alerta ni bloquea el flujo.
+            if not isinstance(inputs, dict) or not any(value not in (None, "", False) for value in inputs.values()):
+                continue
             try:
-                results.append(compute_scale(scale_id, inputs if isinstance(inputs, dict) else {}))
+                computed = compute_scale(scale_id, inputs)
             except KeyError:
                 continue
-        return evaluate_alerts(body.module_id, body.input, module.rules, results, body.checklists)
+            if computed.get("complete"):
+                results.append(computed)
+        return evaluate_alerts(body.module_id, payload, module.rules, results, body.checklists)
 
     @app.put(f"{API_PREFIX}/cases/{{case_id}}/encounter")
     def save_encounter(case_id: str, body: EncounterBody) -> dict[str, Any]:

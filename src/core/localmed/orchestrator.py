@@ -63,13 +63,21 @@ def build_messages(module: ClinicalModule, case: dict[str, Any], hits: list[dict
     context = "\n\n".join(context_blocks) if context_blocks else (
         "No se recuperaron fragmentos relevantes de la base local. No inventes citas."
     )
+    reasoned = {}
+    if module.id != "radiologia":
+        from localmed.clinical_reasoner import reason
+
+        reasoned = reason(case, module.id)
     user = (
         f"{consult}\n\n"
         f"CASO:\n{json.dumps(case, ensure_ascii=False, indent=2)}\n\n"
         f"REGLAS DETERMINISTAS YA EVALUADAS:\n{json.dumps(rules, ensure_ascii=False, indent=2)}\n\n"
-        f"FRAGMENTOS RAG:\n{context}\n\n"
+        f"RAZONAMIENTO POR MOTIVO DE CONSULTA (úselo como base; no agregue diferenciales ajenos al motivo):\n"
+        f"{json.dumps({k: reasoned.get(k) for k in ('complaints', 'differentials', 'red_flags', 'suggested_questions', 'plan_now', 'plan_refer')}, ensure_ascii=False)}\n\n"
+        f"FRAGMENTOS RAG (solo para citar; no copie fragmentos crudos al plan):\n{context}\n\n"
         "Devuelve solo JSON válido según el esquema del módulo. "
         "Cita únicamente chunk_id presentes en los fragmentos. "
+        "Las escalas no llenadas no deben usarse. "
         "Toda salida es un borrador para revisión médica."
     )
     return [
@@ -262,11 +270,22 @@ class Orchestrator:
         output["ai_draft_banner"] = AI_DRAFT_BANNER
         output["status"] = "draft"
         output = merge_rules(output, rules, radiology=False)
+        if module.id != "radiologia":
+            from localmed.clinical_reasoner import apply_to_output, reason
+
+            output = apply_to_output(output, reason(case, module.id), module.id)
+            output = merge_rules(output, rules, radiology=False)
         if module.id == "cirugia-general":
             if not output.get("citations"):
                 output = attach_cg_citations(output, hits)
             output = normalize_cg_output(output, case, rules, hits)
             output.pop("_keep_citations", None)
+            from localmed.clinical_reasoner import apply_to_output, reason
+
+            output = apply_to_output(output, reason(case, module.id), module.id)
+            detalle = output.get("conducta_detalle") or ""
+            if "Respaldo RAG" in detalle or detalle.strip().startswith("{") or "__c" in detalle:
+                output["conducta_detalle"] = " ".join(output.get("que_hacer_ahora") or ["Requiere valoración quirúrgica presencial."])
         else:
             output = attach_citations(output, hits)
         schema_errors = validate_against(module.output_schema, output)
@@ -282,6 +301,10 @@ class Orchestrator:
             else:
                 output = attach_citations(output, hits)
             output["notes"] = (output.get("notes") or "") + " Se aplicó reparación de esquema."
+            if module.id != "radiologia":
+                from localmed.clinical_reasoner import apply_to_output, reason
+
+                output = apply_to_output(output, reason(case, module.id), module.id)
         yield {"event": "token", "text": output.get("case_summary", "")}
         yield {"event": "result", "data": output}
 

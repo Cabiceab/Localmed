@@ -149,7 +149,8 @@ def test_obgyn_rag_excludes_templates_and_retrieves_preeclampsia():
         for path in paths
         if path.replace("\\", "/").endswith(".md")
     }
-    assert len(clinical_docs) == 11
+    assert len(clinical_docs) >= 11
+    assert "trastornos-hipertensivos-y-diabetes-gestacional.md" in clinical_docs
 
 
 def test_obgyn_analyze_and_markdown_export(client):

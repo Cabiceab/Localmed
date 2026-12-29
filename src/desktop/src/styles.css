@@ -121,6 +121,9 @@ main { max-width: 1480px; }
 .download-progress { margin-top: 10px; }
 .download-progress progress { width: 100%; height: 12px; }
 input[type="file"][hidden] { display: none; }
+.resource-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 6px; margin: 8px 0 12px; }
+.resource-grid label { display: flex; gap: 8px; align-items: center; color: var(--ink); }
+.resource-grid input { width: auto; }
 .error { color: var(--danger); }
 .ok { color: var(--ok); }
 .stream { white-space: pre-wrap; background: #f7f4ee; padding: 10px; border-radius: 8px; min-height: 48px; }
