@@ -1325,7 +1325,8 @@ def case_blob(case: dict[str, Any]) -> str:
 
 def _negated(text: str, start: int) -> bool:
     window = text[max(0, start - 42) : start]
-    return any(cue in window for cue in NEGATION_CUES)
+    # Solo palabra completa: "sindrome" no contiene la negación "sin".
+    return any(re.search(rf"(?<!\w){re.escape(cue)}(?!\w)", window) for cue in NEGATION_CUES)
 
 
 def extract_findings(text: str) -> dict[str, str]:

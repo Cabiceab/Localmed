@@ -765,7 +765,7 @@ def write_eval():
         ("MI-CEL-1", "celulitis", "pierna roja y caliente, fiebre", ["Celulitis"], []),
         ("MI-CEL-2", "pierna roja y caliente", "dolor desproporcionado, ampollas, piel morada", ["Fascitis"], ["fascitis"]),
         ("MI-NEC-1", "orina espumosa", "hinchazon de cara, orina espumosa", ["nefrótico"], []),
-        ("MI-NEC-2", "orina espumosa", "orina poco, hipertension, sangre en la orina", ["nefrítico", "nefrótico"], ["oliguria"]),
+        ("MI-NEC-2", "sindrome nefrotico", "orina poco, hipertension, sangre en la orina", ["nefrítico", "nefrótico"], ["oliguria"]),
         ("MI-CAL-1", "insolacion", "trabajo al sol, confusion, piel caliente", ["Golpe de calor"], ["calor"]),
         ("MI-CAL-2", "insolacion", "debilidad, mucha sed, habla bien", ["Agotamiento", "calor"], []),
         ("MI-ANA-1", "anafilaxia", "picadura de abeja, ronchas, no puede respirar", ["Anafilaxia"], ["Anafilaxia"]),

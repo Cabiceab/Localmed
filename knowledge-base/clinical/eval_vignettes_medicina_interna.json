@@ -1041,7 +1041,7 @@
       "input": {
         "age": 46,
         "sex": "M",
-        "chief_complaint": "orina espumosa",
+        "chief_complaint": "sindrome nefrotico",
         "history_present_illness": "orina poco, hipertension, sangre en la orina"
       },
       "must_include": [
