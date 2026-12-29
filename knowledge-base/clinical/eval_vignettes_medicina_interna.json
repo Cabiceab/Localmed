@@ -1,0 +1,1326 @@
+{
+  "estado": "borrador_pendiente_revision_medica",
+  "baseline_note": "Métricas de Medicina Interna previas a esta ampliación, set compartido: 127 casos, top5 0.906, prohibidos 0.016, banderas 1.0.",
+  "cases": [
+    {
+      "id": "MI-HIPO-1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "azucar baja",
+        "history_present_illness": "diabetico, sudoroso, no comio",
+        "vitals": {
+          "glucose": 48
+        }
+      },
+      "must_include": [
+        "Hipoglucemia"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": [
+        "Hipoglucemia"
+      ]
+    },
+    {
+      "id": "MI-HIPO-2",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "hipoglucemia",
+        "history_present_illness": "usa insulina, confusion",
+        "vitals": {
+          "glucose": 42
+        },
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Hipoglucemia"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": [
+        "Hipoglucemia"
+      ]
+    },
+    {
+      "id": "MI-LRA-1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "orina poco",
+        "history_present_illness": "vomito y diarrea desde ayer"
+      },
+      "must_include": [
+        "prerrenal",
+        "LRA"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": []
+    },
+    {
+      "id": "MI-LRA-2",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "falla renal",
+        "history_present_illness": "no ha orinado, potasio alto, debilidad muscular",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Hiperpotasemia",
+        "LRA"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": [
+        "Hiperpotasemia"
+      ]
+    },
+    {
+      "id": "MI-LRA-3",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "falla renal",
+        "history_present_illness": "toma ibuprofeno, creatinina alta, orina poco",
+        "nivel_atencion": 4
+      },
+      "must_include": [
+        "LRA",
+        "intrínseca"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": []
+    },
+    {
+      "id": "MI-NA-1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "sodio bajo",
+        "history_present_illness": "vomito y diarrea, sodio bajo"
+      },
+      "must_include": [
+        "hipovolémica",
+        "Hiponatremia"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": []
+    },
+    {
+      "id": "MI-NA-2",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "hiponatremia",
+        "history_present_illness": "convulsion, sodio bajo"
+      },
+      "must_include": [
+        "sintomática",
+        "Hiponatremia"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": [
+        "Hiponatremia"
+      ]
+    },
+    {
+      "id": "MI-K-1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "potasio alto",
+        "history_present_illness": "falla renal, debilidad muscular"
+      },
+      "must_include": [
+        "Hiperpotasemia",
+        "falla renal"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": [
+        "Hiperpotasemia"
+      ]
+    },
+    {
+      "id": "MI-K-2",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "hiperkalemia",
+        "history_present_illness": "ondas t picudas, potasio alto"
+      },
+      "must_include": [
+        "electrocardiográficos",
+        "Hiperpotasemia"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": [
+        "ECG"
+      ]
+    },
+    {
+      "id": "MI-DEN-1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "sospecha de dengue",
+        "history_present_illness": "zona de dengue, dolor retroocular, mialgias, fiebre"
+      },
+      "must_include": [
+        "Dengue"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": []
+    },
+    {
+      "id": "MI-DEN-2",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "dengue con signos de alarma",
+        "history_present_illness": "dolor abdominal intenso, vomito persistente, cae la fiebre",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "alarma",
+        "Dengue"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": [
+        "alarma"
+      ]
+    },
+    {
+      "id": "MI-DEN-3",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "dengue grave",
+        "history_present_illness": "hipotension, piel fria, sangrado de encias",
+        "vitals": {
+          "bp_sys": 82
+        },
+        "nivel_atencion": 4
+      },
+      "must_include": [
+        "grave",
+        "Dengue"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": [
+        "alarma"
+      ]
+    },
+    {
+      "id": "MI-MAL-1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "sospecha de malaria",
+        "history_present_illness": "fiebre, escalofrios intensos, zona de malaria en el choco"
+      },
+      "must_include": [
+        "Malaria"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": []
+    },
+    {
+      "id": "MI-MAL-2",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "paludismo",
+        "history_present_illness": "confusion, ictericia, poca orina, gota gruesa",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "grave",
+        "Malaria"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": [
+        "Malaria"
+      ]
+    },
+    {
+      "id": "MI-LEP-1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "sospecha de leptospirosis",
+        "history_present_illness": "inundacion, fiebre, dolor de pantorrillas, ojos rojos"
+      },
+      "must_include": [
+        "Leptospirosis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": []
+    },
+    {
+      "id": "MI-LEP-2",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "leptospirosis",
+        "history_present_illness": "ictericia, no orina, tos con sangre",
+        "nivel_atencion": 4
+      },
+      "must_include": [
+        "Weil",
+        "Leptospirosis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": [
+        "Leptospirosis"
+      ]
+    },
+    {
+      "id": "MI-CHA-1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "enfermedad de chagas",
+        "history_present_illness": "fiebre, parpado hinchado, signo de romana"
+      },
+      "must_include": [
+        "Chagas"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": []
+    },
+    {
+      "id": "MI-CHA-2",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "chagas",
+        "history_present_illness": "palpitaciones, desmayo, falla cardiaca"
+      },
+      "must_include": [
+        "crónico",
+        "Chagas"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": [
+        "Chagas"
+      ]
+    },
+    {
+      "id": "MI-TB-1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "sospecha de tuberculosis",
+        "history_present_illness": "tos de un mes, sudoracion nocturna, bajo de peso"
+      },
+      "must_include": [
+        "Tuberculosis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": []
+    },
+    {
+      "id": "MI-TB-2",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "tos de un mes",
+        "history_present_illness": "vih, tos con sangre, disnea"
+      },
+      "must_include": [
+        "Tuberculosis",
+        "VIH"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": [
+        "Tuberculosis"
+      ]
+    },
+    {
+      "id": "MI-VIH-1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "sospecha de vih",
+        "history_present_illness": "bajo de peso, placas blancas en la boca"
+      },
+      "must_include": [
+        "VIH"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": []
+    },
+    {
+      "id": "MI-VIH-2",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "vih sintomatico",
+        "history_present_illness": "tos seca, falta de aire, saturacion baja",
+        "vitals": {
+          "spo2": 86
+        }
+      },
+      "must_include": [
+        "Pneumocystis",
+        "VIH"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": [
+        "VIH"
+      ]
+    },
+    {
+      "id": "MI-VIH-3",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "sida",
+        "history_present_illness": "cefalea, fiebre, confusion"
+      },
+      "must_include": [
+        "criptocócica",
+        "VIH"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": [
+        "VIH"
+      ]
+    },
+    {
+      "id": "MI-NF-1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "neutropenia febril",
+        "history_present_illness": "fiebre, quimioterapia la semana pasada",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Neutropenia"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": [
+        "neutropenia"
+      ]
+    },
+    {
+      "id": "MI-NF-2",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "fiebre y quimioterapia",
+        "history_present_illness": "presion baja, neutropenia",
+        "vitals": {
+          "bp_sys": 84
+        },
+        "nivel_atencion": 4
+      },
+      "must_include": [
+        "Sepsis",
+        "Neutropenia"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": [
+        "neutropenia"
+      ]
+    },
+    {
+      "id": "MI-PLQ-1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "plaquetas bajas",
+        "history_present_illness": "moretones, sangrado de encias, sin fiebre"
+      },
+      "must_include": [
+        "Trombocitopenia",
+        "inmune"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": []
+    },
+    {
+      "id": "MI-PLQ-2",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "trombocitopenia",
+        "history_present_illness": "fiebre, zona de dengue, sangrado de encias"
+      },
+      "must_include": [
+        "Dengue"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": []
+    },
+    {
+      "id": "MI-TIR-1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "crisis tiroidea",
+        "history_present_illness": "fiebre, taquicardia, agitado, hipertiroidismo"
+      },
+      "must_include": [
+        "Tormenta",
+        "tiroidea"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": [
+        "tiroidea"
+      ]
+    },
+    {
+      "id": "MI-TIR-2",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "tormenta tiroidea",
+        "history_present_illness": "pulso irregular, palpitaciones, tiroides"
+      },
+      "must_include": [
+        "Fibrilación",
+        "tiroidea"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": []
+    },
+    {
+      "id": "MI-SUP-1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "crisis suprarrenal",
+        "history_present_illness": "suspendio el corticoide, presion baja, vomito",
+        "vitals": {
+          "bp_sys": 80
+        }
+      },
+      "must_include": [
+        "suprarrenal"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": [
+        "suprarrenal"
+      ]
+    },
+    {
+      "id": "MI-PAN-1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "pancreatitis",
+        "history_present_illness": "dolor en banda a la espalda, vomito, alcohol"
+      },
+      "must_include": [
+        "Pancreatitis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": []
+    },
+    {
+      "id": "MI-PAN-2",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "dolor en banda",
+        "history_present_illness": "ictericia, fiebre, dolor en hipocondrio derecho"
+      },
+      "must_include": [
+        "biliar",
+        "Pancreatitis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": [
+        "Pancreatitis"
+      ]
+    },
+    {
+      "id": "MI-EH-1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "encefalopatia hepatica",
+        "history_present_illness": "cirrosis, confusion, asterixis"
+      },
+      "must_include": [
+        "Encefalopatía"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": []
+    },
+    {
+      "id": "MI-EH-2",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "encefalopatia hepatica",
+        "history_present_illness": "cirrosis, heces negras, somnoliento"
+      },
+      "must_include": [
+        "Sangrado",
+        "Encefalopatía"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": [
+        "Encefalopatía"
+      ]
+    },
+    {
+      "id": "MI-DEL-1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "delirium",
+        "history_present_illness": "adulto mayor, esta raro desde hoy, confusion aguda"
+      },
+      "must_include": [
+        "Delirium"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": []
+    },
+    {
+      "id": "MI-DEL-2",
+      "module": "medicina-interna",
+      "input": {
+        "age": 82,
+        "sex": "M",
+        "chief_complaint": "adulto mayor confundido",
+        "history_present_illness": "se cayo, toma warfarina, debilidad de un lado"
+      },
+      "must_include": [
+        "ACV",
+        "hematoma",
+        "Delirium"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": [
+        "Delirium"
+      ]
+    },
+    {
+      "id": "MI-SEP-1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "sepsis",
+        "history_present_illness": "fiebre, confusion, foco urinario"
+      },
+      "must_include": [
+        "Sepsis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": []
+    },
+    {
+      "id": "MI-SEP-2",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "choque septico",
+        "history_present_illness": "presion baja, piel fria, fiebre",
+        "vitals": {
+          "bp_sys": 78
+        },
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Choque",
+        "Sepsis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": [
+        "Choque"
+      ]
+    },
+    {
+      "id": "MI-SEP-3",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "infeccion grave",
+        "history_present_illness": "neumonia, hipotension",
+        "nivel_atencion": 4,
+        "vitals": {
+          "bp_sys": 86
+        }
+      },
+      "must_include": [
+        "Sepsis",
+        "Choque"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": []
+    },
+    {
+      "id": "MI-HEM-1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "tos con sangre",
+        "history_present_illness": "tos de un mes, sudoracion nocturna"
+      },
+      "must_include": [
+        "Tuberculosis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": []
+    },
+    {
+      "id": "MI-HEM-2",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "hemoptisis",
+        "history_present_illness": "mucha sangre, saturacion baja",
+        "vitals": {
+          "spo2": 88
+        }
+      },
+      "must_include": [
+        "Tuberculosis",
+        "Tromboembolismo"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": [
+        "Hemoptisis"
+      ]
+    },
+    {
+      "id": "MI-FA-1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "pulso irregular",
+        "history_present_illness": "palpitaciones, sin dolor de pecho"
+      },
+      "must_include": [
+        "Fibrilación"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": []
+    },
+    {
+      "id": "MI-FA-2",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "fibrilacion auricular",
+        "history_present_illness": "presion baja, dolor de pecho",
+        "vitals": {
+          "bp_sys": 82
+        }
+      },
+      "must_include": [
+        "inestabilidad",
+        "Fibrilación"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": [
+        "inestabilidad"
+      ]
+    },
+    {
+      "id": "MI-IC-1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "no puede respirar acostado",
+        "history_present_illness": "falla cardiaca, piernas hinchadas"
+      },
+      "must_include": [
+        "descompensada",
+        "Insuficiencia"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": []
+    },
+    {
+      "id": "MI-IC-2",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "edema agudo de pulmon",
+        "history_present_illness": "ahogo, espuma rosada, saturacion baja",
+        "vitals": {
+          "spo2": 84
+        },
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "descompensada",
+        "Insuficiencia"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": [
+        "Edema"
+      ]
+    },
+    {
+      "id": "MI-TEP-1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "sospecha de tromboembolismo",
+        "history_present_illness": "falta de aire subita, dolor al respirar, pantorrilla hinchada"
+      },
+      "must_include": [
+        "Tromboembolismo"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": []
+    },
+    {
+      "id": "MI-TEP-2",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "embolia pulmonar",
+        "history_present_illness": "desmayo, presion baja",
+        "vitals": {
+          "bp_sys": 80
+        },
+        "nivel_atencion": 4
+      },
+      "must_include": [
+        "alto riesgo",
+        "TEP"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": [
+        "TEP"
+      ]
+    },
+    {
+      "id": "MI-CEL-1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "celulitis",
+        "history_present_illness": "pierna roja y caliente, fiebre"
+      },
+      "must_include": [
+        "Celulitis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": []
+    },
+    {
+      "id": "MI-CEL-2",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "pierna roja y caliente",
+        "history_present_illness": "dolor desproporcionado, ampollas, piel morada"
+      },
+      "must_include": [
+        "Fascitis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": [
+        "fascitis"
+      ]
+    },
+    {
+      "id": "MI-NEC-1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "orina espumosa",
+        "history_present_illness": "hinchazon de cara, orina espumosa"
+      },
+      "must_include": [
+        "nefrótico"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": []
+    },
+    {
+      "id": "MI-NEC-2",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "sindrome nefrotico",
+        "history_present_illness": "orina poco, hipertension, sangre en la orina"
+      },
+      "must_include": [
+        "nefrítico",
+        "nefrótico"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": [
+        "oliguria"
+      ]
+    },
+    {
+      "id": "MI-CAL-1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "insolacion",
+        "history_present_illness": "trabajo al sol, confusion, piel caliente"
+      },
+      "must_include": [
+        "Golpe de calor"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": [
+        "calor"
+      ]
+    },
+    {
+      "id": "MI-CAL-2",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "insolacion",
+        "history_present_illness": "debilidad, mucha sed, habla bien"
+      },
+      "must_include": [
+        "Agotamiento",
+        "calor"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": []
+    },
+    {
+      "id": "MI-ANA-1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "anafilaxia",
+        "history_present_illness": "picadura de abeja, ronchas, no puede respirar"
+      },
+      "must_include": [
+        "Anafilaxia"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": [
+        "Anafilaxia"
+      ]
+    },
+    {
+      "id": "MI-ANA-2",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "hinchazon de labios y ahogo",
+        "history_present_illness": "despues de un antibiotico, mareo, presion baja",
+        "vitals": {
+          "bp_sys": 78
+        }
+      },
+      "must_include": [
+        "Anafilaxia"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": [
+        "Anafilaxia"
+      ]
+    },
+    {
+      "id": "MI-N1-1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "sospecha de dengue",
+        "history_present_illness": "fiebre, mialgias, zona endemica, sin vomito",
+        "nivel_atencion": 1,
+        "recursos": {
+          "laboratorio": false,
+          "imagenes": false,
+          "oxigeno": true,
+          "uci": false
+        }
+      },
+      "must_include": [
+        "Dengue"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": []
+    },
+    {
+      "id": "MI-N4-1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "sospecha de dengue",
+        "history_present_illness": "fiebre, mialgias, zona endemica, sin vomito",
+        "nivel_atencion": 4,
+        "recursos": {
+          "laboratorio": true,
+          "imagenes": true,
+          "oxigeno": true,
+          "uci": true
+        }
+      },
+      "must_include": [
+        "Dengue"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": []
+    },
+    {
+      "id": "MI-N1-2",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "sepsis",
+        "history_present_illness": "fiebre y confusion",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Sepsis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": []
+    },
+    {
+      "id": "MI-N4-2",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "sepsis",
+        "history_present_illness": "fiebre y confusion",
+        "nivel_atencion": 4
+      },
+      "must_include": [
+        "Sepsis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": []
+    },
+    {
+      "id": "MI-N1-3",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "potasio alto",
+        "history_present_illness": "debilidad muscular, falla renal",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Hiperpotasemia"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": [
+        "Hiperpotasemia"
+      ]
+    },
+    {
+      "id": "MI-N4-3",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "potasio alto",
+        "history_present_illness": "debilidad muscular, falla renal",
+        "nivel_atencion": 4
+      },
+      "must_include": [
+        "Hiperpotasemia"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": [
+        "Hiperpotasemia"
+      ]
+    },
+    {
+      "id": "MI-NEG-1",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "sospecha de dengue",
+        "history_present_illness": "fiebre, niega dolor abdominal, niega vomito, niega sangrado"
+      },
+      "must_include": [
+        "Dengue"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": []
+    },
+    {
+      "id": "MI-NEG-2",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "pulso irregular",
+        "history_present_illness": "niega dolor de pecho, niega desmayo"
+      },
+      "must_include": [
+        "Fibrilación"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": []
+    },
+    {
+      "id": "MI-PED-NO",
+      "module": "medicina-interna",
+      "input": {
+        "age": 46,
+        "sex": "M",
+        "chief_complaint": "sospecha de malaria",
+        "history_present_illness": "adulto, fiebre, choco"
+      },
+      "must_include": [
+        "Malaria"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [],
+      "must_flags": []
+    }
+  ]
+}

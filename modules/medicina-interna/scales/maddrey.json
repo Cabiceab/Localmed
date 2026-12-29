@@ -1,0 +1,43 @@
+{
+  "id": "maddrey",
+  "name": "Maddrey",
+  "kind": "formula",
+  "formula": "maddrey",
+  "citation": "Función discriminante = 4.6 × (TP paciente − TP control) + bilirrubina mg/dL. ≥ 32 sugiere hepatitis alcohólica grave.",
+  "inputs": [
+    {
+      "id": "pt_patient",
+      "label": "TP paciente",
+      "type": "number",
+      "unit": "s"
+    },
+    {
+      "id": "pt_control",
+      "label": "TP control",
+      "type": "number",
+      "unit": "s"
+    },
+    {
+      "id": "bilirubin_mg_dl",
+      "label": "Bilirrubina",
+      "type": "number",
+      "unit": "mg/dL"
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 31.9,
+      "severity": "moderate",
+      "interpretation": "Maddrey < 32.",
+      "action": "Menor gravedad según este índice."
+    },
+    {
+      "min": 32,
+      "max": 200,
+      "severity": "high",
+      "interpretation": "Maddrey ≥ 32: hepatitis alcohólica grave.",
+      "action": "Hospitalizar y valorar corticoide si no hay contraindicación, según guía de hepatología."
+    }
+  ]
+}

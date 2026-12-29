@@ -51,6 +51,20 @@ def test_negation_niega_fiebre():
     assert findings.get("cefalea") == "presente"
 
 
+def test_negation_cues_match_whole_words_only():
+    findings = extract_findings("sindrome nefrotico, orina poco, hipertension, sangre en la orina")
+    assert findings.get("oliguria") == "presente"
+    assert findings.get("hipertension") == "presente"
+    assert findings.get("hematuria") == "presente"
+    denied = extract_findings("sindrome nefrotico, sin fiebre, niega disnea")
+    assert denied.get("fiebre") == "negado"
+    assert denied.get("disnea") == "negado"
+    # "sincope" no debe tratarse como la negación "sin".
+    syncope = extract_findings("sincope, dolor de pecho")
+    assert syncope.get("sincope") == "presente"
+    assert syncope.get("dolor_toracico") == "presente"
+
+
 def test_headache_does_not_suggest_nyha_or_heart():
     case = {"age": 34, "sex": "F", "chief_complaint": "dolor de cabeza y vomito", "history_present_illness": "niega dolor de pecho"}
     scales = {item["id"] for item in suggest_scales(case, "medicina-interna")}

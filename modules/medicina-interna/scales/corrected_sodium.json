@@ -1,0 +1,30 @@
+{
+  "id": "corrected_sodium",
+  "name": "Sodio corregido por glucosa",
+  "kind": "formula",
+  "formula": "corrected_sodium",
+  "citation": "Katz MA. N Engl J Med 1973: +1.6 mEq/L por cada 100 mg/dL de glucosa sobre 100. Hillier propone +2.4; las guías no son uniformes.",
+  "inputs": [
+    {
+      "id": "sodium",
+      "label": "Sodio medido",
+      "type": "number",
+      "unit": "mEq/L"
+    },
+    {
+      "id": "glucose_mg_dl",
+      "label": "Glucosa",
+      "type": "number",
+      "unit": "mg/dL"
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 200,
+      "severity": "info",
+      "interpretation": "Sodio corregido por hiperglucemia.",
+      "action": "Usar el valor corregido para interpretar la natremia."
+    }
+  ]
+}

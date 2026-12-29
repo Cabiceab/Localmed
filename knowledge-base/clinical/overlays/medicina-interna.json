@@ -1,0 +1,4283 @@
+{
+  "version": "0.3-mi",
+  "estado": "borrador_pendiente_revision_medica",
+  "complaints": [
+    {
+      "id": "hipoglucemia",
+      "label": "Hipoglucemia",
+      "synonyms": [
+        "hipoglucemia",
+        "azucar baja",
+        "glucosa baja",
+        "glucometria baja"
+      ],
+      "differentials": [
+        {
+          "id": "hipo_tx",
+          "name": "Hipoglucemia por tratamiento",
+          "kind": "common",
+          "base": 5.0,
+          "supports": [
+            {
+              "finding": "hipoglucemia_clinica",
+              "weight": 2.5,
+              "reason": "Glucosa baja referida"
+            },
+            {
+              "finding": "hipoglucemia",
+              "weight": 2.0,
+              "reason": "Glucometría baja"
+            },
+            {
+              "finding": "insulina",
+              "weight": 1.4,
+              "reason": "Usa insulina"
+            },
+            {
+              "finding": "sudoracion_hipo",
+              "weight": 1.2,
+              "reason": "Síntomas adrenérgicos"
+            }
+          ],
+          "against": [],
+          "reasoning": "La hipoglucemia en persona con diabetes suele deberse a insulina o secretagogos, ayuno o enfermedad aguda.",
+          "suggested_test": "Glucometría capilar inmediata."
+        },
+        {
+          "id": "hipo_sepsis",
+          "name": "Hipoglucemia asociada a enfermedad grave",
+          "kind": "cant_miss",
+          "base": 2.4,
+          "supports": [
+            {
+              "finding": "fiebre",
+              "weight": 1.2,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "shock",
+              "weight": 1.6,
+              "reason": "Hipoperfusión"
+            },
+            {
+              "finding": "alteracion_conciencia",
+              "weight": 1.2,
+              "reason": "Compromiso de conciencia"
+            }
+          ],
+          "against": [],
+          "reasoning": "Sepsis, insuficiencia hepática o suprarrenal pueden causar hipoglucemia.",
+          "suggested_test": "Signos vitales, foco infeccioso y función hepática si hay recursos."
+        },
+        {
+          "id": "hipo_alcohol",
+          "name": "Hipoglucemia asociada a alcohol",
+          "kind": "common",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "alcohol",
+              "weight": 1.8,
+              "reason": "Consumo de alcohol"
+            },
+            {
+              "finding": "ayuno",
+              "weight": 0.4,
+              "reason": "Ayuno"
+            }
+          ],
+          "against": [],
+          "reasoning": "El alcohol inhibe la gluconeogénesis.",
+          "suggested_test": "Glucometría y estado de conciencia."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-HIPO-GRAVE",
+          "label": "Hipoglucemia grave",
+          "findings": [
+            "hipoglucemia",
+            "alteracion_conciencia",
+            "convulsion"
+          ],
+          "reason": "Glucosa baja con compromiso neurológico.",
+          "action": "Corregir de inmediato y no retrasar el traslado.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "glasgow_coma",
+          "reason": "Glasgow si hay compromiso de conciencia.",
+          "when": [
+            "alteracion_conciencia"
+          ],
+          "modules": [
+            "medicina-interna"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Usa insulina o sulfonilurea?",
+        "¿Comió?",
+        "¿Hay convulsión o pérdida de conciencia?"
+      ],
+      "management": {
+        "now": [
+          "Mida glucometría. Si está consciente y puede tragar, dé carbohidrato de absorción rápida y repita a los 15 minutos.",
+          "Si no puede tragar o hay convulsión, use glucosa intravenosa si está disponible o glucagón según protocolo local, y remita."
+        ],
+        "level1": [
+          "En primer nivel, priorice glucosa oral o intravenosa disponible y traslado si no se recupera."
+        ],
+        "refer": [
+          "Remita si no recupera conciencia, si la hipoglucemia recurre o si usa insulina de acción prolongada o sulfonilurea."
+        ],
+        "workup_basic": [
+          "Glucometría seriada",
+          "Estado de conciencia"
+        ],
+        "workup_lab": [
+          "Glucosa plasmática",
+          "Función renal si hay sulfonilurea"
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "Standards of Care in Diabetes—2026, secciones 6 y 16",
+          "organizacion": "American Diabetes Association",
+          "anio": 2026,
+          "url": "https://diabetesjournals.org/care/article/49/Supplement_1/S132/163927/6-Glycemic-Goals-Hypoglycemia-and-Hyperglycemic",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "medicina-interna"
+      ],
+      "fields": []
+    },
+    {
+      "id": "lesion_renal_aguda",
+      "label": "Lesión renal aguda",
+      "synonyms": [
+        "orina poco",
+        "falla renal",
+        "lesion renal",
+        "creatinina alta",
+        "casi no orina"
+      ],
+      "differentials": [
+        {
+          "id": "lra_pre",
+          "name": "LRA prerrenal",
+          "kind": "common",
+          "base": 4.2,
+          "supports": [
+            {
+              "finding": "deshidratacion",
+              "weight": 1.6,
+              "reason": "Deshidratación"
+            },
+            {
+              "finding": "vomito",
+              "weight": 1.0,
+              "reason": "Pérdidas"
+            },
+            {
+              "finding": "diarrea",
+              "weight": 1.0,
+              "reason": "Pérdidas"
+            },
+            {
+              "finding": "hipotension",
+              "weight": 1.4,
+              "reason": "Hipoperfusión"
+            }
+          ],
+          "against": [],
+          "reasoning": "Hipovolemia, sepsis o bajo gasto reducen la perfusión renal.",
+          "suggested_test": "Estado de volumen, creatinina y diuresis."
+        },
+        {
+          "id": "lra_obstructiva",
+          "name": "LRA obstructiva",
+          "kind": "cant_miss",
+          "base": 2.6,
+          "supports": [
+            {
+              "finding": "oliguria_lra",
+              "weight": 1.4,
+              "reason": "Oliguria o anuria"
+            },
+            {
+              "finding": "masa",
+              "weight": 0.6,
+              "reason": "Globo vesical"
+            }
+          ],
+          "against": [],
+          "reasoning": "La obstrucción urinaria es reversible si se descomprime a tiempo.",
+          "suggested_test": "Globo vesical, tacto o ecografía si está disponible."
+        },
+        {
+          "id": "lra_intrinseca",
+          "name": "LRA intrínseca",
+          "kind": "common",
+          "base": 2.8,
+          "supports": [
+            {
+              "finding": "aines",
+              "weight": 1.2,
+              "reason": "AINEs"
+            },
+            {
+              "finding": "shock",
+              "weight": 1.2,
+              "reason": "Necrosis tubular tras hipoperfusión"
+            },
+            {
+              "finding": "hematuria",
+              "weight": 0.8,
+              "reason": "Sedimento activo"
+            }
+          ],
+          "against": [],
+          "reasoning": "Necrosis tubular, nefritis o tóxicos.",
+          "suggested_test": "Creatinina seriada, uroanálisis y potasio."
+        },
+        {
+          "id": "lra_hiperk",
+          "name": "Hiperpotasemia asociada a LRA",
+          "kind": "cant_miss",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "hiperkalemia_clinica",
+              "weight": 2.0,
+              "reason": "Potasio alto"
+            },
+            {
+              "finding": "debilidad_muscular",
+              "weight": 1.0,
+              "reason": "Debilidad"
+            }
+          ],
+          "against": [],
+          "reasoning": "La hiperpotasemia es la complicación inmediata más peligrosa.",
+          "suggested_test": "Potasio y ECG."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-LRA-K",
+          "label": "Hiperpotasemia o anuria",
+          "findings": [
+            "hiperkalemia_clinica",
+            "oliguria_lra",
+            "cambios_ecg_k"
+          ],
+          "reason": "Riesgo de arritmia o necesidad de diálisis.",
+          "action": "ECG, estabilizar potasio si hay cambios y remitir.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "kdigo_aki",
+          "reason": "Estadio KDIGO si hay creatinina basal o diuresis.",
+          "when": [
+            "oliguria",
+            "creatinina_alta"
+          ],
+          "modules": [
+            "medicina-interna"
+          ]
+        },
+        {
+          "id": "ckd_epi_2021",
+          "reason": "TFGe solo si la creatinina está estable; no usar en LRA aguda.",
+          "when": [
+            "creatinina_alta"
+          ],
+          "modules": [
+            "medicina-interna"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Cuánto orina?",
+        "¿Hubo vómito, diarrea, AINEs o contraste?",
+        "¿Hay dificultad para orinar?"
+      ],
+      "management": {
+        "now": [
+          "Mida presión, diuresis y busque globo vesical.",
+          "Suspenda AINEs, IECA o ARA II si hay hipoperfusión, y corrija el volumen con cristaloides si está depleto y no hay edema pulmonar."
+        ],
+        "level1": [
+          "En primer nivel, hidrate si hay pérdidas, suspenda nefrotóxicos y remita si no orina o hay signos de hiperpotasemia."
+        ],
+        "refer": [
+          "Remita ante anuria, sobrecarga, hiperpotasemia, acidosis o creatinina en ascenso."
+        ],
+        "workup_basic": [
+          "Diuresis",
+          "Presión arterial",
+          "Globo vesical"
+        ],
+        "workup_lab": [
+          "Creatinina",
+          "Potasio",
+          "Uroanálisis"
+        ],
+        "workup_imaging": [
+          "Ecografía renal y de vías urinarias si se sospecha obstrucción"
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "KDIGO Clinical Practice Guideline for Acute Kidney Injury",
+          "organizacion": "KDIGO",
+          "anio": 2012,
+          "url": "https://kdigo.org/guidelines/acute-kidney-injury/",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
+          "organizacion": "KDIGO",
+          "anio": 2024,
+          "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "medicina-interna"
+      ],
+      "fields": []
+    },
+    {
+      "id": "hiponatremia",
+      "label": "Hiponatremia",
+      "synonyms": [
+        "sodio bajo",
+        "hiponatremia"
+      ],
+      "differentials": [
+        {
+          "id": "hna_hipo",
+          "name": "Hiponatremia hipovolémica",
+          "kind": "common",
+          "base": 3.6,
+          "supports": [
+            {
+              "finding": "vomito",
+              "weight": 1.2,
+              "reason": "Pérdidas"
+            },
+            {
+              "finding": "diarrea",
+              "weight": 1.2,
+              "reason": "Pérdidas"
+            },
+            {
+              "finding": "deshidratacion",
+              "weight": 1.4,
+              "reason": "Depleción"
+            }
+          ],
+          "against": [],
+          "reasoning": "Pérdidas digestivas o renales con reposición hipotónica.",
+          "suggested_test": "Sodio, estado de volumen y sodio urinario si hay laboratorio."
+        },
+        {
+          "id": "hna_siadh",
+          "name": "Hiponatremia euvolémica, incluido SIADH",
+          "kind": "common",
+          "base": 3.0,
+          "supports": [
+            {
+              "finding": "hiponatremia_clinica",
+              "weight": 1.4,
+              "reason": "Sodio bajo sin edema ni deshidratación clara"
+            }
+          ],
+          "against": [],
+          "reasoning": "SIADH, hipotiroidismo o cortisol bajo.",
+          "suggested_test": "Osmolaridad, TSH y cortisol según disponibilidad."
+        },
+        {
+          "id": "hna_grave",
+          "name": "Hiponatremia sintomática grave",
+          "kind": "cant_miss",
+          "base": 2.8,
+          "supports": [
+            {
+              "finding": "convulsion",
+              "weight": 2.0,
+              "reason": "Convulsión"
+            },
+            {
+              "finding": "alteracion_conciencia",
+              "weight": 1.6,
+              "reason": "Compromiso de conciencia"
+            }
+          ],
+          "against": [],
+          "reasoning": "Sodio bajo con síntomas neurológicos es emergencia.",
+          "suggested_test": "Sodio urgente y vigilancia neurológica."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-HNA-NEURO",
+          "label": "Hiponatremia con convulsión o coma",
+          "findings": [
+            "convulsion",
+            "alteracion_conciencia"
+          ],
+          "reason": "Riesgo de edema cerebral.",
+          "action": "No corregir a ciegas en exceso; estabilizar y remitir a un nivel con sodio seriado.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "corrected_sodium",
+          "reason": "Corrija el sodio si la glucosa está alta.",
+          "when": [
+            "hiperglucemia"
+          ],
+          "modules": [
+            "medicina-interna"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Hay vómito, diarrea o diurético?",
+        "¿Hay convulsión o confusión?",
+        "¿La glucosa está alta?"
+      ],
+      "management": {
+        "now": [
+          "Busque síntomas neurológicos. Si hay convulsión o coma, es emergencia y requiere sodio y corrección controlada en un nivel con laboratorio.",
+          "No restrinja agua ni dé suero hipertónico sin conocer el sodio y la causa."
+        ],
+        "refer": [
+          "Remita si hay síntomas neurológicos, sodio muy bajo o imposibilidad de medir electrolitos."
+        ],
+        "workup_lab": [
+          "Sodio, glucosa, creatinina"
+        ],
+        "workup_basic": [
+          "Estado de volumen",
+          "Medicamentos"
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
+          "organizacion": "KDIGO",
+          "anio": 2024,
+          "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "medicina-interna"
+      ],
+      "fields": []
+    },
+    {
+      "id": "hiperpotasemia",
+      "label": "Hiperpotasemia",
+      "synonyms": [
+        "potasio alto",
+        "hiperkalemia",
+        "hiperpotasemia"
+      ],
+      "differentials": [
+        {
+          "id": "hk_renal",
+          "name": "Hiperpotasemia por falla renal",
+          "kind": "common",
+          "base": 4.0,
+          "supports": [
+            {
+              "finding": "hiperkalemia_clinica",
+              "weight": 2.0,
+              "reason": "Potasio alto"
+            },
+            {
+              "finding": "oliguria_lra",
+              "weight": 1.4,
+              "reason": "Oliguria"
+            },
+            {
+              "finding": "creatinina_alta",
+              "weight": 1.2,
+              "reason": "Falla renal"
+            }
+          ],
+          "against": [],
+          "reasoning": "La excreción renal de potasio cae en LRA o ERC avanzada.",
+          "suggested_test": "Potasio, creatinina y ECG."
+        },
+        {
+          "id": "hk_farmaco",
+          "name": "Hiperpotasemia por fármacos",
+          "kind": "common",
+          "base": 2.6,
+          "supports": [
+            {
+              "finding": "ieca",
+              "weight": 1.2,
+              "reason": "IECA o ARA II"
+            },
+            {
+              "finding": "aines",
+              "weight": 0.8,
+              "reason": "AINEs"
+            }
+          ],
+          "against": [],
+          "reasoning": "IECA, ARA II, ahorradores de potasio y AINEs.",
+          "suggested_test": "Revisar medicamentos y repetir potasio."
+        },
+        {
+          "id": "hk_ecg",
+          "name": "Hiperpotasemia con cambios electrocardiográficos",
+          "kind": "cant_miss",
+          "base": 3.2,
+          "supports": [
+            {
+              "finding": "cambios_ecg_k",
+              "weight": 2.4,
+              "reason": "Ondas T picudas o QRS ancho"
+            },
+            {
+              "finding": "debilidad_muscular",
+              "weight": 1.2,
+              "reason": "Debilidad"
+            }
+          ],
+          "against": [],
+          "reasoning": "Los cambios en el ECG indican riesgo de arritmia.",
+          "suggested_test": "ECG inmediato."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-HK-ECG",
+          "label": "Hiperpotasemia con cambios en el ECG o debilidad",
+          "findings": [
+            "cambios_ecg_k",
+            "debilidad_muscular"
+          ],
+          "reason": "Riesgo de paro.",
+          "action": "Calcio intravenoso si hay cambios en el ECG, medidas de desplazamiento y remisión.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "kdigo_aki",
+          "reason": "Busque LRA como causa.",
+          "when": [
+            "oliguria"
+          ],
+          "modules": [
+            "medicina-interna"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Hay falla renal u oliguria?",
+        "¿Toma IECA, espironolactona o AINEs?",
+        "¿Hay debilidad o palpitaciones?"
+      ],
+      "management": {
+        "now": [
+          "Haga ECG. Si hay QRS ancho u ondas T picudas, el calcio intravenoso estabiliza la membrana mientras se traslada.",
+          "Suspenda potasio, IECA, ARA II y ahorradores de potasio."
+        ],
+        "level1": [
+          "En primer nivel, ECG si está disponible, suspender fármacos y remitir. No demore el traslado por falta de laboratorio."
+        ],
+        "refer": [
+          "Remita todo potasio alto con síntomas, cambios en el ECG u oliguria."
+        ],
+        "workup_lab": [
+          "Potasio",
+          "Creatinina",
+          "Glucosa"
+        ],
+        "workup_basic": [
+          "ECG"
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "KDIGO Clinical Practice Guideline for Acute Kidney Injury",
+          "organizacion": "KDIGO",
+          "anio": 2012,
+          "url": "https://kdigo.org/guidelines/acute-kidney-injury/",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "medicina-interna"
+      ],
+      "fields": []
+    },
+    {
+      "id": "sospecha_dengue",
+      "label": "Sospecha de dengue",
+      "synonyms": [
+        "sospecha de dengue",
+        "dengue con signos de alarma",
+        "dengue grave"
+      ],
+      "differentials": [
+        {
+          "id": "dengue_sin",
+          "name": "Dengue sin signos de alarma",
+          "kind": "common",
+          "base": 4.4,
+          "supports": [
+            {
+              "finding": "dengue_contexto",
+              "weight": 1.8,
+              "reason": "Contexto epidemiológico"
+            },
+            {
+              "finding": "dolor_retroocular",
+              "weight": 1.4,
+              "reason": "Dolor retroocular"
+            },
+            {
+              "finding": "mialgias",
+              "weight": 1.2,
+              "reason": "Mialgias"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.0,
+              "reason": "Fiebre"
+            }
+          ],
+          "against": [
+            {
+              "finding": "dengue_alarma",
+              "weight": 1.5,
+              "reason": "Hay signos de alarma"
+            }
+          ],
+          "reasoning": "Fiebre en zona endémica con cefalea, dolor retroocular, mialgias o exantema.",
+          "suggested_test": "Hemograma seriado y prueba según día de enfermedad y protocolo local."
+        },
+        {
+          "id": "dengue_alarma",
+          "name": "Dengue con signos de alarma",
+          "kind": "cant_miss",
+          "base": 3.6,
+          "supports": [
+            {
+              "finding": "dengue_alarma",
+              "weight": 2.2,
+              "reason": "Dolor abdominal, vómito persistente o sangrado"
+            },
+            {
+              "finding": "vomito_persistente",
+              "weight": 1.4,
+              "reason": "Vómito persistente"
+            },
+            {
+              "finding": "sangrado_mucosas",
+              "weight": 1.4,
+              "reason": "Sangrado de mucosas"
+            }
+          ],
+          "against": [],
+          "reasoning": "Los signos de alarma aparecen cerca de la caída de la fiebre y obligan a observación.",
+          "suggested_test": "Hematocrito y plaquetas seriados."
+        },
+        {
+          "id": "dengue_grave",
+          "name": "Dengue grave",
+          "kind": "cant_miss",
+          "base": 2.8,
+          "supports": [
+            {
+              "finding": "shock",
+              "weight": 2.0,
+              "reason": "Choque"
+            },
+            {
+              "finding": "sangrado_activo",
+              "weight": 1.6,
+              "reason": "Sangrado grave"
+            },
+            {
+              "finding": "alteracion_conciencia",
+              "weight": 1.2,
+              "reason": "Compromiso de órgano"
+            }
+          ],
+          "against": [],
+          "reasoning": "Choque por extravasación, sangrado grave o daño grave de órgano.",
+          "suggested_test": "Perfusión, hematocrito y remisión inmediata."
+        },
+        {
+          "id": "dengue_malaria",
+          "name": "Malaria u otra fiebre tropical",
+          "kind": "cant_miss",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "malaria_clinica",
+              "weight": 1.6,
+              "reason": "Sospecha de malaria"
+            },
+            {
+              "finding": "viaje_malaria",
+              "weight": 1.2,
+              "reason": "Zona de malaria"
+            }
+          ],
+          "against": [],
+          "reasoning": "En Colombia, malaria y leptospirosis entran en el diferencial de la fiebre tropical.",
+          "suggested_test": "Gota gruesa o prueba rápida donde haya transmisión."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-DENGUE-ALARMA",
+          "label": "Signos de alarma de dengue",
+          "findings": [
+            "dengue_alarma",
+            "vomito_persistente",
+            "sangrado_mucosas",
+            "shock"
+          ],
+          "reason": "Riesgo de extravasación o choque.",
+          "action": "No dar AINE ni aspirina. Hidratar y remitir si hay alarma o no tolera vía oral.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [],
+      "questions": [
+        "¿Vive o viajó a zona de dengue?",
+        "¿Hay dolor abdominal, vómito persistente o sangrado?",
+        "¿Bajó la fiebre y empeoró?"
+      ],
+      "management": {
+        "now": [
+          "Indique líquidos orales y paracetamol. No use AINE, aspirina, esteroides ni antibióticos de rutina.",
+          "Busque signos de alarma, sobre todo al caer la fiebre."
+        ],
+        "level1": [
+          "En primer nivel, grupo sin alarma y sin riesgo puede vigilarse en casa con signos de alarma explicados. Con alarma, inicie cristaloide y remita."
+        ],
+        "refer": [
+          "Remita dengue con signos de alarma, dengue grave, embarazo, adulto mayor o quien no tolera la vía oral."
+        ],
+        "workup_basic": [
+          "Signos vitales",
+          "Torniquete no sustituye el hemograma"
+        ],
+        "workup_lab": [
+          "Hemograma con hematocrito y plaquetas"
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "WHO guidelines for clinical management of arboviral diseases: dengue, chikungunya, Zika and yellow fever",
+          "organizacion": "OMS",
+          "anio": 2025,
+          "url": "https://www.who.int/publications/i/item/9789240111110",
+          "licencia": "Documento público OMS (síntesis original)"
+        },
+        {
+          "nombre": "Algoritmo de diagnóstico y tratamiento de dengue",
+          "organizacion": "MinSalud Colombia",
+          "anio": 2019,
+          "url": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/VS/PP/ET/dengue-algoritmo-clinico-2019.pdf",
+          "licencia": "Documento público gubernamental Colombia (síntesis original)"
+        },
+        {
+          "nombre": "Protocolo de Vigilancia en Salud Pública de Dengue, versión 7",
+          "organizacion": "Instituto Nacional de Salud de Colombia",
+          "anio": 2024,
+          "url": "https://www.ins.gov.co/buscador-eventos/Lineamientos/Pro_Dengue.pdf",
+          "licencia": "Documento público gubernamental Colombia (síntesis original)"
+        },
+        {
+          "nombre": "Directrices para el manejo del dengue grave en unidades de cuidados intensivos",
+          "organizacion": "OPS",
+          "anio": 2025,
+          "url": "https://www.paho.org/es/documentos/directrices-para-manejo-dengue-grave-unidades-cuidados-intensivos",
+          "licencia": "Documento público OPS (síntesis original)"
+        }
+      ],
+      "modules": [
+        "medicina-interna"
+      ],
+      "fields": []
+    },
+    {
+      "id": "sospecha_malaria",
+      "label": "Sospecha de malaria",
+      "synonyms": [
+        "sospecha de malaria",
+        "paludismo",
+        "gota gruesa"
+      ],
+      "differentials": [
+        {
+          "id": "malaria_no_complicada",
+          "name": "Malaria no complicada",
+          "kind": "common",
+          "base": 4.2,
+          "supports": [
+            {
+              "finding": "malaria_clinica",
+              "weight": 2.0,
+              "reason": "Sospecha de malaria"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.2,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "viaje_malaria",
+              "weight": 1.4,
+              "reason": "Zona endémica"
+            },
+            {
+              "finding": "escalofrios",
+              "weight": 0.6,
+              "reason": "Escalofríos"
+            }
+          ],
+          "against": [],
+          "reasoning": "Fiebre en zona de transmisión requiere prueba parasitológica antes o al tiempo del tratamiento, sin retrasar el manejo si la sospecha es alta y no hay prueba inmediata.",
+          "suggested_test": "Gota gruesa o prueba rápida."
+        },
+        {
+          "id": "malaria_grave",
+          "name": "Malaria grave",
+          "kind": "cant_miss",
+          "base": 3.4,
+          "supports": [
+            {
+              "finding": "alteracion_conciencia",
+              "weight": 1.8,
+              "reason": "Compromiso de conciencia"
+            },
+            {
+              "finding": "ictericia",
+              "weight": 1.2,
+              "reason": "Ictericia"
+            },
+            {
+              "finding": "oliguria_lra",
+              "weight": 1.2,
+              "reason": "Oliguria"
+            },
+            {
+              "finding": "shock",
+              "weight": 1.4,
+              "reason": "Choque"
+            },
+            {
+              "finding": "convulsion",
+              "weight": 1.4,
+              "reason": "Convulsión"
+            }
+          ],
+          "against": [],
+          "reasoning": "Malaria cerebral, anemia grave, falla renal, ictericia, choque o dificultad respiratoria.",
+          "suggested_test": "Prueba parasitológica y remisión para artesunato parenteral."
+        },
+        {
+          "id": "malaria_dengue",
+          "name": "Dengue",
+          "kind": "common",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "dengue_contexto",
+              "weight": 1.2,
+              "reason": "Contexto de dengue"
+            },
+            {
+              "finding": "dolor_retroocular",
+              "weight": 1.0,
+              "reason": "Dolor retroocular"
+            }
+          ],
+          "against": [],
+          "reasoning": "Puede coexistir o confundirse con malaria.",
+          "suggested_test": "Hemograma y prueba de malaria."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-MALARIA-GRAVE",
+          "label": "Malaria grave",
+          "findings": [
+            "alteracion_conciencia",
+            "convulsion",
+            "shock",
+            "oliguria_lra",
+            "ictericia"
+          ],
+          "reason": "Riesgo vital.",
+          "action": "Dosis pre-remisión si el protocolo local la tiene y traslado inmediato.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "questions": [
+        "¿Estuvo en zona de malaria?",
+        "¿Hay ictericia, orina oscura, convulsión o confusión?"
+      ],
+      "management": {
+        "now": [
+          "Solicite gota gruesa o prueba rápida. No espere el resultado para remitir si hay signos de gravedad.",
+          "La malaria grave se trata con artesunato intravenoso o intramuscular según la guía OMS vigente."
+        ],
+        "level1": [
+          "En primer nivel, tome la muestra, dé tratamiento pre-remisión si el protocolo lo indica y traslade."
+        ],
+        "refer": [
+          "Remita malaria grave, embarazada, niño pequeño o quien no tolera la vía oral."
+        ],
+        "workup_lab": [
+          "Gota gruesa o prueba rápida",
+          "Hemoglobina",
+          "Glucosa"
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "WHO guidelines for malaria, 30 November 2024",
+          "organizacion": "OMS",
+          "anio": 2024,
+          "url": "https://www.who.int/publications/i/item/guidelines-for-malaria",
+          "licencia": "Documento público OMS (síntesis original)"
+        },
+        {
+          "nombre": "Protocolo de Vigilancia en Salud Pública de Malaria, versión 6",
+          "organizacion": "Instituto Nacional de Salud de Colombia",
+          "anio": 2024,
+          "url": "https://doi.org/10.33610/flcl8388",
+          "licencia": "Documento público gubernamental Colombia (síntesis original)"
+        }
+      ],
+      "modules": [
+        "medicina-interna"
+      ],
+      "fields": [],
+      "scales": []
+    },
+    {
+      "id": "sospecha_leptospirosis",
+      "label": "Sospecha de leptospirosis",
+      "synonyms": [
+        "sospecha de leptospirosis",
+        "leptospirosis"
+      ],
+      "differentials": [
+        {
+          "id": "lepto",
+          "name": "Leptospirosis",
+          "kind": "common",
+          "base": 4.0,
+          "supports": [
+            {
+              "finding": "leptospira_clinica",
+              "weight": 2.0,
+              "reason": "Exposición a agua o roedores"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.2,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "dolor_gemelos",
+              "weight": 1.4,
+              "reason": "Dolor de pantorrillas"
+            },
+            {
+              "finding": "conjuntivitis_lepto",
+              "weight": 1.0,
+              "reason": "Ojos rojos"
+            }
+          ],
+          "against": [],
+          "reasoning": "Fiebre, mialgias intensas, cefalea y exposición a agua contaminada.",
+          "suggested_test": "Hemograma, creatinina, bilirrubina y notificación."
+        },
+        {
+          "id": "lepto_weil",
+          "name": "Leptospirosis grave, síndrome de Weil",
+          "kind": "cant_miss",
+          "base": 3.2,
+          "supports": [
+            {
+              "finding": "ictericia",
+              "weight": 1.6,
+              "reason": "Ictericia"
+            },
+            {
+              "finding": "oliguria_lra",
+              "weight": 1.4,
+              "reason": "Falla renal"
+            },
+            {
+              "finding": "hemoptisis",
+              "weight": 1.6,
+              "reason": "Hemorragia pulmonar"
+            },
+            {
+              "finding": "shock",
+              "weight": 1.2,
+              "reason": "Choque"
+            }
+          ],
+          "against": [],
+          "reasoning": "Ictericia, falla renal y hemorragia pulmonar.",
+          "suggested_test": "Función renal, hepática y remisión."
+        },
+        {
+          "id": "lepto_dengue",
+          "name": "Dengue",
+          "kind": "common",
+          "base": 2.4,
+          "supports": [
+            {
+              "finding": "dengue_contexto",
+              "weight": 1.2,
+              "reason": "Dengue"
+            },
+            {
+              "finding": "dolor_retroocular",
+              "weight": 1.0,
+              "reason": "Dolor retroocular"
+            }
+          ],
+          "against": [],
+          "reasoning": "El dengue comparte fiebre y mialgias; el dolor de pantorrillas y la exposición hídrica orientan a leptospira.",
+          "suggested_test": "Hemograma y contexto."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-LEPTO-GRAVE",
+          "label": "Leptospirosis con ictericia, oliguria o hemoptisis",
+          "findings": [
+            "ictericia",
+            "oliguria_lra",
+            "hemoptisis",
+            "shock"
+          ],
+          "reason": "Forma grave.",
+          "action": "Antibiótico según protocolo local y remisión.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "questions": [
+        "¿Hubo inundación, alcantarilla o contacto con animales?",
+        "¿Hay dolor de pantorrillas, ojos rojos, ictericia o poca orina?"
+      ],
+      "management": {
+        "now": [
+          "Sospeche leptospirosis ante fiebre y exposición. Inicie antibiótico según el protocolo institucional si la sospecha es alta, sin esperar serología.",
+          "Busque ictericia, oliguria, disnea o hemoptisis."
+        ],
+        "refer": [
+          "Remita formas graves o si no hay laboratorio para vigilar riñón e hígado."
+        ],
+        "workup_lab": [
+          "Creatinina",
+          "Bilirrubina",
+          "Hemograma"
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "Protocolo de Vigilancia en Salud Pública de Leptospirosis, versión 6",
+          "organizacion": "Instituto Nacional de Salud de Colombia",
+          "anio": 2024,
+          "url": "https://www.ins.gov.co/buscador-eventos/Lineamientos/Pro_Leptospirosis%202024.pdf",
+          "licencia": "Documento público gubernamental Colombia (síntesis original)"
+        }
+      ],
+      "modules": [
+        "medicina-interna"
+      ],
+      "fields": [],
+      "scales": []
+    },
+    {
+      "id": "enfermedad_chagas",
+      "label": "Enfermedad de Chagas",
+      "synonyms": [
+        "enfermedad de chagas",
+        "chagas",
+        "signo de romana"
+      ],
+      "differentials": [
+        {
+          "id": "chagas_agudo",
+          "name": "Chagas agudo",
+          "kind": "common",
+          "base": 3.6,
+          "supports": [
+            {
+              "finding": "chagas_clinica",
+              "weight": 2.0,
+              "reason": "Contexto de Chagas"
+            },
+            {
+              "finding": "romaña",
+              "weight": 1.8,
+              "reason": "Signo de Romaña"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.0,
+              "reason": "Fiebre"
+            }
+          ],
+          "against": [],
+          "reasoning": "Fase aguda tras picadura de triatomino o transmisión oral; el signo de Romaña es orientador.",
+          "suggested_test": "Frotis o prueba parasitológica en fase aguda y notificación."
+        },
+        {
+          "id": "chagas_cronico",
+          "name": "Cardiopatía o megaórgano por Chagas crónico",
+          "kind": "cant_miss",
+          "base": 3.0,
+          "supports": [
+            {
+              "finding": "cardiopatia_chagas",
+              "weight": 1.6,
+              "reason": "Falla cardíaca o bloqueo"
+            },
+            {
+              "finding": "disfagia_chagas",
+              "weight": 1.4,
+              "reason": "Disfagia"
+            },
+            {
+              "finding": "palpitaciones",
+              "weight": 1.0,
+              "reason": "Palpitaciones"
+            }
+          ],
+          "against": [],
+          "reasoning": "La fase crónica puede causar miocardiopatía, bloqueos, megaesófago o megacolon.",
+          "suggested_test": "ECG y ecocardiografía según disponibilidad."
+        },
+        {
+          "id": "chagas_ic",
+          "name": "Insuficiencia cardíaca de otra causa",
+          "kind": "common",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "disnea",
+              "weight": 1.0,
+              "reason": "Disnea"
+            },
+            {
+              "finding": "edema",
+              "weight": 1.0,
+              "reason": "Edema"
+            }
+          ],
+          "against": [],
+          "reasoning": "La falla cardíaca no siempre es Chagas.",
+          "suggested_test": "ECG y evaluación de causa."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-CHAGAS-CARD",
+          "label": "Chagas con síncope, bloqueo o falla cardíaca",
+          "findings": [
+            "sincope",
+            "disnea",
+            "dolor_toracico"
+          ],
+          "reason": "Riesgo de arritmia o muerte súbita.",
+          "action": "ECG y remisión.",
+          "severity": "alta",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "nyha",
+          "reason": "NYHA solo si ya hay insuficiencia cardíaca crónica.",
+          "when": [
+            "antecedente_ic"
+          ],
+          "modules": [
+            "medicina-interna"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Vive en casa de bareque o vio pitos?",
+        "¿Hay hinchazón de un párpado, palpitaciones, desmayo o dificultad para tragar?"
+      ],
+      "management": {
+        "now": [
+          "Haga ECG si hay palpitaciones, síncope o disnea.",
+          "Benznidazol o nifurtimox son los antiparasitarios. La OPS 2026 sugiere un esquema de 30 días; guías previas y CDC describen cursos de 60 días. Confirme el esquema del programa nacional antes de prescribir.",
+          "No use antiparasitario en embarazo ni en falla hepática o renal grave."
+        ],
+        "refer": [
+          "Remita Chagas agudo, síncope, bloqueo o falla cardíaca."
+        ],
+        "workup_basic": [
+          "ECG"
+        ],
+        "workup_lab": [
+          "Pruebas parasitológicas o serología según la fase"
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "Guía para el diagnóstico y el tratamiento de la enfermedad de Chagas. Segunda edición",
+          "organizacion": "OPS",
+          "anio": 2026,
+          "url": "https://www.paho.org/es/documentos/guia-para-diagnostico-tratamiento-enfermedad-chagas-segunda-edicion",
+          "licencia": "Documento público OPS (síntesis original)"
+        },
+        {
+          "nombre": "Chagas disease fact sheet",
+          "organizacion": "OMS",
+          "anio": 2026,
+          "url": "https://www.who.int/news-room/fact-sheets/detail/chagas-disease-(american-trypanosomiasis)",
+          "licencia": "Documento público OMS (síntesis original)"
+        }
+      ],
+      "modules": [
+        "medicina-interna"
+      ],
+      "fields": []
+    },
+    {
+      "id": "sospecha_tuberculosis",
+      "label": "Sospecha de tuberculosis",
+      "synonyms": [
+        "sospecha de tuberculosis",
+        "tos de un mes",
+        "baciloscopia"
+      ],
+      "differentials": [
+        {
+          "id": "tb_pulmonar",
+          "name": "Tuberculosis pulmonar",
+          "kind": "common",
+          "base": 4.2,
+          "supports": [
+            {
+              "finding": "tos_cronica_tb",
+              "weight": 2.0,
+              "reason": "Tos prolongada"
+            },
+            {
+              "finding": "sudoracion_nocturna",
+              "weight": 1.4,
+              "reason": "Sudoración nocturna"
+            },
+            {
+              "finding": "perdida_peso",
+              "weight": 1.4,
+              "reason": "Pérdida de peso"
+            },
+            {
+              "finding": "contacto_tb",
+              "weight": 1.2,
+              "reason": "Contacto"
+            }
+          ],
+          "against": [],
+          "reasoning": "Tos de más de 2 a 3 semanas, fiebre, sudoración nocturna y pérdida de peso.",
+          "suggested_test": "Prueba molecular rápida y baciloscopia según el programa."
+        },
+        {
+          "id": "tb_vih",
+          "name": "Tuberculosis asociada a VIH",
+          "kind": "cant_miss",
+          "base": 2.8,
+          "supports": [
+            {
+              "finding": "vih",
+              "weight": 1.8,
+              "reason": "VIH"
+            },
+            {
+              "finding": "tos",
+              "weight": 1.0,
+              "reason": "Tos"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 0.8,
+              "reason": "Fiebre"
+            }
+          ],
+          "against": [],
+          "reasoning": "En VIH la TB puede ser paucisintomática o extrapulmonar.",
+          "suggested_test": "Prueba molecular y prueba de VIH."
+        },
+        {
+          "id": "tb_cancer",
+          "name": "Cáncer de pulmón u otra enfermedad crónica",
+          "kind": "cant_miss",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "tabaquismo",
+              "weight": 1.2,
+              "reason": "Tabaquismo"
+            },
+            {
+              "finding": "hemoptisis",
+              "weight": 1.0,
+              "reason": "Hemoptisis"
+            },
+            {
+              "finding": "perdida_peso",
+              "weight": 1.0,
+              "reason": "Pérdida de peso"
+            }
+          ],
+          "against": [],
+          "reasoning": "La hemoptisis y la pérdida de peso también obligan a descartar neoplasia.",
+          "suggested_test": "Radiografía y estudio de esputo."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-TB-GRAVE",
+          "label": "Tuberculosis con hemoptisis, disnea o VIH",
+          "findings": [
+            "hemoptisis",
+            "disnea",
+            "vih"
+          ],
+          "reason": "Puede haber enfermedad extensa o coinfección.",
+          "action": "Aislamiento respiratorio y remisión.",
+          "severity": "alta",
+          "match": "any"
+        }
+      ],
+      "questions": [
+        "¿Cuánto tiempo lleva la tos?",
+        "¿Hay sudoración nocturna, pérdida de peso o contacto?",
+        "¿Tiene VIH?"
+      ],
+      "management": {
+        "now": [
+          "Toda tos de más de 2 a 3 semanas requiere estudio de TB. Use mascarilla y ventilación.",
+          "Ofrezca prueba de VIH."
+        ],
+        "refer": [
+          "Remita si hay dificultad respiratoria, hemoptisis o no puede tomarse la muestra."
+        ],
+        "workup_lab": [
+          "Prueba molecular o baciloscopia",
+          "Prueba de VIH"
+        ],
+        "workup_imaging": [
+          "Radiografía de tórax"
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "WHO consolidated guidelines on tuberculosis. Module 4: treatment. Drug-susceptible tuberculosis treatment",
+          "organizacion": "OMS",
+          "anio": 2022,
+          "url": "https://www.who.int/publications/i/item/9789240048126",
+          "licencia": "Documento público OMS (síntesis original)"
+        }
+      ],
+      "modules": [
+        "medicina-interna"
+      ],
+      "fields": [],
+      "scales": []
+    },
+    {
+      "id": "vih_sintomatico",
+      "label": "VIH sintomático",
+      "synonyms": [
+        "vih sintomatico",
+        "sospecha de vih",
+        "sida"
+      ],
+      "differentials": [
+        {
+          "id": "vih_agudo",
+          "name": "Infección aguda o crónica por VIH",
+          "kind": "common",
+          "base": 3.4,
+          "supports": [
+            {
+              "finding": "vih_clinica",
+              "weight": 1.8,
+              "reason": "Contexto de VIH"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.0,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "perdida_peso",
+              "weight": 1.2,
+              "reason": "Pérdida de peso"
+            },
+            {
+              "finding": "candidiasis_oral",
+              "weight": 1.4,
+              "reason": "Candidiasis oral"
+            }
+          ],
+          "against": [],
+          "reasoning": "Fiebre, pérdida de peso, candidiasis, diarrea crónica o adenopatías.",
+          "suggested_test": "Prueba de VIH con consejería."
+        },
+        {
+          "id": "vih_pjp",
+          "name": "Neumonía por Pneumocystis",
+          "kind": "cant_miss",
+          "base": 3.0,
+          "supports": [
+            {
+              "finding": "neumonia_pjp",
+              "weight": 2.0,
+              "reason": "Tos seca y disnea en VIH"
+            },
+            {
+              "finding": "disnea",
+              "weight": 1.2,
+              "reason": "Disnea"
+            },
+            {
+              "finding": "hipoxia",
+              "weight": 1.2,
+              "reason": "Hipoxemia"
+            }
+          ],
+          "against": [],
+          "reasoning": "Tos seca, disnea e hipoxemia en inmunosupresión.",
+          "suggested_test": "SpO2, radiografía y remisión."
+        },
+        {
+          "id": "vih_tb",
+          "name": "Tuberculosis",
+          "kind": "cant_miss",
+          "base": 2.8,
+          "supports": [
+            {
+              "finding": "tos_cronica_tb",
+              "weight": 1.6,
+              "reason": "Tos prolongada"
+            },
+            {
+              "finding": "sudoracion_nocturna",
+              "weight": 1.2,
+              "reason": "Sudoración nocturna"
+            }
+          ],
+          "against": [],
+          "reasoning": "La TB es la coinfección más importante.",
+          "suggested_test": "Prueba molecular de TB."
+        },
+        {
+          "id": "vih_cripto",
+          "name": "Meningitis criptocócica",
+          "kind": "cant_miss",
+          "base": 2.4,
+          "supports": [
+            {
+              "finding": "cefalea",
+              "weight": 1.4,
+              "reason": "Cefalea"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.0,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "alteracion_conciencia",
+              "weight": 1.2,
+              "reason": "Confusión"
+            }
+          ],
+          "against": [],
+          "reasoning": "Cefalea subaguda en VIH avanzado.",
+          "suggested_test": "Punción lumbar donde sea segura y esté disponible."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-VIH-GRAVE",
+          "label": "VIH con disnea, cefalea intensa o confusión",
+          "findings": [
+            "disnea",
+            "cefalea",
+            "alteracion_conciencia",
+            "hipoxia"
+          ],
+          "reason": "Infección oportunista grave.",
+          "action": "Oxígeno si hay hipoxemia y remisión.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "questions": [
+        "¿Hay pérdida de peso, diarrea, tos o candidiasis?",
+        "¿Hay cefalea o confusión?"
+      ],
+      "management": {
+        "now": [
+          "Ofrezca prueba de VIH. Busque TB en toda persona con VIH y tos, fiebre, sudoración o pérdida de peso.",
+          "No retrase el oxígeno ni la remisión si hay disnea."
+        ],
+        "refer": [
+          "Remita sospecha de infección oportunista grave."
+        ],
+        "workup_lab": [
+          "Prueba de VIH",
+          "Estudio de TB si hay síntomas"
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "WHO consolidated guidelines on tuberculosis. Module 4: treatment. Drug-susceptible tuberculosis treatment",
+          "organizacion": "OMS",
+          "anio": 2022,
+          "url": "https://www.who.int/publications/i/item/9789240048126",
+          "licencia": "Documento público OMS (síntesis original)"
+        }
+      ],
+      "modules": [
+        "medicina-interna"
+      ],
+      "fields": [],
+      "scales": []
+    },
+    {
+      "id": "neutropenia_febril",
+      "label": "Neutropenia febril",
+      "synonyms": [
+        "neutropenia febril",
+        "fiebre y quimioterapia",
+        "neutropenia"
+      ],
+      "differentials": [
+        {
+          "id": "nf",
+          "name": "Neutropenia febril",
+          "kind": "cant_miss",
+          "base": 5.0,
+          "supports": [
+            {
+              "finding": "neutropenia_fiebre",
+              "weight": 2.4,
+              "reason": "Fiebre en neutropenia o quimioterapia"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.4,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "cancer",
+              "weight": 1.0,
+              "reason": "Cáncer"
+            }
+          ],
+          "against": [],
+          "reasoning": "Fiebre en neutropenia es emergencia infecciosa aunque el foco no sea evidente.",
+          "suggested_test": "Hemocultivos si no retrasan el antibiótico y hemograma."
+        },
+        {
+          "id": "nf_sepsis",
+          "name": "Sepsis en neutropenia",
+          "kind": "cant_miss",
+          "base": 3.2,
+          "supports": [
+            {
+              "finding": "shock",
+              "weight": 2.0,
+              "reason": "Choque"
+            },
+            {
+              "finding": "hipotension",
+              "weight": 1.6,
+              "reason": "Hipotensión"
+            }
+          ],
+          "against": [],
+          "reasoning": "Puede progresar rápido a choque.",
+          "suggested_test": "Signos vitales y lactato si está disponible."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-NF",
+          "label": "Fiebre en neutropenia",
+          "findings": [
+            "fiebre",
+            "neutropenia_fiebre"
+          ],
+          "reason": "Riesgo de sepsis.",
+          "action": "Antibiótico de amplio espectro lo antes posible y remisión.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "qsofa",
+          "reason": "qSOFA no descarta sepsis en neutropenia; úselo solo como apoyo.",
+          "when": [
+            "fiebre"
+          ],
+          "modules": [
+            "medicina-interna"
+          ]
+        },
+        {
+          "id": "news2",
+          "reason": "NEWS2 para deterioro.",
+          "when": [
+            "fiebre"
+          ],
+          "modules": [
+            "medicina-interna"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Recibió quimioterapia en las últimas semanas?",
+        "¿Hay foco: boca, piel, catéter, orina o pulmón?"
+      ],
+      "management": {
+        "now": [
+          "Tome cultivos si no retrasan el tratamiento. Inicie antibiótico antipseudomónico según protocolo y remita.",
+          "No espere el hemograma para actuar si la sospecha es alta y el paciente está grave."
+        ],
+        "level1": [
+          "En primer nivel, estabilice, primera dosis si el protocolo local lo permite y traslado inmediato."
+        ],
+        "refer": [
+          "Toda neutropenia febril se remite a un nivel con hemograma, cultivos y antibiótico hospitalario."
+        ],
+        "workup_lab": [
+          "Hemograma",
+          "Hemocultivos"
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021",
+          "organizacion": "SCCM / ESICM",
+          "anio": 2021,
+          "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-guidelines-2021",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "medicina-interna"
+      ],
+      "fields": []
+    },
+    {
+      "id": "sangrado_plaquetario",
+      "label": "Sangrado o plaquetas bajas",
+      "synonyms": [
+        "plaquetas bajas",
+        "trombocitopenia",
+        "sangrado de encias",
+        "moretones"
+      ],
+      "differentials": [
+        {
+          "id": "pt_inmune",
+          "name": "Trombocitopenia inmune",
+          "kind": "common",
+          "base": 3.2,
+          "supports": [
+            {
+              "finding": "plaquetas_bajas",
+              "weight": 1.6,
+              "reason": "Plaquetas bajas"
+            },
+            {
+              "finding": "sangrado_piel",
+              "weight": 1.4,
+              "reason": "Petequias o equimosis"
+            }
+          ],
+          "against": [],
+          "reasoning": "Sangrado mucocutáneo con plaquetas bajas aisladas.",
+          "suggested_test": "Hemograma y frotis."
+        },
+        {
+          "id": "pt_dengue",
+          "name": "Dengue u otra infección",
+          "kind": "cant_miss",
+          "base": 3.0,
+          "supports": [
+            {
+              "finding": "fiebre",
+              "weight": 1.4,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "dengue_contexto",
+              "weight": 1.4,
+              "reason": "Dengue"
+            }
+          ],
+          "against": [],
+          "reasoning": "El dengue baja las plaquetas; el sangrado y la extravasación cambian el manejo.",
+          "suggested_test": "Hemograma seriado."
+        },
+        {
+          "id": "pt_medula",
+          "name": "Falla medular o leucemia",
+          "kind": "cant_miss",
+          "base": 2.6,
+          "supports": [
+            {
+              "finding": "anemia",
+              "weight": 1.2,
+              "reason": "Anemia"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.0,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "sangrado_espontaneo",
+              "weight": 1.2,
+              "reason": "Sangrado"
+            }
+          ],
+          "against": [],
+          "reasoning": "Bicitopenia o pancitopenia.",
+          "suggested_test": "Hemograma completo y frotis."
+        },
+        {
+          "id": "pt_cid",
+          "name": "Coagulación intravascular diseminada",
+          "kind": "cant_miss",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "shock",
+              "weight": 1.4,
+              "reason": "Choque"
+            },
+            {
+              "finding": "sangrado_activo",
+              "weight": 1.4,
+              "reason": "Sangrado"
+            },
+            {
+              "finding": "petequias",
+              "weight": 1.0,
+              "reason": "Petequias"
+            }
+          ],
+          "against": [],
+          "reasoning": "Sepsis o complicación obstétrica.",
+          "suggested_test": "Plaquetas, tiempos y fibrinógeno si hay laboratorio."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-SANGRADO",
+          "label": "Sangrado activo o plaquetas muy bajas con fiebre",
+          "findings": [
+            "sangrado_activo",
+            "fiebre",
+            "shock"
+          ],
+          "reason": "Riesgo vital.",
+          "action": "Estabilizar y remitir.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "questions": [
+        "¿Hay fiebre, dengue o medicamentos nuevos?",
+        "¿El sangrado es de mucosas o hay moretones espontáneos?"
+      ],
+      "management": {
+        "now": [
+          "Cuantifique el sangrado y busque fiebre. Evite inyecciones intramusculares y AINE.",
+          "Si hay dengue, siga el algoritmo de dengue y no transfunda plaquetas de rutina."
+        ],
+        "refer": [
+          "Remita sangrado activo, sospecha de leucemia o plaquetas muy bajas."
+        ],
+        "workup_lab": [
+          "Hemograma",
+          "Frotis"
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "WHO guidelines for clinical management of arboviral diseases: dengue, chikungunya, Zika and yellow fever",
+          "organizacion": "OMS",
+          "anio": 2025,
+          "url": "https://www.who.int/publications/i/item/9789240111110",
+          "licencia": "Documento público OMS (síntesis original)"
+        },
+        {
+          "nombre": "Algoritmo de diagnóstico y tratamiento de dengue",
+          "organizacion": "MinSalud Colombia",
+          "anio": 2019,
+          "url": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/VS/PP/ET/dengue-algoritmo-clinico-2019.pdf",
+          "licencia": "Documento público gubernamental Colombia (síntesis original)"
+        }
+      ],
+      "modules": [
+        "medicina-interna"
+      ],
+      "fields": [],
+      "scales": []
+    },
+    {
+      "id": "crisis_tiroidea",
+      "label": "Crisis tiroidea",
+      "synonyms": [
+        "crisis tiroidea",
+        "tormenta tiroidea",
+        "tirotoxicosis"
+      ],
+      "differentials": [
+        {
+          "id": "tormenta",
+          "name": "Tormenta tiroidea",
+          "kind": "cant_miss",
+          "base": 4.2,
+          "supports": [
+            {
+              "finding": "tirotoxicosis",
+              "weight": 2.0,
+              "reason": "Tirotoxicosis"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.4,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "taquicardia",
+              "weight": 1.4,
+              "reason": "Taquicardia"
+            },
+            {
+              "finding": "alteracion_conciencia",
+              "weight": 1.4,
+              "reason": "Agitación o confusión"
+            }
+          ],
+          "against": [],
+          "reasoning": "Fiebre, taquicardia, falla cardíaca o delirium en hipertiroidismo.",
+          "suggested_test": "TSH y T4 libre cuando sea posible; el tratamiento no debe esperar si el cuadro es típico y grave."
+        },
+        {
+          "id": "tiro_fa",
+          "name": "Fibrilación auricular por hipertiroidismo",
+          "kind": "common",
+          "base": 2.8,
+          "supports": [
+            {
+              "finding": "fa_clinica",
+              "weight": 1.6,
+              "reason": "Pulso irregular"
+            },
+            {
+              "finding": "palpitaciones",
+              "weight": 1.2,
+              "reason": "Palpitaciones"
+            }
+          ],
+          "against": [],
+          "reasoning": "El hipertiroidismo precipita fibrilación auricular.",
+          "suggested_test": "ECG."
+        },
+        {
+          "id": "sepsis_tiro",
+          "name": "Sepsis",
+          "kind": "cant_miss",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "fiebre",
+              "weight": 1.2,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "shock",
+              "weight": 1.4,
+              "reason": "Choque"
+            }
+          ],
+          "against": [],
+          "reasoning": "La sepsis puede imitar o precipitar tormenta tiroidea.",
+          "suggested_test": "Foco infeccioso."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-TIROIDES",
+          "label": "Tormenta tiroidea",
+          "findings": [
+            "fiebre",
+            "taquicardia",
+            "alteracion_conciencia"
+          ],
+          "reason": "Emergencia endocrina.",
+          "action": "Betabloqueo si no hay contraindicación, antitiroideo según protocolo y UCI.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "news2",
+          "reason": "NEWS2 si hay deterioro.",
+          "when": [
+            "fiebre"
+          ],
+          "modules": [
+            "medicina-interna"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Tiene hipertiroidismo o dejó el antitiroideo?",
+        "¿Hay fiebre, agitación o falla cardíaca?"
+      ],
+      "management": {
+        "now": [
+          "Soporte ABC, enfríe y trate el precipitante. El betabloqueador se usa si no hay falla cardíaca descompensada ni broncoespasmo grave.",
+          "Remita a un nivel con antitiroideos, yodo y cuidado intensivo."
+        ],
+        "refer": [
+          "Toda sospecha de tormenta tiroidea se remite."
+        ],
+        "workup_lab": [
+          "TSH",
+          "T4 libre"
+        ],
+        "workup_basic": [
+          "ECG",
+          "Temperatura"
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "2024 ESC Guidelines for the management of atrial fibrillation",
+          "organizacion": "ESC / EACTS",
+          "anio": 2024,
+          "url": "https://academic.oup.com/eurheartj/article/45/36/3314/7738779",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "medicina-interna"
+      ],
+      "fields": []
+    },
+    {
+      "id": "crisis_suprarrenal",
+      "label": "Crisis suprarrenal",
+      "synonyms": [
+        "crisis suprarrenal",
+        "insuficiencia suprarrenal"
+      ],
+      "differentials": [
+        {
+          "id": "csr",
+          "name": "Crisis suprarrenal",
+          "kind": "cant_miss",
+          "base": 4.4,
+          "supports": [
+            {
+              "finding": "suprarrenal",
+              "weight": 2.2,
+              "reason": "Suspensión de corticoide o insuficiencia conocida"
+            },
+            {
+              "finding": "hipotension",
+              "weight": 1.6,
+              "reason": "Hipotensión"
+            },
+            {
+              "finding": "vomito",
+              "weight": 1.0,
+              "reason": "Vómito"
+            },
+            {
+              "finding": "dolor_abdominal",
+              "weight": 0.8,
+              "reason": "Dolor abdominal"
+            }
+          ],
+          "against": [],
+          "reasoning": "Choque refractario, dolor abdominal, vómito e hiponatremia tras suspender esteroides o en estrés.",
+          "suggested_test": "Glucosa, sodio, potasio y cortisol si no retrasa el tratamiento."
+        },
+        {
+          "id": "csr_sepsis",
+          "name": "Choque séptico",
+          "kind": "cant_miss",
+          "base": 2.6,
+          "supports": [
+            {
+              "finding": "fiebre",
+              "weight": 1.4,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "shock",
+              "weight": 1.4,
+              "reason": "Choque"
+            }
+          ],
+          "against": [],
+          "reasoning": "La sepsis puede coexistir y precipitar la crisis.",
+          "suggested_test": "Foco y lactato."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-CSR",
+          "label": "Crisis suprarrenal",
+          "findings": [
+            "hipotension",
+            "suprarrenal"
+          ],
+          "reason": "Choque por déficit de cortisol.",
+          "action": "Hidrocortisona y cristaloides sin esperar el cortisol.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "questions": [
+        "¿Tomaba corticoides y los suspendió?",
+        "¿Hay vómito, dolor abdominal o hipoglucemia?"
+      ],
+      "management": {
+        "now": [
+          "Si la sospecha es alta, administre hidrocortisona y cristaloide, corrija glucosa y remita.",
+          "No suspenda de golpe un corticoide crónico."
+        ],
+        "refer": [
+          "Toda crisis suprarrenal se remite."
+        ],
+        "workup_lab": [
+          "Sodio",
+          "Potasio",
+          "Glucosa"
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021",
+          "organizacion": "SCCM / ESICM",
+          "anio": 2021,
+          "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-guidelines-2021",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "medicina-interna"
+      ],
+      "fields": [],
+      "scales": []
+    },
+    {
+      "id": "pancreatitis_aguda",
+      "label": "Pancreatitis aguda",
+      "synonyms": [
+        "pancreatitis",
+        "dolor en banda",
+        "lipasa alta"
+      ],
+      "differentials": [
+        {
+          "id": "panc",
+          "name": "Pancreatitis aguda",
+          "kind": "common",
+          "base": 4.4,
+          "supports": [
+            {
+              "finding": "pancreatitis_clinica",
+              "weight": 2.0,
+              "reason": "Sospecha de pancreatitis"
+            },
+            {
+              "finding": "dolor_banda",
+              "weight": 1.6,
+              "reason": "Dolor en banda"
+            },
+            {
+              "finding": "vomito",
+              "weight": 1.0,
+              "reason": "Vómito"
+            },
+            {
+              "finding": "alcohol",
+              "weight": 1.0,
+              "reason": "Alcohol"
+            }
+          ],
+          "against": [],
+          "reasoning": "Dolor epigástrico intenso irradiado a la espalda, con vómito.",
+          "suggested_test": "Lipasa y criterios de Atlanta: dolor típico, enzimas ≥ 3 veces el límite y/o imagen."
+        },
+        {
+          "id": "panc_biliar",
+          "name": "Pancreatitis biliar",
+          "kind": "common",
+          "base": 2.8,
+          "supports": [
+            {
+              "finding": "dolor_hipocondrio",
+              "weight": 1.2,
+              "reason": "Dolor en hipocondrio"
+            },
+            {
+              "finding": "ictericia",
+              "weight": 1.0,
+              "reason": "Ictericia"
+            }
+          ],
+          "against": [],
+          "reasoning": "Litiasis biliar.",
+          "suggested_test": "Ecografía y bilirrubinas."
+        },
+        {
+          "id": "panc_sca",
+          "name": "Síndrome coronario",
+          "kind": "cant_miss",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "dolor_toracico",
+              "weight": 1.2,
+              "reason": "Dolor torácico"
+            },
+            {
+              "finding": "diaforesis",
+              "weight": 1.0,
+              "reason": "Diaforesis"
+            }
+          ],
+          "against": [],
+          "reasoning": "El dolor epigástrico puede ser isquemia.",
+          "suggested_test": "ECG."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-PANC",
+          "label": "Pancreatitis con hipotensión, disnea o ictericia febril",
+          "findings": [
+            "hipotension",
+            "disnea",
+            "ictericia",
+            "fiebre"
+          ],
+          "reason": "Puede haber necrosis, colangitis o falla orgánica.",
+          "action": "Cristaloides, analgesia y remisión.",
+          "severity": "alta",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "bisap",
+          "reason": "BISAP si hay datos de laboratorio.",
+          "when": [
+            "dolor_abdominal"
+          ],
+          "modules": [
+            "medicina-interna"
+          ]
+        }
+      ],
+      "questions": [
+        "¿El dolor va a la espalda?",
+        "¿Hubo alcohol o cálculos?",
+        "¿Hay fiebre o ictericia?"
+      ],
+      "management": {
+        "now": [
+          "La guía ACG 2024 sugiere reanimación moderadamente agresiva, preferir lactato de Ringer y reiniciar vía oral temprana en pancreatitis leve si la tolera.",
+          "No use antibiótico profiláctico. La CPRE temprana se reserva para colangitis, no para toda pancreatitis biliar.",
+          "Haga ECG si el dolor es epigástrico."
+        ],
+        "refer": [
+          "Remita pancreatitis con signos de gravedad, colangitis o imposibilidad de hidratar."
+        ],
+        "workup_lab": [
+          "Lipasa",
+          "Hemograma",
+          "Creatinina",
+          "Triglicéridos si no hay litiasis ni alcohol"
+        ],
+        "workup_imaging": [
+          "Ecografía abdominal para buscar causa biliar"
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "American College of Gastroenterology Guidelines: Management of Acute Pancreatitis",
+          "organizacion": "ACG",
+          "anio": 2024,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13221274/",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "2023 ESC Guidelines for the management of acute coronary syndromes",
+          "organizacion": "ESC",
+          "anio": 2023,
+          "url": "https://academic.oup.com/eurheartj/article/44/38/3720/7243210",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "medicina-interna"
+      ],
+      "fields": []
+    },
+    {
+      "id": "encefalopatia_hepatica",
+      "label": "Encefalopatía hepática",
+      "synonyms": [
+        "encefalopatia hepatica",
+        "asterixis",
+        "confusion y cirrosis"
+      ],
+      "differentials": [
+        {
+          "id": "eh",
+          "name": "Encefalopatía hepática",
+          "kind": "common",
+          "base": 4.2,
+          "supports": [
+            {
+              "finding": "encefalopatia_hep",
+              "weight": 2.0,
+              "reason": "Cirrosis y confusión"
+            },
+            {
+              "finding": "asterixis",
+              "weight": 1.8,
+              "reason": "Asterixis"
+            },
+            {
+              "finding": "cirrosis_conocida",
+              "weight": 1.4,
+              "reason": "Cirrosis"
+            }
+          ],
+          "against": [],
+          "reasoning": "Cambio del estado mental en hepatopatía, a menudo precipitado por infección, sangrado, estreñimiento o fármacos.",
+          "suggested_test": "Buscar precipitante: infección, sangrado, electrolitos."
+        },
+        {
+          "id": "eh_hda",
+          "name": "Sangrado digestivo como precipitante",
+          "kind": "cant_miss",
+          "base": 2.8,
+          "supports": [
+            {
+              "finding": "melena",
+              "weight": 1.6,
+              "reason": "Melena"
+            },
+            {
+              "finding": "hematemesis",
+              "weight": 1.6,
+              "reason": "Hematemesis"
+            }
+          ],
+          "against": [],
+          "reasoning": "El sangrado precipita encefalopatía.",
+          "suggested_test": "Hemoglobina y remisión."
+        },
+        {
+          "id": "eh_neuro",
+          "name": "Evento neurológico",
+          "kind": "cant_miss",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "deficit_focal",
+              "weight": 1.8,
+              "reason": "Déficit focal"
+            }
+          ],
+          "against": [],
+          "reasoning": "Un déficit focal no se explica solo por encefalopatía.",
+          "suggested_test": "Glucosa y evaluación neurológica."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-EH",
+          "label": "Encefalopatía con sangrado, fiebre o coma",
+          "findings": [
+            "melena",
+            "hematemesis",
+            "fiebre",
+            "alteracion_conciencia"
+          ],
+          "reason": "Precipitante grave.",
+          "action": "Proteger vía aérea y remitir.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "child_pugh",
+          "reason": "Child-Pugh si hay laboratorios de hepatopatía crónica.",
+          "when": [
+            "ictericia"
+          ],
+          "modules": [
+            "medicina-interna"
+          ]
+        },
+        {
+          "id": "meld_na",
+          "reason": "MELD-Na si hay laboratorios completos.",
+          "when": [
+            "ictericia"
+          ],
+          "modules": [
+            "medicina-interna"
+          ]
+        },
+        {
+          "id": "glasgow_coma",
+          "reason": "Glasgow si hay coma.",
+          "when": [
+            "alteracion_conciencia"
+          ],
+          "modules": [
+            "medicina-interna"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Tiene cirrosis?",
+        "¿Hubo sangrado, infección, estreñimiento o sedantes?"
+      ],
+      "management": {
+        "now": [
+          "Mida glucosa. Busque sangrado, infección y fármacos.",
+          "La lactulosa es el tratamiento de primera línea si puede tragar y no hay íleo; titule a deposiciones blandas."
+        ],
+        "refer": [
+          "Remita encefalopatía grado alto, sangrado o sospecha de peritonitis bacteriana."
+        ],
+        "workup_lab": [
+          "Glucosa",
+          "Electrolitos",
+          "Hemograma"
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "Management of Acute Liver Failure: Update 2022",
+          "organizacion": "AASLD",
+          "anio": 2022,
+          "url": "https://www.aasld.org/practice-guidelines/management-acute-liver-failure",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "medicina-interna"
+      ],
+      "fields": []
+    },
+    {
+      "id": "delirium_anciano",
+      "label": "Delirium en adulto mayor",
+      "synonyms": [
+        "delirium",
+        "confusion aguda",
+        "adulto mayor confundido"
+      ],
+      "differentials": [
+        {
+          "id": "delirium",
+          "name": "Delirium",
+          "kind": "common",
+          "base": 4.2,
+          "supports": [
+            {
+              "finding": "delirium_anciano",
+              "weight": 2.0,
+              "reason": "Cambio agudo de atención"
+            },
+            {
+              "finding": "anciano",
+              "weight": 1.2,
+              "reason": "Adulto mayor"
+            },
+            {
+              "finding": "infeccion_urinaria_anciano",
+              "weight": 1.0,
+              "reason": "Posible infección"
+            }
+          ],
+          "against": [],
+          "reasoning": "Inicio agudo, curso fluctuante e inatención. Casi siempre hay un precipitante médico.",
+          "suggested_test": "Glucosa, infección, fármacos, dolor y retención."
+        },
+        {
+          "id": "delirium_itu",
+          "name": "Infección urinaria u otra infección",
+          "kind": "common",
+          "base": 3.0,
+          "supports": [
+            {
+              "finding": "fiebre",
+              "weight": 1.2,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "disuria",
+              "weight": 1.0,
+              "reason": "Disuria"
+            }
+          ],
+          "against": [],
+          "reasoning": "La infección es un precipitante frecuente, pero el delirium no siempre es ITU.",
+          "suggested_test": "Uroanálisis si hay síntomas urinarios; no tratar bacteriuria asintomática solo por confusión."
+        },
+        {
+          "id": "delirium_acv",
+          "name": "ACV o hematoma",
+          "kind": "cant_miss",
+          "base": 2.6,
+          "supports": [
+            {
+              "finding": "deficit_focal",
+              "weight": 2.0,
+              "reason": "Déficit focal"
+            },
+            {
+              "finding": "caida_reciente",
+              "weight": 1.0,
+              "reason": "Caída"
+            },
+            {
+              "finding": "anticoagulado",
+              "weight": 1.0,
+              "reason": "Anticoagulación"
+            }
+          ],
+          "against": [],
+          "reasoning": "Un déficit focal o una caída en anticoagulado obliga a descartar lesión estructural.",
+          "suggested_test": "Glucosa y neuroimagen si está disponible."
+        },
+        {
+          "id": "delirium_farmaco",
+          "name": "Fármacos o abstinencia",
+          "kind": "common",
+          "base": 2.4,
+          "supports": [
+            {
+              "finding": "polifarmacia",
+              "weight": 1.4,
+              "reason": "Polifarmacia"
+            },
+            {
+              "finding": "alcohol",
+              "weight": 1.0,
+              "reason": "Alcohol"
+            }
+          ],
+          "against": [],
+          "reasoning": "Benzodiacepinas, anticolinérgicos, opioides o abstinencia.",
+          "suggested_test": "Reconciliación de medicamentos."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-DELIRIUM",
+          "label": "Delirium con déficit focal, fiebre o hipoglucemia",
+          "findings": [
+            "deficit_focal",
+            "fiebre",
+            "hipoglucemia"
+          ],
+          "reason": "Causa grave.",
+          "action": "Glucosa, estabilizar y remitir si no se identifica una causa reversible local.",
+          "severity": "alta",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "glasgow_coma",
+          "reason": "Glasgow si hay compromiso de conciencia.",
+          "when": [
+            "alteracion_conciencia"
+          ],
+          "modules": [
+            "medicina-interna"
+          ]
+        },
+        {
+          "id": "news2",
+          "reason": "NEWS2 en adulto mayor con deterioro.",
+          "when": [
+            "siempre"
+          ],
+          "modules": [
+            "medicina-interna"
+          ]
+        }
+      ],
+      "questions": [
+        "¿El cambio fue agudo?",
+        "¿Hubo caída, fiebre, retención o un medicamento nuevo?"
+      ],
+      "management": {
+        "now": [
+          "Mida glucosa y signos vitales. Busque infección, dolor, retención, estreñimiento y fármacos.",
+          "Evite sujeción y benzodiacepinas de rutina, salvo abstinencia alcohólica."
+        ],
+        "level1": [
+          "En primer nivel, corrija glucosa, hidrate si hay pérdidas, revise medicamentos y remita si persiste o hay bandera roja."
+        ],
+        "refer": [
+          "Remita delirium con déficit, caída en anticoagulado, fiebre alta o imposibilidad de cuidar en casa."
+        ],
+        "workup_basic": [
+          "Glucosa",
+          "Signos vitales",
+          "Medicamentos"
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "2026 ESC Guidelines for the management of heart failure",
+          "organizacion": "ESC",
+          "anio": 2026,
+          "url": "https://academic.oup.com/eurheartj/article/47/38/5346/8766302",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "medicina-interna"
+      ],
+      "fields": []
+    },
+    {
+      "id": "sepsis_adulto",
+      "label": "Sepsis en el adulto",
+      "synonyms": [
+        "sepsis",
+        "choque septico",
+        "infeccion grave"
+      ],
+      "differentials": [
+        {
+          "id": "sepsis",
+          "name": "Sepsis",
+          "kind": "cant_miss",
+          "base": 4.6,
+          "supports": [
+            {
+              "finding": "sepsis_clinica",
+              "weight": 2.0,
+              "reason": "Sospecha de sepsis"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.2,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "taquicardia",
+              "weight": 1.0,
+              "reason": "Taquicardia"
+            },
+            {
+              "finding": "alteracion_conciencia",
+              "weight": 1.2,
+              "reason": "Confusión"
+            }
+          ],
+          "against": [],
+          "reasoning": "Infección con disfunción orgánica. qSOFA ayuda a identificar riesgo, pero no descarta sepsis.",
+          "suggested_test": "Signos vitales, foco, lactato si está disponible."
+        },
+        {
+          "id": "choque_septico",
+          "name": "Choque séptico",
+          "kind": "cant_miss",
+          "base": 3.6,
+          "supports": [
+            {
+              "finding": "shock",
+              "weight": 2.0,
+              "reason": "Choque"
+            },
+            {
+              "finding": "hipotension",
+              "weight": 1.8,
+              "reason": "Hipotensión"
+            },
+            {
+              "finding": "oliguria_choque",
+              "weight": 1.0,
+              "reason": "Oliguria"
+            }
+          ],
+          "against": [],
+          "reasoning": "Hipotensión que requiere vasopresor o hipoperfusión persistente.",
+          "suggested_test": "Perfusión y remisión a cuidado crítico."
+        },
+        {
+          "id": "sepsis_foco",
+          "name": "Foco: neumonía, urinario, piel o abdomen",
+          "kind": "common",
+          "base": 3.0,
+          "supports": [
+            {
+              "finding": "tos",
+              "weight": 0.8,
+              "reason": "Tos"
+            },
+            {
+              "finding": "disuria",
+              "weight": 0.8,
+              "reason": "Disuria"
+            },
+            {
+              "finding": "dolor_abdominal",
+              "weight": 0.8,
+              "reason": "Dolor abdominal"
+            }
+          ],
+          "against": [],
+          "reasoning": "El tratamiento incluye control del foco.",
+          "suggested_test": "Examen dirigido."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-SEPSIS-CHOQUE",
+          "label": "Choque o hipoperfusión",
+          "findings": [
+            "shock",
+            "hipotension",
+            "alteracion_conciencia"
+          ],
+          "reason": "Emergencia.",
+          "action": "Cristaloide, antibiótico temprano y traslado.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "qsofa",
+          "reason": "qSOFA como alerta de riesgo, no como descarte.",
+          "when": [
+            "fiebre"
+          ],
+          "modules": [
+            "medicina-interna"
+          ]
+        },
+        {
+          "id": "news2",
+          "reason": "NEWS2 para deterioro.",
+          "when": [
+            "siempre"
+          ],
+          "modules": [
+            "medicina-interna"
+          ]
+        },
+        {
+          "id": "sofa",
+          "reason": "SOFA si hay laboratorios de cuidado crítico.",
+          "when": [
+            "siempre"
+          ],
+          "modules": [
+            "medicina-interna"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Cuál es el foco?",
+        "¿Hay hipotensión, confusión u oliguria?"
+      ],
+      "management": {
+        "now": [
+          "La sepsis es una emergencia. Tome cultivos si no retrasan el antibiótico.",
+          "Si hay hipoperfusión, la campaña de sepsis sugiere al menos 30 mL/kg de cristaloide en las primeras 3 horas, ajustando a la respuesta y a la falla cardíaca.",
+          "Norepinefrina es el vasopresor de primera línea cuando hay choque y ya hay acceso a cuidado crítico."
+        ],
+        "level1": [
+          "En primer nivel, oxígeno si hay hipoxemia, primera dosis de antibiótico si el protocolo lo permite, cristaloide si hay hipotensión y traslado inmediato."
+        ],
+        "refer": [
+          "Remita sepsis con hipotensión, lactato alto, confusión u oliguria."
+        ],
+        "workup_lab": [
+          "Lactato",
+          "Hemograma",
+          "Creatinina",
+          "Cultivos"
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021",
+          "organizacion": "SCCM / ESICM",
+          "anio": 2021,
+          "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-guidelines-2021",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "medicina-interna"
+      ],
+      "fields": []
+    },
+    {
+      "id": "hemoptisis",
+      "label": "Hemoptisis",
+      "synonyms": [
+        "hemoptisis",
+        "tos con sangre",
+        "esputo con sangre"
+      ],
+      "differentials": [
+        {
+          "id": "hemo_tb",
+          "name": "Tuberculosis",
+          "kind": "cant_miss",
+          "base": 3.4,
+          "supports": [
+            {
+              "finding": "tos_cronica_tb",
+              "weight": 1.6,
+              "reason": "Tos prolongada"
+            },
+            {
+              "finding": "sudoracion_nocturna",
+              "weight": 1.2,
+              "reason": "Sudoración nocturna"
+            },
+            {
+              "finding": "hemoptisis_clinica",
+              "weight": 1.2,
+              "reason": "Hemoptisis"
+            }
+          ],
+          "against": [],
+          "reasoning": "Causa frecuente de hemoptisis en Colombia.",
+          "suggested_test": "Esputo y radiografía."
+        },
+        {
+          "id": "hemo_tep",
+          "name": "Tromboembolismo pulmonar",
+          "kind": "cant_miss",
+          "base": 2.8,
+          "supports": [
+            {
+              "finding": "disnea",
+              "weight": 1.2,
+              "reason": "Disnea"
+            },
+            {
+              "finding": "dolor_pleuritico",
+              "weight": 1.2,
+              "reason": "Dolor pleurítico"
+            },
+            {
+              "finding": "tvp_signos",
+              "weight": 1.2,
+              "reason": "Signos de TVP"
+            }
+          ],
+          "against": [],
+          "reasoning": "Infarto pulmonar.",
+          "suggested_test": "Probabilidad clínica y estudio según recursos."
+        },
+        {
+          "id": "hemo_cancer",
+          "name": "Cáncer de pulmón",
+          "kind": "cant_miss",
+          "base": 2.6,
+          "supports": [
+            {
+              "finding": "tabaquismo",
+              "weight": 1.4,
+              "reason": "Tabaquismo"
+            },
+            {
+              "finding": "perdida_peso",
+              "weight": 1.2,
+              "reason": "Pérdida de peso"
+            }
+          ],
+          "against": [],
+          "reasoning": "Hemoptisis en fumador.",
+          "suggested_test": "Radiografía."
+        },
+        {
+          "id": "hemo_bronq",
+          "name": "Bronquitis o neumonía",
+          "kind": "common",
+          "base": 2.8,
+          "supports": [
+            {
+              "finding": "tos",
+              "weight": 1.0,
+              "reason": "Tos"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.0,
+              "reason": "Fiebre"
+            }
+          ],
+          "against": [],
+          "reasoning": "Causa frecuente de hemoptisis leve.",
+          "suggested_test": "Examen y radiografía si persiste."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-HEMO",
+          "label": "Hemoptisis masiva o con hipoxemia",
+          "findings": [
+            "hemoptisis_masiva",
+            "hipoxia",
+            "shock"
+          ],
+          "reason": "Amenaza de vía aérea.",
+          "action": "Oxígeno, posición del lado sangrante si se conoce y traslado.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "wells_pe",
+          "reason": "Wells de TEP si el cuadro es compatible.",
+          "when": [
+            "disnea",
+            "dolor_pleuritico"
+          ],
+          "modules": [
+            "medicina-interna"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Cuánta sangre y desde cuándo?",
+        "¿Hay fiebre, pérdida de peso o falta de aire?"
+      ],
+      "management": {
+        "now": [
+          "Distinga hemoptisis de hematemesis. Mida SpO2.",
+          "Si el sangrado es abundante, proteja la vía aérea y remita."
+        ],
+        "refer": [
+          "Remita hemoptisis moderada o masiva, hipoxemia o sospecha de TB grave."
+        ],
+        "workup_imaging": [
+          "Radiografía de tórax"
+        ],
+        "workup_lab": [
+          "Hemograma",
+          "Estudio de TB"
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "WHO consolidated guidelines on tuberculosis. Module 4: treatment. Drug-susceptible tuberculosis treatment",
+          "organizacion": "OMS",
+          "anio": 2022,
+          "url": "https://www.who.int/publications/i/item/9789240048126",
+          "licencia": "Documento público OMS (síntesis original)"
+        },
+        {
+          "nombre": "2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism",
+          "organizacion": "ESC / ERS",
+          "anio": 2019,
+          "url": "https://academic.oup.com/eurheartj/article/41/4/543/5556136",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "medicina-interna"
+      ],
+      "fields": []
+    },
+    {
+      "id": "fibrilacion_auricular",
+      "label": "Fibrilación auricular",
+      "synonyms": [
+        "fibrilacion auricular",
+        "pulso irregular"
+      ],
+      "differentials": [
+        {
+          "id": "fa",
+          "name": "Fibrilación auricular",
+          "kind": "common",
+          "base": 4.4,
+          "supports": [
+            {
+              "finding": "fa_clinica",
+              "weight": 2.2,
+              "reason": "Pulso irregular"
+            },
+            {
+              "finding": "palpitaciones",
+              "weight": 1.4,
+              "reason": "Palpitaciones"
+            }
+          ],
+          "against": [],
+          "reasoning": "Ritmo irregularmente irregular. El ECG lo confirma.",
+          "suggested_test": "ECG de 12 derivaciones."
+        },
+        {
+          "id": "fa_inestable",
+          "name": "Fibrilación auricular con inestabilidad",
+          "kind": "cant_miss",
+          "base": 3.2,
+          "supports": [
+            {
+              "finding": "hipotension",
+              "weight": 1.8,
+              "reason": "Hipotensión"
+            },
+            {
+              "finding": "dolor_toracico",
+              "weight": 1.4,
+              "reason": "Dolor torácico"
+            },
+            {
+              "finding": "sincope",
+              "weight": 1.4,
+              "reason": "Síncope"
+            },
+            {
+              "finding": "ic_aguda",
+              "weight": 1.2,
+              "reason": "Falla cardíaca aguda"
+            }
+          ],
+          "against": [],
+          "reasoning": "Inestabilidad obliga a cardioversión urgente.",
+          "suggested_test": "ECG y monitoría."
+        },
+        {
+          "id": "fa_tiroides",
+          "name": "FA secundaria a hipertiroidismo o sepsis",
+          "kind": "common",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "fiebre",
+              "weight": 1.0,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "tirotoxicosis",
+              "weight": 1.2,
+              "reason": "Tirotoxicosis"
+            }
+          ],
+          "against": [],
+          "reasoning": "Busque precipitante.",
+          "suggested_test": "TSH y foco infeccioso."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-FA-INEST",
+          "label": "FA con hipotensión, dolor torácico o edema pulmonar",
+          "findings": [
+            "hipotension",
+            "dolor_toracico",
+            "edema_pulmon"
+          ],
+          "reason": "Inestabilidad.",
+          "action": "Cardioversión sincronizada urgente y traslado.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "cha2ds2_va",
+          "reason": "CHA2DS2-VA de la guía ESC 2024, sin puntuar el sexo.",
+          "when": [
+            "palpitaciones",
+            "fa_clinica"
+          ],
+          "modules": [
+            "medicina-interna"
+          ]
+        },
+        {
+          "id": "has_bled",
+          "reason": "HAS-BLED para revisar factores de sangrado modificables.",
+          "when": [
+            "palpitaciones"
+          ],
+          "modules": [
+            "medicina-interna"
+          ]
+        }
+      ],
+      "questions": [
+        "¿El pulso es irregular?",
+        "¿Hay dolor de pecho, desmayo o falta de aire?",
+        "¿Desde cuándo?"
+      ],
+      "management": {
+        "now": [
+          "Haga ECG. Si hay inestabilidad, cardioversión sincronizada y traslado.",
+          "La guía ESC 2024 usa CHA2DS2-VA, sin el punto por sexo, para apoyar la anticoagulación."
+        ],
+        "refer": [
+          "Remita FA nueva con inestabilidad, sospecha de SCA o imposibilidad de anticoagular con seguridad."
+        ],
+        "workup_basic": [
+          "ECG",
+          "Presión arterial"
+        ],
+        "workup_lab": [
+          "TSH",
+          "Creatinina",
+          "Hemograma"
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "2024 ESC Guidelines for the management of atrial fibrillation",
+          "organizacion": "ESC / EACTS",
+          "anio": 2024,
+          "url": "https://academic.oup.com/eurheartj/article/45/36/3314/7738779",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "medicina-interna"
+      ],
+      "fields": []
+    },
+    {
+      "id": "falla_cardiaca_aguda",
+      "label": "Falla cardíaca descompensada",
+      "synonyms": [
+        "edema agudo de pulmon",
+        "falla cardiaca descompensada",
+        "no puede respirar acostado"
+      ],
+      "differentials": [
+        {
+          "id": "ic_desc",
+          "name": "Insuficiencia cardíaca descompensada",
+          "kind": "common",
+          "base": 4.6,
+          "supports": [
+            {
+              "finding": "ic_aguda",
+              "weight": 2.0,
+              "reason": "Ortopnea o edema pulmonar"
+            },
+            {
+              "finding": "ortopnea",
+              "weight": 1.6,
+              "reason": "Ortopnea"
+            },
+            {
+              "finding": "edema",
+              "weight": 1.2,
+              "reason": "Edema"
+            },
+            {
+              "finding": "antecedente_ic",
+              "weight": 1.4,
+              "reason": "Falla cardíaca conocida"
+            },
+            {
+              "finding": "crepitantes_bilaterales",
+              "weight": 1.2,
+              "reason": "Crepitantes"
+            }
+          ],
+          "against": [],
+          "reasoning": "Disnea, ortopnea, edema y crepitantes. La guía ESC 2026 habla de falla descompensada.",
+          "suggested_test": "SpO2, ECG, radiografía y péptido natriurético si está disponible."
+        },
+        {
+          "id": "ic_sca",
+          "name": "Síndrome coronario como precipitante",
+          "kind": "cant_miss",
+          "base": 2.8,
+          "supports": [
+            {
+              "finding": "dolor_toracico",
+              "weight": 1.6,
+              "reason": "Dolor torácico"
+            },
+            {
+              "finding": "diaforesis",
+              "weight": 1.2,
+              "reason": "Diaforesis"
+            }
+          ],
+          "against": [],
+          "reasoning": "La isquemia descompensa la falla cardíaca.",
+          "suggested_test": "ECG inmediato."
+        },
+        {
+          "id": "ic_epoc",
+          "name": "EPOC o neumonía",
+          "kind": "common",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "sibilancias",
+              "weight": 1.0,
+              "reason": "Sibilancias"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.0,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "antecedente_epoc",
+              "weight": 1.2,
+              "reason": "EPOC"
+            }
+          ],
+          "against": [],
+          "reasoning": "Puede coexistir.",
+          "suggested_test": "Examen y radiografía."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-IC-EAP",
+          "label": "Edema pulmonar o hipoxemia",
+          "findings": [
+            "edema_pulmon",
+            "hipoxia",
+            "hipotension"
+          ],
+          "reason": "Falla respiratoria o choque cardiogénico.",
+          "action": "Oxígeno, posición sentada, diurético si hay congestión y presión suficiente, y traslado.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "nyha",
+          "reason": "NYHA describe clase funcional crónica, no sustituye la evaluación aguda.",
+          "when": [
+            "antecedente_ic"
+          ],
+          "modules": [
+            "medicina-interna"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Puede acostarse?",
+        "¿Hay dolor de pecho o aumento de peso?",
+        "¿Dejó el diurético?"
+      ],
+      "management": {
+        "now": [
+          "Siéntelo, mida SpO2 y dé oxígeno si está hipoxémico.",
+          "Si hay congestión y la presión lo permite, furosemida intravenosa según disponibilidad.",
+          "Haga ECG para no pasar por alto un síndrome coronario."
+        ],
+        "level1": [
+          "En primer nivel, oxígeno, posición sentada, primera dosis de diurético si hay congestión clara y traslado."
+        ],
+        "refer": [
+          "Remita edema pulmonar, hipoxemia, hipotensión o dolor torácico."
+        ],
+        "workup_basic": [
+          "SpO2",
+          "ECG"
+        ],
+        "workup_imaging": [
+          "Radiografía de tórax"
+        ],
+        "workup_lab": [
+          "Creatinina",
+          "Electrolitos",
+          "Péptido natriurético si existe"
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "2026 ESC Guidelines for the management of heart failure",
+          "organizacion": "ESC",
+          "anio": 2026,
+          "url": "https://academic.oup.com/eurheartj/article/47/38/5346/8766302",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "2023 ESC Guidelines for the management of acute coronary syndromes",
+          "organizacion": "ESC",
+          "anio": 2023,
+          "url": "https://academic.oup.com/eurheartj/article/44/38/3720/7243210",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "medicina-interna"
+      ],
+      "fields": []
+    },
+    {
+      "id": "sospecha_tep",
+      "label": "Sospecha de tromboembolismo pulmonar",
+      "synonyms": [
+        "sospecha de tromboembolismo",
+        "embolia pulmonar"
+      ],
+      "differentials": [
+        {
+          "id": "tep",
+          "name": "Tromboembolismo pulmonar",
+          "kind": "cant_miss",
+          "base": 4.2,
+          "supports": [
+            {
+              "finding": "tep_clinica",
+              "weight": 1.8,
+              "reason": "Sospecha de TEP"
+            },
+            {
+              "finding": "disnea_subita",
+              "weight": 1.6,
+              "reason": "Disnea súbita"
+            },
+            {
+              "finding": "dolor_pleuritico",
+              "weight": 1.4,
+              "reason": "Dolor pleurítico"
+            },
+            {
+              "finding": "tvp_signos",
+              "weight": 1.4,
+              "reason": "TVP"
+            },
+            {
+              "finding": "hemoptisis",
+              "weight": 1.0,
+              "reason": "Hemoptisis"
+            },
+            {
+              "finding": "sincope",
+              "weight": 1.0,
+              "reason": "Síncope"
+            }
+          ],
+          "against": [],
+          "reasoning": "Disnea súbita, dolor pleurítico, taquicardia o síncope, sobre todo con factores de riesgo.",
+          "suggested_test": "Probabilidad clínica; dímero D solo si la probabilidad es baja o intermedia."
+        },
+        {
+          "id": "tep_inestable",
+          "name": "TEP de alto riesgo",
+          "kind": "cant_miss",
+          "base": 3.2,
+          "supports": [
+            {
+              "finding": "hipotension",
+              "weight": 2.0,
+              "reason": "Hipotensión"
+            },
+            {
+              "finding": "shock",
+              "weight": 1.8,
+              "reason": "Choque"
+            },
+            {
+              "finding": "sincope",
+              "weight": 1.2,
+              "reason": "Síncope"
+            }
+          ],
+          "against": [],
+          "reasoning": "Hipotensión o choque definen alto riesgo.",
+          "suggested_test": "Estabilizar y reperfusión en nivel con capacidad."
+        },
+        {
+          "id": "tep_nac",
+          "name": "Neumonía",
+          "kind": "common",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "fiebre",
+              "weight": 1.2,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "tos_productiva",
+              "weight": 1.0,
+              "reason": "Tos productiva"
+            }
+          ],
+          "against": [],
+          "reasoning": "Puede parecer TEP.",
+          "suggested_test": "Radiografía."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-TEP-INEST",
+          "label": "TEP con hipotensión o síncope",
+          "findings": [
+            "hipotension",
+            "shock",
+            "sincope"
+          ],
+          "reason": "Alto riesgo.",
+          "action": "Oxígeno, no retrasar el traslado.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "wells_pe",
+          "reason": "Wells de TEP.",
+          "when": [
+            "disnea",
+            "dolor_pleuritico"
+          ],
+          "modules": [
+            "medicina-interna"
+          ]
+        },
+        {
+          "id": "perc",
+          "reason": "PERC solo si la probabilidad clínica ya es baja.",
+          "when": [
+            "disnea"
+          ],
+          "modules": [
+            "medicina-interna"
+          ]
+        },
+        {
+          "id": "spesi",
+          "reason": "sPESI si el TEP ya está confirmado.",
+          "when": [
+            "siempre"
+          ],
+          "modules": [
+            "medicina-interna"
+          ]
+        }
+      ],
+      "questions": [
+        "¿La falta de aire empezó de repente?",
+        "¿Hay dolor de pantorrilla, cáncer, cirugía o viaje?"
+      ],
+      "management": {
+        "now": [
+          "Mida SpO2 y presión. Si hay hipotensión, es alto riesgo y requiere traslado inmediato.",
+          "No use dímero D para descartar si la probabilidad clínica es alta."
+        ],
+        "refer": [
+          "Remita sospecha de TEP si no hay angio-TC o si hay inestabilidad."
+        ],
+        "workup_basic": [
+          "SpO2",
+          "Presión"
+        ],
+        "workup_imaging": [
+          "Angio-TC pulmonar"
+        ],
+        "workup_lab": [
+          "Dímero D solo en probabilidad baja o intermedia"
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism",
+          "organizacion": "ESC / ERS",
+          "anio": 2019,
+          "url": "https://academic.oup.com/eurheartj/article/41/4/543/5556136",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "medicina-interna"
+      ],
+      "fields": []
+    },
+    {
+      "id": "celulitis",
+      "label": "Celulitis",
+      "synonyms": [
+        "celulitis",
+        "pierna roja y caliente",
+        "erisipela"
+      ],
+      "differentials": [
+        {
+          "id": "cel",
+          "name": "Celulitis o erisipela",
+          "kind": "common",
+          "base": 4.4,
+          "supports": [
+            {
+              "finding": "celulitis_clinica",
+              "weight": 2.2,
+              "reason": "Piel roja y caliente"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.0,
+              "reason": "Fiebre"
+            }
+          ],
+          "against": [],
+          "reasoning": "Eritema, calor, dolor y a veces fiebre.",
+          "suggested_test": "Marcar el borde y buscar puerta de entrada."
+        },
+        {
+          "id": "fascitis",
+          "name": "Fascitis necrosante",
+          "kind": "cant_miss",
+          "base": 3.0,
+          "supports": [
+            {
+              "finding": "fascitis",
+              "weight": 2.4,
+              "reason": "Dolor desproporcionado, ampollas o piel morada"
+            },
+            {
+              "finding": "shock",
+              "weight": 1.4,
+              "reason": "Toxicidad"
+            }
+          ],
+          "against": [],
+          "reasoning": "Dolor desproporcionado, progresión rápida, ampollas o crepitación.",
+          "suggested_test": "Valoración quirúrgica urgente."
+        },
+        {
+          "id": "tvp_cel",
+          "name": "Trombosis venosa",
+          "kind": "cant_miss",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "edema_unilateral",
+              "weight": 1.4,
+              "reason": "Edema unilateral"
+            },
+            {
+              "finding": "dolor_pantorrilla_tvp",
+              "weight": 1.2,
+              "reason": "Dolor de pantorrilla"
+            }
+          ],
+          "against": [],
+          "reasoning": "Puede confundirse con celulitis.",
+          "suggested_test": "Wells y ecografía si está disponible."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-FASCITIS",
+          "label": "Sospecha de fascitis o sepsis",
+          "findings": [
+            "fascitis",
+            "shock",
+            "hipotension"
+          ],
+          "reason": "Emergencia quirúrgica.",
+          "action": "Antibiótico y traslado quirúrgico inmediato.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "wells_dvt",
+          "reason": "Wells de TVP si el edema es unilateral y el diagnóstico no es claro.",
+          "when": [
+            "edema_unilateral"
+          ],
+          "modules": [
+            "medicina-interna"
+          ]
+        }
+      ],
+      "questions": [
+        "¿El dolor es mucho mayor que lo que se ve?",
+        "¿Hay ampollas, piel morada o fiebre alta?"
+      ],
+      "management": {
+        "now": [
+          "Marque el borde. Inicie antibiótico según gravedad y protocolo local.",
+          "Si sospecha fascitis, no demore la valoración quirúrgica."
+        ],
+        "refer": [
+          "Remita fascitis, sepsis, falla del tratamiento oral o celulitis facial grave."
+        ],
+        "workup_basic": [
+          "Signos vitales",
+          "Extensión del eritema"
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021",
+          "organizacion": "SCCM / ESICM",
+          "anio": 2021,
+          "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-guidelines-2021",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "medicina-interna"
+      ],
+      "fields": []
+    },
+    {
+      "id": "sindrome_nefrotico",
+      "label": "Síndrome nefrótico o edema renal",
+      "synonyms": [
+        "orina espumosa",
+        "sindrome nefrotico",
+        "hinchazon de cara y orina espumosa"
+      ],
+      "differentials": [
+        {
+          "id": "nefrotico",
+          "name": "Síndrome nefrótico",
+          "kind": "common",
+          "base": 4.0,
+          "supports": [
+            {
+              "finding": "nefropatia",
+              "weight": 1.8,
+              "reason": "Edema y orina espumosa"
+            },
+            {
+              "finding": "edema_cara",
+              "weight": 1.4,
+              "reason": "Edema facial"
+            },
+            {
+              "finding": "orina_espumosa",
+              "weight": 1.6,
+              "reason": "Orina espumosa"
+            }
+          ],
+          "against": [],
+          "reasoning": "Proteinuria en rango nefrótico, hipoalbuminemia y edema.",
+          "suggested_test": "Relación proteína/creatinina o proteinuria, albúmina y creatinina."
+        },
+        {
+          "id": "nefritico",
+          "name": "Síndrome nefrítico",
+          "kind": "cant_miss",
+          "base": 2.8,
+          "supports": [
+            {
+              "finding": "hematuria",
+              "weight": 1.4,
+              "reason": "Hematuria"
+            },
+            {
+              "finding": "hipertension",
+              "weight": 1.2,
+              "reason": "Hipertensión"
+            },
+            {
+              "finding": "oliguria",
+              "weight": 1.0,
+              "reason": "Oliguria"
+            }
+          ],
+          "against": [],
+          "reasoning": "Hematuria, hipertensión y deterioro de función renal.",
+          "suggested_test": "Uroanálisis con sedimento y creatinina."
+        },
+        {
+          "id": "edema_ic",
+          "name": "Insuficiencia cardíaca",
+          "kind": "common",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "ortopnea",
+              "weight": 1.4,
+              "reason": "Ortopnea"
+            },
+            {
+              "finding": "disnea",
+              "weight": 1.0,
+              "reason": "Disnea"
+            }
+          ],
+          "against": [],
+          "reasoning": "El edema no siempre es renal.",
+          "suggested_test": "Examen cardiopulmonar."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-NEFRO",
+          "label": "Edema con oliguria, hipertensión grave o disnea",
+          "findings": [
+            "oliguria",
+            "disnea",
+            "hipertension"
+          ],
+          "reason": "Puede haber falla renal o edema pulmonar.",
+          "action": "Remitir.",
+          "severity": "alta",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "ckd_epi_2021",
+          "reason": "TFGe CKD-EPI 2021 si la creatinina está estable.",
+          "when": [
+            "siempre"
+          ],
+          "modules": [
+            "medicina-interna"
+          ]
+        }
+      ],
+      "questions": [
+        "¿La orina es espumosa?",
+        "¿Hay sangre en la orina o presión alta?"
+      ],
+      "management": {
+        "now": [
+          "Mida presión y busque edema pulmonar.",
+          "Solicite uroanálisis y creatinina. Restrinja sal y revise AINEs."
+        ],
+        "refer": [
+          "Remita síndrome nefrótico nuevo, nefrítico o deterioro de función renal."
+        ],
+        "workup_lab": [
+          "Uroanálisis",
+          "Creatinina",
+          "Albúmina"
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
+          "organizacion": "KDIGO",
+          "anio": 2024,
+          "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "medicina-interna"
+      ],
+      "fields": []
+    },
+    {
+      "id": "golpe_de_calor",
+      "label": "Golpe de calor",
+      "synonyms": [
+        "golpe de calor",
+        "insolacion"
+      ],
+      "differentials": [
+        {
+          "id": "golpe",
+          "name": "Golpe de calor",
+          "kind": "cant_miss",
+          "base": 4.6,
+          "supports": [
+            {
+              "finding": "golpe_calor",
+              "weight": 2.2,
+              "reason": "Exposición al calor"
+            },
+            {
+              "finding": "piel_caliente_seca",
+              "weight": 1.4,
+              "reason": "Piel caliente"
+            },
+            {
+              "finding": "alteracion_conciencia",
+              "weight": 1.6,
+              "reason": "Confusión"
+            }
+          ],
+          "against": [],
+          "reasoning": "Hipertermia con alteración neurológica tras esfuerzo o calor extremo.",
+          "suggested_test": "Temperatura central y glucosa."
+        },
+        {
+          "id": "agotamiento",
+          "name": "Agotamiento por calor",
+          "kind": "common",
+          "base": 3.0,
+          "supports": [
+            {
+              "finding": "golpe_calor",
+              "weight": 1.2,
+              "reason": "Calor"
+            },
+            {
+              "finding": "deshidratacion",
+              "weight": 1.2,
+              "reason": "Deshidratación"
+            }
+          ],
+          "against": [
+            {
+              "finding": "alteracion_conciencia",
+              "weight": 1.6,
+              "reason": "La confusión sugiere golpe de calor"
+            }
+          ],
+          "reasoning": "Debilidad y deshidratación sin encefalopatía.",
+          "suggested_test": "Temperatura y estado mental."
+        },
+        {
+          "id": "sepsis_calor",
+          "name": "Sepsis o síndrome neuroléptico",
+          "kind": "cant_miss",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "fiebre",
+              "weight": 1.0,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "rigidez",
+              "weight": 1.0,
+              "reason": "Rigidez"
+            }
+          ],
+          "against": [],
+          "reasoning": "No toda hipertermia es ambiental.",
+          "suggested_test": "Medicamentos y foco."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-CALOR",
+          "label": "Golpe de calor con confusión",
+          "findings": [
+            "alteracion_conciencia",
+            "golpe_calor"
+          ],
+          "reason": "Emergencia.",
+          "action": "Enfriamiento inmediato y traslado.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "glasgow_coma",
+          "reason": "Glasgow.",
+          "when": [
+            "alteracion_conciencia"
+          ],
+          "modules": [
+            "medicina-interna"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Hubo esfuerzo o exposición al sol?",
+        "¿Hay confusión?"
+      ],
+      "management": {
+        "now": [
+          "Enfríe de inmediato con agua y ventilación o inmersión si es segura. No espere el traslado para empezar a enfriar.",
+          "Mida glucosa."
+        ],
+        "refer": [
+          "Remita todo golpe de calor con alteración neurológica."
+        ],
+        "workup_basic": [
+          "Temperatura",
+          "Glucosa",
+          "Estado mental"
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021",
+          "organizacion": "SCCM / ESICM",
+          "anio": 2021,
+          "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-guidelines-2021",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "medicina-interna"
+      ],
+      "fields": []
+    },
+    {
+      "id": "anafilaxia",
+      "label": "Anafilaxia",
+      "synonyms": [
+        "anafilaxia",
+        "reaccion alergica grave",
+        "hinchazon de labios y ahogo"
+      ],
+      "differentials": [
+        {
+          "id": "ana",
+          "name": "Anafilaxia",
+          "kind": "cant_miss",
+          "base": 5.0,
+          "supports": [
+            {
+              "finding": "anafilaxia_clinica",
+              "weight": 2.4,
+              "reason": "Compromiso respiratorio o circulatorio con alergia"
+            },
+            {
+              "finding": "urticaria",
+              "weight": 1.0,
+              "reason": "Ronchas"
+            },
+            {
+              "finding": "picadura",
+              "weight": 1.0,
+              "reason": "Picadura"
+            },
+            {
+              "finding": "disnea",
+              "weight": 1.2,
+              "reason": "Disnea"
+            },
+            {
+              "finding": "hipotension",
+              "weight": 1.4,
+              "reason": "Hipotensión"
+            }
+          ],
+          "against": [],
+          "reasoning": "Inicio agudo con piel, vía aérea, respiración o circulación.",
+          "suggested_test": "Clínico. No retrasar la adrenalina."
+        },
+        {
+          "id": "ana_asma",
+          "name": "Crisis asmática",
+          "kind": "common",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "sibilancias",
+              "weight": 1.2,
+              "reason": "Sibilancias"
+            },
+            {
+              "finding": "antecedente",
+              "weight": 0.2,
+              "reason": "Asma"
+            }
+          ],
+          "against": [],
+          "reasoning": "Puede coexistir. Si hay anafilaxia, la adrenalina va primero.",
+          "suggested_test": "SpO2 y respuesta."
+        },
+        {
+          "id": "ana_angio",
+          "name": "Angioedema sin anafilaxia",
+          "kind": "cant_miss",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "edema",
+              "weight": 0.8,
+              "reason": "Edema de labios"
+            }
+          ],
+          "against": [],
+          "reasoning": "El compromiso de lengua o vía aérea sigue siendo emergencia.",
+          "suggested_test": "Vía aérea."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-ANA",
+          "label": "Anafilaxia",
+          "findings": [
+            "anafilaxia_clinica",
+            "anafilaxia_via",
+            "alergia",
+            "estridor",
+            "hipotension"
+          ],
+          "reason": "Riesgo vital.",
+          "action": "Adrenalina intramuscular en el muslo, repetible, y traslado.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "questions": [
+        "¿Hubo alimento, fármaco o picadura?",
+        "¿Hay dificultad para respirar o mareo?"
+      ],
+      "management": {
+        "now": [
+          "Adrenalina intramuscular en la cara anterolateral del muslo: 0.5 mg en adultos, repetible a los 5 minutos si no mejora.",
+          "Acueste al paciente, oxígeno si hay hipoxemia y cristaloide si hay hipotensión. Los antihistamínicos no sustituyen la adrenalina."
+        ],
+        "level1": [
+          "En primer nivel, adrenalina IM, oxígeno si hay y traslado aunque mejore, por riesgo de reacción bifásica."
+        ],
+        "refer": [
+          "Toda anafilaxia se observa y se remite según la respuesta."
+        ],
+        "workup_basic": [
+          "SpO2",
+          "Presión",
+          "Vía aérea"
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "Global Strategy for Asthma Management and Prevention, 2026",
+          "organizacion": "GINA",
+          "anio": 2026,
+          "url": "https://ginasthma.org/2026-gina-strategy-report/",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "medicina-interna"
+      ],
+      "fields": [],
+      "scales": []
+    }
+  ],
+  "deepen": {
+    "fiebre_adulto": {
+      "differentials": [
+        {
+          "id": "fiebre_lepto",
+          "name": "Leptospirosis",
+          "kind": "cant_miss",
+          "base": 2.3,
+          "supports": [
+            {
+              "finding": "leptospira_clinica",
+              "weight": 1.8,
+              "reason": "Exposición hídrica"
+            },
+            {
+              "finding": "dolor_gemelos",
+              "weight": 1.4,
+              "reason": "Dolor de pantorrillas"
+            },
+            {
+              "finding": "ictericia",
+              "weight": 1.0,
+              "reason": "Ictericia"
+            }
+          ],
+          "against": [],
+          "reasoning": "Fiebre con mialgias intensas y exposición a agua.",
+          "suggested_test": "Creatinina y bilirrubina."
+        },
+        {
+          "id": "fiebre_chagas",
+          "name": "Chagas agudo",
+          "kind": "cant_miss",
+          "base": 1.6,
+          "supports": [
+            {
+              "finding": "romaña",
+              "weight": 2.0,
+              "reason": "Signo de Romaña"
+            },
+            {
+              "finding": "chagas_clinica",
+              "weight": 1.4,
+              "reason": "Contexto de Chagas"
+            }
+          ],
+          "against": [],
+          "reasoning": "Fiebre y edema palpebral unilateral.",
+          "suggested_test": "Frotis en fase aguda."
+        }
+      ],
+      "sources": [
+        {
+          "nombre": "Protocolo de Vigilancia en Salud Pública de Leptospirosis, versión 6",
+          "organizacion": "Instituto Nacional de Salud de Colombia",
+          "anio": 2024,
+          "url": "https://www.ins.gov.co/buscador-eventos/Lineamientos/Pro_Leptospirosis%202024.pdf",
+          "licencia": "Documento público gubernamental Colombia (síntesis original)"
+        },
+        {
+          "nombre": "WHO guidelines for malaria, 30 November 2024",
+          "organizacion": "OMS",
+          "anio": 2024,
+          "url": "https://www.who.int/publications/i/item/guidelines-for-malaria",
+          "licencia": "Documento público OMS (síntesis original)"
+        }
+      ],
+      "management": {
+        "refer": [
+          "Remita fiebre con ictericia, oliguria, sangrado o hipotensión, pensando en dengue grave, malaria grave o leptospirosis."
+        ]
+      }
+    },
+    "disnea": {
+      "scales": [
+        {
+          "id": "spesi",
+          "reason": "sPESI solo si el TEP ya está confirmado.",
+          "when": [
+            "disnea"
+          ],
+          "modules": [
+            "medicina-interna"
+          ]
+        }
+      ],
+      "management": {
+        "now": [
+          "En asma aguda, GINA 2026 indica oxígeno suplementario si la saturación es menor de 92 % y, en adultos, un objetivo de 93 a 95 %."
+        ],
+        "level4": [
+          "En exacerbación de EPOC, GOLD 2026 recomienda 40 mg de prednisona equivalente al día por 5 días cuando hay indicación de corticoide sistémico."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "Global Strategy for Asthma Management and Prevention, 2026",
+          "organizacion": "GINA",
+          "anio": 2026,
+          "url": "https://ginasthma.org/2026-gina-strategy-report/",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "Global Strategy for Prevention, Diagnosis and Management of COPD: 2026 Report",
+          "organizacion": "GOLD",
+          "anio": 2026,
+          "url": "https://goldcopd.org/2026-gold-report-and-pocket-guide/",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "2026 ESC Guidelines for the management of heart failure",
+          "organizacion": "ESC",
+          "anio": 2026,
+          "url": "https://academic.oup.com/eurheartj/article/47/38/5346/8766302",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ]
+    },
+    "dolor_toracico": {
+      "management": {
+        "now": [
+          "Si hay síndrome coronario y no hay contraindicación, la guía ESC 2023 indica ácido acetilsalicílico con dosis de carga oral de 150 a 300 mg."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "2023 ESC Guidelines for the management of acute coronary syndromes",
+          "organizacion": "ESC",
+          "anio": 2023,
+          "url": "https://academic.oup.com/eurheartj/article/44/38/3720/7243210",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ]
+    },
+    "ictericia": {
+      "differentials": [
+        {
+          "id": "ict_lepto",
+          "name": "Leptospirosis",
+          "kind": "cant_miss",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "leptospira_clinica",
+              "weight": 1.6,
+              "reason": "Exposición"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.0,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "dolor_gemelos",
+              "weight": 1.2,
+              "reason": "Pantorrillas"
+            }
+          ],
+          "against": [],
+          "reasoning": "Ictericia febril con falla renal.",
+          "suggested_test": "Creatinina."
+        },
+        {
+          "id": "ict_malaria",
+          "name": "Malaria grave",
+          "kind": "cant_miss",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "malaria_clinica",
+              "weight": 1.6,
+              "reason": "Malaria"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.0,
+              "reason": "Fiebre"
+            }
+          ],
+          "against": [],
+          "reasoning": "La malaria grave puede cursar con ictericia.",
+          "suggested_test": "Gota gruesa."
+        }
+      ],
+      "scales": [
+        {
+          "id": "fib4",
+          "reason": "FIB-4 si hay AST, ALT y plaquetas en hepatopatía crónica.",
+          "when": [
+            "ictericia"
+          ],
+          "modules": [
+            "medicina-interna"
+          ]
+        },
+        {
+          "id": "maddrey",
+          "reason": "Maddrey si hay hepatitis alcohólica y tiempos.",
+          "when": [
+            "alcohol"
+          ],
+          "modules": [
+            "medicina-interna"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "nombre": "Protocolo de Vigilancia en Salud Pública de Leptospirosis, versión 6",
+          "organizacion": "Instituto Nacional de Salud de Colombia",
+          "anio": 2024,
+          "url": "https://www.ins.gov.co/buscador-eventos/Lineamientos/Pro_Leptospirosis%202024.pdf",
+          "licencia": "Documento público gubernamental Colombia (síntesis original)"
+        },
+        {
+          "nombre": "WHO guidelines for malaria, 30 November 2024",
+          "organizacion": "OMS",
+          "anio": 2024,
+          "url": "https://www.who.int/publications/i/item/guidelines-for-malaria",
+          "licencia": "Documento público OMS (síntesis original)"
+        },
+        {
+          "nombre": "Management of Acute Liver Failure: Update 2022",
+          "organizacion": "AASLD",
+          "anio": 2022,
+          "url": "https://www.aasld.org/practice-guidelines/management-acute-liver-failure",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ]
+    },
+    "alteracion_conciencia": {
+      "differentials": [
+        {
+          "id": "con_hipo",
+          "name": "Hipoglucemia",
+          "kind": "cant_miss",
+          "base": 3.0,
+          "supports": [
+            {
+              "finding": "hipoglucemia",
+              "weight": 2.4,
+              "reason": "Glucometría baja"
+            }
+          ],
+          "against": [],
+          "reasoning": "Toda alteración de conciencia requiere glucometría.",
+          "suggested_test": "Glucometría inmediata."
+        }
+      ],
+      "sources": [
+        {
+          "nombre": "Standards of Care in Diabetes—2026, secciones 6 y 16",
+          "organizacion": "American Diabetes Association",
+          "anio": 2026,
+          "url": "https://diabetesjournals.org/care/article/49/Supplement_1/S132/163927/6-Glycemic-Goals-Hypoglycemia-and-Hyperglycemic",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ]
+    }
+  }
+}

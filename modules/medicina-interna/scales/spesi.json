@@ -1,0 +1,118 @@
+{
+  "id": "spesi",
+  "name": "sPESI",
+  "kind": "sum",
+  "citation": "ESC 2019 pulmonary embolism guidelines, simplified PESI. Age >80, cancer, chronic cardiopulmonary disease, pulse ≥110, SBP <100, SpO2 <90: 1 point each. 0 = low risk.",
+  "inputs": [
+    {
+      "id": "age",
+      "label": "Edad",
+      "type": "number",
+      "unit": "años"
+    },
+    {
+      "id": "cancer",
+      "label": "Cáncer",
+      "type": "bool"
+    },
+    {
+      "id": "chronic_cardiopulmonary",
+      "label": "Falla cardíaca o enfermedad pulmonar crónica",
+      "type": "bool"
+    },
+    {
+      "id": "pulse",
+      "label": "Pulso",
+      "type": "number",
+      "unit": "lpm"
+    },
+    {
+      "id": "systolic_bp",
+      "label": "PA sistólica",
+      "type": "number",
+      "unit": "mmHg"
+    },
+    {
+      "id": "spo2",
+      "label": "SpO2",
+      "type": "number",
+      "unit": "%"
+    }
+  ],
+  "rules": [
+    {
+      "id": "age",
+      "label": "Edad > 80",
+      "points": 1,
+      "when": {
+        "field": "age",
+        "op": "gt",
+        "value": 80
+      }
+    },
+    {
+      "id": "cancer",
+      "label": "Cáncer",
+      "points": 1,
+      "when": {
+        "field": "cancer",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "cp",
+      "label": "Enfermedad cardiopulmonar",
+      "points": 1,
+      "when": {
+        "field": "chronic_cardiopulmonary",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "pulse",
+      "label": "Pulso ≥ 110",
+      "points": 1,
+      "when": {
+        "field": "pulse",
+        "op": "gte",
+        "value": 110
+      }
+    },
+    {
+      "id": "sbp",
+      "label": "PAS < 100",
+      "points": 1,
+      "when": {
+        "field": "systolic_bp",
+        "op": "lt",
+        "value": 100
+      }
+    },
+    {
+      "id": "spo2",
+      "label": "SpO2 < 90",
+      "points": 1,
+      "when": {
+        "field": "spo2",
+        "op": "lt",
+        "value": 90
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 0,
+      "severity": "low",
+      "interpretation": "sPESI 0: bajo riesgo de mortalidad a 30 días.",
+      "action": "Puede valorarse manejo ambulatorio si el resto del cuadro lo permite."
+    },
+    {
+      "min": 1,
+      "max": 6,
+      "severity": "high",
+      "interpretation": "sPESI ≥ 1: no es bajo riesgo.",
+      "action": "Hospitalizar y estratificar."
+    }
+  ]
+}
