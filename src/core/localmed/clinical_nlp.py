@@ -1326,23 +1326,32 @@ def _finding_lexicon() -> dict[str, list[str]]:
 
         folder = repo_root() / "knowledge-base" / "clinical"
     except Exception:
-        return lexicon
-    if not folder.is_dir():
-        return lexicon
-    for path in sorted(folder.glob("findings_*.json")):
-        try:
-            extra = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
-            continue
-        if not isinstance(extra, dict):
-            continue
-        for finding, phrases in extra.items():
-            if str(finding).startswith("_") or not isinstance(phrases, list):
+        folder = None
+    if folder is not None and folder.is_dir():
+        for path in sorted(folder.glob("findings_*.json")):
+            try:
+                extra = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
                 continue
-            bucket = lexicon.setdefault(str(finding), [])
-            for phrase in phrases:
-                if phrase and phrase not in bucket:
-                    bucket.append(str(phrase))
+            if not isinstance(extra, dict):
+                continue
+            for finding, phrases in extra.items():
+                if str(finding).startswith("_") or not isinstance(phrases, list):
+                    continue
+                bucket = lexicon.setdefault(str(finding), [])
+                for phrase in phrases:
+                    if phrase and phrase not in bucket:
+                        bucket.append(str(phrase))
+    try:
+        from localmed.clinical_nlp_pediatria import PEDIATRIC_FINDING_LEXICON
+    except ImportError:
+        return lexicon
+    for finding, phrases in PEDIATRIC_FINDING_LEXICON.items():
+        current = list(lexicon.get(finding) or [])
+        for phrase in phrases:
+            if phrase and phrase not in current:
+                current.append(phrase)
+        lexicon[finding] = current
     return lexicon
 
 

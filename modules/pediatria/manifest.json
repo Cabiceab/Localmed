@@ -1,8 +1,8 @@
 {
   "id": "pediatria",
   "name": "Pediatría",
-  "version": "0.1.0",
-  "description": "Apoyo a la consulta y urgencias pediátricas y neonatales: diferenciales, banderas rojas por edad, signos vitales por edad y orientación ponderal referenciada.",
+  "version": "0.2.0",
+  "description": "Apoyo a la consulta y urgencias pediátricas y neonatales: motivos de consulta, diferenciales, banderas, escalas opcionales y conducta por nivel de atención.",
   "license_feature": "module.pediatria",
   "input_schema": "schemas/input.schema.json",
   "output_schema": "schemas/output.schema.json",

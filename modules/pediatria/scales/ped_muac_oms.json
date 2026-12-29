@@ -1,0 +1,75 @@
+{
+  "id": "ped_muac_oms",
+  "name": "Clasificación OMS de desnutrición aguda (MUAC, peso/talla y edema)",
+  "kind": "sum",
+  "citation": "WHO guideline on the prevention and management of wasting and nutritional oedema (acute malnutrition) in infants and children under 5 years. OMS, 2023. ISBN de la publicación: 9789240082830. SAM en 6–59 meses: edema bilateral con fóvea, peso/talla < −3 DE o MUAC < 115 mm. MAM: MUAC 115–124 mm o peso/talla entre −3 y −2 DE, sin edema. https://www.who.int/publications/i/item/9789240082830",
+  "population": "Lactantes y niños menores de 5 años. El MUAC se usa sobre todo de 6 a 59 meses.",
+  "inputs": [
+    {
+      "id": "classification",
+      "label": "Clasificación OMS 2023 (el peor criterio)",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "Sin desnutrición aguda: sin edema, MUAC ≥ 125 mm y peso/talla ≥ −2 DE"
+        },
+        {
+          "value": "1",
+          "label": "Desnutrición aguda moderada: MUAC 115–124 mm o peso/talla entre −3 y −2 DE, sin edema"
+        },
+        {
+          "value": "2",
+          "label": "Desnutrición aguda grave: edema bilateral, MUAC < 115 mm o peso/talla < −3 DE"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "classification_1_0",
+      "label": "Clasificación OMS 2023 (el peor criterio): Desnutrición aguda moderada: MUAC 115–124 mm o peso/talla entre −3 y −2 DE, sin edema",
+      "points": 1,
+      "when": {
+        "field": "classification",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "classification_2_1",
+      "label": "Clasificación OMS 2023 (el peor criterio): Desnutrición aguda grave: edema bilateral, MUAC < 115 mm o peso/talla < −3 DE",
+      "points": 2,
+      "when": {
+        "field": "classification",
+        "op": "eq",
+        "value": "2"
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 0,
+      "severity": "low",
+      "interpretation": "Sin criterios de desnutrición aguda según la clasificación ingresada.",
+      "action": "Continuar control de crecimiento, alimentación y PAI."
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "severity": "moderate",
+      "interpretation": "Desnutrición aguda moderada.",
+      "action": "Consejería de alimentación, buscar enfermedad asociada y suplemento según el riesgo y el contexto. Control cercano."
+    },
+    {
+      "min": 2,
+      "max": 2,
+      "severity": "high",
+      "interpretation": "Desnutrición aguda grave.",
+      "action": "Buscar complicaciones (hipoglucemia, hipotermia, infección, deshidratación) y remitir. No usar solo el porcentaje de peso ganado para el alta."
+    }
+  ],
+  "notes": "Cualquiera de los tres criterios de gravedad basta. El alta del tratamiento de SAM exige peso/talla ≥ −2 DE y MUAC ≥ 125 mm en 2 visitas, y sin edema en 2 visitas. Opcional. Pendiente de revisión médica."
+}
