@@ -31,16 +31,16 @@ def load_catalog() -> dict[str, Any]:
     if not path.is_file():
         path = Path(__file__).resolve().parent / "clinical_data" / "chief_complaints.json"
     catalog = json.loads(path.read_text(encoding="utf-8"))
-    # Catálogos por especialidad en archivos propios, para no reescribir el catálogo compartido.
+    # Catálogos adicionales por especialidad. No reescriben el archivo compartido.
     folder = path.parent
-    seen = {item.get("id") for item in catalog.get("complaints") or []}
-    for extra in sorted(folder.glob("chief_complaints_*.json")):
-        payload = json.loads(extra.read_text(encoding="utf-8"))
-        for item in payload.get("complaints") or []:
-            if item.get("id") in seen:
-                continue
-            seen.add(item.get("id"))
-            catalog.setdefault("complaints", []).append(item)
+    if folder.is_dir():
+        known = {item.get("id") for item in catalog.get("complaints") or []}
+        for extra_path in sorted(folder.glob("chief_complaints_*.json")):
+            extra = json.loads(extra_path.read_text(encoding="utf-8"))
+            for item in extra.get("complaints") or []:
+                if item.get("id") and item.get("id") not in known:
+                    catalog.setdefault("complaints", []).append(item)
+                    known.add(item.get("id"))
     return catalog
 
 
@@ -81,6 +81,9 @@ def detect_complaints(case: dict[str, Any], module_id: str | None = None) -> lis
         if gate == "adult" and child:
             continue
         if module_id and item.get("modules") and module_id not in item["modules"]:
+            # Los motivos marcados como exclusivos no se ofrecen fuera de su módulo.
+            if item.get("module_exclusive"):
+                continue
             # Pediatría puede usar motivos generales si el módulo los declara; si no, se omite.
             if module_id == "pediatria" and "pediatria" not in (item.get("modules") or []) and item.get("id") not in {"ictericia", "dolor_abdominal", "vomito_diarrea", "deshidratacion", "tos", "fiebre_nino"}:
                 continue
@@ -102,6 +105,9 @@ def detect_complaints(case: dict[str, Any], module_id: str | None = None) -> lis
         if score:
             if module_id and module_id in (item.get("modules") or []):
                 score += 2
+                # Un motivo propio del módulo activo gana al motivo genérico que comparte palabras.
+                if item.get("module_exclusive"):
+                    score += 24
             scored.append((score, item))
     scored.sort(key=lambda pair: pair[0], reverse=True)
     if not scored:
@@ -117,6 +123,8 @@ def detect_complaints(case: dict[str, Any], module_id: str | None = None) -> lis
         if any(normalize(syn) and normalize(syn) in chief_text for syn in item.get("synonyms") or []):
             chief_hits.append(item)
     specific_chief = [item for item in chief_hits if item["id"] not in GENERIC_IDS]
+    score_by_id = {item["id"]: score for score, item in scored}
+    specific_chief.sort(key=lambda item: score_by_id.get(item["id"], 0), reverse=True)
     if specific_chief:
         selected = specific_chief[:2] + [item for item in selected if item not in specific_chief and item["id"] not in GENERIC_IDS]
     primary = selected[0]["id"] if selected else ""

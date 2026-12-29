@@ -1,0 +1,21 @@
+{
+  "id": "rcri",
+  "name": "Índice cardíaco revisado (RCRI / Lee)",
+  "kind": "formula",
+  "formula": "rcri",
+  "citation": "Lee TH et al. Circulation. 1999;100:1043-1049. Seis predictores, 1 punto cada uno. Tasas de complicación cardíaca mayor en la cohorte de validación: 0 factores 0,4 %; 1 factor 0,9 %; 2 factores 7 %; ≥ 3 factores 11 %.",
+  "inputs": [
+    {"id": "high_risk_surgery", "label": "Cirugía de alto riesgo (intraperitoneal, intratorácica o vascular suprainguinal)", "type": "bool"},
+    {"id": "ischemic_heart_disease", "label": "Cardiopatía isquémica", "type": "bool"},
+    {"id": "heart_failure", "label": "Insuficiencia cardíaca", "type": "bool"},
+    {"id": "cerebrovascular_disease", "label": "Enfermedad cerebrovascular", "type": "bool"},
+    {"id": "insulin_diabetes", "label": "Diabetes tratada con insulina", "type": "bool"},
+    {"id": "creatinine_gt_2", "label": "Creatinina preoperatoria > 2,0 mg/dL", "type": "bool"}
+  ],
+  "bands": [
+    {"min": 0, "max": 0, "severity": "low", "interpretation": "RCRI 0. Riesgo bajo en la cohorte original.", "action": "No indica por sí solo pruebas cardíacas adicionales."},
+    {"min": 1, "max": 1, "severity": "moderate", "interpretation": "RCRI 1.", "action": "Correlacionar con capacidad funcional y tipo de cirugía."},
+    {"min": 2, "max": 2, "severity": "high", "interpretation": "RCRI 2. Riesgo elevado.", "action": "Valoración preoperatoria dirigida; no sustituye el juicio clínico."},
+    {"min": 3, "max": 6, "severity": "high", "interpretation": "RCRI ≥ 3. Riesgo alto.", "action": "Optimizar y discutir riesgo con anestesia. Pendiente de revisión médica."}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "burn_fluids",
+  "name": "Reanimación hídrica de la quemadura (ABA 2023)",
+  "kind": "formula",
+  "formula": "burn_fluids",
+  "citation": "American Burn Association. Clinical Practice Guidelines on Burn Shock Resuscitation. J Burn Care Res. 2024;45:565-589. En adultos con ≥ 20 % SCQ se recomienda iniciar 2 mL/kg/% SCQ y titular. La fórmula de Parkland de 4 mL/kg/% SCQ es histórica.",
+  "inputs": [
+    {"id": "weight_kg", "label": "Peso", "type": "number", "unit": "kg", "required": true},
+    {"id": "tbsa_pct", "label": "Superficie corporal quemada", "type": "number", "unit": "%", "required": true}
+  ],
+  "bands": [
+    {"min": 0, "max": 100000, "severity": "info", "interpretation": "Volumen inicial de las primeras 24 h con 2 mL/kg/% SCQ. La mitad se programa en las primeras 8 h desde la quemadura.", "action": "Titular a diuresis 0,5 mL/kg/h en adultos. No es una orden. Remitir quemadura extensa, de vía aérea o de áreas especiales."}
+  ]
+}

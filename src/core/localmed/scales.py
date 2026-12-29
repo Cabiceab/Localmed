@@ -308,6 +308,12 @@ FORMULAS = {
     "bosniak_2019": bosniak_2019, "ranson": ranson,
 }
 FORMULAS.update(OBGYN_FORMULAS)
+try:
+    from localmed.cirugia_formulas import CIRUGIA_FORMULAS
+
+    FORMULAS.update(CIRUGIA_FORMULAS)
+except ImportError:
+    pass
 FORMULAS.update(RADIOLOGY_FORMULAS)
 
 
