@@ -1,0 +1,22 @@
+{
+  "id": "pas",
+  "name": "Pediatric Appendicitis Score",
+  "kind": "formula",
+  "formula": "pas",
+  "citation": "Samuel M. J Pediatr Surg. 2002;37:877-881. ≤ 5 no compatible; ≥ 6 compatible; 7–10 alta probabilidad. WSES 2020: no diagnosticar apendicitis pediátrica solo con la escala.",
+  "inputs": [
+    {"id": "cough_percussion_hop", "label": "Dolor en FID al toser, percutir o saltar", "type": "bool"},
+    {"id": "anorexia", "label": "Anorexia", "type": "bool"},
+    {"id": "fever", "label": "Fiebre", "type": "bool"},
+    {"id": "nausea_vomiting", "label": "Náuseas o vómito", "type": "bool"},
+    {"id": "rlq_tenderness", "label": "Dolor a la palpación en fosa iliaca derecha", "type": "bool"},
+    {"id": "leukocytosis", "label": "Leucocitos > 10 000/mm³", "type": "bool"},
+    {"id": "neutrophilia", "label": "Neutrófilos absolutos > 7 500", "type": "bool"},
+    {"id": "migration", "label": "Migración del dolor a FID", "type": "bool"}
+  ],
+  "bands": [
+    {"min": 0, "max": 5, "severity": "low", "interpretation": "PAS ≤ 5. En la serie original, no compatible con apendicitis.", "action": "Reevaluar. La escala no descarta sola una apendicitis."},
+    {"min": 6, "max": 6, "severity": "moderate", "interpretation": "PAS 6. Compatible, no confirma.", "action": "Observación, laboratorio e imagen según recursos."},
+    {"min": 7, "max": 10, "severity": "high", "interpretation": "PAS 7–10. Alta probabilidad en la serie original.", "action": "Valoración quirúrgica. WSES 2020 desaconseja diagnosticar solo con la escala."}
+  ]
+}

@@ -1,0 +1,4358 @@
+{
+  "version": "0.3",
+  "estado": "borrador_pendiente_revision_medica",
+  "idioma": "es",
+  "modulo": "cirugia-general",
+  "aviso": "Síntesis original para apoyo clínico offline. Pendiente de revisión médica. No sustituye el juicio presencial.",
+  "complaints": [
+    {
+      "id": "cg_apendicitis",
+      "label": "Sospecha de apendicitis",
+      "synonyms": [
+        "apendicitis",
+        "sospecha de apendicitis",
+        "dolor en fosa iliaca derecha",
+        "dolor en fid"
+      ],
+      "modules": [
+        "cirugia-general"
+      ],
+      "module_exclusive": true,
+      "differentials": [
+        {
+          "id": "cg_ap_ap",
+          "name": "Apendicitis aguda",
+          "kind": "cant_miss",
+          "base": 3.2,
+          "supports": [
+            {
+              "finding": "fid",
+              "weight": 2.8,
+              "reason": "Dolor en fosa iliaca derecha"
+            },
+            {
+              "finding": "migracion_fid",
+              "weight": 2.2,
+              "reason": "Migración del dolor"
+            },
+            {
+              "finding": "nausea",
+              "weight": 0.8,
+              "reason": "Náuseas"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.0,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "rebote",
+              "weight": 1.2,
+              "reason": "Rebote"
+            }
+          ],
+          "against": [],
+          "reasoning": "Dolor migratorio a FID con anorexia o fiebre.",
+          "suggested_test": "AIR o AAS opcionales; ecografía primero si está disponible."
+        },
+        {
+          "id": "cg_ap_perf",
+          "name": "Apendicitis perforada o absceso",
+          "kind": "cant_miss",
+          "base": 1.6,
+          "supports": [
+            {
+              "finding": "defensa",
+              "weight": 2.0,
+              "reason": "Defensa"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.2,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "masa",
+              "weight": 1.0,
+              "reason": "Masa"
+            }
+          ],
+          "against": [],
+          "reasoning": "Evolución de varios días, masa o peritonismo.",
+          "suggested_test": "Imagen y valoración quirúrgica; no demorar si hay sepsis."
+        },
+        {
+          "id": "cg_ap_ecto",
+          "name": "Embarazo ectópico",
+          "kind": "cant_miss",
+          "base": 1.4,
+          "supports": [
+            {
+              "finding": "mujer",
+              "weight": 1.0,
+              "reason": "Mujer"
+            },
+            {
+              "finding": "amenorrea",
+              "weight": 2.0,
+              "reason": "Amenorrea"
+            },
+            {
+              "finding": "sangrado_vaginal",
+              "weight": 1.6,
+              "reason": "Sangrado"
+            },
+            {
+              "finding": "sincope",
+              "weight": 1.4,
+              "reason": "Síncope"
+            }
+          ],
+          "against": [],
+          "reasoning": "Toda mujer en edad fértil con dolor en FID requiere prueba de embarazo.",
+          "suggested_test": "Prueba de embarazo."
+        },
+        {
+          "id": "cg_ap_gastro",
+          "name": "Gastroenteritis",
+          "kind": "common",
+          "base": 1.5,
+          "supports": [
+            {
+              "finding": "diarrea",
+              "weight": 2.2,
+              "reason": "Diarrea"
+            },
+            {
+              "finding": "vomito",
+              "weight": 0.8,
+              "reason": "Vómito"
+            }
+          ],
+          "against": [
+            {
+              "finding": "defensa",
+              "weight": 2.0,
+              "reason": "El peritonismo no es gastroenteritis"
+            }
+          ],
+          "reasoning": "Diarrea sin signos peritoneales.",
+          "suggested_test": "Hidratación y reevaluación."
+        },
+        {
+          "id": "cg_ap_itu",
+          "name": "Infección urinaria o cólico",
+          "kind": "common",
+          "base": 1.3,
+          "supports": [
+            {
+              "finding": "disuria",
+              "weight": 1.8,
+              "reason": "Disuria"
+            },
+            {
+              "finding": "hematuria",
+              "weight": 1.4,
+              "reason": "Hematuria"
+            },
+            {
+              "finding": "flanco",
+              "weight": 1.2,
+              "reason": "Flanco"
+            }
+          ],
+          "against": [],
+          "reasoning": "Síntomas urinarios.",
+          "suggested_test": "Uroanálisis si hay laboratorio."
+        },
+        {
+          "id": "cg_ap_anex",
+          "name": "Patología anexial",
+          "kind": "common",
+          "base": 1.2,
+          "supports": [
+            {
+              "finding": "mujer",
+              "weight": 1.0,
+              "reason": "Mujer"
+            },
+            {
+              "finding": "dolor_pelvico",
+              "weight": 1.6,
+              "reason": "Dolor pélvico"
+            },
+            {
+              "finding": "flujo_vaginal",
+              "weight": 1.2,
+              "reason": "Flujo"
+            }
+          ],
+          "against": [],
+          "reasoning": "Dolor pélvico en mujer.",
+          "suggested_test": "Examen pélvico y prueba de embarazo."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-CG-AP-PERI",
+          "label": "Apendicitis con peritonismo",
+          "findings": [
+            "defensa",
+            "rebote",
+            "rigidez_abdominal"
+          ],
+          "reason": "Puede haber perforación.",
+          "action": "Nada por boca, acceso venoso y remisión quirúrgica.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-CG-AP-ECT",
+          "label": "Dolor en FID con posible embarazo",
+          "findings": [
+            "amenorrea",
+            "sangrado_vaginal",
+            "sincope"
+          ],
+          "reason": "Descartar ectópico.",
+          "action": "Prueba de embarazo y remisión.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "air",
+          "reason": "AIR si hay sospecha de apendicitis. Opcional.",
+          "when": [
+            "fid",
+            "migracion_fid"
+          ],
+          "modules": [
+            "cirugia-general"
+          ]
+        },
+        {
+          "id": "aas",
+          "reason": "AAS si hay laboratorio. Opcional.",
+          "when": [
+            "fid"
+          ],
+          "modules": [
+            "cirugia-general"
+          ]
+        },
+        {
+          "id": "alvarado",
+          "reason": "Alvarado es menos específico; WSES prefiere AIR o AAS. Opcional.",
+          "when": [
+            "fid"
+          ],
+          "modules": [
+            "cirugia-general"
+          ]
+        },
+        {
+          "id": "pas",
+          "reason": "PAS solo en niños. Opcional.",
+          "when": [
+            "nino"
+          ],
+          "modules": [
+            "cirugia-general"
+          ]
+        }
+      ],
+      "questions": [
+        "¿El dolor migró a la fosa iliaca derecha?",
+        "¿Hay anorexia, vómito o fiebre?",
+        "¿Hay posibilidad de embarazo?",
+        "¿Cuántos días lleva el dolor?"
+      ],
+      "management": {
+        "now": [
+          "Nada por boca si la sospecha es alta.",
+          "Analgesia: no retrasa el diagnóstico.",
+          "Prueba de embarazo en mujer en edad fértil.",
+          "WSES 2020: apendicectomía laparoscópica es el estándar; antibiótico solo es opción en no complicada sin apendicolito, con riesgo de recurrencia."
+        ],
+        "refer": [
+          "Remita sospecha de apendicitis si no hay cirujano, sobre todo con fiebre, peritonismo o más de 24–48 h.",
+          "En primer nivel no espere TC."
+        ],
+        "workup_basic": [
+          "Examen abdominal seriado",
+          "Signos vitales"
+        ],
+        "workup_lab": [
+          "Hemograma y PCR",
+          "Prueba de embarazo"
+        ],
+        "workup_imaging": [
+          "Ecografía",
+          "TC si la ecografía no concluye y el paciente está estable"
+        ],
+        "level1": [
+          "En primer nivel: vía venosa si hay vómito o sospecha quirúrgica, nada por boca, analgesia y traslado. No espere tomografía para remitir un abdomen quirúrgico."
+        ],
+        "level4": [
+          "En cuarto nivel: imagen, quirófano y cuidado intensivo según el síndrome. Documente tiempos de antibiótico y de control de foco."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "Diagnosis and treatment of acute appendicitis: 2020 update of the WSES Jerusalem guidelines",
+          "organizacion": "World Society of Emergency Surgery",
+          "anio": 2020,
+          "url": "https://wjes.biomedcentral.com/articles/10.1186/s13017-020-00306-3",
+          "licencia": "CC BY 4.0 (síntesis original con atribución)",
+          "version": "2020 update"
+        },
+        {
+          "nombre": "Estándar clínico: diagnóstico, tratamiento y seguimiento del adulto con apendicitis aguda, Hospital Universitario Nacional de Colombia",
+          "organizacion": "Hospital Universitario Nacional de Colombia",
+          "anio": 2024,
+          "url": "https://www.hun.edu.co/sites/default/files/2024-08/02_14_ECBE_Daruma_VF_0.pdf",
+          "licencia": "Documento institucional público (síntesis original; no es GPC nacional IETS)",
+          "version": "vigente desde 24-07-2024"
+        }
+      ],
+      "fields": []
+    },
+    {
+      "id": "cg_biliar",
+      "label": "Dolor biliar, colecistitis o colangitis",
+      "synonyms": [
+        "colecistitis",
+        "colangitis",
+        "colico biliar",
+        "cólico biliar",
+        "dolor biliar"
+      ],
+      "modules": [
+        "cirugia-general"
+      ],
+      "module_exclusive": true,
+      "differentials": [
+        {
+          "id": "cg_bi_colico",
+          "name": "Cólico biliar",
+          "kind": "common",
+          "base": 2.4,
+          "supports": [
+            {
+              "finding": "hipocondrio_derecho",
+              "weight": 2.4,
+              "reason": "Hipocondrio derecho"
+            },
+            {
+              "finding": "comida_grasa",
+              "weight": 1.6,
+              "reason": "Tras comida grasa"
+            },
+            {
+              "finding": "vomito",
+              "weight": 0.8,
+              "reason": "Vómito"
+            }
+          ],
+          "against": [
+            {
+              "finding": "fiebre",
+              "weight": 1.2,
+              "reason": "La fiebre sugiere colecistitis"
+            }
+          ],
+          "reasoning": "Dolor posprandial que cede.",
+          "suggested_test": "Ecografía electiva si cede y no hay alarma."
+        },
+        {
+          "id": "cg_bi_cole",
+          "name": "Colecistitis aguda",
+          "kind": "cant_miss",
+          "base": 2.6,
+          "supports": [
+            {
+              "finding": "hipocondrio_derecho",
+              "weight": 2.2,
+              "reason": "Hipocondrio derecho"
+            },
+            {
+              "finding": "murphy",
+              "weight": 2.2,
+              "reason": "Murphy"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.4,
+              "reason": "Fiebre"
+            }
+          ],
+          "against": [],
+          "reasoning": "Dolor persistente en hipocondrio derecho con inflamación.",
+          "suggested_test": "Ecografía y criterios TG18."
+        },
+        {
+          "id": "cg_bi_colang",
+          "name": "Colangitis aguda",
+          "kind": "cant_miss",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "ictericia",
+              "weight": 2.4,
+              "reason": "Ictericia"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.8,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "hipocondrio_derecho",
+              "weight": 1.4,
+              "reason": "Hipocondrio derecho"
+            },
+            {
+              "finding": "hipotension",
+              "weight": 1.6,
+              "reason": "Hipotensión"
+            }
+          ],
+          "against": [],
+          "reasoning": "Inflamación, colestasis e imagen biliar. Grado III si hay falla orgánica.",
+          "suggested_test": "Antibiótico, reanimación y drenaje biliar."
+        },
+        {
+          "id": "cg_bi_coled",
+          "name": "Coledocolitiasis",
+          "kind": "cant_miss",
+          "base": 1.6,
+          "supports": [
+            {
+              "finding": "ictericia",
+              "weight": 2.0,
+              "reason": "Ictericia"
+            },
+            {
+              "finding": "coluria",
+              "weight": 1.2,
+              "reason": "Coluria"
+            },
+            {
+              "finding": "hipocondrio_derecho",
+              "weight": 1.2,
+              "reason": "Hipocondrio derecho"
+            }
+          ],
+          "against": [],
+          "reasoning": "Ictericia obstructiva sin sepsis.",
+          "suggested_test": "Pruebas hepáticas y ecografía; CPRE si se confirma cálculo."
+        },
+        {
+          "id": "cg_bi_panc",
+          "name": "Pancreatitis biliar",
+          "kind": "cant_miss",
+          "base": 1.5,
+          "supports": [
+            {
+              "finding": "epigastrio",
+              "weight": 2.0,
+              "reason": "Epigastrio"
+            },
+            {
+              "finding": "vomito",
+              "weight": 1.0,
+              "reason": "Vómito"
+            },
+            {
+              "finding": "litiasis_conocida",
+              "weight": 1.2,
+              "reason": "Litiasis"
+            }
+          ],
+          "against": [],
+          "reasoning": "Dolor en banda con litiasis.",
+          "suggested_test": "Lipasa."
+        },
+        {
+          "id": "cg_bi_hep",
+          "name": "Hepatitis aguda",
+          "kind": "common",
+          "base": 1.1,
+          "supports": [
+            {
+              "finding": "ictericia",
+              "weight": 1.4,
+              "reason": "Ictericia"
+            },
+            {
+              "finding": "astenia",
+              "weight": 0.4,
+              "reason": "Compromiso general"
+            }
+          ],
+          "against": [],
+          "reasoning": "Ictericia con patrón hepatocelular.",
+          "suggested_test": "Transaminasas."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-CG-BI-COLANG",
+          "label": "Colangitis: fiebre e ictericia",
+          "findings": [
+            "ictericia",
+            "fiebre"
+          ],
+          "reason": "Puede evolucionar a choque.",
+          "action": "Hemocultivos, antibiótico y remisión para drenaje.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-CG-BI-CHOQUE",
+          "label": "Sepsis biliar con hipotensión",
+          "findings": [
+            "hipotension",
+            "shock"
+          ],
+          "reason": "Colangitis grado III o colecistitis grave.",
+          "action": "Reanimación y traslado inmediato.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "tg18_cholecystitis",
+          "reason": "Gravedad TG18 de colecistitis. Opcional.",
+          "when": [
+            "hipocondrio_derecho",
+            "murphy"
+          ],
+          "modules": [
+            "cirugia-general"
+          ]
+        },
+        {
+          "id": "tg18_cholangitis",
+          "reason": "Gravedad TG18 de colangitis. Opcional.",
+          "when": [
+            "ictericia"
+          ],
+          "modules": [
+            "cirugia-general"
+          ]
+        }
+      ],
+      "questions": [
+        "¿El dolor dura más de 6 horas o ya cedió?",
+        "¿Hay fiebre, ictericia o coluria?",
+        "¿Hay cálculos conocidos?",
+        "¿Está hipotenso o confuso?"
+      ],
+      "management": {
+        "now": [
+          "Nada por boca si hay vómito o sospecha de colecistitis o colangitis.",
+          "Cristaloide y analgesia.",
+          "WSES 2020: colecistectomía laparoscópica temprana, idealmente en 7 días del ingreso y 10 del inicio, si hay experiencia.",
+          "Colangitis: antibiótico y drenaje; el grado III requiere drenaje urgente."
+        ],
+        "refer": [
+          "Remita ictericia con fiebre, Murphy persistente, sepsis o falta de ecografía.",
+          "En primer nivel no demore el traslado de una colangitis."
+        ],
+        "workup_basic": [
+          "Signos vitales",
+          "Examen de hipocondrio derecho y escleras"
+        ],
+        "workup_lab": [
+          "Hemograma, PCR, bilirrubinas, fosfatasa alcalina, transaminasas",
+          "Lipasa si hay dolor epigástrico"
+        ],
+        "workup_imaging": [
+          "Ecografía de vías biliares"
+        ],
+        "level1": [
+          "En primer nivel: vía venosa si hay vómito o sospecha quirúrgica, nada por boca, analgesia y traslado. No espere tomografía para remitir un abdomen quirúrgico."
+        ],
+        "level4": [
+          "En cuarto nivel: imagen, quirófano y cuidado intensivo según el síndrome. Documente tiempos de antibiótico y de control de foco."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "Tokyo Guidelines 2018: diagnostic criteria and severity grading of acute cholangitis and cholecystitis",
+          "organizacion": "Japanese Society of Hepato-Biliary-Pancreatic Surgery / TG18",
+          "anio": 2018,
+          "url": "https://www.jshbps.jp/modules/en/index.php?content_id=47",
+          "licencia": "Referencia bibliográfica (síntesis original)",
+          "version": "TG18"
+        },
+        {
+          "nombre": "2020 WSES updated guidelines for the diagnosis and treatment of acute calculus cholecystitis",
+          "organizacion": "World Society of Emergency Surgery",
+          "anio": 2020,
+          "url": "https://wjes.biomedcentral.com/articles/10.1186/s13017-020-00336-x",
+          "licencia": "CC BY 4.0 (síntesis original con atribución)",
+          "version": "2020"
+        }
+      ],
+      "fields": []
+    },
+    {
+      "id": "cg_pancreatitis",
+      "label": "Sospecha de pancreatitis",
+      "synonyms": [
+        "pancreatitis",
+        "sospecha de pancreatitis",
+        "dolor pancreatico",
+        "dolor en banda"
+      ],
+      "modules": [
+        "cirugia-general"
+      ],
+      "module_exclusive": true,
+      "differentials": [
+        {
+          "id": "cg_pa_leve",
+          "name": "Pancreatitis aguda",
+          "kind": "cant_miss",
+          "base": 3.0,
+          "supports": [
+            {
+              "finding": "epigastrio",
+              "weight": 2.4,
+              "reason": "Epigastrio"
+            },
+            {
+              "finding": "dolor_irradiado_espalda_biliar",
+              "weight": 1.6,
+              "reason": "Irradiación a espalda"
+            },
+            {
+              "finding": "vomito",
+              "weight": 1.2,
+              "reason": "Vómito"
+            },
+            {
+              "finding": "alcohol_pancreas",
+              "weight": 1.2,
+              "reason": "Alcohol"
+            },
+            {
+              "finding": "litiasis_conocida",
+              "weight": 1.2,
+              "reason": "Litiasis"
+            }
+          ],
+          "against": [],
+          "reasoning": "Dolor típico. El diagnóstico pide 2 de 3: clínica, lipasa ≥ 3 veces el límite, o imagen.",
+          "suggested_test": "Lipasa y ecografía biliar."
+        },
+        {
+          "id": "cg_pa_grave",
+          "name": "Pancreatitis con falla orgánica",
+          "kind": "cant_miss",
+          "base": 1.6,
+          "supports": [
+            {
+              "finding": "hipotension",
+              "weight": 1.8,
+              "reason": "Hipotensión"
+            },
+            {
+              "finding": "oliguria",
+              "weight": 1.4,
+              "reason": "Oliguria"
+            },
+            {
+              "finding": "disnea",
+              "weight": 1.2,
+              "reason": "Disnea"
+            }
+          ],
+          "against": [],
+          "reasoning": "Atlanta: grave si la falla orgánica dura más de 48 h.",
+          "suggested_test": "Vigilancia de falla orgánica; UCI si persiste."
+        },
+        {
+          "id": "cg_pa_colang",
+          "name": "Colangitis asociada",
+          "kind": "cant_miss",
+          "base": 1.5,
+          "supports": [
+            {
+              "finding": "ictericia",
+              "weight": 2.0,
+              "reason": "Ictericia"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.6,
+              "reason": "Fiebre"
+            }
+          ],
+          "against": [],
+          "reasoning": "Pancreatitis biliar con colangitis: CPRE temprana.",
+          "suggested_test": "Pruebas hepáticas."
+        },
+        {
+          "id": "cg_pa_ulcera",
+          "name": "Úlcera péptica",
+          "kind": "common",
+          "base": 1.3,
+          "supports": [
+            {
+              "finding": "epigastrio",
+              "weight": 1.6,
+              "reason": "Epigastrio"
+            },
+            {
+              "finding": "aines_ulcera",
+              "weight": 1.4,
+              "reason": "AINE"
+            },
+            {
+              "finding": "melena_qx",
+              "weight": 1.6,
+              "reason": "Melena"
+            }
+          ],
+          "against": [],
+          "reasoning": "Dolor epigástrico sin irradiación en banda.",
+          "suggested_test": "Descartar perforación si hay abdomen agudo."
+        },
+        {
+          "id": "cg_pa_iam",
+          "name": "Síndrome coronario inferior",
+          "kind": "cant_miss",
+          "base": 1.2,
+          "supports": [
+            {
+              "finding": "diaforesis",
+              "weight": 1.6,
+              "reason": "Diaforesis"
+            },
+            {
+              "finding": "dolor_toracico",
+              "weight": 1.4,
+              "reason": "Dolor torácico"
+            }
+          ],
+          "against": [],
+          "reasoning": "El dolor epigástrico puede ser coronario.",
+          "suggested_test": "Electrocardiograma."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-CG-PA-FALLA",
+          "label": "Pancreatitis con hipotensión o hipoperfusión",
+          "findings": [
+            "hipotension",
+            "shock",
+            "oliguria"
+          ],
+          "reason": "Riesgo de pancreatitis grave.",
+          "action": "Reanimación y remisión a un nivel con vigilancia.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-CG-PA-COLANG",
+          "label": "Pancreatitis con ictericia y fiebre",
+          "findings": [
+            "ictericia",
+            "fiebre"
+          ],
+          "reason": "Colangitis asociada.",
+          "action": "Antibiótico y remisión para drenaje.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "bisap",
+          "reason": "BISAP si hay datos. Opcional.",
+          "when": [
+            "epigastrio"
+          ],
+          "modules": [
+            "cirugia-general"
+          ]
+        },
+        {
+          "id": "ranson",
+          "reason": "Ranson requiere 48 h. Opcional.",
+          "when": [
+            "epigastrio"
+          ],
+          "modules": [
+            "cirugia-general"
+          ]
+        },
+        {
+          "id": "atlanta",
+          "reason": "Clasificación de Atlanta si ya se conoce la evolución. Opcional.",
+          "when": [
+            "epigastrio"
+          ],
+          "modules": [
+            "cirugia-general"
+          ]
+        }
+      ],
+      "questions": [
+        "¿El dolor es en banda hacia la espalda?",
+        "¿Hubo alcohol o cálculos?",
+        "¿Orina poco o está hipotenso?",
+        "¿Hay ictericia y fiebre?"
+      ],
+      "management": {
+        "now": [
+          "ACG 2024: hidratación moderada con cristaloide, preferir lactato de Ringer; si no hay hipovolemia, no más de 1,5 mL/kg/h al inicio; bolo de 10 mL/kg si hay hipovolemia. Precaución en falla cardíaca o renal.",
+          "Analgesia y vía oral temprana si es leve y tolera.",
+          "No antibiótico profiláctico de rutina.",
+          "CPRE temprana si hay colangitis; no CPRE urgente solo por pancreatitis biliar sin colangitis."
+        ],
+        "refer": [
+          "Remita hipotensión, oliguria, disnea, ictericia febril o imposibilidad de hidratar.",
+          "La necrosis infectada y la falla orgánica persistente requieren nivel con UCI."
+        ],
+        "workup_basic": [
+          "Signos vitales y diuresis",
+          "Examen abdominal"
+        ],
+        "workup_lab": [
+          "Lipasa",
+          "Hemograma, BUN, creatinina, calcio, triglicéridos",
+          "Pruebas hepáticas y ecografía para etiología biliar"
+        ],
+        "workup_imaging": [
+          "Ecografía biliar",
+          "TC con contraste si no mejora en 48–72 h"
+        ],
+        "level1": [
+          "En primer nivel: vía venosa si hay vómito o sospecha quirúrgica, nada por boca, analgesia y traslado. No espere tomografía para remitir un abdomen quirúrgico."
+        ],
+        "level4": [
+          "En cuarto nivel: imagen, quirófano y cuidado intensivo según el síndrome. Documente tiempos de antibiótico y de control de foco."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "ACG Guidelines: Management of Acute Pancreatitis",
+          "organizacion": "American College of Gastroenterology",
+          "anio": 2024,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13221274/",
+          "licencia": "Referencia bibliográfica (síntesis original)",
+          "version": "2024"
+        },
+        {
+          "nombre": "Classification of acute pancreatitis—2012: revision of the Atlanta classification",
+          "organizacion": "Acute Pancreatitis Classification Working Group",
+          "anio": 2013,
+          "url": "https://gut.bmj.com/content/62/1/102",
+          "licencia": "Referencia bibliográfica (síntesis original)",
+          "version": "revisión 2012, publicación 2013"
+        },
+        {
+          "nombre": "IAP/APA evidence-based guidelines for the management of acute pancreatitis",
+          "organizacion": "IAP / APA",
+          "anio": 2013,
+          "url": "https://doi.org/10.1016/j.pan.2013.07.063",
+          "licencia": "Referencia bibliográfica (síntesis original)",
+          "version": "2013"
+        }
+      ],
+      "fields": []
+    },
+    {
+      "id": "cg_obstruccion",
+      "label": "Obstrucción intestinal",
+      "synonyms": [
+        "obstruccion intestinal",
+        "obstrucción intestinal",
+        "ileo mecanico",
+        "no expulsa gases",
+        "cierre intestinal"
+      ],
+      "modules": [
+        "cirugia-general"
+      ],
+      "module_exclusive": true,
+      "differentials": [
+        {
+          "id": "cg_ob_bridas",
+          "name": "Obstrucción por adherencias",
+          "kind": "cant_miss",
+          "base": 2.8,
+          "supports": [
+            {
+              "finding": "cirugia_reciente",
+              "weight": 1.6,
+              "reason": "Cirugía previa"
+            },
+            {
+              "finding": "distension",
+              "weight": 2.0,
+              "reason": "Distensión"
+            },
+            {
+              "finding": "vomito",
+              "weight": 1.4,
+              "reason": "Vómito"
+            },
+            {
+              "finding": "no_gases",
+              "weight": 1.8,
+              "reason": "No expulsa gases"
+            },
+            {
+              "finding": "estrenimiento",
+              "weight": 1.2,
+              "reason": "No deposita"
+            }
+          ],
+          "against": [],
+          "reasoning": "Dolor cólico, vómito y cierre intestinal tras cirugía.",
+          "suggested_test": "Radiografía o TC; sonda y líquidos."
+        },
+        {
+          "id": "cg_ob_hernia",
+          "name": "Hernia incarcerada",
+          "kind": "cant_miss",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "hernia",
+              "weight": 2.2,
+              "reason": "Hernia"
+            },
+            {
+              "finding": "hernia_dolorosa",
+              "weight": 2.4,
+              "reason": "Hernia dolorosa o irreductible"
+            }
+          ],
+          "against": [],
+          "reasoning": "Toda obstrucción exige revisar orificios herniarios.",
+          "suggested_test": "Exploración de ingles y pared."
+        },
+        {
+          "id": "cg_ob_tumor",
+          "name": "Obstrucción por tumor de colon",
+          "kind": "cant_miss",
+          "base": 1.6,
+          "supports": [
+            {
+              "finding": "cambio_habito",
+              "weight": 1.6,
+              "reason": "Cambio del hábito"
+            },
+            {
+              "finding": "perdida_peso_alarma",
+              "weight": 1.4,
+              "reason": "Pérdida de peso"
+            },
+            {
+              "finding": "distension",
+              "weight": 1.2,
+              "reason": "Distensión"
+            },
+            {
+              "finding": "edad_mayor_50",
+              "weight": 1.0,
+              "reason": "Edad"
+            }
+          ],
+          "against": [],
+          "reasoning": "Cierre bajo progresivo en adulto mayor.",
+          "suggested_test": "TC y valoración quirúrgica."
+        },
+        {
+          "id": "cg_ob_ileo",
+          "name": "Íleo paralítico",
+          "kind": "common",
+          "base": 1.3,
+          "supports": [
+            {
+              "finding": "cirugia_reciente",
+              "weight": 1.4,
+              "reason": "Postoperatorio"
+            },
+            {
+              "finding": "rha_ausentes",
+              "weight": 1.6,
+              "reason": "Ruidos ausentes"
+            }
+          ],
+          "against": [],
+          "reasoning": "Distensión sin peristaltismo tras cirugía o trastorno metabólico.",
+          "suggested_test": "Descartar causa mecánica."
+        },
+        {
+          "id": "cg_ob_isq",
+          "name": "Isquemia intestinal",
+          "kind": "cant_miss",
+          "base": 1.5,
+          "supports": [
+            {
+              "finding": "dolor_desproporcionado_abd",
+              "weight": 2.4,
+              "reason": "Dolor desproporcionado"
+            },
+            {
+              "finding": "fibrilacion",
+              "weight": 1.2,
+              "reason": "Fibrilación"
+            },
+            {
+              "finding": "defensa",
+              "weight": 1.4,
+              "reason": "Defensa"
+            }
+          ],
+          "against": [],
+          "reasoning": "Dolor intenso con pocos hallazgos iniciales.",
+          "suggested_test": "Lactato y angio-TC; no demorar."
+        },
+        {
+          "id": "cg_ob_estrang",
+          "name": "Obstrucción estrangulada",
+          "kind": "cant_miss",
+          "base": 1.7,
+          "supports": [
+            {
+              "finding": "defensa",
+              "weight": 2.0,
+              "reason": "Defensa"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.2,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "taquicardia",
+              "weight": 1.0,
+              "reason": "Taquicardia"
+            }
+          ],
+          "against": [],
+          "reasoning": "Peritonismo o signos de isquemia contraindican manejo no operatorio.",
+          "suggested_test": "Cirugía urgente."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-CG-OB-ESTR",
+          "label": "Obstrucción con peritonismo o sospecha de estrangulación",
+          "findings": [
+            "defensa",
+            "rebote",
+            "fiebre"
+          ],
+          "reason": "Bologna: peritonitis, estrangulación o isquemia contraindican manejo conservador.",
+          "action": "Sonda, líquidos y cirugía.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-CG-OB-HERN",
+          "label": "Hernia irreductible con obstrucción",
+          "findings": [
+            "hernia_dolorosa",
+            "hernia_incarcerada"
+          ],
+          "reason": "Puede haber asa estrangulada.",
+          "action": "No forzar la reducción si hay signos de estrangulación; remitir.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "shock_index",
+          "reason": "Índice de choque si hay taquicardia o hipotensión. Opcional.",
+          "when": [
+            "taquicardia",
+            "hipotension"
+          ],
+          "modules": [
+            "cirugia-general"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Hubo cirugía abdominal?",
+        "¿Expulsa gases o materia fecal?",
+        "¿Hay hernia?",
+        "¿El dolor es continuo o cólico?"
+      ],
+      "management": {
+        "now": [
+          "Nada por boca, sonda nasogástrica si hay vómito, y cristaloides.",
+          "Bologna 2017: manejo no operatorio si no hay peritonitis, estrangulación ni isquemia; puede intentarse hasta 72 h en adherencias.",
+          "Revisar siempre ingles, ombligo y cicatrices."
+        ],
+        "refer": [
+          "Remita toda obstrucción desde primer nivel: hace falta imagen y cirugía disponible.",
+          "Remita de inmediato si hay peritonismo, fiebre, hernia estrangulada o sospecha de isquemia."
+        ],
+        "workup_basic": [
+          "Examen de orificios herniarios",
+          "Sonda y balance hídrico"
+        ],
+        "workup_lab": [
+          "Hemograma, electrolitos, creatinina, lactato"
+        ],
+        "workup_imaging": [
+          "Radiografía de abdomen",
+          "TC si hay duda o sospecha de complicación"
+        ],
+        "level1": [
+          "En primer nivel: vía venosa si hay vómito o sospecha quirúrgica, nada por boca, analgesia y traslado. No espere tomografía para remitir un abdomen quirúrgico."
+        ],
+        "level4": [
+          "En cuarto nivel: imagen, quirófano y cuidado intensivo según el síndrome. Documente tiempos de antibiótico y de control de foco."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "Bologna guidelines for diagnosis and management of adhesive small bowel obstruction: 2017 update",
+          "organizacion": "World Society of Emergency Surgery",
+          "anio": 2018,
+          "url": "https://wjes.biomedcentral.com/articles/10.1186/s13017-018-0185-2",
+          "licencia": "CC BY 4.0 (síntesis original con atribución)",
+          "version": "actualización 2017, publicación 2018"
+        },
+        {
+          "nombre": "2017 update of the WSES guidelines for emergency repair of complicated abdominal wall hernias",
+          "organizacion": "World Society of Emergency Surgery",
+          "anio": 2017,
+          "url": "https://wjes.biomedcentral.com/articles/10.1186/s13017-017-0149-y",
+          "licencia": "CC BY 4.0 (síntesis original con atribución)",
+          "version": "2017"
+        }
+      ],
+      "fields": []
+    },
+    {
+      "id": "cg_hernia",
+      "label": "Hernia de pared abdominal",
+      "synonyms": [
+        "hernia inguinal",
+        "hernia umbilical",
+        "hernia incarcerada",
+        "hernia estrangulada",
+        "hernia de pared"
+      ],
+      "modules": [
+        "cirugia-general"
+      ],
+      "module_exclusive": true,
+      "differentials": [
+        {
+          "id": "cg_he_red",
+          "name": "Hernia reductible",
+          "kind": "common",
+          "base": 2.6,
+          "supports": [
+            {
+              "finding": "hernia",
+              "weight": 2.4,
+              "reason": "Hernia"
+            },
+            {
+              "finding": "masa",
+              "weight": 1.0,
+              "reason": "Bulto"
+            }
+          ],
+          "against": [
+            {
+              "finding": "hernia_dolorosa",
+              "weight": 2.0,
+              "reason": "Si no reduce, deja de ser electiva"
+            }
+          ],
+          "reasoning": "Bulto que reduce y no duele de forma continua.",
+          "suggested_test": "Cirugía electiva; signos de alarma por escrito."
+        },
+        {
+          "id": "cg_he_inc",
+          "name": "Hernia incarcerada",
+          "kind": "cant_miss",
+          "base": 2.4,
+          "supports": [
+            {
+              "finding": "hernia_dolorosa",
+              "weight": 2.6,
+              "reason": "No reduce"
+            },
+            {
+              "finding": "hernia",
+              "weight": 1.6,
+              "reason": "Hernia"
+            },
+            {
+              "finding": "vomito",
+              "weight": 1.0,
+              "reason": "Vómito"
+            }
+          ],
+          "against": [],
+          "reasoning": "Contenido atrapado.",
+          "suggested_test": "Valoración quirúrgica el mismo día."
+        },
+        {
+          "id": "cg_he_estr",
+          "name": "Hernia estrangulada",
+          "kind": "cant_miss",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "hernia_dolorosa",
+              "weight": 2.2,
+              "reason": "Hernia dolorosa"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.2,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "defensa",
+              "weight": 1.4,
+              "reason": "Defensa"
+            }
+          ],
+          "against": [],
+          "reasoning": "Dolor intenso, piel comprometida o signos sistémicos.",
+          "suggested_test": "Cirugía inmediata. WSES: operar ya si se sospecha estrangulación."
+        },
+        {
+          "id": "cg_he_hidro",
+          "name": "Hidrocele o adenopatía",
+          "kind": "common",
+          "base": 1.1,
+          "supports": [
+            {
+              "finding": "masa",
+              "weight": 1.2,
+              "reason": "Masa inguinal"
+            }
+          ],
+          "against": [],
+          "reasoning": "Masa que no tiene impulso ni relación con esfuerzo.",
+          "suggested_test": "Examen y ecografía si hay duda."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-CG-HE-ESTR",
+          "label": "Hernia dolorosa que no reduce",
+          "findings": [
+            "hernia_dolorosa",
+            "hernia_incarcerada"
+          ],
+          "reason": "Riesgo de estrangulación.",
+          "action": "Nada por boca y remisión quirúrgica. No forzar si hay signos de isquemia.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [],
+      "questions": [
+        "¿La hernia reduce sola?",
+        "¿Desde cuándo no reduce?",
+        "¿Hay vómito o no expulsa gases?",
+        "¿La piel está roja o hay fiebre?"
+      ],
+      "management": {
+        "now": [
+          "Si reduce y no hay dolor continuo, analgesia y remisión electiva.",
+          "Si no reduce: nada por boca, no forzar la reducción si hay signos de estrangulación, y traslado.",
+          "WSES 2017: operar de inmediato si se sospecha estrangulación."
+        ],
+        "refer": [
+          "Remita hernia incarcerada o estrangulada el mismo día.",
+          "En primer nivel no hay quirófano: el traslado es el tratamiento."
+        ],
+        "workup_basic": [
+          "Examen de pie y acostado",
+          "Revisar signos de obstrucción"
+        ],
+        "workup_lab": [
+          "Hemograma y lactato si hay sospecha de estrangulación"
+        ],
+        "workup_imaging": [
+          "Ecografía o TC si el diagnóstico no es clínico"
+        ],
+        "level1": [
+          "En primer nivel: vía venosa si hay vómito o sospecha quirúrgica, nada por boca, analgesia y traslado. No espere tomografía para remitir un abdomen quirúrgico."
+        ],
+        "level4": [
+          "En cuarto nivel: imagen, quirófano y cuidado intensivo según el síndrome. Documente tiempos de antibiótico y de control de foco."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "2017 update of the WSES guidelines for emergency repair of complicated abdominal wall hernias",
+          "organizacion": "World Society of Emergency Surgery",
+          "anio": 2017,
+          "url": "https://wjes.biomedcentral.com/articles/10.1186/s13017-017-0149-y",
+          "licencia": "CC BY 4.0 (síntesis original con atribución)",
+          "version": "2017"
+        }
+      ],
+      "fields": []
+    },
+    {
+      "id": "cg_sangrado_digestivo",
+      "label": "Hemorragia digestiva quirúrgica",
+      "synonyms": [
+        "hemorragia digestiva",
+        "sangrado digestivo",
+        "hematemesis",
+        "melena",
+        "rectorragia",
+        "hematoquecia"
+      ],
+      "modules": [
+        "cirugia-general"
+      ],
+      "module_exclusive": true,
+      "differentials": [
+        {
+          "id": "cg_sd_ulcera",
+          "name": "Úlcera péptica sangrante",
+          "kind": "cant_miss",
+          "base": 2.6,
+          "supports": [
+            {
+              "finding": "melena_qx",
+              "weight": 2.2,
+              "reason": "Melena"
+            },
+            {
+              "finding": "hematemesis_qx",
+              "weight": 2.2,
+              "reason": "Hematemesis"
+            },
+            {
+              "finding": "aines_ulcera",
+              "weight": 1.4,
+              "reason": "AINE"
+            },
+            {
+              "finding": "epigastrio",
+              "weight": 1.0,
+              "reason": "Epigastrio"
+            }
+          ],
+          "against": [],
+          "reasoning": "Sangrado alto por úlcera.",
+          "suggested_test": "Reanimación y endoscopia; Glasgow-Blatchford opcional."
+        },
+        {
+          "id": "cg_sd_varices",
+          "name": "Sangrado variceal",
+          "kind": "cant_miss",
+          "base": 1.8,
+          "supports": [
+            {
+              "finding": "hematemesis_qx",
+              "weight": 2.0,
+              "reason": "Hematemesis"
+            },
+            {
+              "finding": "ictericia",
+              "weight": 1.0,
+              "reason": "Hepatopatía"
+            }
+          ],
+          "against": [],
+          "reasoning": "Hematemesis en hepatopatía.",
+          "suggested_test": "Vía aérea, reanimación y endoscopia urgente."
+        },
+        {
+          "id": "cg_sd_div",
+          "name": "Sangrado diverticular",
+          "kind": "common",
+          "base": 1.8,
+          "supports": [
+            {
+              "finding": "hematoquecia",
+              "weight": 2.2,
+              "reason": "Hematoquecia"
+            },
+            {
+              "finding": "rectorragia_mayor",
+              "weight": 1.6,
+              "reason": "Rectorragia"
+            }
+          ],
+          "against": [],
+          "reasoning": "Sangrado bajo indoloro.",
+          "suggested_test": "Estabilizar; colonoscopia cuando esté estable. Oakland si está estable."
+        },
+        {
+          "id": "cg_sd_alto_bajo",
+          "name": "Sangrado alto que se presenta como hematoquecia",
+          "kind": "cant_miss",
+          "base": 1.5,
+          "supports": [
+            {
+              "finding": "hematoquecia",
+              "weight": 1.4,
+              "reason": "Hematoquecia"
+            },
+            {
+              "finding": "hipotension",
+              "weight": 1.8,
+              "reason": "Inestabilidad"
+            },
+            {
+              "finding": "melena_qx",
+              "weight": 1.0,
+              "reason": "Melena"
+            }
+          ],
+          "against": [],
+          "reasoning": "Hematoquecia con inestabilidad puede ser origen alto.",
+          "suggested_test": "Descartar origen alto si hay inestabilidad."
+        },
+        {
+          "id": "cg_sd_tumor",
+          "name": "Neoplasia colorrectal",
+          "kind": "cant_miss",
+          "base": 1.3,
+          "supports": [
+            {
+              "finding": "rectorragia_escasa",
+              "weight": 1.4,
+              "reason": "Rectorragia"
+            },
+            {
+              "finding": "cambio_habito",
+              "weight": 1.6,
+              "reason": "Cambio del hábito"
+            },
+            {
+              "finding": "perdida_peso_alarma",
+              "weight": 1.4,
+              "reason": "Pérdida de peso"
+            },
+            {
+              "finding": "anemia",
+              "weight": 1.2,
+              "reason": "Anemia"
+            }
+          ],
+          "against": [],
+          "reasoning": "Sangrado crónico con alarma.",
+          "suggested_test": "Colonoscopia programada si está estable."
+        },
+        {
+          "id": "cg_sd_hemo",
+          "name": "Enfermedad hemorroidal",
+          "kind": "common",
+          "base": 1.4,
+          "supports": [
+            {
+              "finding": "rectorragia_escasa",
+              "weight": 1.8,
+              "reason": "Sangrado al limpiarse"
+            },
+            {
+              "finding": "dolor_anal",
+              "weight": 1.0,
+              "reason": "Dolor anal"
+            }
+          ],
+          "against": [
+            {
+              "finding": "hipotension",
+              "weight": 2.0,
+              "reason": "La inestabilidad no se explica por hemorroides"
+            }
+          ],
+          "reasoning": "Sangrado escaso con pujo o dolor.",
+          "suggested_test": "Tacto rectal; no atribuir un sangrado grave a hemorroides."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-CG-SD-CHOQUE",
+          "label": "Hemorragia digestiva con choque",
+          "findings": [
+            "hipotension",
+            "shock",
+            "sincope"
+          ],
+          "reason": "Amenaza vital.",
+          "action": "Dos accesos, cristaloides, transfusión según protocolo y traslado.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-CG-SD-HEMA",
+          "label": "Hematemesis",
+          "findings": [
+            "hematemesis",
+            "hematemesis_qx"
+          ],
+          "reason": "Sangrado alto activo.",
+          "action": "Proteger vía aérea y remitir.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "glasgow_blatchford",
+          "reason": "Glasgow-Blatchford en sangrado alto. Opcional. ACG/ESGE 2021: 0–1 puede manejarse ambulatorio si el resto es favorable.",
+          "when": [
+            "melena",
+            "hematemesis",
+            "melena_qx",
+            "hematemesis_qx"
+          ],
+          "modules": [
+            "cirugia-general"
+          ]
+        },
+        {
+          "id": "oakland",
+          "reason": "Oakland en sangrado bajo estable. Opcional. ≤ 8 sugiere bajo riesgo.",
+          "when": [
+            "hematoquecia",
+            "rectorragia_escasa"
+          ],
+          "modules": [
+            "cirugia-general"
+          ]
+        },
+        {
+          "id": "shock_index",
+          "reason": "Índice de choque. Opcional.",
+          "when": [
+            "taquicardia",
+            "hipotension"
+          ],
+          "modules": [
+            "cirugia-general"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Es vómito con sangre, deposición negra o sangre roja?",
+        "¿Hubo síncope o mareo?",
+        "¿Toma AINE, antiagregante o anticoagulante?",
+        "¿Hay enfermedad hepática?"
+      ],
+      "management": {
+        "now": [
+          "ABC, dos accesos venosos y cristaloides. Suspender AINE.",
+          "Transfundir con umbral restrictivo en paciente estable sin cardiopatía isquémica, según guías de sangrado; individualizar si hay choque.",
+          "Nada por boca y remisión para endoscopia."
+        ],
+        "refer": [
+          "Remita todo sangrado con inestabilidad, hematemesis, melena abundante o hemoglobina en descenso.",
+          "En primer nivel no hay endoscopia: el traslado no se demora."
+        ],
+        "workup_basic": [
+          "Signos vitales seriados",
+          "Tacto rectal"
+        ],
+        "workup_lab": [
+          "Hemograma, BUN, creatinina, pruebas de coagulación",
+          "Pruebas cruzadas"
+        ],
+        "workup_imaging": [
+          "Endoscopia según origen",
+          "Angio-TC si el sangrado bajo es inestable y no hay endoscopia inmediata"
+        ],
+        "level1": [
+          "En primer nivel: vía venosa si hay vómito o sospecha quirúrgica, nada por boca, analgesia y traslado. No espere tomografía para remitir un abdomen quirúrgico."
+        ],
+        "level4": [
+          "En cuarto nivel: imagen, quirófano y cuidado intensivo según el síndrome. Documente tiempos de antibiótico y de control de foco."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "ACG Clinical Guideline: Upper Gastrointestinal and Ulcer Bleeding",
+          "organizacion": "American College of Gastroenterology",
+          "anio": 2021,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33929377/",
+          "licencia": "Referencia bibliográfica (síntesis original)",
+          "version": "2021"
+        },
+        {
+          "nombre": "ESGE Guideline: nonvariceal upper gastrointestinal hemorrhage, update 2021",
+          "organizacion": "European Society of Gastrointestinal Endoscopy",
+          "anio": 2021,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33567467/",
+          "licencia": "Referencia bibliográfica (síntesis original)",
+          "version": "2021"
+        },
+        {
+          "nombre": "Management of Patients With Acute Lower Gastrointestinal Bleeding: An Updated ACG Guideline",
+          "organizacion": "American College of Gastroenterology",
+          "anio": 2023,
+          "url": "https://www.ovid.com/jnls/ajg/fulltext/10.14309/ajg.0000000000002130",
+          "licencia": "Referencia bibliográfica (síntesis original)",
+          "version": "2023"
+        },
+        {
+          "nombre": "Diagnosis and management of acute lower gastrointestinal bleeding: BSG guidelines",
+          "organizacion": "British Society of Gastroenterology",
+          "anio": 2019,
+          "url": "https://gut.bmj.com/content/68/5/776",
+          "licencia": "Referencia bibliográfica (síntesis original)",
+          "version": "2019"
+        },
+        {
+          "nombre": "Perforated and bleeding peptic ulcer: WSES guidelines",
+          "organizacion": "World Society of Emergency Surgery",
+          "anio": 2020,
+          "url": "https://wjes.biomedcentral.com/articles/10.1186/s13017-019-0283-9",
+          "licencia": "CC BY 4.0 (síntesis original con atribución)",
+          "version": "2020"
+        }
+      ],
+      "fields": []
+    },
+    {
+      "id": "cg_diverticulitis",
+      "label": "Sospecha de diverticulitis",
+      "synonyms": [
+        "diverticulitis",
+        "dolor en fosa iliaca izquierda",
+        "dolor en fii"
+      ],
+      "modules": [
+        "cirugia-general"
+      ],
+      "module_exclusive": true,
+      "differentials": [
+        {
+          "id": "cg_di_no",
+          "name": "Diverticulitis no complicada",
+          "kind": "common",
+          "base": 2.8,
+          "supports": [
+            {
+              "finding": "fii",
+              "weight": 2.6,
+              "reason": "Fosa iliaca izquierda"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.0,
+              "reason": "Fiebre"
+            }
+          ],
+          "against": [
+            {
+              "finding": "defensa",
+              "weight": 1.6,
+              "reason": "El peritonismo sugiere complicación"
+            }
+          ],
+          "reasoning": "Dolor en FII con inflamación local.",
+          "suggested_test": "WSES 2020: en inmunocompetente sin inflamación sistémica puede no usarse antibiótico; la TC es la imagen de elección."
+        },
+        {
+          "id": "cg_di_absc",
+          "name": "Diverticulitis con absceso",
+          "kind": "cant_miss",
+          "base": 1.8,
+          "supports": [
+            {
+              "finding": "fii",
+              "weight": 2.0,
+              "reason": "FII"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.6,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "masa",
+              "weight": 1.2,
+              "reason": "Masa"
+            }
+          ],
+          "against": [],
+          "reasoning": "Fiebre persistente o masa.",
+          "suggested_test": "TC; drenaje si el absceso es mayor de 4–5 cm."
+        },
+        {
+          "id": "cg_di_perf",
+          "name": "Diverticulitis perforada con peritonitis",
+          "kind": "cant_miss",
+          "base": 1.8,
+          "supports": [
+            {
+              "finding": "defensa",
+              "weight": 2.4,
+              "reason": "Defensa"
+            },
+            {
+              "finding": "rebote",
+              "weight": 1.6,
+              "reason": "Rebote"
+            },
+            {
+              "finding": "fii",
+              "weight": 1.2,
+              "reason": "FII"
+            }
+          ],
+          "against": [],
+          "reasoning": "Peritonitis.",
+          "suggested_test": "Reanimación y cirugía."
+        },
+        {
+          "id": "cg_di_ap",
+          "name": "Apendicitis izquierda o del lado derecho",
+          "kind": "cant_miss",
+          "base": 1.2,
+          "supports": [
+            {
+              "finding": "fid",
+              "weight": 1.6,
+              "reason": "FID"
+            },
+            {
+              "finding": "migracion_fid",
+              "weight": 1.2,
+              "reason": "Migración"
+            }
+          ],
+          "against": [],
+          "reasoning": "El dolor puede no estar en FII.",
+          "suggested_test": "Reevaluar localización."
+        },
+        {
+          "id": "cg_di_colon",
+          "name": "Cáncer de colon",
+          "kind": "cant_miss",
+          "base": 1.3,
+          "supports": [
+            {
+              "finding": "cambio_habito",
+              "weight": 1.6,
+              "reason": "Cambio del hábito"
+            },
+            {
+              "finding": "rectorragia_escasa",
+              "weight": 1.2,
+              "reason": "Rectorragia"
+            },
+            {
+              "finding": "perdida_peso_alarma",
+              "weight": 1.4,
+              "reason": "Pérdida de peso"
+            }
+          ],
+          "against": [],
+          "reasoning": "Puede simular diverticulitis.",
+          "suggested_test": "Colonoscopia diferida tras el episodio agudo."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-CG-DI-PERI",
+          "label": "Diverticulitis con peritonitis",
+          "findings": [
+            "defensa",
+            "rebote",
+            "rigidez_abdominal"
+          ],
+          "reason": "Perforación.",
+          "action": "Nada por boca, antibiótico si hay sepsis y remisión quirúrgica.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "hinchey",
+          "reason": "Hinchey si ya hay hallazgo operatorio o imagen clasificada. Opcional.",
+          "when": [
+            "fii"
+          ],
+          "modules": [
+            "cirugia-general"
+          ]
+        }
+      ],
+      "questions": [
+        "¿El dolor está en fosa iliaca izquierda?",
+        "¿Hay fiebre o peritonismo?",
+        "¿Hubo episodios previos?",
+        "¿Hay cambio del hábito o sangrado?"
+      ],
+      "management": {
+        "now": [
+          "Hidratación y analgesia.",
+          "WSES 2020: no antibiótico de rutina en diverticulitis no complicada del inmunocompetente sin signos sistémicos; sí antibiótico si hay comorbilidad, inmunosupresión o inflamación sistémica.",
+          "Nada por boca si hay vómito o sospecha de complicación."
+        ],
+        "refer": [
+          "Remita peritonitis, sepsis, absceso o falta de mejoría.",
+          "En primer nivel, si no hay TC y el cuadro no es leve, remita."
+        ],
+        "workup_basic": [
+          "Examen abdominal",
+          "Signos vitales"
+        ],
+        "workup_lab": [
+          "Hemograma y PCR"
+        ],
+        "workup_imaging": [
+          "TC con contraste",
+          "Ecografía si la hace un operador experto, con TC si no concluye"
+        ],
+        "level1": [
+          "En primer nivel: vía venosa si hay vómito o sospecha quirúrgica, nada por boca, analgesia y traslado. No espere tomografía para remitir un abdomen quirúrgico."
+        ],
+        "level4": [
+          "En cuarto nivel: imagen, quirófano y cuidado intensivo según el síndrome. Documente tiempos de antibiótico y de control de foco."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "2020 update of the WSES guidelines for the management of acute colonic diverticulitis in the emergency setting",
+          "organizacion": "World Society of Emergency Surgery",
+          "anio": 2020,
+          "url": "https://wjes.biomedcentral.com/articles/10.1186/s13017-020-00313-4",
+          "licencia": "CC BY 4.0 (síntesis original con atribución)",
+          "version": "2020"
+        }
+      ],
+      "fields": []
+    },
+    {
+      "id": "cg_trauma_abd",
+      "label": "Trauma de abdomen",
+      "synonyms": [
+        "trauma de abdomen",
+        "trauma abdominal",
+        "herida abdominal",
+        "golpe en el abdomen"
+      ],
+      "modules": [
+        "cirugia-general"
+      ],
+      "module_exclusive": true,
+      "differentials": [
+        {
+          "id": "cg_ta_sang",
+          "name": "Hemorragia intraabdominal",
+          "kind": "cant_miss",
+          "base": 2.8,
+          "supports": [
+            {
+              "finding": "trauma_abdominal",
+              "weight": 2.2,
+              "reason": "Trauma abdominal"
+            },
+            {
+              "finding": "hipotension",
+              "weight": 2.0,
+              "reason": "Hipotensión"
+            },
+            {
+              "finding": "distension",
+              "weight": 1.2,
+              "reason": "Distensión"
+            }
+          ],
+          "against": [],
+          "reasoning": "Trauma con choque.",
+          "suggested_test": "Control de hemorragia, FAST si hay, y cirugía."
+        },
+        {
+          "id": "cg_ta_visc",
+          "name": "Lesión de víscera hueca",
+          "kind": "cant_miss",
+          "base": 1.8,
+          "supports": [
+            {
+              "finding": "trauma_abdominal",
+              "weight": 1.8,
+              "reason": "Trauma"
+            },
+            {
+              "finding": "defensa",
+              "weight": 2.0,
+              "reason": "Defensa"
+            },
+            {
+              "finding": "cinturon",
+              "weight": 1.4,
+              "reason": "Signo del cinturón"
+            }
+          ],
+          "against": [],
+          "reasoning": "Peritonismo tras trauma.",
+          "suggested_test": "Cirugía; la TC no debe retrasar al inestable."
+        },
+        {
+          "id": "cg_ta_pen",
+          "name": "Trauma penetrante",
+          "kind": "cant_miss",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "trauma_penetrante_abd",
+              "weight": 2.6,
+              "reason": "Herida penetrante"
+            },
+            {
+              "finding": "evisceracion",
+              "weight": 2.4,
+              "reason": "Evisceración"
+            },
+            {
+              "finding": "arma",
+              "weight": 1.6,
+              "reason": "Arma"
+            }
+          ],
+          "against": [],
+          "reasoning": "Penetración abdominal.",
+          "suggested_test": "Exploración quirúrgica según protocolo de trauma."
+        },
+        {
+          "id": "cg_ta_pared",
+          "name": "Contusión de pared",
+          "kind": "common",
+          "base": 1.4,
+          "supports": [
+            {
+              "finding": "hematoma_pared",
+              "weight": 1.8,
+              "reason": "Hematoma de pared"
+            },
+            {
+              "finding": "trauma_abdominal",
+              "weight": 1.0,
+              "reason": "Trauma"
+            }
+          ],
+          "against": [
+            {
+              "finding": "hipotension",
+              "weight": 2.0,
+              "reason": "La hipotensión no es solo pared"
+            },
+            {
+              "finding": "defensa",
+              "weight": 1.6,
+              "reason": "El peritonismo obliga a buscar lesión interna"
+            }
+          ],
+          "reasoning": "Dolor de pared sin signos de alarma.",
+          "suggested_test": "Observación y reevaluación."
+        },
+        {
+          "id": "cg_ta_pelvis",
+          "name": "Fractura de pelvis con sangrado",
+          "kind": "cant_miss",
+          "base": 1.5,
+          "supports": [
+            {
+              "finding": "pelvis_inestable",
+              "weight": 2.4,
+              "reason": "Pelvis inestable"
+            },
+            {
+              "finding": "hipotension",
+              "weight": 1.6,
+              "reason": "Hipotensión"
+            }
+          ],
+          "against": [],
+          "reasoning": "Choque con pelvis inestable.",
+          "suggested_test": "Faja pélvica y traslado."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-CG-TA-CHOQUE",
+          "label": "Trauma abdominal con choque",
+          "findings": [
+            "hipotension",
+            "shock"
+          ],
+          "reason": "Sangrado interno.",
+          "action": "xABCDE, control de hemorragia y traslado.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-CG-TA-EVISC",
+          "label": "Evisceración o herida penetrante",
+          "findings": [
+            "evisceracion",
+            "trauma_penetrante_abd"
+          ],
+          "reason": "Trauma penetrante.",
+          "action": "Cubrir vísceras húmedas, no reducir a ciegas y trasladar.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "shock_index",
+          "reason": "Índice de choque en trauma. Opcional.",
+          "when": [
+            "taquicardia",
+            "hipotension"
+          ],
+          "modules": [
+            "cirugia-general"
+          ]
+        },
+        {
+          "id": "glasgow_coma",
+          "reason": "Glasgow si hay trauma de cráneo asociado. Opcional.",
+          "when": [
+            "trauma_craneo",
+            "alteracion_conciencia"
+          ],
+          "modules": [
+            "cirugia-general"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Fue cerrado o penetrante?",
+        "¿Hay hipotensión?",
+        "¿El abdomen está rígido?",
+        "¿Hay otras lesiones?"
+      ],
+      "management": {
+        "now": [
+          "ATLS 11 (ACS, 2025): xABCDE; controlar primero la hemorragia externa exsanguinante.",
+          "Dos accesos, evitar hipotermia, y no retrasar el traslado del inestable por imágenes.",
+          "Ácido tranexámico: CRASH-2 usó 1 g en 10 min y luego 1 g en 8 h; el beneficio en mortalidad por sangrado fue mayor si se iniciaba dentro de 3 h. ATLS 11 respalda su uso en choque hemorrágico mayor. Verificar protocolo local."
+        ],
+        "refer": [
+          "Remita todo trauma abdominal con choque, peritonismo, herida penetrante o mecanismo de alta energía.",
+          "En primer nivel: estabilizar y trasladar a un centro con cirugía."
+        ],
+        "workup_basic": [
+          "xABCDE",
+          "Exposición y control de sangrado externo"
+        ],
+        "workup_lab": [
+          "Hemoglobina y pruebas cruzadas en el hospital receptor"
+        ],
+        "workup_imaging": [
+          "FAST o TC solo si el paciente está estable y el recurso existe"
+        ],
+        "level1": [
+          "En primer nivel: vía venosa si hay vómito o sospecha quirúrgica, nada por boca, analgesia y traslado. No espere tomografía para remitir un abdomen quirúrgico."
+        ],
+        "level4": [
+          "En cuarto nivel: imagen, quirófano y cuidado intensivo según el síndrome. Documente tiempos de antibiótico y de control de foco."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "ATLS 11: programa Advanced Trauma Life Support, algoritmo xABCDE",
+          "organizacion": "American College of Surgeons",
+          "anio": 2025,
+          "url": "https://www.facs.org/quality-programs/trauma/education/advanced-trauma-life-support/atls-11/",
+          "licencia": "Referencia bibliográfica (síntesis original; el manual ATLS no se redistribuye)",
+          "version": "11.ª edición, lanzamiento 2025"
+        },
+        {
+          "nombre": "CRASH-2: tranexamic acid in trauma patients with significant haemorrhage",
+          "organizacion": "CRASH-2 trial collaborators",
+          "anio": 2010,
+          "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(10)60835-5/fulltext",
+          "licencia": "Referencia bibliográfica (síntesis original)",
+          "version": "2010"
+        }
+      ],
+      "fields": []
+    },
+    {
+      "id": "cg_trauma_torax",
+      "label": "Trauma de tórax",
+      "synonyms": [
+        "trauma de torax",
+        "trauma de tórax",
+        "trauma toracico",
+        "golpe en el torax"
+      ],
+      "modules": [
+        "cirugia-general"
+      ],
+      "module_exclusive": true,
+      "differentials": [
+        {
+          "id": "cg_tt_neumo",
+          "name": "Neumotórax",
+          "kind": "cant_miss",
+          "base": 2.6,
+          "supports": [
+            {
+              "finding": "trauma_torax",
+              "weight": 2.0,
+              "reason": "Trauma de tórax"
+            },
+            {
+              "finding": "disnea",
+              "weight": 1.6,
+              "reason": "Disnea"
+            },
+            {
+              "finding": "murmullo_abolido",
+              "weight": 2.2,
+              "reason": "Murmullo abolido"
+            }
+          ],
+          "against": [],
+          "reasoning": "Trauma con hipoventilación unilateral.",
+          "suggested_test": "Descompresión si hay tensión; no esperar radiografía si está inestable."
+        },
+        {
+          "id": "cg_tt_tension",
+          "name": "Neumotórax a tensión",
+          "kind": "cant_miss",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "murmullo_abolido",
+              "weight": 2.0,
+              "reason": "Silencio"
+            },
+            {
+              "finding": "hipotension",
+              "weight": 2.0,
+              "reason": "Hipotensión"
+            },
+            {
+              "finding": "ingurgitacion_yugular",
+              "weight": 1.4,
+              "reason": "Ingurgitación"
+            },
+            {
+              "finding": "disnea",
+              "weight": 1.4,
+              "reason": "Disnea"
+            }
+          ],
+          "against": [],
+          "reasoning": "Choque obstructivo.",
+          "suggested_test": "Descompresión inmediata."
+        },
+        {
+          "id": "cg_tt_hemo",
+          "name": "Hemotórax",
+          "kind": "cant_miss",
+          "base": 1.8,
+          "supports": [
+            {
+              "finding": "trauma_torax",
+              "weight": 1.6,
+              "reason": "Trauma"
+            },
+            {
+              "finding": "hipotension",
+              "weight": 1.6,
+              "reason": "Hipotensión"
+            },
+            {
+              "finding": "matidez",
+              "weight": 1.4,
+              "reason": "Matidez"
+            }
+          ],
+          "against": [],
+          "reasoning": "Sangrado pleural.",
+          "suggested_test": "Tubo a tórax y cirugía si el débito es alto."
+        },
+        {
+          "id": "cg_tt_tampon",
+          "name": "Taponamiento cardíaco",
+          "kind": "cant_miss",
+          "base": 1.5,
+          "supports": [
+            {
+              "finding": "taponamiento",
+              "weight": 2.4,
+              "reason": "Ingurgitación y ruidos apagados"
+            },
+            {
+              "finding": "hipotension",
+              "weight": 1.8,
+              "reason": "Hipotensión"
+            },
+            {
+              "finding": "herida_penetrante",
+              "weight": 1.2,
+              "reason": "Herida penetrante"
+            }
+          ],
+          "against": [],
+          "reasoning": "Trauma penetrante con choque obstructivo.",
+          "suggested_test": "Traslado inmediato; pericardiocentesis solo como puente."
+        },
+        {
+          "id": "cg_tt_volet",
+          "name": "Tórax inestable",
+          "kind": "cant_miss",
+          "base": 1.4,
+          "supports": [
+            {
+              "finding": "volet",
+              "weight": 2.6,
+              "reason": "Volet"
+            },
+            {
+              "finding": "disnea",
+              "weight": 1.4,
+              "reason": "Disnea"
+            }
+          ],
+          "against": [],
+          "reasoning": "Segmento con movimiento paradójico.",
+          "suggested_test": "Oxígeno, analgesia y soporte ventilatorio."
+        },
+        {
+          "id": "cg_tt_pared",
+          "name": "Fractura costal simple",
+          "kind": "common",
+          "base": 1.5,
+          "supports": [
+            {
+              "finding": "trauma_torax",
+              "weight": 1.4,
+              "reason": "Trauma"
+            },
+            {
+              "finding": "dolor_pleuritico",
+              "weight": 1.2,
+              "reason": "Dolor al respirar"
+            }
+          ],
+          "against": [
+            {
+              "finding": "disnea",
+              "weight": 1.2,
+              "reason": "La disnea obliga a buscar complicación"
+            },
+            {
+              "finding": "hipotension",
+              "weight": 2.0,
+              "reason": "Hipotensión no es fractura simple"
+            }
+          ],
+          "reasoning": "Dolor local sin dificultad respiratoria.",
+          "suggested_test": "Analgesia y vigilancia."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-CG-TT-TENS",
+          "label": "Trauma de tórax con choque o silencio auscultatorio",
+          "findings": [
+            "hipotension",
+            "murmullo_abolido",
+            "disnea"
+          ],
+          "reason": "Neumotórax a tensión, hemotórax o taponamiento.",
+          "action": "xABCDE, descompresión si hay tensión y traslado.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "shock_index",
+          "reason": "Índice de choque. Opcional.",
+          "when": [
+            "hipotension",
+            "taquicardia"
+          ],
+          "modules": [
+            "cirugia-general"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Puede hablar y respirar?",
+        "¿El murmullo es simétrico?",
+        "¿Hay herida penetrante?",
+        "¿Las venas del cuello están ingurgitadas?"
+      ],
+      "management": {
+        "now": [
+          "xABCDE. Oxígeno si hay hipoxemia.",
+          "Neumotórax a tensión: descompresión inmediata, sin esperar imagen.",
+          "Cubrir herida soplante y vigilar que no se convierta en tensión."
+        ],
+        "refer": [
+          "Remita trauma de tórax con disnea, hipoxemia, hipotensión o herida penetrante.",
+          "En primer nivel no hay tubo a tórax en todos los sitios: estabilice lo que pueda y traslade."
+        ],
+        "workup_basic": [
+          "Auscultación y oximetría",
+          "Exposición del tórax"
+        ],
+        "workup_lab": [
+          "Hemoglobina si hay sospecha de hemotórax"
+        ],
+        "workup_imaging": [
+          "Radiografía o eFAST si el paciente está estable"
+        ],
+        "level1": [
+          "En primer nivel: vía venosa si hay vómito o sospecha quirúrgica, nada por boca, analgesia y traslado. No espere tomografía para remitir un abdomen quirúrgico."
+        ],
+        "level4": [
+          "En cuarto nivel: imagen, quirófano y cuidado intensivo según el síndrome. Documente tiempos de antibiótico y de control de foco."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "ATLS 11: programa Advanced Trauma Life Support, algoritmo xABCDE",
+          "organizacion": "American College of Surgeons",
+          "anio": 2025,
+          "url": "https://www.facs.org/quality-programs/trauma/education/advanced-trauma-life-support/atls-11/",
+          "licencia": "Referencia bibliográfica (síntesis original; el manual ATLS no se redistribuye)",
+          "version": "11.ª edición, lanzamiento 2025"
+        }
+      ],
+      "fields": []
+    },
+    {
+      "id": "cg_quemaduras",
+      "label": "Quemaduras",
+      "synonyms": [
+        "quemadura",
+        "quemaduras",
+        "escaldadura",
+        "gran quemado",
+        "quemadura electrica"
+      ],
+      "modules": [
+        "cirugia-general"
+      ],
+      "module_exclusive": true,
+      "differentials": [
+        {
+          "id": "cg_qu_term",
+          "name": "Quemadura térmica",
+          "kind": "common",
+          "base": 2.6,
+          "supports": [
+            {
+              "finding": "quemadura",
+              "weight": 2.4,
+              "reason": "Quemadura"
+            },
+            {
+              "finding": "escaldadura",
+              "weight": 1.6,
+              "reason": "Escaldadura"
+            }
+          ],
+          "against": [],
+          "reasoning": "Lesión térmica.",
+          "suggested_test": "Estimar superficie; regla de los nueves solo en adultos."
+        },
+        {
+          "id": "cg_qu_via",
+          "name": "Quemadura con lesión de vía aérea",
+          "kind": "cant_miss",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "via_aerea_quemadura",
+              "weight": 2.4,
+              "reason": "Signos de vía aérea"
+            },
+            {
+              "finding": "inhalacion_humo",
+              "weight": 2.0,
+              "reason": "Humo"
+            },
+            {
+              "finding": "quemadura_cara",
+              "weight": 1.8,
+              "reason": "Cara"
+            }
+          ],
+          "against": [],
+          "reasoning": "Incendio en espacio cerrado, hollín o ronquera.",
+          "suggested_test": "Oxígeno y vía aérea temprana; remitir."
+        },
+        {
+          "id": "cg_qu_ext",
+          "name": "Quemadura extensa con riesgo de choque",
+          "kind": "cant_miss",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "scq_extensa",
+              "weight": 2.4,
+              "reason": "Superficie extensa"
+            },
+            {
+              "finding": "quemadura_extensa",
+              "weight": 2.2,
+              "reason": "Quemadura extensa"
+            }
+          ],
+          "against": [],
+          "reasoning": "Adulto con ≥ 20 % SCQ requiere reanimación.",
+          "suggested_test": "Cristaloide titulado; ABA 2023 inicia 2 mL/kg/% SCQ."
+        },
+        {
+          "id": "cg_qu_elec",
+          "name": "Quemadura eléctrica",
+          "kind": "cant_miss",
+          "base": 1.6,
+          "supports": [
+            {
+              "finding": "quemadura_electrica",
+              "weight": 2.6,
+              "reason": "Electricidad"
+            },
+            {
+              "finding": "electrico",
+              "weight": 2.0,
+              "reason": "Quemadura eléctrica"
+            }
+          ],
+          "against": [],
+          "reasoning": "Lesión profunda mayor que la piel visible; riesgo de arritmia y rabdomiólisis.",
+          "suggested_test": "Electrocardiograma y vigilancia."
+        },
+        {
+          "id": "cg_qu_quim",
+          "name": "Quemadura química",
+          "kind": "cant_miss",
+          "base": 1.6,
+          "supports": [
+            {
+              "finding": "quemadura_quimica",
+              "weight": 2.6,
+              "reason": "Químico"
+            },
+            {
+              "finding": "quimica",
+              "weight": 1.8,
+              "reason": "Quemadura química"
+            }
+          ],
+          "against": [],
+          "reasoning": "Álcali o ácido.",
+          "suggested_test": "Irrigación prolongada con agua; protocolo MinSalud 2014 para agresión con ácido."
+        },
+        {
+          "id": "cg_qu_circ",
+          "name": "Quemadura circunferencial",
+          "kind": "cant_miss",
+          "base": 1.5,
+          "supports": [
+            {
+              "finding": "quemadura_circunferencial",
+              "weight": 2.6,
+              "reason": "Circunferencial"
+            }
+          ],
+          "against": [],
+          "reasoning": "Riesgo de síndrome compartimental o restricción torácica.",
+          "suggested_test": "Vigilar perfusión y remisión para escarotomía."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-CG-QU-VIA",
+          "label": "Quemadura con compromiso de vía aérea",
+          "findings": [
+            "via_aerea_quemadura",
+            "inhalacion_humo",
+            "quemadura_cara"
+          ],
+          "reason": "Puede obstruirse la vía aérea.",
+          "action": "Oxígeno, preparar vía aérea y trasladar a unidad de quemados.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-CG-QU-EXT",
+          "label": "Quemadura extensa",
+          "findings": [
+            "scq_extensa",
+            "quemadura_extensa"
+          ],
+          "reason": "Choque por quemadura.",
+          "action": "Cristaloide, evitar hipotermia y trasladar.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "burn_fluids",
+          "reason": "Volumen inicial ABA 2023 si hay peso y superficie. Opcional.",
+          "when": [
+            "quemadura",
+            "scq_extensa",
+            "quemadura_extensa"
+          ],
+          "modules": [
+            "cirugia-general"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Qué causó la quemadura y hace cuánto?",
+        "¿Fue en espacio cerrado?",
+        "¿Qué porcentaje aproximado está quemado?",
+        "¿Hay quemadura circular de un miembro o del tórax?"
+      ],
+      "management": {
+        "now": [
+          "Detener la quemadura, retirar ropa y joyas, y cubrir con apósito limpio. No hielo.",
+          "Irrigar quemadura química con agua abundante; no neutralizar.",
+          "Adulto con ≥ 20 % SCQ: cristaloide. ABA 2023 recomienda iniciar 2 mL/kg/% SCQ y titular a diuresis; Parkland 4 mL es histórico.",
+          "Analgesia y vacuna antitetánica según esquema."
+        ],
+        "refer": [
+          "Remita a unidad de quemados: cara, manos, pies, genitales, pliegues, circunferencial, eléctrica, química, inhalación, o superficie extensa.",
+          "En primer nivel inicie líquidos y traslado; no demore por curaciones complejas."
+        ],
+        "workup_basic": [
+          "Vía aérea y estimación de superficie",
+          "Retirar agente y cubrir"
+        ],
+        "workup_lab": [
+          "Hemograma, electrolitos y creatinina si es extensa o eléctrica"
+        ],
+        "workup_imaging": [
+          "No se requiere imagen para iniciar reanimación"
+        ],
+        "level1": [
+          "En primer nivel: vía venosa si hay vómito o sospecha quirúrgica, nada por boca, analgesia y traslado. No espere tomografía para remitir un abdomen quirúrgico."
+        ],
+        "level4": [
+          "En cuarto nivel: imagen, quirófano y cuidado intensivo según el síndrome. Documente tiempos de antibiótico y de control de foco."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "American Burn Association Clinical Practice Guidelines on Burn Shock Resuscitation",
+          "organizacion": "American Burn Association",
+          "anio": 2024,
+          "url": "https://academic.oup.com/jbcr/article/45/3/565/7458089",
+          "licencia": "Referencia bibliográfica (síntesis original)",
+          "version": "guía 2023, publicación 2024"
+        },
+        {
+          "nombre": "Protocolo de atención integral a víctimas de crímenes con ácido, quemaduras químicas",
+          "organizacion": "Ministerio de Salud y Protección Social de Colombia",
+          "anio": 2014,
+          "url": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/VS/PP/protocolo-manejo-ataques-acido-minsalud-2014.pdf",
+          "licencia": "Documento público gubernamental Colombia (síntesis original)",
+          "version": "2014"
+        },
+        {
+          "nombre": "ATLS 11: programa Advanced Trauma Life Support, algoritmo xABCDE",
+          "organizacion": "American College of Surgeons",
+          "anio": 2025,
+          "url": "https://www.facs.org/quality-programs/trauma/education/advanced-trauma-life-support/atls-11/",
+          "licencia": "Referencia bibliográfica (síntesis original; el manual ATLS no se redistribuye)",
+          "version": "11.ª edición, lanzamiento 2025"
+        }
+      ],
+      "fields": []
+    },
+    {
+      "id": "cg_piel",
+      "label": "Infección de piel y tejidos blandos",
+      "synonyms": [
+        "celulitis",
+        "absceso de piel",
+        "fascitis necrosante",
+        "infeccion de tejidos blandos",
+        "gangrena de fournier"
+      ],
+      "modules": [
+        "cirugia-general"
+      ],
+      "module_exclusive": true,
+      "differentials": [
+        {
+          "id": "cg_pi_cel",
+          "name": "Celulitis",
+          "kind": "common",
+          "base": 2.6,
+          "supports": [
+            {
+              "finding": "erupcion",
+              "weight": 1.2,
+              "reason": "Eritema"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 0.8,
+              "reason": "Fiebre"
+            }
+          ],
+          "against": [
+            {
+              "finding": "dolor_desproporcionado_piel",
+              "weight": 2.2,
+              "reason": "El dolor desproporcionado no es celulitis simple"
+            },
+            {
+              "finding": "crepitacion",
+              "weight": 2.4,
+              "reason": "Crepitación"
+            }
+          ],
+          "reasoning": "Eritema, calor y dolor proporcional.",
+          "suggested_test": "Antibiótico y marcar bordes; reevaluar."
+        },
+        {
+          "id": "cg_pi_absc",
+          "name": "Absceso",
+          "kind": "common",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "masa",
+              "weight": 1.8,
+              "reason": "Colección"
+            },
+            {
+              "finding": "drenaje_purulento",
+              "weight": 1.4,
+              "reason": "Pus"
+            }
+          ],
+          "against": [],
+          "reasoning": "Colección fluctuante.",
+          "suggested_test": "Drenaje; antibiótico si hay celulitis extensa, fiebre o inmunosupresión."
+        },
+        {
+          "id": "cg_pi_nec",
+          "name": "Infección necrosante de tejidos blandos",
+          "kind": "cant_miss",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "dolor_desproporcionado_piel",
+              "weight": 2.6,
+              "reason": "Dolor desproporcionado"
+            },
+            {
+              "finding": "progresion_rapida_piel",
+              "weight": 2.2,
+              "reason": "Progresión rápida"
+            },
+            {
+              "finding": "crepitacion",
+              "weight": 2.4,
+              "reason": "Crepitación"
+            },
+            {
+              "finding": "ampollas_piel",
+              "weight": 1.8,
+              "reason": "Ampollas o necrosis"
+            },
+            {
+              "finding": "hipotension",
+              "weight": 1.4,
+              "reason": "Hipotensión"
+            }
+          ],
+          "against": [],
+          "reasoning": "WSES 2018: una infección rápidamente progresiva se trata como necrosante.",
+          "suggested_test": "Cirugía urgente; LRINEC no descarta."
+        },
+        {
+          "id": "cg_pi_four",
+          "name": "Gangrena de Fournier",
+          "kind": "cant_miss",
+          "base": 1.6,
+          "supports": [
+            {
+              "finding": "dolor_perine",
+              "weight": 1.8,
+              "reason": "Dolor perineal"
+            },
+            {
+              "finding": "dolor_anal",
+              "weight": 1.0,
+              "reason": "Dolor perineal"
+            },
+            {
+              "finding": "crepitacion",
+              "weight": 1.8,
+              "reason": "Crepitación"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.2,
+              "reason": "Fiebre"
+            }
+          ],
+          "against": [],
+          "reasoning": "Infección necrosante perineal.",
+          "suggested_test": "Desbridamiento urgente."
+        },
+        {
+          "id": "cg_pi_piom",
+          "name": "Piomiositis o absceso profundo",
+          "kind": "cant_miss",
+          "base": 1.2,
+          "supports": [
+            {
+              "finding": "dolor_articular",
+              "weight": 0.6,
+              "reason": "Dolor profundo"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.0,
+              "reason": "Fiebre"
+            }
+          ],
+          "against": [],
+          "reasoning": "Dolor profundo con pocos signos cutáneos.",
+          "suggested_test": "Imagen y drenaje."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-CG-PI-NEC",
+          "label": "Sospecha de infección necrosante",
+          "findings": [
+            "dolor_desproporcionado_piel",
+            "crepitacion",
+            "ampollas_piel",
+            "progresion_rapida_piel"
+          ],
+          "reason": "La demora aumenta la mortalidad.",
+          "action": "Antibiótico de amplio espectro y remisión quirúrgica inmediata.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-CG-PI-SEP",
+          "label": "Infección de piel con choque",
+          "findings": [
+            "hipotension",
+            "shock"
+          ],
+          "reason": "Sepsis.",
+          "action": "Reanimación, antibiótico y traslado.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "lrinec",
+          "reason": "LRINEC solo como apoyo. Un valor bajo no descarta fascitis. Opcional.",
+          "when": [
+            "dolor_desproporcionado_piel",
+            "progresion_rapida_piel",
+            "celulitis"
+          ],
+          "modules": [
+            "cirugia-general"
+          ]
+        }
+      ],
+      "questions": [
+        "¿El dolor es mayor que lo que se ve en la piel?",
+        "¿Avanza en horas?",
+        "¿Hay ampollas, necrosis o crepitación?",
+        "¿Hay diabetes o inmunosupresión?"
+      ],
+      "management": {
+        "now": [
+          "Marcar el borde, signos vitales y analgesia.",
+          "Absceso: drenaje. Celulitis: antibiótico según protocolo local.",
+          "Sospecha necrosante: no esperar el LRINEC. WSES 2018: control de foco lo antes posible, al menos dentro de 12 h si la sospecha es alta; incluir un antitoxina como clindamicina en el esquema empírico, ajustado al protocolo local."
+        ],
+        "refer": [
+          "Remita sospecha necrosante, Fournier, sepsis o progresión rápida.",
+          "En primer nivel no hay desbridamiento: el traslado es urgente."
+        ],
+        "workup_basic": [
+          "Inspección completa, incluido periné",
+          "Marcar bordes y hora"
+        ],
+        "workup_lab": [
+          "Hemograma, PCR, sodio, creatinina, glucosa, CPK si hay sospecha necrosante"
+        ],
+        "workup_imaging": [
+          "La imagen no debe retrasar la cirugía si la sospecha es alta"
+        ],
+        "level1": [
+          "En primer nivel: vía venosa si hay vómito o sospecha quirúrgica, nada por boca, analgesia y traslado. No espere tomografía para remitir un abdomen quirúrgico."
+        ],
+        "level4": [
+          "En cuarto nivel: imagen, quirófano y cuidado intensivo según el síndrome. Documente tiempos de antibiótico y de control de foco."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "2018 WSES/SIS-E consensus conference: recommendations for the management of skin and soft-tissue infections",
+          "organizacion": "WSES / SIS-E",
+          "anio": 2018,
+          "url": "https://wjes.biomedcentral.com/articles/10.1186/s13017-018-0219-9",
+          "licencia": "CC BY 4.0 (síntesis original con atribución)",
+          "version": "2018"
+        }
+      ],
+      "fields": []
+    },
+    {
+      "id": "cg_perianal",
+      "label": "Dolor o masa perianal",
+      "synonyms": [
+        "absceso perianal",
+        "dolor perianal",
+        "fistula anal",
+        "fístula anal",
+        "dolor anal"
+      ],
+      "modules": [
+        "cirugia-general"
+      ],
+      "module_exclusive": true,
+      "differentials": [
+        {
+          "id": "cg_pe_absc",
+          "name": "Absceso perianal",
+          "kind": "cant_miss",
+          "base": 3.0,
+          "supports": [
+            {
+              "finding": "dolor_anal",
+              "weight": 2.4,
+              "reason": "Dolor anal"
+            },
+            {
+              "finding": "masa_perianal",
+              "weight": 2.4,
+              "reason": "Masa perianal"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.0,
+              "reason": "Fiebre"
+            }
+          ],
+          "against": [],
+          "reasoning": "Dolor continuo perianal con masa.",
+          "suggested_test": "ASCRS 2022: drenaje pronto. Antibiótico si hay celulitis, signos sistémicos o inmunosupresión."
+        },
+        {
+          "id": "cg_pe_fist",
+          "name": "Fístula anal",
+          "kind": "common",
+          "base": 1.8,
+          "supports": [
+            {
+              "finding": "secrecion_anal",
+              "weight": 2.4,
+              "reason": "Secreción"
+            },
+            {
+              "finding": "dolor_anal",
+              "weight": 1.0,
+              "reason": "Dolor"
+            }
+          ],
+          "against": [],
+          "reasoning": "Supuración recurrente tras absceso.",
+          "suggested_test": "Valoración por cirugía; no fistulotomía en urgencias si el trayecto es complejo."
+        },
+        {
+          "id": "cg_pe_fis",
+          "name": "Fisura anal",
+          "kind": "common",
+          "base": 1.8,
+          "supports": [
+            {
+              "finding": "dolor_anal",
+              "weight": 2.0,
+              "reason": "Dolor al obrar"
+            },
+            {
+              "finding": "rectorragia_escasa",
+              "weight": 1.4,
+              "reason": "Sangrado escaso"
+            }
+          ],
+          "against": [],
+          "reasoning": "Dolor al paso de la deposición.",
+          "suggested_test": "Medidas locales; descartar absceso si el dolor es continuo."
+        },
+        {
+          "id": "cg_pe_hemo",
+          "name": "Trombosis hemorroidal",
+          "kind": "common",
+          "base": 1.6,
+          "supports": [
+            {
+              "finding": "dolor_anal",
+              "weight": 1.6,
+              "reason": "Dolor"
+            },
+            {
+              "finding": "masa_perianal",
+              "weight": 1.4,
+              "reason": "Nódulo"
+            }
+          ],
+          "against": [],
+          "reasoning": "Nódulo doloroso en el margen.",
+          "suggested_test": "Examen; cirugía si es aguda y muy dolorosa."
+        },
+        {
+          "id": "cg_pe_four",
+          "name": "Gangrena de Fournier",
+          "kind": "cant_miss",
+          "base": 1.5,
+          "supports": [
+            {
+              "finding": "crepitacion",
+              "weight": 2.2,
+              "reason": "Crepitación"
+            },
+            {
+              "finding": "progresion_rapida_piel",
+              "weight": 1.8,
+              "reason": "Progresión"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.4,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "dolor_desproporcionado_piel",
+              "weight": 1.6,
+              "reason": "Dolor desproporcionado"
+            }
+          ],
+          "against": [],
+          "reasoning": "Infección necrosante perineal.",
+          "suggested_test": "Cirugía inmediata."
+        },
+        {
+          "id": "cg_pe_crohn",
+          "name": "Enfermedad de Crohn perianal",
+          "kind": "common",
+          "base": 1.1,
+          "supports": [
+            {
+              "finding": "diarrea",
+              "weight": 1.2,
+              "reason": "Diarrea"
+            },
+            {
+              "finding": "secrecion_anal",
+              "weight": 1.2,
+              "reason": "Fístulas múltiples"
+            }
+          ],
+          "against": [],
+          "reasoning": "Fístulas complejas o recidivantes.",
+          "suggested_test": "Remisión a coloproctología."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-CG-PE-FOUR",
+          "label": "Dolor perianal con signos de infección necrosante",
+          "findings": [
+            "crepitacion",
+            "progresion_rapida_piel",
+            "ampollas_piel"
+          ],
+          "reason": "Fournier.",
+          "action": "Antibiótico y desbridamiento urgente.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-CG-PE-SEP",
+          "label": "Absceso perianal con fiebre o inmunosupresión",
+          "findings": [
+            "fiebre",
+            "inmunosupresion"
+          ],
+          "reason": "Puede extenderse.",
+          "action": "Drenaje y antibiótico; no tratar solo con antibiótico.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [],
+      "questions": [
+        "¿El dolor es continuo o solo al obrar?",
+        "¿Hay masa, pus o fiebre?",
+        "¿Hay diabetes o inmunosupresión?",
+        "¿El enrojecimiento avanza rápido?"
+      ],
+      "management": {
+        "now": [
+          "Examen perianal. El absceso se drena; el antibiótico solo no lo resuelve.",
+          "ASCRS 2022: antibiótico si hay celulitis, signos sistémicos o inmunosupresión.",
+          "Analgesia y reevaluación."
+        ],
+        "refer": [
+          "Remita absceso si no puede drenarse en el nivel, y toda sospecha de Fournier de inmediato.",
+          "En primer nivel, un absceso fluctuante puede drenarse si hay capacidad; si no, traslado el mismo día."
+        ],
+        "workup_basic": [
+          "Inspección y tacto si se tolera"
+        ],
+        "workup_lab": [
+          "Glucemia y hemograma si hay fiebre o diabetes"
+        ],
+        "workup_imaging": [
+          "Imagen solo si el absceso es oculto, recidivante o hay Crohn"
+        ],
+        "level1": [
+          "En primer nivel: vía venosa si hay vómito o sospecha quirúrgica, nada por boca, analgesia y traslado. No espere tomografía para remitir un abdomen quirúrgico."
+        ],
+        "level4": [
+          "En cuarto nivel: imagen, quirófano y cuidado intensivo según el síndrome. Documente tiempos de antibiótico y de control de foco."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "ASCRS Clinical Practice Guidelines for the Management of Anorectal Abscess, Fistula-in-Ano, and Rectovaginal Fistula",
+          "organizacion": "American Society of Colon and Rectal Surgeons",
+          "anio": 2022,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35732009/",
+          "licencia": "Referencia bibliográfica (síntesis original)",
+          "version": "2022"
+        },
+        {
+          "nombre": "2018 WSES/SIS-E consensus conference: recommendations for the management of skin and soft-tissue infections",
+          "organizacion": "WSES / SIS-E",
+          "anio": 2018,
+          "url": "https://wjes.biomedcentral.com/articles/10.1186/s13017-018-0219-9",
+          "licencia": "CC BY 4.0 (síntesis original con atribución)",
+          "version": "2018"
+        }
+      ],
+      "fields": []
+    },
+    {
+      "id": "cg_isquemia",
+      "label": "Isquemia aguda de miembro",
+      "synonyms": [
+        "isquemia de miembro",
+        "pierna fria",
+        "pie frio",
+        "miembro frio",
+        "isquemia aguda"
+      ],
+      "modules": [
+        "cirugia-general"
+      ],
+      "module_exclusive": true,
+      "differentials": [
+        {
+          "id": "cg_is_emb",
+          "name": "Embolia arterial",
+          "kind": "cant_miss",
+          "base": 2.6,
+          "supports": [
+            {
+              "finding": "miembro_frio",
+              "weight": 2.4,
+              "reason": "Miembro frío"
+            },
+            {
+              "finding": "sin_pulsos_miembro",
+              "weight": 2.2,
+              "reason": "Sin pulsos"
+            },
+            {
+              "finding": "fibrilacion_conocida",
+              "weight": 1.6,
+              "reason": "Fibrilación"
+            },
+            {
+              "finding": "isquemia_miembro",
+              "weight": 2.0,
+              "reason": "Isquemia"
+            }
+          ],
+          "against": [],
+          "reasoning": "Inicio súbito, miembro frío y sin pulso.",
+          "suggested_test": "ESVS 2020: Rutherford, heparina y revascularización según grado."
+        },
+        {
+          "id": "cg_is_tromb",
+          "name": "Trombosis sobre arteria enferma",
+          "kind": "cant_miss",
+          "base": 1.8,
+          "supports": [
+            {
+              "finding": "miembro_frio",
+              "weight": 1.8,
+              "reason": "Miembro frío"
+            },
+            {
+              "finding": "claudicacion_previa",
+              "weight": 1.4,
+              "reason": "Claudicación previa"
+            },
+            {
+              "finding": "tabaquismo",
+              "weight": 1.0,
+              "reason": "Tabaquismo"
+            }
+          ],
+          "against": [],
+          "reasoning": "Antecedente de claudicación.",
+          "suggested_test": "Valoración vascular urgente."
+        },
+        {
+          "id": "cg_is_traum",
+          "name": "Lesión arterial traumática",
+          "kind": "cant_miss",
+          "base": 1.5,
+          "supports": [
+            {
+              "finding": "trauma",
+              "weight": 1.4,
+              "reason": "Trauma"
+            },
+            {
+              "finding": "sin_pulsos_miembro",
+              "weight": 2.0,
+              "reason": "Sin pulsos"
+            },
+            {
+              "finding": "sangrado_externo",
+              "weight": 1.2,
+              "reason": "Sangrado"
+            }
+          ],
+          "against": [],
+          "reasoning": "Trauma con isquemia.",
+          "suggested_test": "Control de hemorragia y cirugía vascular."
+        },
+        {
+          "id": "cg_is_tvp",
+          "name": "Trombosis venosa",
+          "kind": "common",
+          "base": 1.3,
+          "supports": [
+            {
+              "finding": "edema_unilateral",
+              "weight": 2.0,
+              "reason": "Edema unilateral"
+            },
+            {
+              "finding": "tvp_signos",
+              "weight": 1.6,
+              "reason": "Pantorrilla"
+            }
+          ],
+          "against": [
+            {
+              "finding": "miembro_frio",
+              "weight": 1.4,
+              "reason": "El miembro frío sin pulso no es TVP"
+            }
+          ],
+          "reasoning": "Pierna hinchada y caliente, con pulsos.",
+          "suggested_test": "Doppler venoso."
+        },
+        {
+          "id": "cg_is_comp",
+          "name": "Síndrome compartimental",
+          "kind": "cant_miss",
+          "base": 1.5,
+          "supports": [
+            {
+              "finding": "sindrome_compartimental",
+              "weight": 2.4,
+              "reason": "Dolor desproporcionado"
+            },
+            {
+              "finding": "parestesias_miembro",
+              "weight": 1.6,
+              "reason": "Parestesias"
+            }
+          ],
+          "against": [],
+          "reasoning": "Dolor con estiramiento pasivo tras trauma o reperfusión.",
+          "suggested_test": "Fasciotomía; no esperar a perder el pulso."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-CG-IS-MIEM",
+          "label": "Miembro frío sin pulsos",
+          "findings": [
+            "miembro_frio",
+            "sin_pulsos_miembro",
+            "isquemia_miembro"
+          ],
+          "reason": "Amenaza de pérdida del miembro.",
+          "action": "Heparina si no hay contraindicación y traslado vascular inmediato.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-CG-IS-COMP",
+          "label": "Síndrome compartimental",
+          "findings": [
+            "sindrome_compartimental"
+          ],
+          "reason": "La pérdida del pulso es tardía.",
+          "action": "Remisión para fasciotomía.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "rutherford",
+          "reason": "Rutherford si ya se exploró sensibilidad, motor y Doppler. Opcional.",
+          "when": [
+            "miembro_frio",
+            "sin_pulsos_miembro"
+          ],
+          "modules": [
+            "cirugia-general"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Desde cuándo está frío o sin pulso?",
+        "¿Puede mover los dedos y siente el pie?",
+        "¿Hay fibrilación auricular?",
+        "¿Hubo trauma?"
+      ],
+      "management": {
+        "now": [
+          "Comparar pulsos, temperatura, sensibilidad y movimiento.",
+          "ESVS 2020: heparina no fraccionada si no hay contraindicación, mientras se organiza la revascularización. El bolo citado es 5000 UI o 70–100 UI/kg, luego infusión según protocolo.",
+          "No elevar el miembro; analgesia."
+        ],
+        "refer": [
+          "Remita de inmediato isquemia aguda. El grado IIb requiere revascularización de emergencia; el III suele ir a amputación.",
+          "En primer nivel no hay cirugía vascular: heparinizar según protocolo y trasladar."
+        ],
+        "workup_basic": [
+          "Pulsos y Doppler si hay",
+          "Sensibilidad y fuerza"
+        ],
+        "workup_lab": [
+          "Hemograma, creatinina, tiempos de coagulación"
+        ],
+        "workup_imaging": [
+          "Angio-TC o arteriografía en el centro receptor, sin demorar el traslado"
+        ],
+        "level1": [
+          "En primer nivel: vía venosa si hay vómito o sospecha quirúrgica, nada por boca, analgesia y traslado. No espere tomografía para remitir un abdomen quirúrgico."
+        ],
+        "level4": [
+          "En cuarto nivel: imagen, quirófano y cuidado intensivo según el síndrome. Documente tiempos de antibiótico y de control de foco."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "ESVS 2020 Clinical Practice Guidelines on the Management of Acute Limb Ischaemia",
+          "organizacion": "European Society for Vascular Surgery",
+          "anio": 2020,
+          "url": "https://www.ejves.com/article/S1078-5884(19)31515-1/fulltext",
+          "licencia": "Referencia bibliográfica (síntesis original)",
+          "version": "2020"
+        }
+      ],
+      "fields": []
+    },
+    {
+      "id": "cg_alarma_oncologica",
+      "label": "Síntomas de alarma oncológica digestiva o de mama",
+      "synonyms": [
+        "masa abdominal",
+        "ictericia obstructiva",
+        "cambio del habito intestinal",
+        "nodulo mamario",
+        "disfagia progresiva"
+      ],
+      "modules": [
+        "cirugia-general"
+      ],
+      "module_exclusive": true,
+      "differentials": [
+        {
+          "id": "cg_on_colon",
+          "name": "Cáncer colorrectal",
+          "kind": "cant_miss",
+          "base": 2.4,
+          "supports": [
+            {
+              "finding": "cambio_habito",
+              "weight": 2.0,
+              "reason": "Cambio del hábito"
+            },
+            {
+              "finding": "rectorragia_escasa",
+              "weight": 1.6,
+              "reason": "Rectorragia"
+            },
+            {
+              "finding": "anemia",
+              "weight": 1.6,
+              "reason": "Anemia"
+            },
+            {
+              "finding": "masa_abdominal",
+              "weight": 1.4,
+              "reason": "Masa"
+            },
+            {
+              "finding": "perdida_peso_alarma",
+              "weight": 1.4,
+              "reason": "Pérdida de peso"
+            }
+          ],
+          "against": [],
+          "reasoning": "Sangrado, anemia o cambio del hábito en adulto.",
+          "suggested_test": "Colonoscopia. Obstrucción o perforación es urgencia."
+        },
+        {
+          "id": "cg_on_panc",
+          "name": "Tumor periampular o de páncreas",
+          "kind": "cant_miss",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "ictericia",
+              "weight": 2.2,
+              "reason": "Ictericia indolora"
+            },
+            {
+              "finding": "coluria",
+              "weight": 1.2,
+              "reason": "Coluria"
+            },
+            {
+              "finding": "perdida_peso_alarma",
+              "weight": 1.4,
+              "reason": "Pérdida de peso"
+            },
+            {
+              "finding": "prurito",
+              "weight": 1.0,
+              "reason": "Prurito"
+            }
+          ],
+          "against": [],
+          "reasoning": "Ictericia obstructiva sin dolor.",
+          "suggested_test": "Ecografía y pruebas hepáticas; remisión."
+        },
+        {
+          "id": "cg_on_gastr",
+          "name": "Cáncer gástrico",
+          "kind": "cant_miss",
+          "base": 1.6,
+          "supports": [
+            {
+              "finding": "disfagia",
+              "weight": 1.2,
+              "reason": "Disfagia"
+            },
+            {
+              "finding": "epigastrio",
+              "weight": 1.2,
+              "reason": "Epigastrio"
+            },
+            {
+              "finding": "perdida_peso_alarma",
+              "weight": 1.6,
+              "reason": "Pérdida de peso"
+            },
+            {
+              "finding": "anemia",
+              "weight": 1.2,
+              "reason": "Anemia"
+            }
+          ],
+          "against": [],
+          "reasoning": "Dispepsia nueva con alarma en adulto.",
+          "suggested_test": "Endoscopia."
+        },
+        {
+          "id": "cg_on_mama",
+          "name": "Nódulo mamario sospechoso",
+          "kind": "cant_miss",
+          "base": 1.8,
+          "supports": [
+            {
+              "finding": "masa_mama",
+              "weight": 2.6,
+              "reason": "Nódulo mamario"
+            },
+            {
+              "finding": "masa",
+              "weight": 1.0,
+              "reason": "Masa"
+            }
+          ],
+          "against": [],
+          "reasoning": "Nódulo nuevo.",
+          "suggested_test": "Examen, imagen según edad y biopsia; no tranquilizar sin estudio."
+        },
+        {
+          "id": "cg_on_obstr",
+          "name": "Obstrucción maligna",
+          "kind": "cant_miss",
+          "base": 1.5,
+          "supports": [
+            {
+              "finding": "distension",
+              "weight": 1.6,
+              "reason": "Distensión"
+            },
+            {
+              "finding": "no_gases",
+              "weight": 1.6,
+              "reason": "Cierre intestinal"
+            },
+            {
+              "finding": "vomito",
+              "weight": 1.0,
+              "reason": "Vómito"
+            }
+          ],
+          "against": [],
+          "reasoning": "Cáncer de colon que debuta obstruido.",
+          "suggested_test": "Sonda, líquidos y cirugía."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-CG-ON-ICT",
+          "label": "Ictericia obstructiva",
+          "findings": [
+            "ictericia",
+            "coluria"
+          ],
+          "reason": "Puede ser tumor o cálculo; si hay fiebre es colangitis.",
+          "action": "Pruebas hepáticas, ecografía y remisión.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-CG-ON-OBST",
+          "label": "Obstrucción intestinal",
+          "findings": [
+            "no_gases",
+            "distension",
+            "vomito_fecaloide"
+          ],
+          "reason": "Puede ser cáncer de colon.",
+          "action": "Nada por boca y remisión.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [],
+      "questions": [
+        "¿Hay pérdida de peso, anemia o sangrado?",
+        "¿La ictericia duele o es indolora?",
+        "¿El nódulo mamario es nuevo?",
+        "¿Hay vómito y cierre intestinal?"
+      ],
+      "management": {
+        "now": [
+          "No atribuir rectorragia del adulto solo a hemorroides si hay anemia o cambio del hábito.",
+          "Ictericia: buscar fiebre, que cambia la prioridad a colangitis.",
+          "Explicar que la confirmación requiere estudio y que esto no es un diagnóstico."
+        ],
+        "refer": [
+          "Remita ictericia obstructiva, disfagia progresiva, masa, anemia con sangrado o nódulo mamario sospechoso.",
+          "Si hay obstrucción, perforación o colangitis, la remisión es urgente."
+        ],
+        "workup_basic": [
+          "Examen abdominal, tacto rectal y examen mamario si aplica"
+        ],
+        "workup_lab": [
+          "Hemograma, pruebas hepáticas"
+        ],
+        "workup_imaging": [
+          "Ecografía",
+          "Endoscopia o colonoscopia en el nivel correspondiente"
+        ],
+        "level1": [
+          "En primer nivel: vía venosa si hay vómito o sospecha quirúrgica, nada por boca, analgesia y traslado. No espere tomografía para remitir un abdomen quirúrgico."
+        ],
+        "level4": [
+          "En cuarto nivel: imagen, quirófano y cuidado intensivo según el síndrome. Documente tiempos de antibiótico y de control de foco."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "2020 update of the WSES guidelines for the management of acute colonic diverticulitis in the emergency setting",
+          "organizacion": "World Society of Emergency Surgery",
+          "anio": 2020,
+          "url": "https://wjes.biomedcentral.com/articles/10.1186/s13017-020-00313-4",
+          "licencia": "CC BY 4.0 (síntesis original con atribución)",
+          "version": "2020"
+        }
+      ],
+      "fields": []
+    },
+    {
+      "id": "cg_preoperatorio",
+      "label": "Valoración preoperatoria",
+      "synonyms": [
+        "valoracion preoperatoria",
+        "valoración preoperatoria",
+        "prequirurgico",
+        "prequirúrgico",
+        "cirugia programada"
+      ],
+      "modules": [
+        "cirugia-general"
+      ],
+      "module_exclusive": true,
+      "differentials": [
+        {
+          "id": "cg_pr_apto",
+          "name": "Riesgo perioperatorio bajo a moderado",
+          "kind": "common",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "ayuno_preop",
+              "weight": 1.6,
+              "reason": "Valoración preoperatoria"
+            }
+          ],
+          "against": [],
+          "reasoning": "Evaluación antes de cirugía.",
+          "suggested_test": "ASA, capacidad funcional y RCRI si es cirugía mayor."
+        },
+        {
+          "id": "cg_pr_card",
+          "name": "Riesgo cardíaco elevado",
+          "kind": "cant_miss",
+          "base": 1.8,
+          "supports": [
+            {
+              "finding": "antecedente_ic",
+              "weight": 1.6,
+              "reason": "Falla cardíaca"
+            },
+            {
+              "finding": "dolor_toracico",
+              "weight": 1.4,
+              "reason": "Dolor torácico"
+            }
+          ],
+          "against": [],
+          "reasoning": "Cardiopatía o cirugía de alto riesgo.",
+          "suggested_test": "RCRI opcional; no pedir pruebas que no cambien la conducta."
+        },
+        {
+          "id": "cg_pr_aco",
+          "name": "Anticoagulación perioperatoria",
+          "kind": "cant_miss",
+          "base": 1.6,
+          "supports": [
+            {
+              "finding": "anticoagulado",
+              "weight": 2.4,
+              "reason": "Anticoagulado"
+            },
+            {
+              "finding": "anticoagulacion",
+              "weight": 2.0,
+              "reason": "Anticoagulación"
+            }
+          ],
+          "against": [],
+          "reasoning": "Hay que planear suspensión y puente según el fármaco y el riesgo.",
+          "suggested_test": "Conciliar medicamentos; no suspender sin plan."
+        },
+        {
+          "id": "cg_pr_inf",
+          "name": "Infección activa que cambia el momento quirúrgico",
+          "kind": "common",
+          "base": 1.3,
+          "supports": [
+            {
+              "finding": "fiebre",
+              "weight": 1.6,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "tos",
+              "weight": 1.0,
+              "reason": "Tos"
+            }
+          ],
+          "against": [],
+          "reasoning": "Infección no controlada.",
+          "suggested_test": "Tratar la infección antes de cirugía electiva."
+        },
+        {
+          "id": "cg_pr_via",
+          "name": "Riesgo de vía aérea o aspiración",
+          "kind": "cant_miss",
+          "base": 1.2,
+          "supports": [
+            {
+              "finding": "ayuno_preop",
+              "weight": 0.8,
+              "reason": "Preoperatorio"
+            }
+          ],
+          "against": [],
+          "reasoning": "Ayuno y vía aérea los define anestesia.",
+          "suggested_test": "Remitir a valoración anestésica."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-CG-PR-INEST",
+          "label": "Paciente inestable antes de cirugía electiva",
+          "findings": [
+            "hipotension",
+            "dolor_toracico",
+            "disnea"
+          ],
+          "reason": "No es candidato a cirugía electiva en ese momento.",
+          "action": "Estabilizar y reprogramar.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "asa",
+          "reason": "ASA la asigna el clínico. Opcional.",
+          "when": [
+            "siempre"
+          ],
+          "modules": [
+            "cirugia-general"
+          ]
+        },
+        {
+          "id": "rcri",
+          "reason": "RCRI en cirugía no cardíaca mayor. Opcional.",
+          "when": [
+            "siempre"
+          ],
+          "modules": [
+            "cirugia-general"
+          ]
+        },
+        {
+          "id": "caprini",
+          "reason": "Caprini para riesgo de trombosis. Opcional.",
+          "when": [
+            "siempre"
+          ],
+          "modules": [
+            "cirugia-general"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Qué cirugía y es urgente o electiva?",
+        "¿Qué enfermedades y medicamentos tiene?",
+        "¿Puede subir dos pisos sin detenerse?",
+        "¿Toma anticoagulante o antiagregante?"
+      ],
+      "management": {
+        "now": [
+          "Registrar ASA, alergias, ayuno y medicamentos.",
+          "Profilaxis antibiótica: ASHP/IDSA/SIS/SHEA 2013, cefazolina 2 g IV dentro de los 60 min previos a la incisión, 3 g si pesa ≥ 120 kg; en niños 30 mg/kg. Redosificar cefazolina a las 4 h. No prolongar más de 24 h. Ajustar al protocolo local y a la resistencia.",
+          "Caprini orienta profilaxis de trombosis; el sangrado puede contraindicar heparina.",
+          "ERAS de laparotomía de urgencia: reanimar desde el ingreso y control de foco pronto."
+        ],
+        "refer": [
+          "Remita a anestesia si ASA III–IV, vía aérea difícil, cardiopatía inestable o anticoagulación compleja.",
+          "En primer nivel la cirugía mayor no se realiza: complete lo posible y remita."
+        ],
+        "workup_basic": [
+          "Signos vitales, peso y capacidad funcional",
+          "Lista de medicamentos"
+        ],
+        "workup_lab": [
+          "Hemograma, creatinina y glucemia según la cirugía",
+          "Prueba de embarazo si aplica"
+        ],
+        "workup_imaging": [
+          "Electrocardiograma según edad, riesgo y tipo de cirugía"
+        ],
+        "level1": [
+          "En primer nivel: vía venosa si hay vómito o sospecha quirúrgica, nada por boca, analgesia y traslado. No espere tomografía para remitir un abdomen quirúrgico."
+        ],
+        "level4": [
+          "En cuarto nivel: imagen, quirófano y cuidado intensivo según el síndrome. Documente tiempos de antibiótico y de control de foco."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "ASA Physical Status Classification System",
+          "organizacion": "American Society of Anesthesiologists",
+          "anio": 2020,
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441940/",
+          "licencia": "Referencia bibliográfica (síntesis original)",
+          "version": "enmienda 13 de diciembre de 2020"
+        },
+        {
+          "nombre": "Derivation and prospective validation of a simple index for prediction of cardiac risk of major noncardiac surgery",
+          "organizacion": "Lee TH et al., Circulation",
+          "anio": 1999,
+          "url": "https://www.ahajournals.org/doi/10.1161/01.CIR.100.10.1043",
+          "licencia": "Referencia bibliográfica (síntesis original)",
+          "version": "1999"
+        },
+        {
+          "nombre": "Thrombosis risk assessment as a guide to quality patient care (Caprini RAM)",
+          "organizacion": "Caprini JA, Disease-a-Month",
+          "anio": 2005,
+          "url": "https://www.health.qld.gov.au/__data/assets/pdf_file/0028/1445905/caprini-prediction-score-for-risk-vte.pdf",
+          "licencia": "Referencia bibliográfica (síntesis original; tabla de dominio institucional que reproduce Caprini 2005)",
+          "version": "2005"
+        },
+        {
+          "nombre": "Clinical practice guidelines for antimicrobial prophylaxis in surgery",
+          "organizacion": "ASHP / IDSA / SIS / SHEA",
+          "anio": 2013,
+          "url": "https://www.idsociety.org/practice-guideline/antimicrobial-prophylaxis-in-surgery/",
+          "licencia": "Referencia bibliográfica (síntesis original)",
+          "version": "2013"
+        },
+        {
+          "nombre": "ERAS Society recommendations for emergency laparotomy, part 1 preoperative",
+          "organizacion": "ERAS Society",
+          "anio": 2021,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8026421/",
+          "licencia": "CC BY 4.0 (síntesis original con atribución)",
+          "version": "2021"
+        }
+      ],
+      "fields": []
+    },
+    {
+      "id": "cg_postoperatorio",
+      "label": "Complicación postoperatoria",
+      "synonyms": [
+        "complicacion postoperatoria",
+        "complicación postoperatoria",
+        "fiebre postoperatoria",
+        "dolor de herida",
+        "postoperatorio"
+      ],
+      "modules": [
+        "cirugia-general"
+      ],
+      "module_exclusive": true,
+      "differentials": [
+        {
+          "id": "cg_po_iso",
+          "name": "Infección del sitio operatorio",
+          "kind": "common",
+          "base": 2.4,
+          "supports": [
+            {
+              "finding": "herida_qx",
+              "weight": 1.8,
+              "reason": "Herida"
+            },
+            {
+              "finding": "drenaje_purulento",
+              "weight": 2.2,
+              "reason": "Pus"
+            },
+            {
+              "finding": "fiebre_postop",
+              "weight": 1.4,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.0,
+              "reason": "Fiebre"
+            }
+          ],
+          "against": [],
+          "reasoning": "Eritema, pus o dehiscencia.",
+          "suggested_test": "Abrir la herida si hay colección; cultivo."
+        },
+        {
+          "id": "cg_po_fuga",
+          "name": "Fuga anastomótica",
+          "kind": "cant_miss",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "cirugia_reciente",
+              "weight": 1.8,
+              "reason": "Cirugía reciente"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.4,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "dolor_abdominal",
+              "weight": 1.4,
+              "reason": "Dolor"
+            },
+            {
+              "finding": "taquicardia",
+              "weight": 1.2,
+              "reason": "Taquicardia"
+            },
+            {
+              "finding": "defensa",
+              "weight": 1.4,
+              "reason": "Defensa"
+            }
+          ],
+          "against": [],
+          "reasoning": "Deterioro entre el día 3 y 7 tras anastomosis.",
+          "suggested_test": "No atribuir a atelectasia una taquicardia persistente; imagen y cirugía."
+        },
+        {
+          "id": "cg_po_sang",
+          "name": "Sangrado postoperatorio",
+          "kind": "cant_miss",
+          "base": 1.8,
+          "supports": [
+            {
+              "finding": "hipotension",
+              "weight": 2.0,
+              "reason": "Hipotensión"
+            },
+            {
+              "finding": "taquicardia",
+              "weight": 1.4,
+              "reason": "Taquicardia"
+            },
+            {
+              "finding": "sangrado_activo",
+              "weight": 1.8,
+              "reason": "Sangrado"
+            },
+            {
+              "finding": "anemia",
+              "weight": 1.2,
+              "reason": "Caída de hemoglobina"
+            }
+          ],
+          "against": [],
+          "reasoning": "Choque o débito hemático.",
+          "suggested_test": "Reanimación y revisión quirúrgica."
+        },
+        {
+          "id": "cg_po_tep",
+          "name": "Tromboembolismo postoperatorio",
+          "kind": "cant_miss",
+          "base": 1.6,
+          "supports": [
+            {
+              "finding": "disnea",
+              "weight": 2.0,
+              "reason": "Disnea"
+            },
+            {
+              "finding": "dolor_pantorrilla_postop",
+              "weight": 1.6,
+              "reason": "Pantorrilla"
+            },
+            {
+              "finding": "dolor_toracico",
+              "weight": 1.2,
+              "reason": "Dolor torácico"
+            },
+            {
+              "finding": "hipoxia",
+              "weight": 1.2,
+              "reason": "Hipoxemia"
+            }
+          ],
+          "against": [],
+          "reasoning": "Disnea súbita tras cirugía.",
+          "suggested_test": "Oxígeno y remisión; no asumir atelectasia."
+        },
+        {
+          "id": "cg_po_ileo",
+          "name": "Íleo postoperatorio",
+          "kind": "common",
+          "base": 1.5,
+          "supports": [
+            {
+              "finding": "distension",
+              "weight": 1.6,
+              "reason": "Distensión"
+            },
+            {
+              "finding": "vomito",
+              "weight": 1.2,
+              "reason": "Vómito"
+            },
+            {
+              "finding": "rha_ausentes",
+              "weight": 1.4,
+              "reason": "Ruidos ausentes"
+            }
+          ],
+          "against": [],
+          "reasoning": "No resuelve o reaparece; descartar obstrucción mecánica y fuga.",
+          "suggested_test": "Sonda, electrolitos y reevaluación."
+        },
+        {
+          "id": "cg_po_deh",
+          "name": "Dehiscencia o evisceración",
+          "kind": "cant_miss",
+          "base": 1.5,
+          "supports": [
+            {
+              "finding": "dehiscencia",
+              "weight": 2.6,
+              "reason": "Dehiscencia"
+            },
+            {
+              "finding": "evisceracion",
+              "weight": 2.6,
+              "reason": "Evisceración"
+            }
+          ],
+          "against": [],
+          "reasoning": "Apertura de la herida.",
+          "suggested_test": "Cubrir y reintervenir."
+        },
+        {
+          "id": "cg_po_nac",
+          "name": "Neumonía o atelectasia",
+          "kind": "common",
+          "base": 1.3,
+          "supports": [
+            {
+              "finding": "fiebre",
+              "weight": 1.0,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "tos",
+              "weight": 1.2,
+              "reason": "Tos"
+            },
+            {
+              "finding": "disnea",
+              "weight": 1.0,
+              "reason": "Disnea"
+            }
+          ],
+          "against": [],
+          "reasoning": "Complicación pulmonar.",
+          "suggested_test": "Oximetría y radiografía si hay."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-CG-PO-FUGA",
+          "label": "Sospecha de fuga o sepsis postoperatoria",
+          "findings": [
+            "fiebre",
+            "taquicardia",
+            "defensa",
+            "hipotension"
+          ],
+          "reason": "Falla en el rescate si se demora.",
+          "action": "Reanimación, antibiótico y valoración quirúrgica.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-CG-PO-EVISC",
+          "label": "Evisceración",
+          "findings": [
+            "evisceracion",
+            "dehiscencia"
+          ],
+          "reason": "Urgencia.",
+          "action": "Cubrir con compresa húmeda y trasladar.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "clavien_dindo",
+          "reason": "Clavien-Dindo clasifica la complicación ya ocurrida. Opcional.",
+          "when": [
+            "siempre"
+          ],
+          "modules": [
+            "cirugia-general"
+          ]
+        },
+        {
+          "id": "caprini",
+          "reason": "Caprini si aún no se definió profilaxis. Opcional.",
+          "when": [
+            "cirugia_reciente"
+          ],
+          "modules": [
+            "cirugia-general"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Qué día postoperatorio es?",
+        "¿Hay fiebre, taquicardia o dolor que aumenta?",
+        "¿La herida drena pus o se abrió?",
+        "¿Hay disnea o dolor de pantorrilla?"
+      ],
+      "management": {
+        "now": [
+          "Signos vitales y examen de herida, abdomen, piernas y respiración.",
+          "ERAS parte 3: vigilancia con alerta temprana para evitar falla en el rescate.",
+          "Fuga, sangrado o evisceración: nada por boca, accesos y remisión.",
+          "Clavien-Dindo sirve para clasificar, no para decidir solo."
+        ],
+        "refer": [
+          "Remita fiebre con taquicardia persistente, hipotensión, evisceración, disnea o sospecha de fuga.",
+          "En primer nivel el postoperatorio complicado se estabiliza y se devuelve al hospital que operó o a un nivel superior."
+        ],
+        "workup_basic": [
+          "Examen de herida y abdomen",
+          "Oximetría"
+        ],
+        "workup_lab": [
+          "Hemograma, PCR, creatinina",
+          "Lactato si hay deterioro"
+        ],
+        "workup_imaging": [
+          "TC si se sospecha colección o fuga y el paciente está estable"
+        ],
+        "level1": [
+          "En primer nivel: vía venosa si hay vómito o sospecha quirúrgica, nada por boca, analgesia y traslado. No espere tomografía para remitir un abdomen quirúrgico."
+        ],
+        "level4": [
+          "En cuarto nivel: imagen, quirófano y cuidado intensivo según el síndrome. Documente tiempos de antibiótico y de control de foco."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "ERAS Society consensus guidelines for emergency laparotomy, part 3",
+          "organizacion": "ERAS Society",
+          "anio": 2023,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10241556/",
+          "licencia": "CC BY 4.0 (síntesis original con atribución)",
+          "version": "2023"
+        },
+        {
+          "nombre": "Classification of surgical complications (Clavien-Dindo)",
+          "organizacion": "Dindo, Demartines, Clavien, Annals of Surgery",
+          "anio": 2004,
+          "url": "https://journals.lww.com/annalsofsurgery/",
+          "licencia": "Referencia bibliográfica (síntesis original)",
+          "version": "2004"
+        },
+        {
+          "nombre": "Thrombosis risk assessment as a guide to quality patient care (Caprini RAM)",
+          "organizacion": "Caprini JA, Disease-a-Month",
+          "anio": 2005,
+          "url": "https://www.health.qld.gov.au/__data/assets/pdf_file/0028/1445905/caprini-prediction-score-for-risk-vte.pdf",
+          "licencia": "Referencia bibliográfica (síntesis original; tabla de dominio institucional que reproduce Caprini 2005)",
+          "version": "2005"
+        }
+      ],
+      "fields": []
+    },
+    {
+      "id": "cg_perforacion",
+      "label": "Sospecha de perforación o peritonitis",
+      "synonyms": [
+        "ulcera perforada",
+        "víscera perforada",
+        "viscera perforada",
+        "peritonitis",
+        "abdomen en tabla"
+      ],
+      "modules": [
+        "cirugia-general"
+      ],
+      "module_exclusive": true,
+      "differentials": [
+        {
+          "id": "cg_pf_ulcera",
+          "name": "Úlcera péptica perforada",
+          "kind": "cant_miss",
+          "base": 2.8,
+          "supports": [
+            {
+              "finding": "epigastrio",
+              "weight": 1.8,
+              "reason": "Epigastrio"
+            },
+            {
+              "finding": "defensa",
+              "weight": 2.4,
+              "reason": "Defensa"
+            },
+            {
+              "finding": "rigidez_abdominal",
+              "weight": 2.2,
+              "reason": "Abdomen en tabla"
+            },
+            {
+              "finding": "aines_ulcera",
+              "weight": 1.4,
+              "reason": "AINE"
+            },
+            {
+              "finding": "dolor_abdominal_intenso",
+              "weight": 1.4,
+              "reason": "Dolor súbito"
+            }
+          ],
+          "against": [],
+          "reasoning": "Dolor súbito y abdomen en tabla.",
+          "suggested_test": "Nada por boca, sonda, antibiótico y cirugía. WSES 2020 desaconseja manejo no operatorio de rutina."
+        },
+        {
+          "id": "cg_pf_ap",
+          "name": "Apendicitis perforada",
+          "kind": "cant_miss",
+          "base": 1.6,
+          "supports": [
+            {
+              "finding": "fid",
+              "weight": 1.8,
+              "reason": "FID"
+            },
+            {
+              "finding": "defensa",
+              "weight": 1.6,
+              "reason": "Defensa"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.2,
+              "reason": "Fiebre"
+            }
+          ],
+          "against": [],
+          "reasoning": "Peritonismo en FID.",
+          "suggested_test": "Cirugía."
+        },
+        {
+          "id": "cg_pf_div",
+          "name": "Diverticulitis perforada",
+          "kind": "cant_miss",
+          "base": 1.6,
+          "supports": [
+            {
+              "finding": "fii",
+              "weight": 1.8,
+              "reason": "FII"
+            },
+            {
+              "finding": "defensa",
+              "weight": 1.8,
+              "reason": "Defensa"
+            }
+          ],
+          "against": [],
+          "reasoning": "Peritonitis de origen izquierdo.",
+          "suggested_test": "Cirugía."
+        },
+        {
+          "id": "cg_pf_isq",
+          "name": "Isquemia mesentérica",
+          "kind": "cant_miss",
+          "base": 1.5,
+          "supports": [
+            {
+              "finding": "dolor_desproporcionado_abd",
+              "weight": 2.4,
+              "reason": "Dolor desproporcionado"
+            },
+            {
+              "finding": "fibrilacion_conocida",
+              "weight": 1.2,
+              "reason": "Fibrilación"
+            }
+          ],
+          "against": [],
+          "reasoning": "Al inicio el examen puede ser pobre; luego hay peritonitis.",
+          "suggested_test": "Angio-TC sin demora; cada 6 h de retraso duplica la mortalidad según WSES 2022."
+        },
+        {
+          "id": "cg_pf_aaa",
+          "name": "Aneurisma roto",
+          "kind": "cant_miss",
+          "base": 1.3,
+          "supports": [
+            {
+              "finding": "masa_pulsatil",
+              "weight": 2.6,
+              "reason": "Masa pulsátil"
+            },
+            {
+              "finding": "hipotension",
+              "weight": 2.0,
+              "reason": "Hipotensión"
+            },
+            {
+              "finding": "dolor_lumbar",
+              "weight": 1.2,
+              "reason": "Dolor lumbar"
+            },
+            {
+              "finding": "edad_mayor_50",
+              "weight": 1.0,
+              "reason": "Edad"
+            }
+          ],
+          "against": [],
+          "reasoning": "Dolor, hipotensión y masa.",
+          "suggested_test": "Traslado vascular inmediato; no TC si está inestable."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-CG-PF-TABLA",
+          "label": "Abdomen en tabla o peritonitis",
+          "findings": [
+            "defensa",
+            "rigidez_abdominal",
+            "rebote"
+          ],
+          "reason": "Víscera perforada u otra catástrofe.",
+          "action": "Nada por boca, accesos, antibiótico si hay sepsis y quirófano.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-CG-PF-AAA",
+          "label": "Sospecha de aneurisma roto",
+          "findings": [
+            "masa_pulsatil",
+            "hipotension"
+          ],
+          "reason": "Mortalidad alta.",
+          "action": "Traslado inmediato; no demorar por estudios.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "qsofa",
+          "reason": "qSOFA si hay sospecha de sepsis. Opcional.",
+          "when": [
+            "fiebre",
+            "hipotension"
+          ],
+          "modules": [
+            "cirugia-general"
+          ]
+        }
+      ],
+      "questions": [
+        "¿El dolor empezó de golpe?",
+        "¿El abdomen está rígido?",
+        "¿Toma AINE o tiene úlcera?",
+        "¿Hay masa pulsátil o hipotensión?"
+      ],
+      "management": {
+        "now": [
+          "Nada por boca, dos accesos, cristaloides y sonda nasogástrica.",
+          "Antibiótico temprano si hay peritonitis o sepsis, según protocolo local.",
+          "WSES 2020: la perforación de úlcera se opera; el manejo no operatorio solo cabe en casos muy seleccionados, sellados, sin peritonitis ni sepsis.",
+          "Cada hora de demora empeora la supervivencia."
+        ],
+        "refer": [
+          "Remita de inmediato abdomen en tabla, sepsis o sospecha de aneurisma.",
+          "En primer nivel no hay quirófano: estabilice y traslade."
+        ],
+        "workup_basic": [
+          "Examen abdominal",
+          "Signos vitales"
+        ],
+        "workup_lab": [
+          "Hemograma, lactato, creatinina"
+        ],
+        "workup_imaging": [
+          "Radiografía de tórax de pie si está estable",
+          "TC si el diagnóstico no es claro y no retrasa la cirugía"
+        ],
+        "level1": [
+          "En primer nivel: vía venosa si hay vómito o sospecha quirúrgica, nada por boca, analgesia y traslado. No espere tomografía para remitir un abdomen quirúrgico."
+        ],
+        "level4": [
+          "En cuarto nivel: imagen, quirófano y cuidado intensivo según el síndrome. Documente tiempos de antibiótico y de control de foco."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "Perforated and bleeding peptic ulcer: WSES guidelines",
+          "organizacion": "World Society of Emergency Surgery",
+          "anio": 2020,
+          "url": "https://wjes.biomedcentral.com/articles/10.1186/s13017-019-0283-9",
+          "licencia": "CC BY 4.0 (síntesis original con atribución)",
+          "version": "2020"
+        },
+        {
+          "nombre": "Acute mesenteric ischemia: updated guidelines of the World Society of Emergency Surgery",
+          "organizacion": "World Society of Emergency Surgery",
+          "anio": 2022,
+          "url": "https://wjes.biomedcentral.com/articles/10.1186/s13017-022-00443-x",
+          "licencia": "CC BY 4.0 (síntesis original con atribución)",
+          "version": "2022"
+        },
+        {
+          "nombre": "ERAS Society recommendations for emergency laparotomy, part 1 preoperative",
+          "organizacion": "ERAS Society",
+          "anio": 2021,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8026421/",
+          "licencia": "CC BY 4.0 (síntesis original con atribución)",
+          "version": "2021"
+        }
+      ],
+      "fields": []
+    }
+  ]
+}

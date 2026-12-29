@@ -1,0 +1,24 @@
+{
+  "id": "aas",
+  "name": "Adult Appendicitis Score",
+  "kind": "formula",
+  "formula": "aas",
+  "citation": "Sammalkorpi HE, Mentula P, Leppäniemi A. BMC Gastroenterol. 2014;14:114. 0–10 baja, 11–15 intermedia, ≥ 16 alta. WSES 2020 recomienda AIR y AAS.",
+  "inputs": [
+    {"id": "sex", "label": "Sexo", "type": "select", "required": true, "options": [{"value": "M", "label": "M"}, {"value": "F", "label": "F"}]},
+    {"id": "age", "label": "Edad", "type": "number", "unit": "años", "required": true},
+    {"id": "rlq_pain", "label": "Dolor en FID", "type": "bool"},
+    {"id": "pain_relocation", "label": "Migración del dolor", "type": "bool"},
+    {"id": "rlq_tenderness", "label": "Dolor a la palpación en FID", "type": "bool"},
+    {"id": "guarding", "label": "Defensa", "type": "select", "options": [{"value": "none", "label": "Ausente"}, {"value": "mild", "label": "Leve"}, {"value": "moderate", "label": "Moderada"}, {"value": "severe", "label": "Intensa"}]},
+    {"id": "wbc", "label": "Leucocitos", "type": "number", "unit": "×10⁹/L", "required": true},
+    {"id": "neutrophils_pct", "label": "Neutrófilos", "type": "number", "unit": "%", "required": true},
+    {"id": "crp", "label": "PCR", "type": "number", "unit": "mg/L", "required": true},
+    {"id": "symptom_hours", "label": "Horas de síntomas", "type": "number", "required": true}
+  ],
+  "bands": [
+    {"min": 0, "max": 10, "severity": "low", "interpretation": "AAS ≤ 10. Baja probabilidad en la cohorte original.", "action": "Reevaluar si la sospecha persiste. No confirma ausencia de apendicitis complicada fuera de esa cohorte."},
+    {"min": 11, "max": 15, "severity": "moderate", "interpretation": "AAS 11–15. Probabilidad intermedia.", "action": "Imagen diagnóstica según WSES 2020."},
+    {"min": 16, "max": 23, "severity": "high", "interpretation": "AAS ≥ 16. Alta probabilidad.", "action": "Valoración quirúrgica. WSES 2020: en menores de 40 años de alto riesgo la TC puede omitirse antes de laparoscopia diagnóstica."}
+  ]
+}

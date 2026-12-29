@@ -1,6 +1,7 @@
 """Normalización de texto clínico en español: sinónimos, negaciones y hallazgos."""
 from __future__ import annotations
 
+import json
 import re
 import unicodedata
 from typing import Any
@@ -1329,13 +1330,41 @@ def _negated(text: str, start: int) -> bool:
     return any(cue in window for cue in NEGATION_CUES)
 
 
+def _finding_lexicon() -> dict[str, list[str]]:
+    """Léxico base más ampliaciones por especialidad en knowledge-base/clinical/findings_*.json."""
+    lexicon = {key: list(phrases) for key, phrases in FINDING_LEXICON.items()}
+    try:
+        from localmed.paths import repo_root
+
+        folder = repo_root() / "knowledge-base" / "clinical"
+    except Exception:
+        return lexicon
+    if not folder.is_dir():
+        return lexicon
+    for path in sorted(folder.glob("findings_*.json")):
+        try:
+            extra = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if not isinstance(extra, dict):
+            continue
+        for finding, phrases in extra.items():
+            if str(finding).startswith("_") or not isinstance(phrases, list):
+                continue
+            bucket = lexicon.setdefault(str(finding), [])
+            for phrase in phrases:
+                if phrase and phrase not in bucket:
+                    bucket.append(str(phrase))
+    return lexicon
+
+
 def extract_findings(text: str) -> dict[str, str]:
     """Devuelve hallazgo -> 'presente' | 'negado'."""
     found: dict[str, str] = {}
     haystack = normalize(text)
     # Frases más largas primero para no marcar subcadenas de forma ambigua.
     pairs: list[tuple[str, str]] = []
-    for finding, phrases in FINDING_LEXICON.items():
+    for finding, phrases in _finding_lexicon().items():
         for phrase in phrases:
             if phrase:
                 pairs.append((normalize(phrase), finding))

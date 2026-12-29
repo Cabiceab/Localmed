@@ -1,0 +1,21 @@
+{
+  "id": "hinchey",
+  "name": "Hinchey (diverticulitis)",
+  "kind": "formula",
+  "formula": "hinchey",
+  "citation": "Hinchey EJ et al., citado por WSES 2020 update of acute colonic diverticulitis. I absceso pericólico; II absceso pélvico, intraabdominal o retroperitoneal; III peritonitis purulenta; IV peritonitis fecal. WSES 2020 no declara una clasificación superior a otra.",
+  "inputs": [
+    {"id": "stage", "label": "Estadio", "type": "select", "options": [
+      {"value": "I", "label": "I — absceso pericólico"},
+      {"value": "II", "label": "II — absceso pélvico o a distancia"},
+      {"value": "III", "label": "III — peritonitis purulenta"},
+      {"value": "IV", "label": "IV — peritonitis fecal"}
+    ]}
+  ],
+  "bands": [
+    {"id": "I", "severity": "moderate", "interpretation": "Hinchey I.", "action": "Antibiótico; drenaje si el absceso es grande. WSES: absceso pequeño < 4–5 cm suele tratarse con antibiótico."},
+    {"id": "II", "severity": "high", "interpretation": "Hinchey II.", "action": "Antibiótico y drenaje percutáneo si es factible."},
+    {"id": "III", "severity": "critical", "interpretation": "Hinchey III.", "action": "Cirugía. Hartmann en paciente crítico; anastomosis en estable sin comorbilidad grave, según WSES 2020."},
+    {"id": "IV", "severity": "critical", "interpretation": "Hinchey IV.", "action": "Reanimación y control de foco urgente."}
+  ]
+}

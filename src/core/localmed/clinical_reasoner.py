@@ -33,18 +33,20 @@ def load_catalog() -> dict[str, Any]:
     data = json.loads(path.read_text(encoding="utf-8"))
     complaints = list(data.get("complaints") or [])
     index = {item.get("id"): pos for pos, item in enumerate(complaints)}
-    # Catálogos por especialidad: un id repetido reemplaza la versión base.
-    for extra in sorted(path.parent.glob("chief_complaints_*.json")):
-        payload = json.loads(extra.read_text(encoding="utf-8"))
-        for item in payload.get("complaints") or []:
-            item_id = item.get("id")
-            if not item_id:
-                continue
-            if item_id in index:
-                complaints[index[item_id]] = item
-            else:
-                index[item_id] = len(complaints)
-                complaints.append(item)
+    # Catálogos por especialidad. Un id nuevo se agrega; un id repetido reemplaza la versión base.
+    folder = path.parent
+    if folder.is_dir():
+        for extra in sorted(folder.glob("chief_complaints_*.json")):
+            payload = json.loads(extra.read_text(encoding="utf-8"))
+            for item in payload.get("complaints") or []:
+                item_id = item.get("id")
+                if not item_id:
+                    continue
+                if item_id in index:
+                    complaints[index[item_id]] = item
+                else:
+                    index[item_id] = len(complaints)
+                    complaints.append(item)
     data["complaints"] = complaints
     return data
 
@@ -86,6 +88,9 @@ def detect_complaints(case: dict[str, Any], module_id: str | None = None) -> lis
         if gate == "adult" and child:
             continue
         if module_id and item.get("modules") and module_id not in item["modules"]:
+            # Los motivos marcados como exclusivos no se ofrecen fuera de su módulo.
+            if item.get("module_exclusive"):
+                continue
             # Pediatría puede usar motivos generales si el módulo los declara; si no, se omite.
             if module_id == "pediatria" and "pediatria" not in (item.get("modules") or []) and item.get("id") not in {"ictericia", "dolor_abdominal", "vomito_diarrea", "deshidratacion", "tos", "fiebre_nino"}:
                 continue
@@ -105,6 +110,9 @@ def detect_complaints(case: dict[str, Any], module_id: str | None = None) -> lis
         if score:
             if module_id and module_id in (item.get("modules") or []):
                 score += 2
+                # Un motivo propio del módulo activo gana al motivo genérico que comparte palabras.
+                if item.get("module_exclusive"):
+                    score += 24
             scored.append((score, item))
     scored.sort(key=lambda pair: pair[0], reverse=True)
     if not scored:
@@ -120,6 +128,8 @@ def detect_complaints(case: dict[str, Any], module_id: str | None = None) -> lis
         if any(normalize(syn) and normalize(syn) in chief_text for syn in item.get("synonyms") or []):
             chief_hits.append(item)
     specific_chief = [item for item in chief_hits if item["id"] not in GENERIC_IDS]
+    score_by_id = {item["id"]: score for score, item in scored}
+    specific_chief.sort(key=lambda item: score_by_id.get(item["id"], 0), reverse=True)
     if specific_chief:
         # El sinónimo más largo es el motivo más específico (p. ej. sangrado posmenopáusico antes que menopausia).
         def _syn_len(item: dict[str, Any]) -> int:
