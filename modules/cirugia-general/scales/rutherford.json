@@ -1,0 +1,21 @@
+{
+  "id": "rutherford",
+  "name": "Rutherford — isquemia aguda de miembro",
+  "kind": "formula",
+  "formula": "rutherford",
+  "citation": "Rutherford RB et al. 1997, adoptada por ESVS 2020 Acute Limb Ischaemia. I viable; IIa amenazado marginal; IIb amenazado inmediato; III irreversible.",
+  "inputs": [
+    {"id": "grade", "label": "Grado", "type": "select", "options": [
+      {"value": "I", "label": "I — viable"},
+      {"value": "IIA", "label": "IIa — amenazado marginal"},
+      {"value": "IIB", "label": "IIb — amenazado inmediato"},
+      {"value": "III", "label": "III — irreversible"}
+    ]}
+  ],
+  "bands": [
+    {"id": "I", "severity": "moderate", "interpretation": "Rutherford I. Miembro viable.", "action": "Heparina si no hay contraindicación y valoración vascular."},
+    {"id": "IIA", "severity": "high", "interpretation": "Rutherford IIa.", "action": "Revascularización urgente. Hay algo más de tiempo que en IIb."},
+    {"id": "IIB", "severity": "critical", "interpretation": "Rutherford IIb.", "action": "Revascularización de emergencia."},
+    {"id": "III", "severity": "critical", "interpretation": "Rutherford III. Isquemia irreversible.", "action": "Amputación primaria según ESVS 2020. No demorar el traslado."}
+  ]
+}

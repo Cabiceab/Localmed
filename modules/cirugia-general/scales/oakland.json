@@ -1,0 +1,20 @@
+{
+  "id": "oakland",
+  "name": "Oakland",
+  "kind": "formula",
+  "formula": "oakland",
+  "citation": "Oakland K et al. Lancet Gastroenterol Hepatol. 2017;2:635-643. ≤ 8 predice 95 % de egreso seguro. BSG 2019 y ACG 2023 usan ese umbral en sangrado bajo estable. Hemoglobina en g/L.",
+  "inputs": [
+    {"id": "age", "label": "Edad", "type": "number", "required": true},
+    {"id": "sex", "label": "Sexo", "type": "select", "required": true, "options": [{"value": "M", "label": "M"}, {"value": "F", "label": "F"}]},
+    {"id": "previous_lgib", "label": "Ingreso previo por hemorragia digestiva baja", "type": "bool"},
+    {"id": "dre_blood", "label": "Sangre al tacto rectal", "type": "bool"},
+    {"id": "heart_rate", "label": "Frecuencia cardíaca", "type": "number", "required": true},
+    {"id": "systolic_bp", "label": "Presión sistólica", "type": "number", "unit": "mmHg", "required": true},
+    {"id": "hemoglobin_g_l", "label": "Hemoglobina", "type": "number", "unit": "g/L", "required": true}
+  ],
+  "bands": [
+    {"min": 0, "max": 8, "severity": "low", "interpretation": "Oakland ≤ 8. En pacientes estables, alta probabilidad de egreso seguro en la cohorte de derivación.", "action": "Puede valorarse estudio ambulatorio si no hay otra indicación de ingreso. No aplica si hay inestabilidad."},
+    {"min": 9, "max": 35, "severity": "high", "interpretation": "Oakland > 8. Sangrado bajo mayor.", "action": "Ingreso, reanimación y definir origen. La hematoquecia con inestabilidad obliga a descartar origen alto."}
+  ]
+}

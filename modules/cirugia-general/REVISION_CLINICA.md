@@ -1,5 +1,7 @@
 # Revisión Clínica Pendiente, Conflictos y Brechas — Módulo Cirugía General
 
+**Actualización 29 de diciembre de 2026:** se añadieron 17 motivos de consulta de Cirugía General, 10 escalas nuevas y 70 viñetas. Todo sigue pendiente de revisión médica. Conflictos dejados explícitos: ACG 2024 frente a hidratación más agresiva previa en pancreatitis; ABA 2023 (inicio 2 mL/kg/% SCQ) frente a Parkland 4 mL; ATLS 11 (2025) cambia a xABCDE y el manual no se redistribuye; no se halló GPC nacional MinSalud/IETS específica y vigente de apendicitis, colecistitis o pancreatitis.
+
 **Fecha:** 19 de diciembre de 2026  
 **Estado:** Prototipo comercializable v0.2.0-prototipo (101 fragmentos, 26 fuentes CC BY 4.0, 18 casos semilla ficticios, 18 reglas de banderas rojas, 7 reglas de datos faltantes) — Requiere validación formal por cirujano general certificado antes de uso clínico real.
 
