@@ -175,9 +175,8 @@ jobs:
 
   macos:
     name: macos-arm64
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 75
-    continue-on-error: true
     needs: test
     if: github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
     steps:
@@ -190,7 +189,7 @@ jobs:
           node-version: "22"
       - uses: dtolnay/rust-toolchain@stable
       - name: Install Python deps
-        run: python -m pip install -e "./src/core[packaging]"
+        run: bash tools/install_packaging_deps.sh
       - name: Fetch llama-server
         run: python tools/fetch_llama_server.py --out vendor/llama
       - name: Build core (PyInstaller onedir)
@@ -198,9 +197,19 @@ jobs:
           pyinstaller packaging/pyinstaller/localmed-core.spec --noconfirm
       - name: Smoke test frozen core
         run: |
-          LOCALMED_MOCK_LLM=1 ./dist/localmed-core/localmed-core --port 8799 &
+          LOCALMED_MOCK_LLM=1 ./dist/localmed-core/localmed-core --port 8799 > core-smoke.log 2>&1 &
           core_pid=$!
-          for i in $(seq 1 60); do curl -sf http://127.0.0.1:8799/api/v1/health && break; sleep 1; done
+          ok=0
+          for i in $(seq 1 60); do
+            if curl -sf http://127.0.0.1:8799/api/v1/health; then ok=1; break; fi
+            if ! kill -0 "$core_pid" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          if [ "$ok" != 1 ]; then
+            echo "El núcleo congelado no respondió"
+            cat core-smoke.log || true
+            exit 1
+          fi
           curl -sf http://127.0.0.1:8799/api/v1/health
           kill "$core_pid" || true
           pkill -f localmed-core || true
@@ -259,9 +268,8 @@ jobs:
     name: macos-intel
     runs-on: macos-15-intel
     timeout-minutes: 90
-    continue-on-error: true
-    needs: [test, macos]
-    if: always() && needs.test.result == 'success' && needs.macos.result != 'success' && (github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request' || github.ref == 'refs/heads/main')
+    needs: test
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -272,7 +280,7 @@ jobs:
           node-version: "22"
       - uses: dtolnay/rust-toolchain@stable
       - name: Install Python deps
-        run: python -m pip install -e "./src/core[packaging]"
+        run: bash tools/install_packaging_deps.sh
       - name: Fetch llama-server
         run: python tools/fetch_llama_server.py --out vendor/llama
       - name: Build core (PyInstaller onedir)
@@ -280,9 +288,19 @@ jobs:
           pyinstaller packaging/pyinstaller/localmed-core.spec --noconfirm
       - name: Smoke test frozen core
         run: |
-          LOCALMED_MOCK_LLM=1 ./dist/localmed-core/localmed-core --port 8799 &
+          LOCALMED_MOCK_LLM=1 ./dist/localmed-core/localmed-core --port 8799 > core-smoke.log 2>&1 &
           core_pid=$!
-          for i in $(seq 1 60); do curl -sf http://127.0.0.1:8799/api/v1/health && break; sleep 1; done
+          ok=0
+          for i in $(seq 1 60); do
+            if curl -sf http://127.0.0.1:8799/api/v1/health; then ok=1; break; fi
+            if ! kill -0 "$core_pid" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          if [ "$ok" != 1 ]; then
+            echo "El núcleo congelado no respondió"
+            cat core-smoke.log || true
+            exit 1
+          fi
           curl -sf http://127.0.0.1:8799/api/v1/health
           kill "$core_pid" || true
           pkill -f localmed-core || true
@@ -331,21 +349,16 @@ jobs:
         run: python tools/smoke_macos_dmg.py
       - uses: actions/upload-artifact@v4
         with:
-          name: localmed-macos-dmg
+          name: localmed-macos-dmg-x86_64
           path: |
             dist-macos/Localmed-macos-x86_64.dmg
             src/desktop/src-tauri/target/release/bundle/dmg/*.dmg
-          if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        with:
-          name: localmed-macos-dmg-x86_64
-          path: dist-macos/Localmed-macos-x86_64.dmg
           if-no-files-found: error
 
   macos-ready:
     name: macos-ready
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     needs: [test, macos, macos-intel]
     if: always() && (github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request' || github.ref == 'refs/heads/main')
     steps:
@@ -364,3 +377,16 @@ jobs:
           fi
           echo "Ningún job de macOS produjo un DMG. Reintente el workflow si GitHub no asignó runner."
           exit 1
+      - name: Publish Intel DMG as localmed-macos-dmg when arm64 is missing
+        if: needs.macos.result != 'success' && needs.macos-intel.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: localmed-macos-dmg-x86_64
+          path: dist-macos-fallback
+      - name: Upload fallback artifact localmed-macos-dmg
+        if: needs.macos.result != 'success' && needs.macos-intel.result == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: localmed-macos-dmg
+          path: dist-macos-fallback
+          if-no-files-found: error
