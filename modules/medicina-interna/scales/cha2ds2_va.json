@@ -1,0 +1,138 @@
+{
+  "id": "cha2ds2_va",
+  "name": "CHA2DS2-VA",
+  "kind": "sum",
+  "citation": "2024 ESC atrial fibrillation guidelines. Omite el sexo. IC 1, HTA 1, edad ≥75 2, diabetes 1, ACV/AIT 2, enfermedad vascular 1, edad 65-74 1.",
+  "inputs": [
+    {
+      "id": "heart_failure",
+      "label": "Insuficiencia cardíaca",
+      "type": "bool"
+    },
+    {
+      "id": "hypertension",
+      "label": "Hipertensión",
+      "type": "bool"
+    },
+    {
+      "id": "age",
+      "label": "Edad",
+      "type": "number",
+      "unit": "años"
+    },
+    {
+      "id": "diabetes",
+      "label": "Diabetes",
+      "type": "bool"
+    },
+    {
+      "id": "stroke",
+      "label": "ACV, AIT o embolia previa",
+      "type": "bool"
+    },
+    {
+      "id": "vascular",
+      "label": "Enfermedad vascular",
+      "type": "bool"
+    }
+  ],
+  "rules": [
+    {
+      "id": "hf",
+      "label": "IC",
+      "points": 1,
+      "when": {
+        "field": "heart_failure",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "htn",
+      "label": "HTA",
+      "points": 1,
+      "when": {
+        "field": "hypertension",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "age75",
+      "label": "Edad ≥ 75",
+      "points": 2,
+      "when": {
+        "field": "age",
+        "op": "gte",
+        "value": 75
+      }
+    },
+    {
+      "id": "age65",
+      "label": "Edad 65-74",
+      "points": 1,
+      "when": {
+        "all": [
+          {
+            "field": "age",
+            "op": "gte",
+            "value": 65
+          },
+          {
+            "field": "age",
+            "op": "lt",
+            "value": 75
+          }
+        ]
+      }
+    },
+    {
+      "id": "dm",
+      "label": "Diabetes",
+      "points": 1,
+      "when": {
+        "field": "diabetes",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "stroke",
+      "label": "ACV previo",
+      "points": 2,
+      "when": {
+        "field": "stroke",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "vasc",
+      "label": "Enfermedad vascular",
+      "points": 1,
+      "when": {
+        "field": "vascular",
+        "op": "truthy"
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 0,
+      "severity": "low",
+      "interpretation": "CHA2DS2-VA 0.",
+      "action": "Anticoagulación generalmente no indicada solo por el puntaje."
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "severity": "moderate",
+      "interpretation": "CHA2DS2-VA 1.",
+      "action": "La ESC 2024 indica considerar anticoagulación."
+    },
+    {
+      "min": 2,
+      "max": 8,
+      "severity": "high",
+      "interpretation": "CHA2DS2-VA ≥ 2.",
+      "action": "La ESC 2024 recomienda anticoagulación oral si no hay contraindicación."
+    }
+  ]
+}

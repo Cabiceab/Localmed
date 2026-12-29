@@ -1,0 +1,30 @@
+{
+  "id": "corrected_calcium",
+  "name": "Calcio corregido",
+  "kind": "formula",
+  "formula": "corrected_calcium",
+  "citation": "Calcio corregido = calcio medido + 0.8 × (4.0 - albúmina g/dL).",
+  "inputs": [
+    {
+      "id": "calcium_mg_dl",
+      "label": "Calcio",
+      "type": "number",
+      "unit": "mg/dL"
+    },
+    {
+      "id": "albumin_g_dl",
+      "label": "Albúmina",
+      "type": "number",
+      "unit": "g/dL"
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 20,
+      "severity": "info",
+      "interpretation": "Calcio corregido por albúmina.",
+      "action": "Confirmar con calcio iónico si el resultado cambia la conducta."
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "kdigo_aki",
+  "name": "KDIGO LRA",
+  "kind": "formula",
+  "formula": "kdigo_aki",
+  "citation": "KDIGO 2012: creatinina +0.3 mg/dL en 48 h, o ≥1.5 veces la basal en 7 días, o diuresis <0.5 mL/kg/h por ≥6 h. El borrador 2026-2027 no se usa como criterio final.",
+  "inputs": [
+    {
+      "id": "creatinine_mg_dl",
+      "label": "Creatinina actual",
+      "type": "number",
+      "unit": "mg/dL"
+    },
+    {
+      "id": "baseline_creatinine_mg_dl",
+      "label": "Creatinina basal",
+      "type": "number",
+      "unit": "mg/dL"
+    },
+    {
+      "id": "creatinine_rise_48h",
+      "label": "Aumento en 48 h",
+      "type": "number",
+      "unit": "mg/dL"
+    },
+    {
+      "id": "urine_ml_kg_h",
+      "label": "Diuresis",
+      "type": "number",
+      "unit": "mL/kg/h"
+    },
+    {
+      "id": "oliguria_hours",
+      "label": "Horas de oliguria",
+      "type": "number"
+    },
+    {
+      "id": "kidney_replacement",
+      "label": "Terapia de reemplazo renal",
+      "type": "bool"
+    }
+  ],
+  "bands": [
+    {
+      "id": "0",
+      "min": 0,
+      "max": 0,
+      "severity": "low",
+      "interpretation": "No cumple criterio de LRA con los datos ingresados.",
+      "action": "Reevaluar si la creatinina sigue subiendo."
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "severity": "moderate",
+      "interpretation": "LRA estadio 1.",
+      "action": "Buscar causa, suspender nefrotóxicos y vigilar diuresis."
+    },
+    {
+      "min": 2,
+      "max": 2,
+      "severity": "high",
+      "interpretation": "LRA estadio 2.",
+      "action": "Hospitalizar y vigilar potasio."
+    },
+    {
+      "min": 3,
+      "max": 3,
+      "severity": "high",
+      "interpretation": "LRA estadio 3.",
+      "action": "Remitir; valorar terapia de reemplazo según indicaciones clínicas."
+    }
+  ]
+}

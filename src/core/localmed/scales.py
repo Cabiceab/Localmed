@@ -307,6 +307,12 @@ FORMULAS = {
     "bosniak_2019": bosniak_2019, "ranson": ranson,
 }
 FORMULAS.update(OBGYN_FORMULAS)
+try:
+    from localmed.mi_formulas import MI_FORMULAS
+
+    FORMULAS.update(MI_FORMULAS)
+except ImportError:
+    pass
 
 
 def compute_scale(scale_id: str, inputs: dict[str, Any] | None = None) -> dict[str, Any]:

@@ -1287,6 +1287,17 @@ FINDING_LEXICON: dict[str, list[str]] = {
     "trauma_ocular_adulto": ["trauma ocular"],
 }
 
+try:
+    from localmed.clinical_nlp_mi import FINDING_LEXICON_MI
+
+    for _key, _phrases in FINDING_LEXICON_MI.items():
+        _bucket = FINDING_LEXICON.setdefault(_key, [])
+        for _phrase in _phrases:
+            if _phrase not in _bucket:
+                _bucket.append(_phrase)
+except ImportError:
+    pass
+
 
 def normalize(text: str) -> str:
     text = (text or "").lower().replace("_", " ")

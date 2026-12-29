@@ -1,0 +1,48 @@
+{
+  "id": "light_criteria",
+  "name": "Criterios de Light",
+  "kind": "formula",
+  "formula": "light_criteria",
+  "citation": "Exudado si proteína pleural/sérica > 0.5, LDH pleural/sérica > 0.6 o LDH pleural > 2/3 del límite superior sérico.",
+  "inputs": [
+    {
+      "id": "pleural_protein",
+      "label": "Proteína pleural",
+      "type": "number"
+    },
+    {
+      "id": "serum_protein",
+      "label": "Proteína sérica",
+      "type": "number"
+    },
+    {
+      "id": "pleural_ldh",
+      "label": "LDH pleural",
+      "type": "number"
+    },
+    {
+      "id": "serum_ldh",
+      "label": "LDH sérica",
+      "type": "number"
+    },
+    {
+      "id": "serum_ldh_uln",
+      "label": "Límite superior de LDH sérica",
+      "type": "number"
+    }
+  ],
+  "bands": [
+    {
+      "id": "exudado",
+      "interpretation": "Exudado.",
+      "action": "Buscar infección, neoplasia o inflamación.",
+      "severity": "moderate"
+    },
+    {
+      "id": "trasudado",
+      "interpretation": "Trasudado.",
+      "action": "Pensar en falla cardíaca, cirrosis o síndrome nefrótico.",
+      "severity": "low"
+    }
+  ]
+}

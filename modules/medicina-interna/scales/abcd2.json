@@ -1,0 +1,165 @@
+{
+  "id": "abcd2",
+  "name": "ABCD2",
+  "kind": "sum",
+  "citation": "Johnston SC et al. Lancet 2007. Edad ≥60 1, PA ≥140/90 1, clínica 1 o 2, duración 1 o 2, diabetes 1.",
+  "inputs": [
+    {
+      "id": "age",
+      "label": "Edad",
+      "type": "number",
+      "unit": "años"
+    },
+    {
+      "id": "systolic_bp",
+      "label": "PAS",
+      "type": "number",
+      "unit": "mmHg"
+    },
+    {
+      "id": "diastolic_bp",
+      "label": "PAD",
+      "type": "number",
+      "unit": "mmHg"
+    },
+    {
+      "id": "unilateral_weakness",
+      "label": "Debilidad unilateral",
+      "type": "bool"
+    },
+    {
+      "id": "speech_without_weakness",
+      "label": "Alteración del habla sin debilidad",
+      "type": "bool"
+    },
+    {
+      "id": "duration_min",
+      "label": "Duración",
+      "type": "number",
+      "unit": "min"
+    },
+    {
+      "id": "diabetes",
+      "label": "Diabetes",
+      "type": "bool"
+    }
+  ],
+  "rules": [
+    {
+      "id": "age",
+      "label": "Edad ≥ 60",
+      "points": 1,
+      "when": {
+        "field": "age",
+        "op": "gte",
+        "value": 60
+      }
+    },
+    {
+      "id": "bp",
+      "label": "PA ≥ 140/90",
+      "points": 1,
+      "when": {
+        "any": [
+          {
+            "field": "systolic_bp",
+            "op": "gte",
+            "value": 140
+          },
+          {
+            "field": "diastolic_bp",
+            "op": "gte",
+            "value": 90
+          }
+        ]
+      }
+    },
+    {
+      "id": "weak",
+      "label": "Debilidad unilateral",
+      "points": 2,
+      "when": {
+        "field": "unilateral_weakness",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "speech",
+      "label": "Habla sin debilidad",
+      "points": 1,
+      "when": {
+        "all": [
+          {
+            "field": "speech_without_weakness",
+            "op": "truthy"
+          },
+          {
+            "field": "unilateral_weakness",
+            "op": "not_true"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dur2",
+      "label": "≥ 60 min",
+      "points": 2,
+      "when": {
+        "field": "duration_min",
+        "op": "gte",
+        "value": 60
+      }
+    },
+    {
+      "id": "dur1",
+      "label": "10-59 min",
+      "points": 1,
+      "when": {
+        "all": [
+          {
+            "field": "duration_min",
+            "op": "gte",
+            "value": 10
+          },
+          {
+            "field": "duration_min",
+            "op": "lt",
+            "value": 60
+          }
+        ]
+      }
+    },
+    {
+      "id": "dm",
+      "label": "Diabetes",
+      "points": 1,
+      "when": {
+        "field": "diabetes",
+        "op": "truthy"
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 3,
+      "severity": "low",
+      "interpretation": "ABCD2 0-3.",
+      "action": "No retrasa el estudio de un AIT; el puntaje no descarta riesgo."
+    },
+    {
+      "min": 4,
+      "max": 5,
+      "severity": "moderate",
+      "interpretation": "ABCD2 4-5.",
+      "action": "Estudio urgente."
+    },
+    {
+      "min": 6,
+      "max": 7,
+      "severity": "high",
+      "interpretation": "ABCD2 6-7.",
+      "action": "Estudio y vigilancia urgentes."
+    }
+  ]
+}
