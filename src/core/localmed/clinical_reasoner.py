@@ -59,26 +59,45 @@ def _merge_overlay(catalog: dict[str, Any], overlay: dict[str, Any]) -> None:
                     bucket.append(value)
 
 
+def _merge_specialty(complaints: list[dict[str, Any]], item: dict[str, Any]) -> None:
+    """Agrega un motivo de especialidad conservando una versión por módulo.
+
+    Si el id ya existe, la versión nueva se queda con sus módulos y la anterior
+    conserva los demás. Así Ginecología no borra el motivo de Medicina Interna.
+    """
+    item_id = item.get("id")
+    if not item_id:
+        return
+    new_modules = set(item.get("modules") or [])
+    kept: list[dict[str, Any]] = []
+    for existing in complaints:
+        if existing.get("id") == item_id:
+            remaining = [m for m in existing.get("modules") or [] if m not in new_modules]
+            if not remaining:
+                continue
+            existing = {**existing, "modules": remaining}
+        kept.append(existing)
+    kept.append(item)
+    complaints[:] = kept
+
+
 @lru_cache(maxsize=1)
 def load_catalog() -> dict[str, Any]:
     path = repo_root() / "knowledge-base" / "clinical" / "chief_complaints.json"
     if not path.is_file():
         path = Path(__file__).resolve().parent / "clinical_data" / "chief_complaints.json"
     catalog = json.loads(path.read_text(encoding="utf-8"))
-    overlay_dir = repo_root() / "knowledge-base" / "clinical" / "overlays"
-    if overlay_dir.is_dir():
-        for overlay_path in sorted(overlay_dir.glob("*.json")):
-            _merge_overlay(catalog, json.loads(overlay_path.read_text(encoding="utf-8")))
-    # Catálogos adicionales por especialidad. No reescriben el archivo compartido.
     folder = path.parent
-    if folder.is_dir():
-        known = {item.get("id") for item in catalog.get("complaints") or []}
-        for extra_path in sorted(folder.glob("chief_complaints_*.json")):
-            extra = json.loads(extra_path.read_text(encoding="utf-8"))
-            for item in extra.get("complaints") or []:
-                if item.get("id") and item.get("id") not in known:
-                    catalog.setdefault("complaints", []).append(item)
-                    known.add(item.get("id"))
+    # Catálogos por especialidad. No reescriben el archivo compartido.
+    complaints = list(catalog.get("complaints") or [])
+    for extra_path in sorted(folder.glob("chief_complaints_*.json")):
+        extra = json.loads(extra_path.read_text(encoding="utf-8"))
+        for item in extra.get("complaints") or []:
+            _merge_specialty(complaints, item)
+    catalog["complaints"] = complaints
+    # Las ampliaciones van al final para profundizar el catálogo ya completo.
+    for overlay_path in sorted((folder / "overlays").glob("*.json")):
+        _merge_overlay(catalog, json.loads(overlay_path.read_text(encoding="utf-8")))
     return catalog
 
 
@@ -164,6 +183,15 @@ def detect_complaints(case: dict[str, Any], module_id: str | None = None) -> lis
     score_by_id = {item["id"]: score for score, item in scored}
     specific_chief.sort(key=lambda item: score_by_id.get(item["id"], 0), reverse=True)
     if specific_chief:
+        # El sinónimo más largo es el motivo más específico (p. ej. sangrado posmenopáusico antes que menopausia).
+        def _syn_len(item: dict[str, Any]) -> int:
+            best = 0
+            for synonym in item.get("synonyms") or []:
+                token = normalize(synonym)
+                if token and token in chief_text:
+                    best = max(best, len(token))
+            return best
+        specific_chief = sorted(specific_chief, key=_syn_len, reverse=True)
         selected = specific_chief[:2] + [item for item in selected if item not in specific_chief and item["id"] not in GENERIC_IDS]
     primary = selected[0]["id"] if selected else ""
     if primary and primary not in GENERIC_IDS:
@@ -203,6 +231,11 @@ def _context_flags(case: dict[str, Any], findings: dict[str, str]) -> dict[str, 
         findings = {**findings, "fiebre": "presente"}
     if sbp is not None and (sbp >= 180 or (dbp or 0) >= 120):
         findings = {**findings, "hipertension": "presente"}
+    # En embarazo o puerperio el umbral de hipertensión es 140/90 mmHg (ACOG PB 222 / ISSHP 2021).
+    if pregnant and sbp is not None and (sbp >= 140 or (dbp or 0) >= 90):
+        findings = {**findings, "hipertension": "presente"}
+    if pregnant and sbp is not None and (sbp >= 160 or (dbp or 0) >= 110):
+        findings = {**findings, "pa_severa_embarazo": "presente", "hipertension": "presente"}
     if sbp is not None and sbp < 90:
         findings = {**findings, "hipotension": "presente", "shock": "presente"}
     if gcs is not None and gcs < 15:

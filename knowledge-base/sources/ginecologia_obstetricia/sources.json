@@ -1,7 +1,7 @@
 {
   "module": "ginecologia_obstetricia",
-  "version": "0.1.0",
-  "last_verified": "2026-12-27",
+  "version": "0.2.0",
+  "last_verified": "2026-12-29",
   "review_status": "borrador_pendiente_revision_medica",
   "editorial_policy": "Todos los documentos RAG del módulo son síntesis originales en español con cita bibliográfica verificada. No se redistribuyen textos, tablas ni figuras con derechos reservados.",
   "sources": [
@@ -367,6 +367,323 @@
         "birads",
         "nodulo_mamario",
         "tamizaje_mamario"
+      ]
+    },
+    {
+      "source_id": "G25",
+      "title": "Consolidated guidelines for the prevention, diagnosis and treatment of postpartum haemorrhage",
+      "organization": "OMS / FIGO / ICM",
+      "year": 2025,
+      "document_type": "Guideline",
+      "identifier": "ISBN 978-92-4-011563-7",
+      "url": "https://www.who.int/publications/i/item/9789240115637",
+      "license": "© OMS 2025 (CC BY-NC-SA 3.0 IGO); síntesis original",
+      "topics": [
+        "hemorragia_posparto",
+        "acido_tranexamico"
+      ]
+    },
+    {
+      "source_id": "G26",
+      "title": "WHO recommendations on the assessment of postpartum blood loss and use of a treatment bundle for postpartum haemorrhage",
+      "organization": "OMS",
+      "year": 2023,
+      "document_type": "Guideline",
+      "identifier": "ISBN 978-92-4-008539-8",
+      "url": "https://www.who.int/publications/i/item/9789240085398",
+      "license": "Documento público OMS; síntesis original",
+      "topics": [
+        "hemorragia_posparto"
+      ]
+    },
+    {
+      "source_id": "G27",
+      "title": "The 2021 ISSHP classification, diagnosis and management recommendations",
+      "organization": "ISSHP",
+      "year": 2021,
+      "document_type": "Guideline",
+      "identifier": "Pregnancy Hypertension 2022;27:148-169",
+      "url": "https://isshp.org/guidelines/",
+      "license": "Referencia bibliográfica; síntesis original",
+      "topics": [
+        "preeclampsia"
+      ]
+    },
+    {
+      "source_id": "G28",
+      "title": "WHO recommendations on antiplatelet agents for the prevention of pre-eclampsia",
+      "organization": "OMS",
+      "year": 2021,
+      "document_type": "Guideline",
+      "identifier": "ISBN 978-92-4-003754-0",
+      "url": "https://www.who.int/publications/i/item/9789240037540",
+      "license": "Documento público OMS; síntesis original",
+      "topics": [
+        "aspirina",
+        "preeclampsia"
+      ]
+    },
+    {
+      "source_id": "G29",
+      "title": "Medical eligibility criteria for contraceptive use, 6th edition",
+      "organization": "OMS",
+      "year": 2025,
+      "document_type": "Guideline",
+      "identifier": "ISBN 978-92-4-011558-3",
+      "url": "https://www.who.int/publications/i/item/9789240115583",
+      "license": "© OMS 2025; síntesis original",
+      "topics": [
+        "anticoncepcion"
+      ]
+    },
+    {
+      "source_id": "G30",
+      "title": "U.S. Medical Eligibility Criteria for Contraceptive Use, 2024",
+      "organization": "CDC",
+      "year": 2024,
+      "document_type": "Guideline",
+      "identifier": "MMWR 2024;73(RR-4)",
+      "url": "https://www.cdc.gov/contraception/hcp/usmec/",
+      "license": "Dominio público; síntesis original",
+      "topics": [
+        "anticoncepcion"
+      ]
+    },
+    {
+      "source_id": "G31",
+      "title": "Prelabor Rupture of Membranes. Practice Bulletin 217, reaffirmed 2026",
+      "organization": "ACOG",
+      "year": 2020,
+      "document_type": "Practice Bulletin",
+      "identifier": "Practice Bulletin No. 217",
+      "url": "https://www.acog.org/clinical/guidance/practice-bulletin/2020/03/prelabor-rupture-of-membranes/",
+      "license": "Copyright ACOG; síntesis original",
+      "topics": [
+        "rpm"
+      ]
+    },
+    {
+      "source_id": "G32",
+      "title": "Prediction and Prevention of Spontaneous Preterm Birth. Practice Bulletin 234",
+      "organization": "ACOG",
+      "year": 2021,
+      "document_type": "Practice Bulletin",
+      "identifier": "Practice Bulletin No. 234",
+      "url": "https://www.acog.org/clinical/guidance/practice-bulletin/2021/08/prediction-and-prevention-of-spontaneous-preterm-birth/",
+      "license": "Copyright ACOG; síntesis original",
+      "topics": [
+        "parto_pretermino"
+      ]
+    },
+    {
+      "source_id": "G33",
+      "title": "Nausea and Vomiting of Pregnancy. Practice Bulletin 189, reaffirmed 2024",
+      "organization": "ACOG",
+      "year": 2018,
+      "document_type": "Practice Bulletin",
+      "identifier": "Practice Bulletin No. 189",
+      "url": "https://www.acog.org/clinical/guidance/practice-bulletin/2018/01/nausea-and-vomiting-of-pregnancy/",
+      "license": "Copyright ACOG; síntesis original",
+      "topics": [
+        "hiperemesis",
+        "puqe"
+      ]
+    },
+    {
+      "source_id": "G34",
+      "title": "Early Pregnancy Loss. Practice Bulletin 200, reaffirmed 2025",
+      "organization": "ACOG",
+      "year": 2018,
+      "document_type": "Practice Bulletin",
+      "identifier": "Practice Bulletin No. 200",
+      "url": "https://www.acog.org/clinical/guidance/practice-bulletin/2018/11/early-pregnancy-loss/",
+      "license": "Copyright ACOG; síntesis original",
+      "topics": [
+        "aborto"
+      ]
+    },
+    {
+      "source_id": "G35",
+      "title": "Management of Acute Abnormal Uterine Bleeding. Committee Opinion 557, reaffirmed 2026",
+      "organization": "ACOG",
+      "year": 2013,
+      "document_type": "Committee Opinion",
+      "identifier": "Committee Opinion No. 557",
+      "url": "https://www.acog.org/clinical/guidance/committee-opinion/2013/04/management-of-acute-abnormal-uterine-bleeding-in-nonpregnant-reproductive-aged-women/",
+      "license": "Copyright ACOG; síntesis original",
+      "topics": [
+        "sangrado_uterino"
+      ]
+    },
+    {
+      "source_id": "G36",
+      "title": "WHO Labour Care Guide: user's manual",
+      "organization": "OMS",
+      "year": 2020,
+      "document_type": "Manual",
+      "identifier": "ISBN 978-92-4-001756-6",
+      "url": "https://www.who.int/publications/i/item/9789240017566",
+      "license": "Documento público OMS; síntesis original",
+      "topics": [
+        "trabajo_de_parto"
+      ]
+    },
+    {
+      "source_id": "G37",
+      "title": "Reducing the Risk of VTE during Pregnancy and the Puerperium. Green-top 37a, amended 2023, interim statement 2026",
+      "organization": "RCOG",
+      "year": 2015,
+      "document_type": "Green-top Guideline",
+      "identifier": "Green-top Guideline No. 37a",
+      "url": "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/reducing-the-risk-of-thrombosis-and-embolism-during-pregnancy-and-the-puerperium-green-top-guideline-no-37a/",
+      "license": "Copyright RCOG; síntesis original",
+      "topics": [
+        "tev"
+      ]
+    },
+    {
+      "source_id": "G38",
+      "title": "Protocolo de vigilancia de sífilis gestacional y congénita, versión 7",
+      "organization": "Instituto Nacional de Salud de Colombia",
+      "year": 2024,
+      "document_type": "Protocolo",
+      "identifier": "Versión 7, 25 de marzo de 2024",
+      "url": "https://www.ins.gov.co/buscador-eventos/Lineamientos/Pro_Si%CC%81filis%20Gestacional%20y%20Conge%CC%81nita%202024.pdf",
+      "license": "Documento público Colombia; síntesis original",
+      "topics": [
+        "sifilis"
+      ]
+    },
+    {
+      "source_id": "G39",
+      "title": "Infertility Workup for the Women's Health Specialist. Committee Opinion 781",
+      "organization": "ACOG",
+      "year": 2019,
+      "document_type": "Committee Opinion",
+      "identifier": "Committee Opinion No. 781",
+      "url": "https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2019/06/infertility-workup-for-the-womens-health-specialist",
+      "license": "Copyright ACOG; síntesis original",
+      "topics": [
+        "infertilidad"
+      ]
+    },
+    {
+      "source_id": "G40",
+      "title": "Sexually Transmitted Infections Treatment Guidelines, 2021: bacterial vaginosis and vaginitis",
+      "organization": "CDC",
+      "year": 2021,
+      "document_type": "Guideline",
+      "identifier": "MMWR 2021;70(RR-4)",
+      "url": "https://www.cdc.gov/std/treatment-guidelines/bv.htm",
+      "license": "Dominio público; síntesis original",
+      "topics": [
+        "vaginosis",
+        "tricomoniasis"
+      ]
+    },
+    {
+      "source_id": "G41",
+      "title": "Simple ultrasound-based rules for the diagnosis of ovarian cancer (IOTA)",
+      "organization": "Ultrasound in Obstetrics & Gynecology",
+      "year": 2008,
+      "document_type": "Primary study",
+      "identifier": "Ultrasound Obstet Gynecol 2008;31:681-690",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18504770/",
+      "license": "Referencia científica; síntesis original",
+      "topics": [
+        "iota",
+        "masa_anexial"
+      ]
+    },
+    {
+      "source_id": "G42",
+      "title": "Validity of a modified PUQE scoring index",
+      "organization": "American Journal of Obstetrics & Gynecology",
+      "year": 2008,
+      "document_type": "Primary study",
+      "identifier": "Am J Obstet Gynecol 2008;198:71.e1-7",
+      "url": "https://www.ajog.org/article/S0002-9378(07)00716-8/abstract",
+      "license": "Referencia científica; síntesis original",
+      "topics": [
+        "puqe"
+      ]
+    },
+    {
+      "source_id": "G43",
+      "title": "Nonspecific vaginitis: diagnostic criteria (Amsel)",
+      "organization": "American Journal of Medicine",
+      "year": 1983,
+      "document_type": "Primary study",
+      "identifier": "Am J Med 1983;74:14-22",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6600371/",
+      "license": "Referencia científica; síntesis original",
+      "topics": [
+        "amsel"
+      ]
+    },
+    {
+      "source_id": "G44",
+      "title": "The HELLP syndrome: much ado about nothing?",
+      "organization": "American Journal of Obstetrics & Gynecology",
+      "year": 1990,
+      "document_type": "Review",
+      "identifier": "Am J Obstet Gynecol 1990;162:311-316",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2309811/",
+      "license": "Referencia científica; síntesis original",
+      "topics": [
+        "hellp"
+      ]
+    },
+    {
+      "source_id": "G45",
+      "title": "International Association of Diabetes and Pregnancy Study Groups recommendations on the diagnosis and classification of hyperglycemia in pregnancy",
+      "organization": "Diabetes Care",
+      "year": 2010,
+      "document_type": "Consensus",
+      "identifier": "Diabetes Care 2010;33:676-682",
+      "url": "https://diabetesjournals.org/care/article/33/3/676/38903/International-Association-of-Diabetes-and",
+      "license": "Referencia científica; síntesis original",
+      "topics": [
+        "diabetes_gestacional"
+      ]
+    },
+    {
+      "source_id": "G46",
+      "title": "Methods for Estimating the Due Date. Committee Opinion 700, reaffirmed 2025",
+      "organization": "ACOG",
+      "year": 2017,
+      "document_type": "Committee Opinion",
+      "identifier": "Committee Opinion No. 700",
+      "url": "https://www.acog.org/clinical/guidance/committee-opinion/2017/05/methods-for-estimating-the-due-date/",
+      "license": "Copyright ACOG; síntesis original",
+      "topics": [
+        "edad_gestacional"
+      ]
+    },
+    {
+      "source_id": "G47",
+      "title": "The Apgar score",
+      "organization": "Current Researches in Anesthesia & Analgesia",
+      "year": 1953,
+      "document_type": "Primary scale paper",
+      "identifier": "Apgar V. 1953;32:260-267",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/13083014/",
+      "license": "Referencia científica; síntesis original",
+      "topics": [
+        "apgar"
+      ]
+    },
+    {
+      "source_id": "G48",
+      "title": "Pelvic scoring for elective induction",
+      "organization": "Obstetrics & Gynecology",
+      "year": 1964,
+      "document_type": "Primary scale paper",
+      "identifier": "Bishop EH. 1964;24:266-268",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14199536/",
+      "license": "Referencia científica; síntesis original",
+      "topics": [
+        "bishop"
       ]
     }
   ]

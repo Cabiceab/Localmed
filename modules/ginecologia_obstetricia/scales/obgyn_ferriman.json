@@ -1,0 +1,650 @@
+{
+  "id": "obgyn_ferriman",
+  "name": "Ferriman-Gallwey modificado (hirsutismo, 9 áreas)",
+  "kind": "sum",
+  "citation": "Ferriman D, Gallwey JD. J Clin Endocrinol Metab. 1961;21:1440-1447. Versión modificada de 9 áreas. La guía internacional de SOP 2023 usa un corte ≥ 4-6 según la población; el corte clásico ≥ 8 se desarrolló en mujeres blancas.",
+  "source_refs": [
+    "G19"
+  ],
+  "population": "Mujeres con sospecha de hiperandrogenismo clínico",
+  "inputs": [
+    {
+      "id": "lip",
+      "label": "Labio superior (0 a 4)",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "0"
+        },
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        }
+      ]
+    },
+    {
+      "id": "chin",
+      "label": "Mentón (0 a 4)",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "0"
+        },
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        }
+      ]
+    },
+    {
+      "id": "chest",
+      "label": "Pecho (0 a 4)",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "0"
+        },
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        }
+      ]
+    },
+    {
+      "id": "upper_abd",
+      "label": "Abdomen superior (0 a 4)",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "0"
+        },
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        }
+      ]
+    },
+    {
+      "id": "lower_abd",
+      "label": "Abdomen inferior (0 a 4)",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "0"
+        },
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        }
+      ]
+    },
+    {
+      "id": "arms",
+      "label": "Brazos (0 a 4)",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "0"
+        },
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        }
+      ]
+    },
+    {
+      "id": "thighs",
+      "label": "Muslos (0 a 4)",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "0"
+        },
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        }
+      ]
+    },
+    {
+      "id": "upper_back",
+      "label": "Espalda superior (0 a 4)",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "0"
+        },
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        }
+      ]
+    },
+    {
+      "id": "lower_back",
+      "label": "Espalda inferior / lumbar (0 a 4)",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "0"
+        },
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "fg_lip_1",
+      "label": "Labio superior 1",
+      "points": 1,
+      "when": {
+        "field": "lip",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "fg_lip_2",
+      "label": "Labio superior 2",
+      "points": 2,
+      "when": {
+        "field": "lip",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "fg_lip_3",
+      "label": "Labio superior 3",
+      "points": 3,
+      "when": {
+        "field": "lip",
+        "op": "eq",
+        "value": "3"
+      }
+    },
+    {
+      "id": "fg_lip_4",
+      "label": "Labio superior 4",
+      "points": 4,
+      "when": {
+        "field": "lip",
+        "op": "eq",
+        "value": "4"
+      }
+    },
+    {
+      "id": "fg_chin_1",
+      "label": "Mentón 1",
+      "points": 1,
+      "when": {
+        "field": "chin",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "fg_chin_2",
+      "label": "Mentón 2",
+      "points": 2,
+      "when": {
+        "field": "chin",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "fg_chin_3",
+      "label": "Mentón 3",
+      "points": 3,
+      "when": {
+        "field": "chin",
+        "op": "eq",
+        "value": "3"
+      }
+    },
+    {
+      "id": "fg_chin_4",
+      "label": "Mentón 4",
+      "points": 4,
+      "when": {
+        "field": "chin",
+        "op": "eq",
+        "value": "4"
+      }
+    },
+    {
+      "id": "fg_chest_1",
+      "label": "Pecho 1",
+      "points": 1,
+      "when": {
+        "field": "chest",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "fg_chest_2",
+      "label": "Pecho 2",
+      "points": 2,
+      "when": {
+        "field": "chest",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "fg_chest_3",
+      "label": "Pecho 3",
+      "points": 3,
+      "when": {
+        "field": "chest",
+        "op": "eq",
+        "value": "3"
+      }
+    },
+    {
+      "id": "fg_chest_4",
+      "label": "Pecho 4",
+      "points": 4,
+      "when": {
+        "field": "chest",
+        "op": "eq",
+        "value": "4"
+      }
+    },
+    {
+      "id": "fg_upper_abd_1",
+      "label": "Abdomen superior 1",
+      "points": 1,
+      "when": {
+        "field": "upper_abd",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "fg_upper_abd_2",
+      "label": "Abdomen superior 2",
+      "points": 2,
+      "when": {
+        "field": "upper_abd",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "fg_upper_abd_3",
+      "label": "Abdomen superior 3",
+      "points": 3,
+      "when": {
+        "field": "upper_abd",
+        "op": "eq",
+        "value": "3"
+      }
+    },
+    {
+      "id": "fg_upper_abd_4",
+      "label": "Abdomen superior 4",
+      "points": 4,
+      "when": {
+        "field": "upper_abd",
+        "op": "eq",
+        "value": "4"
+      }
+    },
+    {
+      "id": "fg_lower_abd_1",
+      "label": "Abdomen inferior 1",
+      "points": 1,
+      "when": {
+        "field": "lower_abd",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "fg_lower_abd_2",
+      "label": "Abdomen inferior 2",
+      "points": 2,
+      "when": {
+        "field": "lower_abd",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "fg_lower_abd_3",
+      "label": "Abdomen inferior 3",
+      "points": 3,
+      "when": {
+        "field": "lower_abd",
+        "op": "eq",
+        "value": "3"
+      }
+    },
+    {
+      "id": "fg_lower_abd_4",
+      "label": "Abdomen inferior 4",
+      "points": 4,
+      "when": {
+        "field": "lower_abd",
+        "op": "eq",
+        "value": "4"
+      }
+    },
+    {
+      "id": "fg_arms_1",
+      "label": "Brazos 1",
+      "points": 1,
+      "when": {
+        "field": "arms",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "fg_arms_2",
+      "label": "Brazos 2",
+      "points": 2,
+      "when": {
+        "field": "arms",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "fg_arms_3",
+      "label": "Brazos 3",
+      "points": 3,
+      "when": {
+        "field": "arms",
+        "op": "eq",
+        "value": "3"
+      }
+    },
+    {
+      "id": "fg_arms_4",
+      "label": "Brazos 4",
+      "points": 4,
+      "when": {
+        "field": "arms",
+        "op": "eq",
+        "value": "4"
+      }
+    },
+    {
+      "id": "fg_thighs_1",
+      "label": "Muslos 1",
+      "points": 1,
+      "when": {
+        "field": "thighs",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "fg_thighs_2",
+      "label": "Muslos 2",
+      "points": 2,
+      "when": {
+        "field": "thighs",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "fg_thighs_3",
+      "label": "Muslos 3",
+      "points": 3,
+      "when": {
+        "field": "thighs",
+        "op": "eq",
+        "value": "3"
+      }
+    },
+    {
+      "id": "fg_thighs_4",
+      "label": "Muslos 4",
+      "points": 4,
+      "when": {
+        "field": "thighs",
+        "op": "eq",
+        "value": "4"
+      }
+    },
+    {
+      "id": "fg_upper_back_1",
+      "label": "Espalda superior 1",
+      "points": 1,
+      "when": {
+        "field": "upper_back",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "fg_upper_back_2",
+      "label": "Espalda superior 2",
+      "points": 2,
+      "when": {
+        "field": "upper_back",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "fg_upper_back_3",
+      "label": "Espalda superior 3",
+      "points": 3,
+      "when": {
+        "field": "upper_back",
+        "op": "eq",
+        "value": "3"
+      }
+    },
+    {
+      "id": "fg_upper_back_4",
+      "label": "Espalda superior 4",
+      "points": 4,
+      "when": {
+        "field": "upper_back",
+        "op": "eq",
+        "value": "4"
+      }
+    },
+    {
+      "id": "fg_lower_back_1",
+      "label": "Espalda inferior / lumbar 1",
+      "points": 1,
+      "when": {
+        "field": "lower_back",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "fg_lower_back_2",
+      "label": "Espalda inferior / lumbar 2",
+      "points": 2,
+      "when": {
+        "field": "lower_back",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "fg_lower_back_3",
+      "label": "Espalda inferior / lumbar 3",
+      "points": 3,
+      "when": {
+        "field": "lower_back",
+        "op": "eq",
+        "value": "3"
+      }
+    },
+    {
+      "id": "fg_lower_back_4",
+      "label": "Espalda inferior / lumbar 4",
+      "points": 4,
+      "when": {
+        "field": "lower_back",
+        "op": "eq",
+        "value": "4"
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 3,
+      "severity": "low",
+      "interpretation": "Puntaje bajo: hirsutismo poco probable con el corte poblacional más usado.",
+      "action": "Correlacionar con ciclos, acné y androgenización. El corte depende de la población."
+    },
+    {
+      "min": 4,
+      "max": 7,
+      "severity": "moderate",
+      "interpretation": "Puntaje 4-7: puede ser hirsutismo según el corte étnico (guía SOP 2023: a menudo ≥ 4-6).",
+      "action": "Si hay oligomenorrea o sospecha de SOP, completar estudio. Descartar inicio súbito o virilización."
+    },
+    {
+      "min": 8,
+      "max": 36,
+      "severity": "high",
+      "interpretation": "Puntaje ≥ 8: hirsutismo por el corte clásico de Ferriman-Gallwey.",
+      "action": "Estudiar hiperandrogenismo. Inicio rápido, voz grave o clitoromegalia obligan a descartar tumor productor de andrógenos."
+    }
+  ],
+  "notes": "La guía internacional de SOP 2023 advierte que el corte de 8 no aplica igual en todas las poblaciones. Pendiente de revisión médica."
+}

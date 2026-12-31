@@ -1299,6 +1299,18 @@ try:
 except ImportError:
     pass
 
+# Hallazgos propios de Ginecología y Obstetricia. Se agregan sin borrar los generales.
+try:
+    from localmed.ginecologia_findings import GINECOLOGIA_FINDINGS
+except ImportError:  # pragma: no cover
+    GINECOLOGIA_FINDINGS = {}
+for _finding, _phrases in GINECOLOGIA_FINDINGS.items():
+    _current = FINDING_LEXICON.setdefault(_finding, [])
+    for _phrase in _phrases:
+        if _phrase not in _current:
+            _current.append(_phrase)
+
+
 
 def normalize(text: str) -> str:
     text = (text or "").lower().replace("_", " ")

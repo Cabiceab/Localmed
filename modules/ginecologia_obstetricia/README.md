@@ -1,6 +1,8 @@
 # Módulo: ginecologia_obstetricia
 
-Contenido clínico del módulo local 100 % offline de Ginecología y Obstetricia (versión `0.1.0`, `review_status: borrador_pendiente_revision_medica`).
+Contenido clínico del módulo local 100 % offline de Ginecología y Obstetricia (versión `0.2.0`, `review_status: borrador_pendiente_revision_medica`).
+
+La versión 0.2.0 agrega motivos de consulta en `knowledge-base/clinical/chief_complaints_ginecologia.json`, 10 escalas opcionales nuevas y documentos RAG. Todo sigue pendiente de revisión médica.
 
 - `manifest.json`: metadatos, declaración de las 9 subespecialidades y mapa de artefactos.
 - `schemas/`: esquemas JSON Schema Draft 2020-12 de entrada (`input.schema.json`) y salida (`output.schema.json`).

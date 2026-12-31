@@ -1,0 +1,5256 @@
+{
+  "version": "0.3",
+  "estado": "borrador_pendiente_revision_medica",
+  "idioma": "es",
+  "aviso": "Síntesis original para apoyo clínico offline. Pendiente de revisión médica.",
+  "complaints": [
+    {
+      "id": "sangrado_vaginal",
+      "label": "Sangrado vaginal",
+      "synonyms": [
+        "sangrado vaginal",
+        "metrorragia",
+        "sangrado genital",
+        "hemorragia vaginal",
+        "sangrado despues del parto",
+        "sangrado después del parto",
+        "reglas abundantes",
+        "sangrado menstrual"
+      ],
+      "differentials": [
+        {
+          "id": "sua",
+          "name": "Sangrado uterino anormal",
+          "kind": "common",
+          "base": 3.4,
+          "supports": [
+            {
+              "finding": "sangrado_vaginal",
+              "weight": 1.2,
+              "reason": "Sangrado vaginal"
+            },
+            {
+              "finding": "sangrado_abundante",
+              "weight": 1.6,
+              "reason": "Sangrado abundante o reglas abundantes"
+            }
+          ],
+          "against": [
+            {
+              "finding": "embarazo",
+              "weight": 1.8,
+              "reason": "Si hay embarazo el abordaje cambia"
+            },
+            {
+              "finding": "sangrado_posparto",
+              "weight": 2.0,
+              "reason": "El posparto orienta a hemorragia posparto"
+            }
+          ],
+          "reasoning": "Sangrado de origen uterino en mujer no gestante. Clasificar con PALM-COEIN (FIGO 2018).",
+          "suggested_test": "Prueba de embarazo, hemoglobina y examen con espéculo."
+        },
+        {
+          "id": "aborto",
+          "name": "Aborto / pérdida gestacional",
+          "kind": "cant_miss",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "embarazo",
+              "weight": 2.2,
+              "reason": "Embarazo"
+            },
+            {
+              "finding": "sangrado_vaginal",
+              "weight": 1.0,
+              "reason": "Sangrado"
+            },
+            {
+              "finding": "dolor_pelvico",
+              "weight": 0.8,
+              "reason": "Dolor"
+            }
+          ],
+          "against": [],
+          "reasoning": "Sangrado en la primera mitad del embarazo.",
+          "suggested_test": "Prueba de embarazo, Rh y ecografía.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "ecto_sv",
+          "name": "Embarazo ectópico",
+          "kind": "cant_miss",
+          "base": 2.6,
+          "supports": [
+            {
+              "finding": "atraso_menstrual",
+              "weight": 2.0,
+              "reason": "Atraso menstrual"
+            },
+            {
+              "finding": "amenorrea",
+              "weight": 1.8,
+              "reason": "Amenorrea"
+            },
+            {
+              "finding": "dolor_pelvico",
+              "weight": 1.4,
+              "reason": "Dolor pélvico"
+            },
+            {
+              "finding": "sincope",
+              "weight": 1.8,
+              "reason": "Síncope"
+            },
+            {
+              "finding": "hipotension",
+              "weight": 2.0,
+              "reason": "Hipotensión"
+            },
+            {
+              "finding": "mareo_sangrado",
+              "weight": 0.8,
+              "reason": "Mareo"
+            }
+          ],
+          "against": [],
+          "reasoning": "Sangrado y dolor en edad fértil: descartar ectópico.",
+          "suggested_test": "Prueba de embarazo urgente y remisión si hay dolor o inestabilidad."
+        },
+        {
+          "id": "hpp",
+          "name": "Hemorragia posparto",
+          "kind": "cant_miss",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "sangrado_posparto",
+              "weight": 3.2,
+              "reason": "Sangrado después del parto"
+            },
+            {
+              "finding": "atonia",
+              "weight": 1.6,
+              "reason": "Útero blando"
+            },
+            {
+              "finding": "hipotension",
+              "weight": 1.4,
+              "reason": "Hipotensión"
+            }
+          ],
+          "against": [],
+          "reasoning": "Sangrado posparto: activar respuesta de hemorragia.",
+          "suggested_test": "Masaje uterino, uterotónico y traslado.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "ca_cx",
+          "name": "Cáncer de cuello u otra causa orgánica",
+          "kind": "common",
+          "base": 1.4,
+          "supports": [
+            {
+              "finding": "sangrado_poscoital",
+              "weight": 2.0,
+              "reason": "Sangrado después de la relación"
+            },
+            {
+              "finding": "sangrado_posmenopausico",
+              "weight": 1.6,
+              "reason": "Sangrado posmenopáusico"
+            },
+            {
+              "finding": "edad_mayor_50",
+              "weight": 0.8,
+              "reason": "Edad mayor de 50 años"
+            }
+          ],
+          "against": [],
+          "reasoning": "Sangrado poscoital o posmenopáusico requiere ver el cuello y estudiar endometrio.",
+          "suggested_test": "Espéculo, citología o prueba de VPH según edad, y biopsia si hay lesión visible."
+        },
+        {
+          "id": "coagulopatia",
+          "name": "Coagulopatía o sangrado por anticoagulante",
+          "kind": "cant_miss",
+          "base": 1.1,
+          "supports": [
+            {
+              "finding": "sangrado_abundante",
+              "weight": 0.8,
+              "reason": "Sangrado abundante"
+            },
+            {
+              "finding": "anticoagulacion",
+              "weight": 2.2,
+              "reason": "Anticoagulación"
+            }
+          ],
+          "against": [],
+          "reasoning": "Sangrado abundante desde la menarquia o con anticoagulante.",
+          "suggested_test": "Hemograma, coagulación y revisar fármacos."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-SV-INEST",
+          "label": "Sangrado con inestabilidad",
+          "findings": [
+            "hipotension",
+            "sincope",
+            "shock"
+          ],
+          "reason": "Hemorragia con compromiso hemodinámico.",
+          "action": "Vía venosa, cuantificar y trasladar.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-SV-EMB",
+          "label": "Sangrado con atraso o sospecha de embarazo",
+          "findings": [
+            "atraso_menstrual",
+            "amenorrea"
+          ],
+          "reason": "Puede ser ectópico o pérdida gestacional.",
+          "action": "Prueba de embarazo el mismo día.",
+          "severity": "alta",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "obgyn_shock_index",
+          "reason": "Índice de choque si hay sangrado e inestabilidad. Opcional.",
+          "when": [
+            "sangrado_vaginal",
+            "hipotension",
+            "sangrado_abundante"
+          ],
+          "modules": [
+            "ginecologia_obstetricia"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Está embarazada o podría estarlo?",
+        "¿Cuántas toallas usa y hay coágulos o mareo?",
+        "¿Tuvo un parto reciente?",
+        "¿Hay dolor, fiebre, flujo o sangrado después de la relación?"
+      ],
+      "management": {
+        "now": [
+          "Signos vitales, cuantificar el sangrado y prueba de embarazo en edad fértil.",
+          "Si hay choque, dos venas gruesas, cristaloides y traslado.",
+          "Ver vulva, vagina y cuello con espéculo si la paciente está estable."
+        ],
+        "workup_basic": [
+          "PA, FC, prueba de embarazo",
+          "Espéculo si está estable"
+        ],
+        "workup_lab": [
+          "Hemoglobina",
+          "Rh si hay embarazo",
+          "TSH y prueba de embarazo cuantitativa según el caso"
+        ],
+        "workup_imaging": [
+          "Ecografía pélvica"
+        ],
+        "refer": [
+          "Remita inestabilidad, embarazo con dolor, posparto o sangrado abundante.",
+          "Sangrado posmenopáusico: remisión prioritaria para estudio endometrial."
+        ],
+        "level1": [
+          "En primer nivel: estabilice, no demore la prueba de embarazo y remita si el sangrado es abundante o hay embarazo."
+        ],
+        "level4": [
+          "En cuarto nivel: reanimación, ecografía, manejo médico del sangrado agudo y cirugía si falla el tratamiento médico."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "FIGO systems for abnormal uterine bleeding, 2018 revisions",
+          "organizacion": "FIGO",
+          "anio": 2018,
+          "url": "https://obgyn.onlinelibrary.wiley.com/doi/full/10.1002/ijgo.12666",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "Management of Acute Abnormal Uterine Bleeding. Committee Opinion 557, reafirmado 2026",
+          "organizacion": "ACOG",
+          "anio": 2013,
+          "url": "https://www.acog.org/clinical/guidance/committee-opinion/2013/04/management-of-acute-abnormal-uterine-bleeding-in-nonpregnant-reproductive-aged-women/",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "Tubal Ectopic Pregnancy. Practice Bulletin 193, reafirmado 2025",
+          "organizacion": "ACOG",
+          "anio": 2018,
+          "url": "https://www.acog.org/clinical/guidance/practice-bulletin/2018/03/tubal-ectopic-pregnancy/",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "Consolidated guidelines for the prevention, diagnosis and treatment of postpartum haemorrhage",
+          "organizacion": "OMS / FIGO / ICM",
+          "anio": 2025,
+          "url": "https://www.who.int/publications/i/item/9789240115637",
+          "licencia": "Documento público OMS (síntesis original)"
+        }
+      ],
+      "fields": [
+        {
+          "id": "embarazo_sv",
+          "label": "¿Hay posibilidad de embarazo?",
+          "why": "Cambia el diferencial hacia ectópico o pérdida gestacional."
+        }
+      ],
+      "modules": [
+        "ginecologia_obstetricia"
+      ]
+    },
+    {
+      "id": "sangrado_embarazo",
+      "label": "Sangrado en el embarazo",
+      "synonyms": [
+        "sangrado en el embarazo",
+        "sangrado embarazada",
+        "metrorragia del embarazo",
+        "sangrado en gestante"
+      ],
+      "differentials": [
+        {
+          "id": "amenaza",
+          "name": "Amenaza de aborto",
+          "kind": "common",
+          "base": 3.0,
+          "supports": [
+            {
+              "finding": "sangrado_vaginal",
+              "weight": 1.2,
+              "reason": "Sangrado"
+            },
+            {
+              "finding": "embarazo",
+              "weight": 1.4,
+              "reason": "Embarazo"
+            }
+          ],
+          "against": [
+            {
+              "finding": "hipotension",
+              "weight": 1.4,
+              "reason": "Inestabilidad"
+            },
+            {
+              "finding": "sangrado_segunda_mitad",
+              "weight": 1.6,
+              "reason": "Sangrado de segunda mitad"
+            }
+          ],
+          "reasoning": "Sangrado del primer trimestre con embarazo aún viable hasta demostrar lo contrario.",
+          "suggested_test": "Ecografía, Rh e inmunoglobulina anti-D si corresponde.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "ecto2",
+          "name": "Embarazo ectópico",
+          "kind": "cant_miss",
+          "base": 3.2,
+          "supports": [
+            {
+              "finding": "dolor_pelvico",
+              "weight": 1.6,
+              "reason": "Dolor"
+            },
+            {
+              "finding": "dolor_unilateral",
+              "weight": 1.4,
+              "reason": "Dolor de un lado"
+            },
+            {
+              "finding": "sincope",
+              "weight": 1.8,
+              "reason": "Síncope"
+            },
+            {
+              "finding": "hipotension",
+              "weight": 2.2,
+              "reason": "Choque"
+            },
+            {
+              "finding": "atraso_menstrual",
+              "weight": 1.0,
+              "reason": "Atraso"
+            }
+          ],
+          "against": [],
+          "reasoning": "Primera causa que no se puede omitir en el primer trimestre.",
+          "suggested_test": "Ecografía y remisión. No dar metotrexato si hay inestabilidad.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "perdida",
+          "name": "Pérdida gestacional temprana",
+          "kind": "common",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "sangrado_abundante",
+              "weight": 1.2,
+              "reason": "Sangrado abundante"
+            },
+            {
+              "finding": "dolor_pelvico",
+              "weight": 0.8,
+              "reason": "Cólico"
+            }
+          ],
+          "against": [],
+          "reasoning": "Sangrado con expulsión de tejido o embarazo no viable confirmado.",
+          "suggested_test": "Confirmar con ecografía antes de tratar. Misoprostol solo con diagnóstico cierto.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "placenta",
+          "name": "Placenta previa",
+          "kind": "cant_miss",
+          "base": 2.4,
+          "supports": [
+            {
+              "finding": "sangrado_segunda_mitad",
+              "weight": 2.6,
+              "reason": "Sangrado indoloro de segunda mitad"
+            },
+            {
+              "finding": "sangrado_vaginal",
+              "weight": 0.6,
+              "reason": "Sangrado"
+            }
+          ],
+          "against": [
+            {
+              "finding": "dolor_abdominal",
+              "weight": 1.0,
+              "reason": "El dolor intenso aleja la previa no complicada"
+            },
+            {
+              "finding": "utero_lenoso",
+              "weight": 1.4,
+              "reason": "Útero leñoso sugiere desprendimiento"
+            }
+          ],
+          "reasoning": "Sangrado indoloro después de la semana 20: no hacer tacto vaginal.",
+          "suggested_test": "Ecografía para localizar la placenta. Remisión.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "dppni",
+          "name": "Desprendimiento de placenta",
+          "kind": "cant_miss",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "dolor_abdominal",
+              "weight": 1.6,
+              "reason": "Dolor"
+            },
+            {
+              "finding": "utero_lenoso",
+              "weight": 2.4,
+              "reason": "Útero leñoso"
+            },
+            {
+              "finding": "contracciones",
+              "weight": 1.0,
+              "reason": "Contracciones"
+            },
+            {
+              "finding": "hipertension",
+              "weight": 1.0,
+              "reason": "Hipertensión"
+            }
+          ],
+          "against": [],
+          "reasoning": "Sangrado doloroso con útero hipertónico.",
+          "suggested_test": "Monitoría fetal, venas gruesas y remisión. No tacto si no se descartó placenta previa.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "mola",
+          "name": "Enfermedad trofoblástica",
+          "kind": "cant_miss",
+          "base": 1.2,
+          "supports": [
+            {
+              "finding": "vomito",
+              "weight": 1.2,
+              "reason": "Vómito intenso"
+            },
+            {
+              "finding": "hipertension",
+              "weight": 1.0,
+              "reason": "Hipertensión temprana"
+            },
+            {
+              "finding": "sangrado_vaginal",
+              "weight": 0.6,
+              "reason": "Sangrado"
+            }
+          ],
+          "against": [],
+          "reasoning": "Sospecha por hiperémesis, útero mayor que la edad gestacional o hipertensión temprana.",
+          "suggested_test": "Ecografía y beta-hCG cuantitativa. Remisión.",
+          "requires_pregnancy": true
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-SE-CHOQUE",
+          "label": "Sangrado obstétrico con choque",
+          "findings": [
+            "hipotension",
+            "sincope",
+            "shock"
+          ],
+          "reason": "Emergencia obstétrica.",
+          "action": "Reanimar y trasladar.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-SE-SEGUNDA",
+          "label": "Sangrado de segunda mitad",
+          "findings": [
+            "sangrado_segunda_mitad",
+            "utero_lenoso"
+          ],
+          "reason": "Placenta previa o desprendimiento.",
+          "action": "No hacer tacto vaginal. Remisión obstétrica.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "obgyn_shock_index",
+          "reason": "Índice de choque obstétrico. Opcional.",
+          "when": [
+            "siempre"
+          ],
+          "modules": [
+            "ginecologia_obstetricia"
+          ]
+        },
+        {
+          "id": "obgyn_meows",
+          "reason": "MEOWS si hay deterioro materno. Opcional.",
+          "when": [
+            "siempre"
+          ],
+          "modules": [
+            "ginecologia_obstetricia"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Cuántas semanas tiene?",
+        "¿Hay dolor, mareo o salida de líquido?",
+        "¿Siente movimientos fetales?",
+        "¿El sangrado es indoloro o con útero duro?"
+      ],
+      "management": {
+        "now": [
+          "No haga tacto vaginal si el sangrado es de segunda mitad, hasta ver la placenta en ecografía.",
+          "Signos vitales, frecuencia fetal y vía venosa si hay inestabilidad.",
+          "Anti-D en mujer Rh negativa con sangrado, según protocolo."
+        ],
+        "workup_basic": [
+          "Edad gestacional, PA, FC, movimientos fetales"
+        ],
+        "workup_lab": [
+          "Hemoglobina, Rh",
+          "Beta-hCG si la edad gestacional es temprana"
+        ],
+        "workup_imaging": [
+          "Ecografía obstétrica"
+        ],
+        "refer": [
+          "Todo sangrado del embarazo con dolor, inestabilidad o de segunda mitad se remite."
+        ],
+        "level1": [
+          "En primer nivel: estabilice, evite el tacto y remita a un centro con ecografía y quirófano."
+        ],
+        "level4": [
+          "En cuarto nivel: ecografía, reserva de sangre y decisión de manejo expectante, médico o quirúrgico."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "Tubal Ectopic Pregnancy. Practice Bulletin 193, reafirmado 2025",
+          "organizacion": "ACOG",
+          "anio": 2018,
+          "url": "https://www.acog.org/clinical/guidance/practice-bulletin/2018/03/tubal-ectopic-pregnancy/",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "Early Pregnancy Loss. Practice Bulletin 200, reafirmado 2025",
+          "organizacion": "ACOG",
+          "anio": 2018,
+          "url": "https://www.acog.org/clinical/guidance/practice-bulletin/2018/11/early-pregnancy-loss/",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "GPC para la prevención, detección temprana y tratamiento de las complicaciones del embarazo, parto o puerperio",
+          "organizacion": "MinSalud Colombia / IETS",
+          "anio": 2013,
+          "url": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/INEC/IETS/Guia.completa.Embarazo.Parto.2013.pdf",
+          "licencia": "Documento público gubernamental Colombia (síntesis original)"
+        }
+      ],
+      "modules": [
+        "ginecologia_obstetricia"
+      ],
+      "fields": []
+    },
+    {
+      "id": "dolor_pelvico",
+      "label": "Dolor pélvico",
+      "synonyms": [
+        "dolor pelvico",
+        "dolor pélvico",
+        "dolor en bajo vientre",
+        "dolor hipogastrico",
+        "dolor hipogástrico"
+      ],
+      "differentials": [
+        {
+          "id": "epi",
+          "name": "Enfermedad pélvica inflamatoria",
+          "kind": "common",
+          "base": 3.0,
+          "supports": [
+            {
+              "finding": "flujo_vaginal",
+              "weight": 1.4,
+              "reason": "Flujo"
+            },
+            {
+              "finding": "flujo_amarillo",
+              "weight": 1.2,
+              "reason": "Flujo purulento"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.4,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "dolor_pelvico",
+              "weight": 0.8,
+              "reason": "Dolor pélvico"
+            },
+            {
+              "finding": "dispareunia",
+              "weight": 0.8,
+              "reason": "Dispareunia"
+            }
+          ],
+          "against": [
+            {
+              "finding": "dolor_subito",
+              "weight": 0.6,
+              "reason": "El inicio súbito obliga a pensar torsión o ectópico"
+            }
+          ],
+          "reasoning": "Dolor pélvico con flujo, fiebre o dolor a la movilización cervical.",
+          "suggested_test": "Prueba de embarazo, examen y tratamiento de EPI según CDC 2021."
+        },
+        {
+          "id": "ecto3",
+          "name": "Embarazo ectópico",
+          "kind": "cant_miss",
+          "base": 2.8,
+          "supports": [
+            {
+              "finding": "atraso_menstrual",
+              "weight": 1.8,
+              "reason": "Atraso"
+            },
+            {
+              "finding": "amenorrea",
+              "weight": 1.6,
+              "reason": "Amenorrea"
+            },
+            {
+              "finding": "sangrado_vaginal",
+              "weight": 1.4,
+              "reason": "Sangrado"
+            },
+            {
+              "finding": "sincope",
+              "weight": 1.8,
+              "reason": "Síncope"
+            },
+            {
+              "finding": "hipotension",
+              "weight": 2.0,
+              "reason": "Hipotensión"
+            }
+          ],
+          "against": [],
+          "reasoning": "Descartar siempre en edad fértil.",
+          "suggested_test": "Prueba de embarazo el mismo día."
+        },
+        {
+          "id": "torsion",
+          "name": "Torsión anexial",
+          "kind": "cant_miss",
+          "base": 2.6,
+          "supports": [
+            {
+              "finding": "dolor_subito",
+              "weight": 2.2,
+              "reason": "Inicio súbito"
+            },
+            {
+              "finding": "vomito",
+              "weight": 1.4,
+              "reason": "Vómito"
+            },
+            {
+              "finding": "nausea",
+              "weight": 1.0,
+              "reason": "Náuseas"
+            },
+            {
+              "finding": "masa_anexial",
+              "weight": 1.6,
+              "reason": "Masa anexial"
+            },
+            {
+              "finding": "dolor_unilateral",
+              "weight": 1.2,
+              "reason": "Dolor unilateral"
+            }
+          ],
+          "against": [],
+          "reasoning": "Dolor súbito con vómito: torsión hasta demostrar lo contrario.",
+          "suggested_test": "Ecografía Doppler. Un Doppler presente no excluye torsión. Valoración quirúrgica."
+        },
+        {
+          "id": "quiste",
+          "name": "Quiste ovárico roto o hemorrágico",
+          "kind": "common",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "dolor_subito",
+              "weight": 1.0,
+              "reason": "Inicio súbito"
+            },
+            {
+              "finding": "dolor_unilateral",
+              "weight": 1.0,
+              "reason": "Dolor de un lado"
+            },
+            {
+              "finding": "masa_anexial",
+              "weight": 0.8,
+              "reason": "Quiste conocido"
+            }
+          ],
+          "against": [
+            {
+              "finding": "hipotension",
+              "weight": 1.2,
+              "reason": "Si hay choque, pensar ruptura con sangrado"
+            }
+          ],
+          "reasoning": "Dolor de inicio súbito, a menudo a mitad de ciclo.",
+          "suggested_test": "Ecografía y prueba de embarazo."
+        },
+        {
+          "id": "apend_p",
+          "name": "Apendicitis",
+          "kind": "cant_miss",
+          "base": 1.8,
+          "supports": [
+            {
+              "finding": "fid",
+              "weight": 2.2,
+              "reason": "Dolor en fosa iliaca derecha"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.0,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "vomito",
+              "weight": 0.8,
+              "reason": "Vómito"
+            },
+            {
+              "finding": "migracion_fid",
+              "weight": 1.4,
+              "reason": "Migración del dolor"
+            }
+          ],
+          "against": [],
+          "reasoning": "Puede presentarse como dolor pélvico.",
+          "suggested_test": "Valoración quirúrgica."
+        },
+        {
+          "id": "dismen",
+          "name": "Dismenorrea",
+          "kind": "common",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "dismenorrea_ciclica",
+              "weight": 2.4,
+              "reason": "Relación con la menstruación"
+            },
+            {
+              "finding": "dismenorrea",
+              "weight": 2.0,
+              "reason": "Dolor menstrual"
+            }
+          ],
+          "against": [
+            {
+              "finding": "fiebre",
+              "weight": 1.4,
+              "reason": "La fiebre aleja una dismenorrea no complicada"
+            }
+          ],
+          "reasoning": "Dolor cíclico sin signos de alarma.",
+          "suggested_test": "Analgesia y seguimiento. Estudiar si no responde o hay dispareunia."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-DP-ECT",
+          "label": "Dolor pélvico con síncope, atraso o hipotensión",
+          "findings": [
+            "sincope",
+            "atraso_menstrual",
+            "amenorrea",
+            "hipotension"
+          ],
+          "reason": "Posible ectópico roto.",
+          "action": "Prueba de embarazo y remisión.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-DP-TOR",
+          "label": "Dolor pélvico súbito con vómito",
+          "findings": [
+            "dolor_subito"
+          ],
+          "reason": "Posible torsión anexial.",
+          "action": "Ecografía y valoración ginecológica urgente.",
+          "severity": "alta",
+          "match": "any"
+        }
+      ],
+      "scales": [],
+      "questions": [
+        "¿Hay atraso menstrual o prueba de embarazo?",
+        "¿El dolor es súbito?",
+        "¿Hay flujo, fiebre o sangrado?",
+        "¿El dolor se va a la fosa iliaca derecha?"
+      ],
+      "management": {
+        "now": [
+          "Prueba de embarazo y signos vitales.",
+          "Examen abdominal y, si es posible, pélvico.",
+          "Si hay peritonismo o choque, vía venosa y remisión."
+        ],
+        "workup_basic": [
+          "Prueba de embarazo",
+          "Signos vitales"
+        ],
+        "workup_lab": [
+          "Hemograma",
+          "Pruebas de ITS si hay flujo"
+        ],
+        "workup_imaging": [
+          "Ecografía pélvica"
+        ],
+        "refer": [
+          "Remita ectópico, torsión, peritonitis o inestabilidad."
+        ],
+        "level1": [
+          "En primer nivel: prueba de embarazo, analgesia y remisión si hay bandera roja."
+        ],
+        "level4": [
+          "En cuarto nivel: ecografía, laparoscopia si hay sospecha de torsión o ectópico, y antibiótico parenteral si la EPI es grave."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "Sexually Transmitted Infections Treatment Guidelines, 2021",
+          "organizacion": "CDC",
+          "anio": 2021,
+          "url": "https://www.cdc.gov/std/treatment-guidelines/default.htm",
+          "licencia": "Dominio público federal EE. UU. (síntesis original)"
+        },
+        {
+          "nombre": "Tubal Ectopic Pregnancy. Practice Bulletin 193, reafirmado 2025",
+          "organizacion": "ACOG",
+          "anio": 2018,
+          "url": "https://www.acog.org/clinical/guidance/practice-bulletin/2018/03/tubal-ectopic-pregnancy/",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "ginecologia_obstetricia"
+      ],
+      "fields": []
+    },
+    {
+      "id": "hipertension_embarazo",
+      "label": "Hipertensión en el embarazo",
+      "synonyms": [
+        "presion alta en el embarazo",
+        "hipertension en el embarazo",
+        "hipertensión en el embarazo",
+        "preeclampsia",
+        "presion alta embarazada",
+        "cefalea en el embarazo",
+        "hinchazon en el embarazo"
+      ],
+      "differentials": [
+        {
+          "id": "htg",
+          "name": "Hipertensión gestacional",
+          "kind": "common",
+          "base": 3.0,
+          "supports": [
+            {
+              "finding": "hipertension",
+              "weight": 1.6,
+              "reason": "Presión ≥ 140/90"
+            },
+            {
+              "finding": "embarazo",
+              "weight": 1.4,
+              "reason": "Embarazo"
+            }
+          ],
+          "against": [
+            {
+              "finding": "proteinuria",
+              "weight": 1.2,
+              "reason": "La proteinuria orienta a preeclampsia"
+            },
+            {
+              "finding": "vision_preeclampsia",
+              "weight": 1.4,
+              "reason": "Síntomas visuales"
+            },
+            {
+              "finding": "pa_severa_embarazo",
+              "weight": 1.6,
+              "reason": "Rango severo"
+            }
+          ],
+          "reasoning": "PA ≥ 140/90 después de la semana 20, sin proteinuria ni daño de órgano.",
+          "suggested_test": "Confirmar PA, proteinuria, hemograma, creatinina y transaminasas.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "pe",
+          "name": "Preeclampsia",
+          "kind": "cant_miss",
+          "base": 3.4,
+          "supports": [
+            {
+              "finding": "hipertension",
+              "weight": 1.8,
+              "reason": "Hipertensión"
+            },
+            {
+              "finding": "proteinuria",
+              "weight": 1.8,
+              "reason": "Proteinuria"
+            },
+            {
+              "finding": "edema_cara_manos",
+              "weight": 1.0,
+              "reason": "Edema de cara o manos"
+            },
+            {
+              "finding": "embarazo",
+              "weight": 1.2,
+              "reason": "Embarazo o puerperio"
+            }
+          ],
+          "against": [],
+          "reasoning": "Hipertensión después de la semana 20 con proteinuria o daño de órgano.",
+          "suggested_test": "Hospitalizar o remitir. No clasificar como leve si hay síntomas.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "pe_sev",
+          "name": "Preeclampsia con criterios de severidad",
+          "kind": "cant_miss",
+          "base": 2.8,
+          "supports": [
+            {
+              "finding": "pa_severa_embarazo",
+              "weight": 3.0,
+              "reason": "PA ≥ 160/110"
+            },
+            {
+              "finding": "vision_preeclampsia",
+              "weight": 1.8,
+              "reason": "Fosfenos o visión borrosa"
+            },
+            {
+              "finding": "epigastralgia",
+              "weight": 1.6,
+              "reason": "Epigastralgia"
+            },
+            {
+              "finding": "cefalea",
+              "weight": 1.0,
+              "reason": "Cefalea intensa"
+            }
+          ],
+          "against": [],
+          "reasoning": "Cualquier criterio de severidad cambia la conducta.",
+          "suggested_test": "Antihipertensivo en 30-60 min si PA severa y sulfato de magnesio.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "eclampsia",
+          "name": "Eclampsia",
+          "kind": "cant_miss",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "convulsion_gestante",
+              "weight": 3.4,
+              "reason": "Convulsión"
+            },
+            {
+              "finding": "convulsion",
+              "weight": 2.4,
+              "reason": "Crisis convulsiva"
+            }
+          ],
+          "against": [],
+          "reasoning": "Convulsión en gestante o puérpera: eclampsia hasta demostrar lo contrario.",
+          "suggested_test": "Sulfato de magnesio, vía aérea y traslado.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "hellp",
+          "name": "Síndrome HELLP",
+          "kind": "cant_miss",
+          "base": 1.8,
+          "supports": [
+            {
+              "finding": "epigastralgia",
+              "weight": 1.8,
+              "reason": "Dolor epigástrico"
+            },
+            {
+              "finding": "dolor_hipocondrio_embarazo",
+              "weight": 1.4,
+              "reason": "Dolor en hipocondrio"
+            },
+            {
+              "finding": "ictericia",
+              "weight": 0.8,
+              "reason": "Ictericia"
+            }
+          ],
+          "against": [],
+          "reasoning": "Hemólisis, enzimas altas y plaquetas bajas.",
+          "suggested_test": "Hemograma, LDH, bilirrubina, AST/ALT.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "htac",
+          "name": "Hipertensión crónica",
+          "kind": "common",
+          "base": 1.6,
+          "supports": [
+            {
+              "finding": "hipertension",
+              "weight": 1.0,
+              "reason": "Hipertensión"
+            }
+          ],
+          "against": [],
+          "reasoning": "Hipertensión conocida antes de la semana 20.",
+          "suggested_test": "Revisar medicamentos. Evitar IECA y ARA-II en el embarazo.",
+          "requires_pregnancy": true
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-HTA-SEV",
+          "label": "Presión arterial severa en el embarazo",
+          "findings": [
+            "pa_severa_embarazo"
+          ],
+          "reason": "PA ≥ 160/110 mmHg en gestante o puérpera.",
+          "action": "Confirmar en 15 min e iniciar antihipertensivo de acción rápida.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-HTA-ECL",
+          "label": "Convulsión en embarazo o puerperio",
+          "findings": [
+            "convulsion",
+            "convulsion_gestante"
+          ],
+          "reason": "Sospecha de eclampsia.",
+          "action": "Sulfato de magnesio y traslado.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-HTA-SX",
+          "label": "Cefalea, síntomas visuales o epigastralgia con hipertensión",
+          "findings": [
+            "vision_preeclampsia",
+            "epigastralgia"
+          ],
+          "reason": "Criterios clínicos de severidad.",
+          "action": "Remisión obstétrica.",
+          "severity": "alta",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "obgyn_preeclampsia_severidad",
+          "reason": "Criterios de severidad de preeclampsia. Opcional.",
+          "when": [
+            "hipertension",
+            "embarazo",
+            "siempre"
+          ],
+          "modules": [
+            "ginecologia_obstetricia"
+          ]
+        },
+        {
+          "id": "obgyn_hellp",
+          "reason": "Criterios de HELLP si hay laboratorio. Opcional.",
+          "when": [
+            "epigastralgia",
+            "hipertension"
+          ],
+          "modules": [
+            "ginecologia_obstetricia"
+          ]
+        },
+        {
+          "id": "obgyn_meows",
+          "reason": "MEOWS si hay deterioro. Opcional.",
+          "when": [
+            "siempre"
+          ],
+          "modules": [
+            "ginecologia_obstetricia"
+          ]
+        }
+      ],
+      "questions": [
+        "¿De cuántas semanas está o hace cuántos días fue el parto?",
+        "¿Hay cefalea, fosfenos o dolor en la boca del estómago?",
+        "¿Ha tenido convulsiones?",
+        "¿Siente movimientos fetales?"
+      ],
+      "management": {
+        "now": [
+          "Confirmar la PA con brazalete adecuado. Si es ≥ 160/110, repetir en 15 minutos.",
+          "Si la PA severa se confirma, iniciar nifedipino, labetalol o hidralazina según disponibilidad, en los primeros 30-60 minutos.",
+          "Sulfato de magnesio si hay criterios de severidad o eclampsia, según protocolo local."
+        ],
+        "workup_basic": [
+          "PA, reflejos, frecuencia fetal, movimientos fetales"
+        ],
+        "workup_lab": [
+          "Proteinuria, hemograma, creatinina, AST, ALT"
+        ],
+        "workup_imaging": [
+          "Ecografía obstétrica si hay sospecha de compromiso fetal"
+        ],
+        "refer": [
+          "Remita preeclampsia, PA severa, síntomas neurológicos, eclampsia o puerperio con hipertensión."
+        ],
+        "level1": [
+          "En primer nivel: si hay nifedipino, puede dar la primera dosis mientras organiza el traslado. No deje a la paciente en observación domiciliaria."
+        ],
+        "level4": [
+          "En cuarto nivel: sulfato de magnesio, laboratorio de severidad y decisión del momento del parto."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "Gestational Hypertension and Preeclampsia. Practice Bulletin 222, reafirmado 2026",
+          "organizacion": "ACOG",
+          "anio": 2020,
+          "url": "https://www.acog.org/clinical/guidance/practice-bulletin/2020/06/gestational-hypertension-and-preeclampsia/",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "ISSHP classification, diagnosis and management recommendations for international practice",
+          "organizacion": "ISSHP",
+          "anio": 2021,
+          "url": "https://isshp.org/guidelines/",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "GPC para la prevención, detección temprana y tratamiento de las complicaciones del embarazo, parto o puerperio",
+          "organizacion": "MinSalud Colombia / IETS",
+          "anio": 2013,
+          "url": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/INEC/IETS/Guia.completa.Embarazo.Parto.2013.pdf",
+          "licencia": "Documento público gubernamental Colombia (síntesis original)"
+        },
+        {
+          "nombre": "WHO recommendations on antiplatelet agents for the prevention of pre-eclampsia",
+          "organizacion": "OMS",
+          "anio": 2021,
+          "url": "https://www.who.int/publications/i/item/9789240037540",
+          "licencia": "Documento público OMS (síntesis original)"
+        }
+      ],
+      "modules": [
+        "ginecologia_obstetricia"
+      ],
+      "fields": []
+    },
+    {
+      "id": "hemorragia_posparto",
+      "label": "Hemorragia posparto",
+      "synonyms": [
+        "hemorragia posparto",
+        "hemorragia postparto",
+        "sangrado posparto",
+        "sangrado despues del parto abundante",
+        "codigo rojo",
+        "código rojo"
+      ],
+      "differentials": [
+        {
+          "id": "atonia_dx",
+          "name": "Atonía uterina",
+          "kind": "common",
+          "base": 3.6,
+          "supports": [
+            {
+              "finding": "atonia",
+              "weight": 2.6,
+              "reason": "Útero blando"
+            },
+            {
+              "finding": "sangrado_posparto",
+              "weight": 1.4,
+              "reason": "Sangrado posparto"
+            },
+            {
+              "finding": "sangrado_abundante",
+              "weight": 1.0,
+              "reason": "Sangrado abundante"
+            }
+          ],
+          "against": [],
+          "reasoning": "Causa más frecuente de hemorragia posparto.",
+          "suggested_test": "Masaje, oxitocina y vaciar vejiga.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "trauma_dx",
+          "name": "Desgarro del canal del parto",
+          "kind": "cant_miss",
+          "base": 2.4,
+          "supports": [
+            {
+              "finding": "sangrado_posparto",
+              "weight": 1.0,
+              "reason": "Sangrado"
+            },
+            {
+              "finding": "sangrado_abundante",
+              "weight": 0.8,
+              "reason": "Sangrado abundante"
+            }
+          ],
+          "against": [
+            {
+              "finding": "atonia",
+              "weight": 1.0,
+              "reason": "Si el útero está contraído, buscar trauma"
+            }
+          ],
+          "reasoning": "Sangrado con útero contraído: revisar cuello, vagina y periné.",
+          "suggested_test": "Revisión con buena luz y reparación.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "tejido_dx",
+          "name": "Retención de placenta o restos",
+          "kind": "cant_miss",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "placenta_retenida",
+              "weight": 3.0,
+              "reason": "No sale la placenta"
+            },
+            {
+              "finding": "sangrado_posparto",
+              "weight": 0.8,
+              "reason": "Sangrado"
+            }
+          ],
+          "against": [],
+          "reasoning": "Alumbramiento incompleto.",
+          "suggested_test": "Revisión uterina en un nivel con capacidad. Antibiótico si hay extracción manual.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "trombina_dx",
+          "name": "Coagulopatía",
+          "kind": "cant_miss",
+          "base": 1.6,
+          "supports": [
+            {
+              "finding": "sangrado_posparto",
+              "weight": 0.6,
+              "reason": "Sangrado que no coagula"
+            },
+            {
+              "finding": "dppni",
+              "weight": 0.4,
+              "reason": "Contexto de desprendimiento"
+            }
+          ],
+          "against": [],
+          "reasoning": "Pensar en coagulopatía si el sangrado no cede y hay factores de riesgo.",
+          "suggested_test": "Fibrinógeno y coagulación. Remisión.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "rotura_dx",
+          "name": "Rotura uterina",
+          "kind": "cant_miss",
+          "base": 1.4,
+          "supports": [
+            {
+              "finding": "cesarea_previa",
+              "weight": 1.8,
+              "reason": "Cesárea previa"
+            },
+            {
+              "finding": "dolor_abdominal",
+              "weight": 1.0,
+              "reason": "Dolor"
+            },
+            {
+              "finding": "shock",
+              "weight": 1.2,
+              "reason": "Choque"
+            }
+          ],
+          "against": [],
+          "reasoning": "Dolor, choque o pérdida de la presentación, sobre todo con cicatriz uterina.",
+          "suggested_test": "Laparotomía urgente.",
+          "requires_pregnancy": true
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-HPP",
+          "label": "Hemorragia posparto",
+          "findings": [
+            "sangrado_posparto",
+            "atonia",
+            "sangrado_abundante"
+          ],
+          "reason": "Sangrado posparto con riesgo de choque.",
+          "action": "Código rojo: masaje, oxitocina, ácido tranexámico y traslado.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-HPP-CHOQUE",
+          "label": "Choque posparto",
+          "findings": [
+            "hipotension",
+            "shock",
+            "sincope"
+          ],
+          "reason": "Inestabilidad después del parto.",
+          "action": "Dos venas, oxígeno y traslado.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "obgyn_shock_index",
+          "reason": "Índice de choque obstétrico. Opcional.",
+          "when": [
+            "siempre"
+          ],
+          "modules": [
+            "ginecologia_obstetricia"
+          ]
+        },
+        {
+          "id": "obgyn_meows",
+          "reason": "MEOWS. Opcional.",
+          "when": [
+            "siempre"
+          ],
+          "modules": [
+            "ginecologia_obstetricia"
+          ]
+        }
+      ],
+      "questions": [
+        "¿El útero está contraído?",
+        "¿Salió completa la placenta?",
+        "¿Hay desgarro visible?",
+        "¿Cuánto tiempo pasó desde el parto?"
+      ],
+      "management": {
+        "now": [
+          "Pedir ayuda y activar código rojo.",
+          "Masaje uterino, oxitocina 10 UI y ácido tranexámico 1 g IV si el parto fue hace menos de 3 horas.",
+          "Dos venas gruesas, oxígeno y cuantificar el sangrado."
+        ],
+        "workup_basic": [
+          "PA, FC, tono uterino, revisión del canal"
+        ],
+        "workup_lab": [
+          "Hemograma, fibrinógeno, pruebas cruzadas"
+        ],
+        "workup_imaging": [
+          "Ecografía si se sospechan restos y la paciente está estable"
+        ],
+        "refer": [
+          "Remita si el sangrado no cede, hay choque o no hay sangre disponible."
+        ],
+        "level1": [
+          "En primer nivel: masaje, oxitocina, misoprostol si no hay oxitocina, ácido tranexámico y traslado con vía venosa."
+        ],
+        "level4": [
+          "En cuarto nivel: segundo uterotónico, balón, revisión quirúrgica y protocolo de transfusión."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "Consolidated guidelines for the prevention, diagnosis and treatment of postpartum haemorrhage",
+          "organizacion": "OMS / FIGO / ICM",
+          "anio": 2025,
+          "url": "https://www.who.int/publications/i/item/9789240115637",
+          "licencia": "Documento público OMS (síntesis original)"
+        },
+        {
+          "nombre": "WHO recommendations on the assessment of postpartum blood loss and use of a treatment bundle for postpartum haemorrhage",
+          "organizacion": "OMS",
+          "anio": 2023,
+          "url": "https://www.who.int/publications/i/item/9789240085398",
+          "licencia": "Documento público OMS (síntesis original)"
+        },
+        {
+          "nombre": "FIGO recommendations on the management of postpartum hemorrhage 2022",
+          "organizacion": "FIGO",
+          "anio": 2022,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9313855/",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "GPC para la prevención, detección temprana y tratamiento de las complicaciones del embarazo, parto o puerperio",
+          "organizacion": "MinSalud Colombia / IETS",
+          "anio": 2013,
+          "url": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/INEC/IETS/Guia.completa.Embarazo.Parto.2013.pdf",
+          "licencia": "Documento público gubernamental Colombia (síntesis original)"
+        }
+      ],
+      "modules": [
+        "ginecologia_obstetricia"
+      ],
+      "fields": []
+    },
+    {
+      "id": "trabajo_de_parto",
+      "label": "Trabajo de parto",
+      "synonyms": [
+        "trabajo de parto",
+        "contracciones",
+        "estoy de parto",
+        "dolor de parto",
+        "rompí fuente y contracciones"
+      ],
+      "differentials": [
+        {
+          "id": "tp_termino",
+          "name": "Trabajo de parto de término",
+          "kind": "common",
+          "base": 3.4,
+          "supports": [
+            {
+              "finding": "contracciones_regulares",
+              "weight": 1.8,
+              "reason": "Contracciones regulares"
+            },
+            {
+              "finding": "contracciones",
+              "weight": 1.2,
+              "reason": "Contracciones"
+            },
+            {
+              "finding": "embarazo",
+              "weight": 1.0,
+              "reason": "Embarazo"
+            }
+          ],
+          "against": [
+            {
+              "finding": "movimientos_disminuidos",
+              "weight": 1.0,
+              "reason": "Movimientos disminuidos cambian la prioridad"
+            }
+          ],
+          "reasoning": "Contracciones regulares con cambios cervicales cerca del término.",
+          "suggested_test": "Valorar dilatación, frecuencia fetal y presentación.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "tp_pretermino",
+          "name": "Trabajo de parto pretérmino",
+          "kind": "cant_miss",
+          "base": 2.8,
+          "supports": [
+            {
+              "finding": "contracciones",
+              "weight": 1.2,
+              "reason": "Contracciones antes de término"
+            },
+            {
+              "finding": "salida_liquido",
+              "weight": 0.8,
+              "reason": "Salida de líquido"
+            }
+          ],
+          "against": [],
+          "reasoning": "Contracciones antes de la semana 37.",
+          "suggested_test": "Confirmar edad gestacional. Remitir si hay dilatación o menos de 34 semanas.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "prp",
+          "name": "Rotura de membranas",
+          "kind": "common",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "salida_liquido",
+              "weight": 2.4,
+              "reason": "Salida de líquido"
+            },
+            {
+              "finding": "liquido_amniotico",
+              "weight": 1.6,
+              "reason": "Líquido amniótico"
+            }
+          ],
+          "against": [],
+          "reasoning": "Puede acompañar o preceder el trabajo de parto.",
+          "suggested_test": "Espéculo. No tacto repetido si no está en trabajo de parto.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "dppni_tp",
+          "name": "Desprendimiento de placenta",
+          "kind": "cant_miss",
+          "base": 1.8,
+          "supports": [
+            {
+              "finding": "utero_lenoso",
+              "weight": 2.4,
+              "reason": "Útero leñoso"
+            },
+            {
+              "finding": "sangrado_vaginal",
+              "weight": 1.2,
+              "reason": "Sangrado"
+            },
+            {
+              "finding": "dolor_abdominal",
+              "weight": 0.8,
+              "reason": "Dolor continuo"
+            }
+          ],
+          "against": [],
+          "reasoning": "Dolor continuo e hipertonía no son trabajo de parto normal.",
+          "suggested_test": "Monitoría y remisión.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "prolapso",
+          "name": "Prolapso de cordón",
+          "kind": "cant_miss",
+          "base": 1.5,
+          "supports": [
+            {
+              "finding": "prolapso_cordon",
+              "weight": 3.4,
+              "reason": "Cordón visible o palpable"
+            },
+            {
+              "finding": "bradicardia_fetal",
+              "weight": 1.6,
+              "reason": "Bradicardia fetal"
+            }
+          ],
+          "against": [],
+          "reasoning": "Emergencia fetal.",
+          "suggested_test": "Elevar la presentación y cesárea inmediata.",
+          "requires_pregnancy": true
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-TP-FETAL",
+          "label": "Bradicardia fetal o prolapso de cordón",
+          "findings": [
+            "bradicardia_fetal",
+            "prolapso_cordon"
+          ],
+          "reason": "Sufrimiento fetal agudo.",
+          "action": "Reanimación intrauterina y parto inmediato.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-TP-SANGRADO",
+          "label": "Sangrado o útero leñoso en trabajo de parto",
+          "findings": [
+            "utero_lenoso",
+            "sangrado_segunda_mitad"
+          ],
+          "reason": "Desprendimiento o placenta previa.",
+          "action": "No tacto si hay sangrado de segunda mitad sin ecografía. Remisión.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "obgyn_bishop",
+          "reason": "Bishop si se plantea inducción. Opcional.",
+          "when": [
+            "siempre"
+          ],
+          "modules": [
+            "ginecologia_obstetricia"
+          ]
+        }
+      ],
+      "questions": [
+        "¿De cuántas semanas está?",
+        "¿Cada cuánto son las contracciones?",
+        "¿Salió líquido?",
+        "¿Siente movimientos fetales?"
+      ],
+      "management": {
+        "now": [
+          "Frecuencia fetal, presión arterial y presentación.",
+          "La fase activa se documenta desde 5 cm según la guía de trabajo de parto de la OMS 2020.",
+          "Acompañamiento, hidratación y analgesia según disponibilidad."
+        ],
+        "workup_basic": [
+          "Edad gestacional, dinámica uterina, frecuencia fetal"
+        ],
+        "workup_lab": [
+          "Hemoglobina y pruebas de ingreso si va a nacer en la institución"
+        ],
+        "workup_imaging": [
+          "Ecografía si la presentación no está clara"
+        ],
+        "refer": [
+          "Remita pretérmino, presentación anómala, sangrado, fiebre o sufrimiento fetal si no hay sala de partos."
+        ],
+        "level1": [
+          "En primer nivel: si el parto es inminente, atenderlo; si no, remitir con acompañante y vía venosa si hay riesgo."
+        ],
+        "level4": [
+          "En cuarto nivel: vigilancia con la guía de trabajo de parto, cesárea si hay indicación."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "WHO Labour Care Guide: user's manual",
+          "organizacion": "OMS",
+          "anio": 2020,
+          "url": "https://www.who.int/publications/i/item/9789240017566",
+          "licencia": "Documento público OMS (síntesis original)"
+        },
+        {
+          "nombre": "GPC para la prevención, detección temprana y tratamiento de las complicaciones del embarazo, parto o puerperio",
+          "organizacion": "MinSalud Colombia / IETS",
+          "anio": 2013,
+          "url": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/INEC/IETS/Guia.completa.Embarazo.Parto.2013.pdf",
+          "licencia": "Documento público gubernamental Colombia (síntesis original)"
+        },
+        {
+          "nombre": "Prediction and Prevention of Spontaneous Preterm Birth. Practice Bulletin 234, reafirmado 2025",
+          "organizacion": "ACOG",
+          "anio": 2021,
+          "url": "https://www.acog.org/clinical/guidance/practice-bulletin/2021/08/prediction-and-prevention-of-spontaneous-preterm-birth/",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "ginecologia_obstetricia"
+      ],
+      "fields": []
+    },
+    {
+      "id": "ruptura_membranas",
+      "label": "Salida de líquido en el embarazo",
+      "synonyms": [
+        "salida de liquido",
+        "salida de líquido",
+        "rompi fuente",
+        "rompí fuente",
+        "ruptura de membranas",
+        "liquido amniotico"
+      ],
+      "differentials": [
+        {
+          "id": "rpm_termino",
+          "name": "Rotura de membranas a término",
+          "kind": "common",
+          "base": 3.2,
+          "supports": [
+            {
+              "finding": "salida_liquido",
+              "weight": 2.0,
+              "reason": "Salida de líquido"
+            },
+            {
+              "finding": "embarazo",
+              "weight": 1.0,
+              "reason": "Embarazo"
+            }
+          ],
+          "against": [
+            {
+              "finding": "liquido_fetido",
+              "weight": 1.2,
+              "reason": "Líquido fétido sugiere infección"
+            }
+          ],
+          "reasoning": "Salida de líquido a las 37 semanas o más.",
+          "suggested_test": "Confirmar con espéculo. Inducir si no inicia el trabajo de parto.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "rpm_pretermino",
+          "name": "Rotura prematura de membranas pretérmino",
+          "kind": "cant_miss",
+          "base": 3.0,
+          "supports": [
+            {
+              "finding": "salida_liquido",
+              "weight": 1.6,
+              "reason": "Salida de líquido antes de término"
+            }
+          ],
+          "against": [],
+          "reasoning": "Rotura antes de la semana 37.",
+          "suggested_test": "Remitir. Antibiótico de latencia y corticoide según edad gestacional en el nivel que corresponda.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "corio",
+          "name": "Infección intraamniótica",
+          "kind": "cant_miss",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "fiebre",
+              "weight": 2.0,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "liquido_fetido",
+              "weight": 2.2,
+              "reason": "Líquido fétido"
+            },
+            {
+              "finding": "dolor_abdominal",
+              "weight": 0.8,
+              "reason": "Dolor uterino"
+            }
+          ],
+          "against": [],
+          "reasoning": "Fiebre con rotura de membranas.",
+          "suggested_test": "Antibiótico y terminación del embarazo.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "flujo_rpm",
+          "name": "Flujo vaginal o pérdida de orina",
+          "kind": "common",
+          "base": 1.6,
+          "supports": [
+            {
+              "finding": "flujo_vaginal",
+              "weight": 1.6,
+              "reason": "Flujo"
+            },
+            {
+              "finding": "incontinencia",
+              "weight": 1.4,
+              "reason": "Pérdida de orina"
+            }
+          ],
+          "against": [
+            {
+              "finding": "salida_liquido",
+              "weight": 0.4,
+              "reason": "La salida franca de líquido obliga a confirmar"
+            }
+          ],
+          "reasoning": "No toda humedad es líquido amniótico.",
+          "suggested_test": "Espéculo y, si hay, prueba de líquido."
+        },
+        {
+          "id": "trabajo_rpm",
+          "name": "Trabajo de parto",
+          "kind": "common",
+          "base": 1.8,
+          "supports": [
+            {
+              "finding": "contracciones",
+              "weight": 1.8,
+              "reason": "Contracciones"
+            }
+          ],
+          "against": [],
+          "reasoning": "La rotura puede acompañarse de contracciones.",
+          "suggested_test": "Valorar dilatación.",
+          "requires_pregnancy": true
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-RPM-INF",
+          "label": "Fiebre o líquido fétido con rotura de membranas",
+          "findings": [
+            "fiebre",
+            "liquido_fetido"
+          ],
+          "reason": "Sospecha de infección intraamniótica.",
+          "action": "Antibiótico y remisión para terminar el embarazo.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-RPM-PRET",
+          "label": "Rotura de membranas",
+          "findings": [
+            "salida_liquido",
+            "liquido_amniotico",
+            "rpm"
+          ],
+          "reason": "Rotura de membranas con riesgo de parto pretérmino e infección si es antes de término.",
+          "action": "Remisión a un centro con cuidado neonatal si es pretérmino.",
+          "severity": "alta",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "obgyn_meows",
+          "reason": "MEOWS si hay fiebre o deterioro. Opcional.",
+          "when": [
+            "fiebre"
+          ],
+          "modules": [
+            "ginecologia_obstetricia"
+          ]
+        }
+      ],
+      "questions": [
+        "¿De cuántas semanas está?",
+        "¿El líquido es claro o tiene mal olor?",
+        "¿Hay fiebre o contracciones?",
+        "¿Siente movimientos fetales?"
+      ],
+      "management": {
+        "now": [
+          "Espéculo. Evitar tactos repetidos.",
+          "Frecuencia fetal y temperatura.",
+          "Si es pretérmino, remitir sin demora."
+        ],
+        "workup_basic": [
+          "Edad gestacional, temperatura, frecuencia fetal"
+        ],
+        "workup_lab": [
+          "Hemograma si hay fiebre",
+          "Cultivo de estreptococo del grupo B según protocolo"
+        ],
+        "workup_imaging": [
+          "Ecografía para líquido residual y presentación"
+        ],
+        "refer": [
+          "Remita rotura pretérmino, fiebre, líquido fétido o presentación no cefálica."
+        ],
+        "level1": [
+          "En primer nivel: confirmar, no hacer tactos repetidos y remitir si es pretérmino o hay infección."
+        ],
+        "level4": [
+          "En cuarto nivel: antibiótico de latencia si es pretérmino, corticoide y vigilancia de infección."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "Prelabor Rupture of Membranes. Practice Bulletin 217, reafirmado 2026",
+          "organizacion": "ACOG",
+          "anio": 2020,
+          "url": "https://www.acog.org/clinical/guidance/practice-bulletin/2020/03/prelabor-rupture-of-membranes/",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "GPC para la prevención, detección temprana y tratamiento de las complicaciones del embarazo, parto o puerperio",
+          "organizacion": "MinSalud Colombia / IETS",
+          "anio": 2013,
+          "url": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/INEC/IETS/Guia.completa.Embarazo.Parto.2013.pdf",
+          "licencia": "Documento público gubernamental Colombia (síntesis original)"
+        }
+      ],
+      "modules": [
+        "ginecologia_obstetricia"
+      ],
+      "fields": []
+    },
+    {
+      "id": "movimientos_fetales",
+      "label": "Disminución de movimientos fetales",
+      "synonyms": [
+        "no siente al bebe",
+        "no siente al bebé",
+        "movimientos disminuidos",
+        "dejo de sentir movimientos",
+        "el bebe no se mueve",
+        "menos movimientos fetales"
+      ],
+      "differentials": [
+        {
+          "id": "mf_normal",
+          "name": "Percepción disminuida transitoria",
+          "kind": "common",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "movimientos_disminuidos",
+              "weight": 0.8,
+              "reason": "Menos movimientos"
+            }
+          ],
+          "against": [
+            {
+              "finding": "sangrado_vaginal",
+              "weight": 1.2,
+              "reason": "El sangrado no es percepción transitoria"
+            },
+            {
+              "finding": "dolor_abdominal",
+              "weight": 0.8,
+              "reason": "Dolor"
+            }
+          ],
+          "reasoning": "A veces la madre percibe menos movimientos sin que haya compromiso.",
+          "suggested_test": "Contar movimientos y auscultar. Si persiste, monitoría.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "mf_sufrimiento",
+          "name": "Compromiso fetal",
+          "kind": "cant_miss",
+          "base": 3.2,
+          "supports": [
+            {
+              "finding": "movimientos_disminuidos",
+              "weight": 1.8,
+              "reason": "Movimientos ausentes o muy disminuidos"
+            },
+            {
+              "finding": "bradicardia_fetal",
+              "weight": 2.2,
+              "reason": "Frecuencia fetal anormal"
+            }
+          ],
+          "against": [],
+          "reasoning": "Movimientos ausentes: evaluar de inmediato.",
+          "suggested_test": "Frecuencia fetal y remisión para monitoría.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "mf_dppni",
+          "name": "Desprendimiento de placenta",
+          "kind": "cant_miss",
+          "base": 1.8,
+          "supports": [
+            {
+              "finding": "dolor_abdominal",
+              "weight": 1.4,
+              "reason": "Dolor"
+            },
+            {
+              "finding": "utero_lenoso",
+              "weight": 2.0,
+              "reason": "Útero leñoso"
+            },
+            {
+              "finding": "sangrado_vaginal",
+              "weight": 1.2,
+              "reason": "Sangrado"
+            }
+          ],
+          "against": [],
+          "reasoning": "Puede debutar con menos movimientos.",
+          "suggested_test": "No tacto si hay sangrado. Remisión.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "mf_pree",
+          "name": "Preeclampsia con compromiso fetal",
+          "kind": "cant_miss",
+          "base": 1.7,
+          "supports": [
+            {
+              "finding": "hipertension",
+              "weight": 1.8,
+              "reason": "Hipertensión"
+            },
+            {
+              "finding": "cefalea",
+              "weight": 0.8,
+              "reason": "Cefalea"
+            }
+          ],
+          "against": [],
+          "reasoning": "La preeclampsia puede reducir movimientos.",
+          "suggested_test": "Presión arterial y proteinuria.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "mf_rpm",
+          "name": "Rotura de membranas",
+          "kind": "common",
+          "base": 1.3,
+          "supports": [
+            {
+              "finding": "salida_liquido",
+              "weight": 2.0,
+              "reason": "Salida de líquido"
+            }
+          ],
+          "against": [],
+          "reasoning": "Buscar prolapso de cordón si hay salida de líquido y menos movimientos.",
+          "suggested_test": "Espéculo y frecuencia fetal.",
+          "requires_pregnancy": true
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-MF-AUS",
+          "label": "Movimientos fetales ausentes",
+          "findings": [
+            "movimientos_disminuidos"
+          ],
+          "reason": "Puede haber compromiso fetal.",
+          "action": "Auscultar y remitir para monitoría el mismo día.",
+          "severity": "alta",
+          "match": "any"
+        },
+        {
+          "id": "RF-MF-BRADI",
+          "label": "Frecuencia fetal anormal",
+          "findings": [
+            "bradicardia_fetal"
+          ],
+          "reason": "Bradicardia fetal.",
+          "action": "Reanimación intrauterina y traslado.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [],
+      "questions": [
+        "¿Desde cuándo siente menos movimientos?",
+        "¿Hay sangrado, dolor o salida de líquido?",
+        "¿Tiene presión alta?",
+        "¿De cuántas semanas está?"
+      ],
+      "management": {
+        "now": [
+          "Auscultar la frecuencia fetal.",
+          "Preguntar sangrado, dolor, líquido y presión arterial.",
+          "Si no se oye el corazón fetal, remitir de inmediato."
+        ],
+        "workup_basic": [
+          "Frecuencia fetal, PA, movimientos"
+        ],
+        "workup_lab": [
+          "Según hallazgos: proteinuria si hay hipertensión"
+        ],
+        "workup_imaging": [
+          "Monitoría fetal y ecografía en el nivel que las tenga"
+        ],
+        "refer": [
+          "Remita si los movimientos no vuelven, la frecuencia fetal es anormal o hay sangrado."
+        ],
+        "level1": [
+          "En primer nivel: auscultar y remitir el mismo día si la madre sigue sin sentir movimientos."
+        ],
+        "level4": [
+          "En cuarto nivel: monitoría, perfil biofísico y decisión de terminar el embarazo si hay compromiso."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "GPC para la prevención, detección temprana y tratamiento de las complicaciones del embarazo, parto o puerperio",
+          "organizacion": "MinSalud Colombia / IETS",
+          "anio": 2013,
+          "url": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/INEC/IETS/Guia.completa.Embarazo.Parto.2013.pdf",
+          "licencia": "Documento público gubernamental Colombia (síntesis original)"
+        },
+        {
+          "nombre": "WHO recommendations on antenatal care for a positive pregnancy experience",
+          "organizacion": "OMS",
+          "anio": 2016,
+          "url": "https://www.who.int/publications/i/item/9789241549912",
+          "licencia": "Documento público OMS (síntesis original)"
+        }
+      ],
+      "modules": [
+        "ginecologia_obstetricia"
+      ],
+      "fields": []
+    },
+    {
+      "id": "nauseas_embarazo",
+      "label": "Náuseas y vómito en el embarazo",
+      "synonyms": [
+        "nauseas en el embarazo",
+        "náuseas en el embarazo",
+        "vomito en el embarazo",
+        "vómito en el embarazo",
+        "hiperemesis",
+        "hiperémesis",
+        "no tolera liquidos embarazada"
+      ],
+      "differentials": [
+        {
+          "id": "nvp",
+          "name": "Náuseas y vómito del embarazo",
+          "kind": "common",
+          "base": 3.4,
+          "supports": [
+            {
+              "finding": "nausea",
+              "weight": 1.4,
+              "reason": "Náuseas"
+            },
+            {
+              "finding": "vomito",
+              "weight": 1.2,
+              "reason": "Vómito"
+            },
+            {
+              "finding": "embarazo",
+              "weight": 1.4,
+              "reason": "Embarazo"
+            }
+          ],
+          "against": [
+            {
+              "finding": "fiebre",
+              "weight": 1.2,
+              "reason": "La fiebre sugiere otra causa"
+            },
+            {
+              "finding": "dolor_abdominal",
+              "weight": 0.8,
+              "reason": "Dolor abdominal"
+            }
+          ],
+          "reasoning": "Síntomas del primer trimestre sin deshidratación grave.",
+          "suggested_test": "PUQE, hidratación oral y piridoxina.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "hg",
+          "name": "Hiperémesis gravídica",
+          "kind": "cant_miss",
+          "base": 3.0,
+          "supports": [
+            {
+              "finding": "vomito_persistente",
+              "weight": 2.4,
+              "reason": "No tolera líquidos"
+            },
+            {
+              "finding": "perdida_peso_embarazo",
+              "weight": 1.6,
+              "reason": "Pérdida de peso"
+            },
+            {
+              "finding": "deshidratacion",
+              "weight": 1.6,
+              "reason": "Deshidratación"
+            },
+            {
+              "finding": "vomito",
+              "weight": 1.0,
+              "reason": "Vómito"
+            }
+          ],
+          "against": [],
+          "reasoning": "Vómito persistente con pérdida de peso o cetonas.",
+          "suggested_test": "Hidratación, tiamina antes de dextrosa y remisión si no tolera vía oral.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "mola_nv",
+          "name": "Enfermedad trofoblástica",
+          "kind": "cant_miss",
+          "base": 1.6,
+          "supports": [
+            {
+              "finding": "vomito",
+              "weight": 1.0,
+              "reason": "Vómito intenso"
+            },
+            {
+              "finding": "sangrado_vaginal",
+              "weight": 1.2,
+              "reason": "Sangrado"
+            },
+            {
+              "finding": "hipertension",
+              "weight": 1.0,
+              "reason": "Hipertensión temprana"
+            }
+          ],
+          "against": [],
+          "reasoning": "Hiperémesis intensa puede ser mola.",
+          "suggested_test": "Ecografía y beta-hCG.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "itu_nv",
+          "name": "Infección urinaria",
+          "kind": "common",
+          "base": 1.8,
+          "supports": [
+            {
+              "finding": "disuria",
+              "weight": 2.0,
+              "reason": "Disuria"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.2,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "dolor_lumbar",
+              "weight": 1.0,
+              "reason": "Dolor lumbar"
+            }
+          ],
+          "against": [],
+          "reasoning": "La pielonefritis en el embarazo se hospitaliza.",
+          "suggested_test": "Parcial de orina y urocultivo.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "gastro_nv",
+          "name": "Gastroenteritis u otra causa médica",
+          "kind": "common",
+          "base": 1.5,
+          "supports": [
+            {
+              "finding": "diarrea",
+              "weight": 2.0,
+              "reason": "Diarrea"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.0,
+              "reason": "Fiebre"
+            }
+          ],
+          "against": [],
+          "reasoning": "Diarrea y fiebre alejan la náusea simple del embarazo.",
+          "suggested_test": "Hidratación y buscar signos de alarma."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-NV-DES",
+          "label": "Vómito con deshidratación o intolerancia oral",
+          "findings": [
+            "vomito_persistente",
+            "deshidratacion",
+            "perdida_peso_embarazo"
+          ],
+          "reason": "Riesgo de hiperémesis.",
+          "action": "Hidratación y remisión si no tolera líquidos.",
+          "severity": "alta",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "obgyn_puqe",
+          "reason": "PUQE para clasificar la gravedad. Opcional.",
+          "when": [
+            "nausea",
+            "vomito",
+            "siempre"
+          ],
+          "modules": [
+            "ginecologia_obstetricia"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Puede retener líquidos?",
+        "¿Ha bajado de peso?",
+        "¿Hay dolor, fiebre o sangrado?",
+        "¿De cuántas semanas está?"
+      ],
+      "management": {
+        "now": [
+          "Valorar hidratación y peso.",
+          "Primera línea: piridoxina, sola o con doxilamina.",
+          "Si no tolera líquidos, hidratación IV y tiamina antes de la dextrosa."
+        ],
+        "workup_basic": [
+          "Peso, signos de deshidratación, PA"
+        ],
+        "workup_lab": [
+          "Cetonas en orina, electrolitos, TSH si el cuadro es grave"
+        ],
+        "workup_imaging": [
+          "Ecografía para descartar mola o embarazo múltiple"
+        ],
+        "refer": [
+          "Remita si no tolera la vía oral, hay pérdida de peso o alteración de electrolitos."
+        ],
+        "level1": [
+          "En primer nivel: suero oral si tolera; si no, vía venosa y remisión."
+        ],
+        "level4": [
+          "En cuarto nivel: hidratación, antiemético parenteral y soporte nutricional si persiste."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "Nausea and Vomiting of Pregnancy. Practice Bulletin 189, reafirmado 2024",
+          "organizacion": "ACOG",
+          "anio": 2018,
+          "url": "https://www.acog.org/clinical/guidance/practice-bulletin/2018/01/nausea-and-vomiting-of-pregnancy/",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "GPC para la prevención, detección temprana y tratamiento de las complicaciones del embarazo, parto o puerperio",
+          "organizacion": "MinSalud Colombia / IETS",
+          "anio": 2013,
+          "url": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/INEC/IETS/Guia.completa.Embarazo.Parto.2013.pdf",
+          "licencia": "Documento público gubernamental Colombia (síntesis original)"
+        }
+      ],
+      "modules": [
+        "ginecologia_obstetricia"
+      ],
+      "fields": []
+    },
+    {
+      "id": "fiebre_puerperio",
+      "label": "Fiebre en el embarazo o el puerperio",
+      "synonyms": [
+        "fiebre despues del parto",
+        "fiebre después del parto",
+        "fiebre posparto",
+        "fiebre en el embarazo",
+        "fiebre puerpera",
+        "loquios fetidos"
+      ],
+      "differentials": [
+        {
+          "id": "endometritis",
+          "name": "Endometritis puerperal",
+          "kind": "common",
+          "base": 3.4,
+          "supports": [
+            {
+              "finding": "fiebre_posparto_clinica",
+              "weight": 2.0,
+              "reason": "Fiebre después del parto"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.2,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "loquios",
+              "weight": 1.4,
+              "reason": "Loquios fétidos"
+            },
+            {
+              "finding": "dolor_pelvico",
+              "weight": 1.0,
+              "reason": "Dolor uterino"
+            }
+          ],
+          "against": [],
+          "reasoning": "Fiebre y útero doloroso en el puerperio.",
+          "suggested_test": "Antibiótico de amplio espectro y remisión si hay signos de sepsis.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "corio_f",
+          "name": "Infección intraamniótica",
+          "kind": "cant_miss",
+          "base": 2.4,
+          "supports": [
+            {
+              "finding": "fiebre",
+              "weight": 1.6,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "liquido_fetido",
+              "weight": 1.8,
+              "reason": "Líquido fétido"
+            },
+            {
+              "finding": "embarazo",
+              "weight": 1.0,
+              "reason": "Embarazo"
+            }
+          ],
+          "against": [],
+          "reasoning": "Fiebre durante el trabajo de parto o con membranas rotas.",
+          "suggested_test": "Antibiótico y terminar el embarazo.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "itu_f",
+          "name": "Pielonefritis",
+          "kind": "cant_miss",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "disuria",
+              "weight": 1.4,
+              "reason": "Disuria"
+            },
+            {
+              "finding": "dolor_lumbar",
+              "weight": 1.8,
+              "reason": "Dolor lumbar"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.2,
+              "reason": "Fiebre"
+            }
+          ],
+          "against": [],
+          "reasoning": "En el embarazo la pielonefritis requiere manejo hospitalario.",
+          "suggested_test": "Urocultivo y antibiótico. Remisión.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "mastitis_f",
+          "name": "Mastitis",
+          "kind": "common",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "mastitis_signos",
+              "weight": 2.4,
+              "reason": "Mama roja y dolorosa"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.0,
+              "reason": "Fiebre"
+            }
+          ],
+          "against": [],
+          "reasoning": "Fiebre con mama inflamada.",
+          "suggested_test": "Analgesia, vaciamiento y antibiótico si no mejora o hay signos sistémicos."
+        },
+        {
+          "id": "iso_f",
+          "name": "Infección de herida o cesárea",
+          "kind": "common",
+          "base": 1.8,
+          "supports": [
+            {
+              "finding": "fiebre",
+              "weight": 1.0,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "cesarea_previa",
+              "weight": 0.6,
+              "reason": "Cesárea reciente"
+            }
+          ],
+          "against": [],
+          "reasoning": "Revisar la herida.",
+          "suggested_test": "Curación y antibiótico si hay celulitis o dehiscencia."
+        },
+        {
+          "id": "sepsis_f",
+          "name": "Sepsis materna",
+          "kind": "cant_miss",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "hipotension",
+              "weight": 2.2,
+              "reason": "Hipotensión"
+            },
+            {
+              "finding": "taquicardia_placeholder",
+              "weight": 0.1,
+              "reason": ""
+            },
+            {
+              "finding": "alteracion_conciencia",
+              "weight": 1.6,
+              "reason": "Confusión"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.0,
+              "reason": "Fiebre"
+            }
+          ],
+          "against": [],
+          "reasoning": "Fiebre con hipotensión o mal estado general.",
+          "suggested_test": "Lactato, cultivos y antibiótico en la primera hora.",
+          "requires_pregnancy": true
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-FP-SEP",
+          "label": "Fiebre con hipotensión o alteración de conciencia",
+          "findings": [
+            "hipotension",
+            "alteracion_conciencia",
+            "shock"
+          ],
+          "reason": "Sospecha de sepsis materna.",
+          "action": "Antibiótico temprano y traslado.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-FP-LOQ",
+          "label": "Loquios fétidos con fiebre",
+          "findings": [
+            "loquios",
+            "loquios_fetidos",
+            "fiebre",
+            "fiebre_posparto",
+            "fiebre_posparto_clinica"
+          ],
+          "reason": "Posible endometritis puerperal.",
+          "action": "Valorar útero y remitir si hay signos sistémicos.",
+          "severity": "alta",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "obgyn_meows",
+          "reason": "MEOWS ante deterioro materno. Opcional.",
+          "when": [
+            "fiebre",
+            "siempre"
+          ],
+          "modules": [
+            "ginecologia_obstetricia"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Hace cuántos días fue el parto o la cesárea?",
+        "¿Los loquios tienen mal olor?",
+        "¿Hay dolor lumbar, herida o mama roja?",
+        "¿Hay mareo o confusión?"
+      ],
+      "management": {
+        "now": [
+          "Signos vitales y buscar el foco: útero, herida, mama, orina, pulmón.",
+          "Si hay hipotensión, líquidos y antibiótico sin esperar todos los cultivos.",
+          "Remitir si hay signos de sepsis."
+        ],
+        "workup_basic": [
+          "Temperatura, PA, FC, FR, examen de útero, herida y mamas"
+        ],
+        "workup_lab": [
+          "Hemograma, lactato, cultivos si hay capacidad"
+        ],
+        "workup_imaging": [
+          "Ecografía si se sospechan restos o absceso"
+        ],
+        "refer": [
+          "Remita sepsis, endometritis que no mejora o pielonefritis en el embarazo."
+        ],
+        "level1": [
+          "En primer nivel: primera dosis de antibiótico si hay signos de gravedad y traslado."
+        ],
+        "level4": [
+          "En cuarto nivel: antibiótico IV, control del foco y cuidado intensivo si hay choque."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "SMFM Consult Series #67: Maternal sepsis, reafirmado 2025",
+          "organizacion": "SMFM",
+          "anio": 2023,
+          "url": "https://www.smfm.org/professionals/publications-clinical-guidelines/2023/society-maternal-fetal-medicine-consult-series-67-maternal-sepsis",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "GPC para la prevención, detección temprana y tratamiento de las complicaciones del embarazo, parto o puerperio",
+          "organizacion": "MinSalud Colombia / IETS",
+          "anio": 2013,
+          "url": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/INEC/IETS/Guia.completa.Embarazo.Parto.2013.pdf",
+          "licencia": "Documento público gubernamental Colombia (síntesis original)"
+        }
+      ],
+      "modules": [
+        "ginecologia_obstetricia"
+      ],
+      "fields": []
+    },
+    {
+      "id": "flujo_vaginal",
+      "label": "Flujo vaginal",
+      "synonyms": [
+        "flujo vaginal",
+        "leucorrea",
+        "flujo",
+        "secrecion vaginal",
+        "secreción vaginal",
+        "flujo con mal olor"
+      ],
+      "differentials": [
+        {
+          "id": "vb",
+          "name": "Vaginosis bacteriana",
+          "kind": "common",
+          "base": 3.2,
+          "supports": [
+            {
+              "finding": "flujo_maloliente",
+              "weight": 2.2,
+              "reason": "Olor a pescado o flujo gris"
+            },
+            {
+              "finding": "flujo_vaginal",
+              "weight": 1.0,
+              "reason": "Flujo"
+            }
+          ],
+          "against": [
+            {
+              "finding": "prurito_vulvar",
+              "weight": 0.6,
+              "reason": "El prurito intenso es más de candidiasis"
+            }
+          ],
+          "reasoning": "Flujo gris homogéneo con mal olor.",
+          "suggested_test": "Criterios de Amsel si hay microscopio. Metronidazol si hay síntomas."
+        },
+        {
+          "id": "candida",
+          "name": "Candidiasis vulvovaginal",
+          "kind": "common",
+          "base": 3.0,
+          "supports": [
+            {
+              "finding": "prurito_vulvar",
+              "weight": 2.4,
+              "reason": "Prurito"
+            },
+            {
+              "finding": "flujo_grumoso",
+              "weight": 2.0,
+              "reason": "Flujo grumoso"
+            }
+          ],
+          "against": [],
+          "reasoning": "Prurito y flujo blanco espeso.",
+          "suggested_test": "Antimicótico tópico. En embarazo no usar fluconazol oral."
+        },
+        {
+          "id": "trico",
+          "name": "Tricomoniasis",
+          "kind": "common",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "flujo_amarillo",
+              "weight": 1.8,
+              "reason": "Flujo amarillo o verdoso"
+            },
+            {
+              "finding": "prurito_vulvar",
+              "weight": 0.8,
+              "reason": "Prurito"
+            },
+            {
+              "finding": "flujo_maloliente",
+              "weight": 0.8,
+              "reason": "Mal olor"
+            }
+          ],
+          "against": [],
+          "reasoning": "Flujo espumoso amarillo verdoso.",
+          "suggested_test": "Metronidazol 500 mg cada 12 horas por 7 días en la mujer. Tratar a la pareja."
+        },
+        {
+          "id": "cervicitis",
+          "name": "Cervicitis por clamidia o gonococo",
+          "kind": "cant_miss",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "flujo_amarillo",
+              "weight": 1.2,
+              "reason": "Flujo mucopurulento"
+            },
+            {
+              "finding": "sangrado_poscoital",
+              "weight": 1.4,
+              "reason": "Sangrado poscoital"
+            },
+            {
+              "finding": "dolor_pelvico",
+              "weight": 0.8,
+              "reason": "Dolor pélvico"
+            }
+          ],
+          "against": [],
+          "reasoning": "Puede ascender a EPI.",
+          "suggested_test": "Prueba de embarazo y tratamiento según CDC si hay sospecha clínica."
+        },
+        {
+          "id": "epi_flujo",
+          "name": "Enfermedad pélvica inflamatoria",
+          "kind": "cant_miss",
+          "base": 1.8,
+          "supports": [
+            {
+              "finding": "dolor_pelvico",
+              "weight": 1.6,
+              "reason": "Dolor pélvico"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.4,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "dispareunia",
+              "weight": 0.8,
+              "reason": "Dispareunia"
+            }
+          ],
+          "against": [],
+          "reasoning": "Flujo con dolor pélvico y fiebre.",
+          "suggested_test": "Tratamiento de EPI y remisión si es grave."
+        },
+        {
+          "id": "cuerpo_ext",
+          "name": "Cuerpo extraño u otra causa no infecciosa",
+          "kind": "common",
+          "base": 1.0,
+          "supports": [
+            {
+              "finding": "flujo_maloliente",
+              "weight": 0.6,
+              "reason": "Flujo maloliente persistente"
+            }
+          ],
+          "against": [],
+          "reasoning": "Pensar en cuerpo extraño si el flujo no cede, sobre todo en niñas.",
+          "suggested_test": "Espéculo o inspección."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-FL-EPI",
+          "label": "Flujo con fiebre o dolor pélvico",
+          "findings": [
+            "fiebre",
+            "dolor_pelvico"
+          ],
+          "reason": "Posible EPI.",
+          "action": "Examen y tratamiento. Remitir si hay signos de gravedad.",
+          "severity": "alta",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "obgyn_amsel",
+          "reason": "Amsel si hay microscopio y pH. Opcional.",
+          "when": [
+            "flujo_vaginal",
+            "flujo_maloliente"
+          ],
+          "modules": [
+            "ginecologia_obstetricia"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Hay prurito, mal olor o dolor pélvico?",
+        "¿Hay fiebre o sangrado?",
+        "¿Está embarazada?",
+        "¿La pareja tiene síntomas?"
+      ],
+      "management": {
+        "now": [
+          "Examen con espéculo si es posible.",
+          "Prueba de embarazo si hay dolor pélvico.",
+          "Tratar según el aspecto del flujo y el riesgo de ITS."
+        ],
+        "workup_basic": [
+          "Espéculo, pH si hay cinta"
+        ],
+        "workup_lab": [
+          "Microscopía en fresco",
+          "Pruebas de clamidia y gonococo si hay riesgo"
+        ],
+        "workup_imaging": [
+          "Ecografía si hay dolor pélvico intenso"
+        ],
+        "refer": [
+          "Remita EPI grave, absceso o flujo en gestante con dolor o fiebre."
+        ],
+        "level1": [
+          "En primer nivel: tratar vaginitis no complicada y remitir si hay dolor pélvico con fiebre."
+        ],
+        "level4": [
+          "En cuarto nivel: pruebas microbiológicas y manejo de EPI complicada."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "Sexually Transmitted Infections Treatment Guidelines, 2021",
+          "organizacion": "CDC",
+          "anio": 2021,
+          "url": "https://www.cdc.gov/std/treatment-guidelines/default.htm",
+          "licencia": "Dominio público federal EE. UU. (síntesis original)"
+        }
+      ],
+      "modules": [
+        "ginecologia_obstetricia"
+      ],
+      "fields": []
+    },
+    {
+      "id": "amenorrea",
+      "label": "Ausencia de menstruación",
+      "synonyms": [
+        "no me llega la regla",
+        "amenorrea",
+        "atraso menstrual",
+        "no menstrua",
+        "falta de regla"
+      ],
+      "differentials": [
+        {
+          "id": "emb_am",
+          "name": "Embarazo",
+          "kind": "cant_miss",
+          "base": 3.6,
+          "supports": [
+            {
+              "finding": "atraso_menstrual",
+              "weight": 1.6,
+              "reason": "Atraso"
+            },
+            {
+              "finding": "amenorrea",
+              "weight": 1.4,
+              "reason": "Amenorrea"
+            },
+            {
+              "finding": "nausea",
+              "weight": 0.8,
+              "reason": "Náuseas"
+            }
+          ],
+          "against": [],
+          "reasoning": "Primera causa que se debe descartar.",
+          "suggested_test": "Prueba de embarazo."
+        },
+        {
+          "id": "sop_am",
+          "name": "Síndrome de ovario poliquístico",
+          "kind": "common",
+          "base": 2.6,
+          "supports": [
+            {
+              "finding": "oligomenorrea",
+              "weight": 2.0,
+              "reason": "Ciclos irregulares"
+            },
+            {
+              "finding": "hirsutismo",
+              "weight": 1.6,
+              "reason": "Hirsutismo"
+            },
+            {
+              "finding": "acne",
+              "weight": 1.0,
+              "reason": "Acné"
+            }
+          ],
+          "against": [],
+          "reasoning": "Oligomenorrea con hiperandrogenismo.",
+          "suggested_test": "Descartar embarazo, TSH y prolactina. Criterios de Rotterdam."
+        },
+        {
+          "id": "tiroides_am",
+          "name": "Trastorno tiroideo o hiperprolactinemia",
+          "kind": "common",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "galactorrea",
+              "weight": 2.2,
+              "reason": "Galactorrea"
+            },
+            {
+              "finding": "amenorrea",
+              "weight": 0.8,
+              "reason": "Amenorrea"
+            }
+          ],
+          "against": [],
+          "reasoning": "Galactorrea orienta a prolactina.",
+          "suggested_test": "TSH y prolactina."
+        },
+        {
+          "id": "hipotal_am",
+          "name": "Amenorrea hipotalámica",
+          "kind": "common",
+          "base": 1.8,
+          "supports": [
+            {
+              "finding": "perdida_peso",
+              "weight": 1.6,
+              "reason": "Pérdida de peso"
+            },
+            {
+              "finding": "amenorrea",
+              "weight": 0.8,
+              "reason": "Amenorrea"
+            }
+          ],
+          "against": [],
+          "reasoning": "Bajo peso, ejercicio intenso o estrés.",
+          "suggested_test": "Historia nutricional y descartar embarazo."
+        },
+        {
+          "id": "falla_am",
+          "name": "Insuficiencia ovárica prematura",
+          "kind": "cant_miss",
+          "base": 1.4,
+          "supports": [
+            {
+              "finding": "sofocos",
+              "weight": 1.8,
+              "reason": "Sofocos"
+            },
+            {
+              "finding": "amenorrea",
+              "weight": 0.8,
+              "reason": "Amenorrea"
+            }
+          ],
+          "against": [],
+          "reasoning": "Amenorrea con síntomas de hipoestrogenismo antes de los 40 años.",
+          "suggested_test": "FSH y remisión a endocrinología ginecológica."
+        },
+        {
+          "id": "asherman",
+          "name": "Sinequias uterinas",
+          "kind": "common",
+          "base": 1.1,
+          "supports": [
+            {
+              "finding": "amenorrea",
+              "weight": 0.6,
+              "reason": "Amenorrea después de legrado"
+            }
+          ],
+          "against": [],
+          "reasoning": "Amenorrea después de un procedimiento uterino.",
+          "suggested_test": "Remisión para estudio de la cavidad."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-AM-EMB",
+          "label": "Atraso menstrual: descartar embarazo",
+          "findings": [
+            "atraso_menstrual",
+            "amenorrea"
+          ],
+          "reason": "El embarazo es la primera causa.",
+          "action": "Prueba de embarazo.",
+          "severity": "alta",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "obgyn_rotterdam",
+          "reason": "Rotterdam si hay sospecha de SOP. Opcional.",
+          "when": [
+            "oligomenorrea",
+            "hirsutismo"
+          ],
+          "modules": [
+            "ginecologia_obstetricia"
+          ]
+        },
+        {
+          "id": "obgyn_ferriman",
+          "reason": "Ferriman-Gallwey si hay hirsutismo. Opcional.",
+          "when": [
+            "hirsutismo"
+          ],
+          "modules": [
+            "ginecologia_obstetricia"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Cuándo fue la última regla?",
+        "¿Hay posibilidad de embarazo?",
+        "¿Hay salida de leche, vello excesivo o sofocos?",
+        "¿Bajó de peso o hace ejercicio intenso?"
+      ],
+      "management": {
+        "now": [
+          "Prueba de embarazo.",
+          "Historia de ciclos, peso, fármacos y síntomas de hiperandrogenismo."
+        ],
+        "workup_basic": [
+          "Prueba de embarazo",
+          "IMC"
+        ],
+        "workup_lab": [
+          "TSH, prolactina",
+          "FSH si hay sofocos o edad de riesgo"
+        ],
+        "workup_imaging": [
+          "Ecografía pélvica"
+        ],
+        "refer": [
+          "Remita si hay galactorrea, sospecha de tumor, o amenorrea primaria."
+        ],
+        "level1": [
+          "En primer nivel: prueba de embarazo y remisión si no se puede estudiar la causa."
+        ],
+        "level4": [
+          "En cuarto nivel: perfil hormonal y estudio de la cavidad si está indicado."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "International evidence-based guideline for the assessment and management of polycystic ovary syndrome",
+          "organizacion": "International PCOS Network",
+          "anio": 2023,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10505534/",
+          "licencia": "Acceso abierto (síntesis original)"
+        },
+        {
+          "nombre": "Infertility Workup for the Women's Health Specialist. Committee Opinion 781",
+          "organizacion": "ACOG",
+          "anio": 2019,
+          "url": "https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2019/06/infertility-workup-for-the-womens-health-specialist",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "ginecologia_obstetricia"
+      ],
+      "fields": []
+    },
+    {
+      "id": "masa_anexial",
+      "label": "Masa anexial",
+      "synonyms": [
+        "masa anexial",
+        "quiste en el ovario",
+        "quiste ovarico",
+        "masa en el ovario",
+        "tumor de ovario"
+      ],
+      "differentials": [
+        {
+          "id": "quiste_fun",
+          "name": "Quiste funcional",
+          "kind": "common",
+          "base": 3.2,
+          "supports": [
+            {
+              "finding": "masa_anexial",
+              "weight": 1.4,
+              "reason": "Masa anexial"
+            },
+            {
+              "finding": "dolor_unilateral",
+              "weight": 0.6,
+              "reason": "Molestia leve"
+            }
+          ],
+          "against": [
+            {
+              "finding": "ascitis",
+              "weight": 1.6,
+              "reason": "La ascitis aleja un quiste simple"
+            },
+            {
+              "finding": "perdida_peso",
+              "weight": 1.2,
+              "reason": "Pérdida de peso"
+            }
+          ],
+          "reasoning": "Quiste simple en edad fértil, a menudo hallazgo.",
+          "suggested_test": "Ecografía y control. Prueba de embarazo."
+        },
+        {
+          "id": "torsion_m",
+          "name": "Torsión anexial",
+          "kind": "cant_miss",
+          "base": 2.4,
+          "supports": [
+            {
+              "finding": "dolor_subito",
+              "weight": 2.2,
+              "reason": "Dolor súbito"
+            },
+            {
+              "finding": "vomito",
+              "weight": 1.4,
+              "reason": "Vómito"
+            },
+            {
+              "finding": "masa_anexial",
+              "weight": 1.0,
+              "reason": "Masa"
+            }
+          ],
+          "against": [],
+          "reasoning": "Masa con dolor súbito.",
+          "suggested_test": "Valoración quirúrgica urgente."
+        },
+        {
+          "id": "ecto_m",
+          "name": "Embarazo ectópico",
+          "kind": "cant_miss",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "atraso_menstrual",
+              "weight": 1.6,
+              "reason": "Atraso"
+            },
+            {
+              "finding": "sangrado_vaginal",
+              "weight": 1.2,
+              "reason": "Sangrado"
+            },
+            {
+              "finding": "dolor_pelvico",
+              "weight": 1.0,
+              "reason": "Dolor"
+            }
+          ],
+          "against": [],
+          "reasoning": "Masa y prueba de embarazo positiva.",
+          "suggested_test": "Beta-hCG y ecografía."
+        },
+        {
+          "id": "endo_m",
+          "name": "Endometrioma",
+          "kind": "common",
+          "base": 1.8,
+          "supports": [
+            {
+              "finding": "dismenorrea_ciclica",
+              "weight": 1.6,
+              "reason": "Dismenorrea"
+            },
+            {
+              "finding": "dispareunia",
+              "weight": 1.0,
+              "reason": "Dispareunia"
+            },
+            {
+              "finding": "masa_anexial",
+              "weight": 0.8,
+              "reason": "Masa"
+            }
+          ],
+          "against": [],
+          "reasoning": "Masa con dolor cíclico.",
+          "suggested_test": "Ecografía y manejo del dolor."
+        },
+        {
+          "id": "ca_ov",
+          "name": "Cáncer de ovario",
+          "kind": "cant_miss",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "ascitis",
+              "weight": 2.2,
+              "reason": "Ascitis"
+            },
+            {
+              "finding": "perdida_peso",
+              "weight": 1.4,
+              "reason": "Pérdida de peso"
+            },
+            {
+              "finding": "edad_mayor_50",
+              "weight": 1.2,
+              "reason": "Posmenopausia"
+            },
+            {
+              "finding": "masa_anexial",
+              "weight": 0.8,
+              "reason": "Masa"
+            }
+          ],
+          "against": [],
+          "reasoning": "Masa compleja, ascitis o masa en posmenopausia.",
+          "suggested_test": "Remisión a ginecología oncológica. RMI e IOTA si hay datos."
+        },
+        {
+          "id": "ato_m",
+          "name": "Absceso tuboovárico",
+          "kind": "cant_miss",
+          "base": 1.6,
+          "supports": [
+            {
+              "finding": "fiebre",
+              "weight": 1.8,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "dolor_pelvico",
+              "weight": 1.2,
+              "reason": "Dolor"
+            },
+            {
+              "finding": "flujo_vaginal",
+              "weight": 0.8,
+              "reason": "Flujo"
+            }
+          ],
+          "against": [],
+          "reasoning": "Masa con fiebre y dolor.",
+          "suggested_test": "Antibiótico parenteral y remisión."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-MA-TOR",
+          "label": "Masa con dolor súbito y vómito",
+          "findings": [
+            "dolor_subito"
+          ],
+          "reason": "Posible torsión.",
+          "action": "Remisión quirúrgica.",
+          "severity": "critica",
+          "match": "any"
+        },
+        {
+          "id": "RF-MA-ONC",
+          "label": "Masa con ascitis o sospecha de cáncer",
+          "findings": [
+            "ascitis",
+            "perdida_peso"
+          ],
+          "reason": "Sospecha oncológica.",
+          "action": "Remisión a ginecología oncológica.",
+          "severity": "alta",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "obgyn_rmi1",
+          "reason": "RMI 1 si hay CA-125 y ecografía. Opcional.",
+          "when": [
+            "masa_anexial",
+            "siempre"
+          ],
+          "modules": [
+            "ginecologia_obstetricia"
+          ]
+        },
+        {
+          "id": "obgyn_iota",
+          "reason": "Reglas IOTA si hay ecografía. Opcional.",
+          "when": [
+            "masa_anexial"
+          ],
+          "modules": [
+            "ginecologia_obstetricia"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Hay dolor súbito o vómito?",
+        "¿Hay fiebre?",
+        "¿Está en menopausia?",
+        "¿Hay distensión o pérdida de peso?"
+      ],
+      "management": {
+        "now": [
+          "Prueba de embarazo.",
+          "Signos vitales y examen abdominal.",
+          "Si hay dolor súbito, no demorar la remisión."
+        ],
+        "workup_basic": [
+          "Prueba de embarazo",
+          "Examen pélvico si es posible"
+        ],
+        "workup_lab": [
+          "CA-125 en posmenopáusica con masa",
+          "Hemograma si hay fiebre"
+        ],
+        "workup_imaging": [
+          "Ecografía pélvica"
+        ],
+        "refer": [
+          "Remita torsión, masa compleja, ascitis o masa en posmenopausia."
+        ],
+        "level1": [
+          "En primer nivel: prueba de embarazo y remisión si no hay ecografía o hay bandera roja."
+        ],
+        "level4": [
+          "En cuarto nivel: caracterizar la masa y definir cirugía o seguimiento."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "The Management of Ovarian Cysts in Postmenopausal Women. Green-top Guideline 34",
+          "organizacion": "RCOG",
+          "anio": 2016,
+          "url": "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/ovarian-cysts-in-postmenopausal-women-green-top-guideline-no-34/",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "Sexually Transmitted Infections Treatment Guidelines, 2021",
+          "organizacion": "CDC",
+          "anio": 2021,
+          "url": "https://www.cdc.gov/std/treatment-guidelines/default.htm",
+          "licencia": "Dominio público federal EE. UU. (síntesis original)"
+        }
+      ],
+      "modules": [
+        "ginecologia_obstetricia"
+      ],
+      "fields": []
+    },
+    {
+      "id": "nodulo_mamario",
+      "label": "Nódulo o síntoma mamario",
+      "synonyms": [
+        "nodulo en el seno",
+        "nódulo en el seno",
+        "bolita en el seno",
+        "masa en la mama",
+        "nodulo mamario",
+        "secrecion por el pezon"
+      ],
+      "differentials": [
+        {
+          "id": "fibro",
+          "name": "Fibroadenoma o cambio fibroquístico",
+          "kind": "common",
+          "base": 3.2,
+          "supports": [
+            {
+              "finding": "nodulo_mamario",
+              "weight": 1.4,
+              "reason": "Nódulo"
+            },
+            {
+              "finding": "dolor_mamario_ph",
+              "weight": 0.2,
+              "reason": ""
+            }
+          ],
+          "against": [
+            {
+              "finding": "piel_naranja",
+              "weight": 1.8,
+              "reason": "Cambios de piel"
+            },
+            {
+              "finding": "secrecion_pezon",
+              "weight": 1.0,
+              "reason": "Secreción sanguinolenta"
+            }
+          ],
+          "reasoning": "Nódulo móvil en mujer joven, sin signos de piel.",
+          "suggested_test": "Examen y ecografía o mamografía según edad."
+        },
+        {
+          "id": "quiste_m",
+          "name": "Quiste mamario",
+          "kind": "common",
+          "base": 2.4,
+          "supports": [
+            {
+              "finding": "nodulo_mamario",
+              "weight": 1.0,
+              "reason": "Nódulo"
+            },
+            {
+              "finding": "dolor_mamario_ph",
+              "weight": 0.1,
+              "reason": ""
+            }
+          ],
+          "against": [],
+          "reasoning": "Nódulo que puede variar con el ciclo.",
+          "suggested_test": "Ecografía."
+        },
+        {
+          "id": "ca_mama",
+          "name": "Cáncer de mama",
+          "kind": "cant_miss",
+          "base": 2.8,
+          "supports": [
+            {
+              "finding": "nodulo_mamario",
+              "weight": 1.2,
+              "reason": "Nódulo duro o fijo"
+            },
+            {
+              "finding": "piel_naranja",
+              "weight": 2.4,
+              "reason": "Piel de naranja o retracción"
+            },
+            {
+              "finding": "secrecion_pezon",
+              "weight": 1.6,
+              "reason": "Secreción sanguinolenta"
+            },
+            {
+              "finding": "edad_mayor_50",
+              "weight": 1.0,
+              "reason": "Edad"
+            }
+          ],
+          "against": [],
+          "reasoning": "Nódulo duro, cambios de piel o secreción con sangre.",
+          "suggested_test": "Imagen y remisión para biopsia. No tranquilizar sin estudio."
+        },
+        {
+          "id": "mastitis_n",
+          "name": "Mastitis o absceso",
+          "kind": "common",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "mastitis_signos",
+              "weight": 2.4,
+              "reason": "Mama roja y dolorosa"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.2,
+              "reason": "Fiebre"
+            }
+          ],
+          "against": [],
+          "reasoning": "Inflamación, a menudo en lactancia.",
+          "suggested_test": "Vaciamiento, analgesia y antibiótico. Drenar si hay absceso."
+        },
+        {
+          "id": "galacto",
+          "name": "Ectasia ductal o papiloma",
+          "kind": "common",
+          "base": 1.5,
+          "supports": [
+            {
+              "finding": "secrecion_pezon",
+              "weight": 1.4,
+              "reason": "Secreción por el pezón"
+            }
+          ],
+          "against": [
+            {
+              "finding": "nodulo_mamario",
+              "weight": 0.2,
+              "reason": ""
+            }
+          ],
+          "reasoning": "Secreción unilateral merece estudio.",
+          "suggested_test": "Imagen y citología o remisión según disponibilidad."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-NM-CA",
+          "label": "Signos de sospecha de cáncer de mama",
+          "findings": [
+            "piel_naranja",
+            "secrecion_pezon"
+          ],
+          "reason": "Cambios de piel o secreción sanguinolenta.",
+          "action": "Remisión para imagen y biopsia.",
+          "severity": "alta",
+          "match": "any"
+        },
+        {
+          "id": "RF-NM-ABS",
+          "label": "Mama roja con fiebre",
+          "findings": [
+            "mastitis_signos",
+            "fiebre"
+          ],
+          "reason": "Mastitis o absceso.",
+          "action": "Antibiótico y drenaje si hay colección.",
+          "severity": "alta",
+          "match": "any"
+        }
+      ],
+      "scales": [],
+      "questions": [
+        "¿Desde cuándo está el nódulo y cambia con la regla?",
+        "¿Hay secreción, cambio de piel o ganglios?",
+        "¿Está lactando?",
+        "¿Hay antecedente familiar de cáncer de mama?"
+      ],
+      "management": {
+        "now": [
+          "Examinar ambas mamas y axilas.",
+          "No tranquilizar un nódulo nuevo sin imagen según edad.",
+          "Si hay absceso fluctuante, remitir para drenaje."
+        ],
+        "workup_basic": [
+          "Examen mamario"
+        ],
+        "workup_lab": [
+          "No hay laboratorio de rutina para un nódulo"
+        ],
+        "workup_imaging": [
+          "Ecografía en menores de 30-35 años; mamografía desde la edad del programa"
+        ],
+        "refer": [
+          "Remita nódulo sospechoso, piel de naranja, secreción con sangre o absceso."
+        ],
+        "level1": [
+          "En primer nivel: examen y remisión para imagen si el nódulo persiste o es sospechoso."
+        ],
+        "level4": [
+          "En cuarto nivel: imagen, biopsia y manejo oncológico si se confirma."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "Resolución 3280 de 2018. Ruta integral de atención materno perinatal y detección temprana",
+          "organizacion": "MinSalud Colombia",
+          "anio": 2018,
+          "url": "https://www.minsalud.gov.co/sites/rid/lists/bibliotecadigital/ride/de/dij/resolucion-3280-de-2018.pdf",
+          "licencia": "Norma pública oficial de Colombia (síntesis original)"
+        }
+      ],
+      "modules": [
+        "ginecologia_obstetricia"
+      ],
+      "fields": []
+    },
+    {
+      "id": "climaterio",
+      "label": "Síntomas de climaterio",
+      "synonyms": [
+        "sofocos",
+        "bochornos",
+        "calores de la menopausia",
+        "menopausia",
+        "climaterio",
+        "ya no me llega la regla y tengo calores"
+      ],
+      "differentials": [
+        {
+          "id": "svm",
+          "name": "Síndrome vasomotor de la menopausia",
+          "kind": "common",
+          "base": 3.6,
+          "supports": [
+            {
+              "finding": "sofocos",
+              "weight": 2.4,
+              "reason": "Sofocos"
+            },
+            {
+              "finding": "sequedad_vaginal",
+              "weight": 1.0,
+              "reason": "Sequedad vaginal"
+            }
+          ],
+          "against": [
+            {
+              "finding": "sangrado_posmenopausico",
+              "weight": 1.6,
+              "reason": "El sangrado no se atribuye al climaterio"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.2,
+              "reason": "La fiebre no es sofoco"
+            }
+          ],
+          "reasoning": "Sofocos y cambios menstruales alrededor de la menopausia.",
+          "suggested_test": "Descartar otras causas si el cuadro es atípico. Terapia hormonal solo si no hay contraindicación."
+        },
+        {
+          "id": "tiroides_cl",
+          "name": "Hipertiroidismo",
+          "kind": "common",
+          "base": 1.8,
+          "supports": [
+            {
+              "finding": "perdida_peso",
+              "weight": 1.2,
+              "reason": "Pérdida de peso"
+            },
+            {
+              "finding": "palpitaciones",
+              "weight": 1.6,
+              "reason": "Palpitaciones"
+            }
+          ],
+          "against": [],
+          "reasoning": "Calor y palpitaciones pueden ser tiroideos.",
+          "suggested_test": "TSH."
+        },
+        {
+          "id": "sangrado_cl",
+          "name": "Sangrado posmenopáusico",
+          "kind": "cant_miss",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "sangrado_posmenopausico",
+              "weight": 3.0,
+              "reason": "Sangrado después de la menopausia"
+            },
+            {
+              "finding": "sangrado_vaginal",
+              "weight": 1.2,
+              "reason": "Sangrado"
+            }
+          ],
+          "against": [],
+          "reasoning": "Todo sangrado posmenopáusico se estudia.",
+          "suggested_test": "Ecografía y estudio endometrial."
+        },
+        {
+          "id": "gsm",
+          "name": "Síndrome genitourinario de la menopausia",
+          "kind": "common",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "sequedad_vaginal",
+              "weight": 2.2,
+              "reason": "Sequedad"
+            },
+            {
+              "finding": "dispareunia",
+              "weight": 1.2,
+              "reason": "Dispareunia"
+            },
+            {
+              "finding": "incontinencia",
+              "weight": 0.8,
+              "reason": "Síntomas urinarios"
+            }
+          ],
+          "against": [],
+          "reasoning": "Sequedad y dispareunia por hipoestrogenismo.",
+          "suggested_test": "Hidratante o estrógeno vaginal si no hay contraindicación."
+        },
+        {
+          "id": "otra_cl",
+          "name": "Otra causa de sofocos",
+          "kind": "common",
+          "base": 1.2,
+          "supports": [
+            {
+              "finding": "fiebre",
+              "weight": 1.4,
+              "reason": "Fiebre"
+            },
+            {
+              "finding": "perdida_peso",
+              "weight": 0.8,
+              "reason": "Pérdida de peso"
+            }
+          ],
+          "against": [],
+          "reasoning": "Infección, fármaco o enfermedad sistémica.",
+          "suggested_test": "Historia de fármacos y signos de alarma."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-CL-SAN",
+          "label": "Sangrado en la menopausia",
+          "findings": [
+            "sangrado_posmenopausico",
+            "sangrado_vaginal"
+          ],
+          "reason": "Descartar cáncer de endometrio.",
+          "action": "Estudio endometrial.",
+          "severity": "alta",
+          "match": "any"
+        }
+      ],
+      "scales": [],
+      "questions": [
+        "¿Cuándo fue la última regla?",
+        "¿Hay sangrado después de un año sin regla?",
+        "¿Los sofocos afectan el sueño?",
+        "¿Hay antecedente de trombosis, cáncer de mama o enfermedad hepática?"
+      ],
+      "management": {
+        "now": [
+          "Confirmar si hay sangrado posmenopáusico.",
+          "Revisar contraindicaciones antes de hablar de terapia hormonal.",
+          "Medidas no hormonales si la terapia está contraindicada."
+        ],
+        "workup_basic": [
+          "PA, IMC, examen mamario"
+        ],
+        "workup_lab": [
+          "TSH si el cuadro es atípico",
+          "No se requiere FSH de rutina para diagnosticar menopausia después de los 45 años"
+        ],
+        "workup_imaging": [
+          "Ecografía si hay sangrado"
+        ],
+        "refer": [
+          "Remita sangrado posmenopáusico o síntomas que no mejoran."
+        ],
+        "level1": [
+          "En primer nivel: descartar sangrado y contraindicaciones; remitir si se plantea terapia hormonal y no hay experiencia local."
+        ],
+        "level4": [
+          "En cuarto nivel: terapia hormonal individualizada según The Menopause Society 2022."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "The 2022 hormone therapy position statement of The North American Menopause Society",
+          "organizacion": "The Menopause Society",
+          "anio": 2022,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35797481/",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        }
+      ],
+      "modules": [
+        "ginecologia_obstetricia"
+      ],
+      "fields": []
+    },
+    {
+      "id": "anticoncepcion",
+      "label": "Consulta de anticoncepción",
+      "synonyms": [
+        "anticonceptivo",
+        "planificacion familiar",
+        "planificación familiar",
+        "quiero planificar",
+        "pastillas anticonceptivas",
+        "metodo anticonceptivo",
+        "anticoncepcion de emergencia"
+      ],
+      "differentials": [
+        {
+          "id": "inicio_ac",
+          "name": "Inicio o cambio de método anticonceptivo",
+          "kind": "common",
+          "base": 3.6,
+          "supports": [
+            {
+              "finding": "anticoncepcion",
+              "weight": 2.0,
+              "reason": "Consulta de planificación"
+            }
+          ],
+          "against": [
+            {
+              "finding": "sangrado_vaginal",
+              "weight": 0.6,
+              "reason": "El sangrado pide descartar otras causas"
+            }
+          ],
+          "reasoning": "Consulta para elegir o cambiar método.",
+          "suggested_test": "Aplicar criterios de elegibilidad OMS 2025 y preferencia de la usuaria."
+        },
+        {
+          "id": "emergencia_ac",
+          "name": "Anticoncepción de emergencia",
+          "kind": "common",
+          "base": 2.4,
+          "supports": [
+            {
+              "finding": "anticoncepcion",
+              "weight": 1.0,
+              "reason": "Relación sin protección"
+            }
+          ],
+          "against": [],
+          "reasoning": "Relación sin protección reciente.",
+          "suggested_test": "Levonorgestrel o DIU de cobre según tiempo y elegibilidad. Descartar embarazo si hay atraso."
+        },
+        {
+          "id": "falla_ac",
+          "name": "Sospecha de falla del método",
+          "kind": "cant_miss",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "atraso_menstrual",
+              "weight": 2.0,
+              "reason": "Atraso"
+            },
+            {
+              "finding": "nausea",
+              "weight": 0.8,
+              "reason": "Náuseas"
+            }
+          ],
+          "against": [],
+          "reasoning": "Atraso con método en uso: descartar embarazo.",
+          "suggested_test": "Prueba de embarazo."
+        },
+        {
+          "id": "efecto_ac",
+          "name": "Efecto adverso del método",
+          "kind": "common",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "sangrado_vaginal",
+              "weight": 1.2,
+              "reason": "Sangrado irregular"
+            },
+            {
+              "finding": "cefalea",
+              "weight": 0.8,
+              "reason": "Cefalea"
+            }
+          ],
+          "against": [],
+          "reasoning": "Sangrado o cefalea con el método.",
+          "suggested_test": "Descartar embarazo y signos de alarma. Cambiar método si no se tolera."
+        },
+        {
+          "id": "contra_ac",
+          "name": "Condición que contraindica el método",
+          "kind": "cant_miss",
+          "base": 1.8,
+          "supports": [
+            {
+              "finding": "hipertension",
+              "weight": 1.4,
+              "reason": "Hipertensión"
+            },
+            {
+              "finding": "migraña_ph",
+              "weight": 0.1,
+              "reason": ""
+            },
+            {
+              "finding": "anticoagulacion",
+              "weight": 0.6,
+              "reason": "Antecedente trombótico"
+            }
+          ],
+          "against": [],
+          "reasoning": "Algunas condiciones hacen inseguro el método combinado.",
+          "suggested_test": "Revisar categoría MEC antes de reiniciar estrógeno."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-AC-EMB",
+          "label": "Atraso menstrual en usuaria de anticonceptivo",
+          "findings": [
+            "atraso_menstrual"
+          ],
+          "reason": "Descartar embarazo.",
+          "action": "Prueba de embarazo.",
+          "severity": "alta",
+          "match": "any"
+        },
+        {
+          "id": "RF-AC-TEV",
+          "label": "Dolor de pierna, disnea o dolor torácico con método hormonal",
+          "findings": [
+            "dolor_toracico",
+            "disnea",
+            "edema_unilateral"
+          ],
+          "reason": "Posible trombosis.",
+          "action": "Suspender valoración ambulatoria simple y evaluar urgencia.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [],
+      "questions": [
+        "¿Qué método usa y desde cuándo?",
+        "¿Hay posibilidad de embarazo?",
+        "¿Tiene migraña con aura, hipertensión o antecedente de trombosis?",
+        "¿Está lactando o en posparto?"
+      ],
+      "management": {
+        "now": [
+          "Descartar embarazo si hay atraso.",
+          "Revisar criterios de elegibilidad antes de un método combinado.",
+          "Ofrecer método según preferencia y condición médica."
+        ],
+        "workup_basic": [
+          "PA",
+          "Prueba de embarazo si hay atraso"
+        ],
+        "workup_lab": [
+          "No se exige laboratorio de rutina para iniciar la mayoría de métodos"
+        ],
+        "workup_imaging": [
+          "No se requiere imagen de rutina"
+        ],
+        "refer": [
+          "Remita si hay sospecha de trombosis o complicación del DIU."
+        ],
+        "level1": [
+          "En primer nivel: consejería, PA y entrega del método disponible si es elegible."
+        ],
+        "level4": [
+          "En cuarto nivel: inserción de DIU o implante y manejo de complicaciones."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "Medical eligibility criteria for contraceptive use, 6th edition",
+          "organizacion": "OMS",
+          "anio": 2025,
+          "url": "https://www.who.int/publications/i/item/9789240115583",
+          "licencia": "Documento público OMS (síntesis original)"
+        },
+        {
+          "nombre": "U.S. Medical Eligibility Criteria for Contraceptive Use, 2024",
+          "organizacion": "CDC",
+          "anio": 2024,
+          "url": "https://www.cdc.gov/contraception/hcp/usmec/",
+          "licencia": "Dominio público federal EE. UU. (síntesis original)"
+        },
+        {
+          "nombre": "Resolución 3280 de 2018. Ruta integral de atención materno perinatal y detección temprana",
+          "organizacion": "MinSalud Colombia",
+          "anio": 2018,
+          "url": "https://www.minsalud.gov.co/sites/rid/lists/bibliotecadigital/ride/de/dij/resolucion-3280-de-2018.pdf",
+          "licencia": "Norma pública oficial de Colombia (síntesis original)"
+        }
+      ],
+      "modules": [
+        "ginecologia_obstetricia"
+      ],
+      "fields": []
+    },
+    {
+      "id": "infertilidad",
+      "label": "Dificultad para lograr embarazo",
+      "synonyms": [
+        "no puedo quedar en embarazo",
+        "infertilidad",
+        "no logra embarazo",
+        "buscamos bebe",
+        "esterilidad"
+      ],
+      "differentials": [
+        {
+          "id": "anovul",
+          "name": "Anovulación",
+          "kind": "common",
+          "base": 3.0,
+          "supports": [
+            {
+              "finding": "oligomenorrea",
+              "weight": 2.0,
+              "reason": "Ciclos irregulares"
+            },
+            {
+              "finding": "amenorrea",
+              "weight": 1.4,
+              "reason": "Amenorrea"
+            },
+            {
+              "finding": "deseo_embarazo",
+              "weight": 1.0,
+              "reason": "Búsqueda de embarazo"
+            }
+          ],
+          "against": [],
+          "reasoning": "Ciclos irregulares: causa frecuente.",
+          "suggested_test": "TSH, prolactina y valoración de ovulación."
+        },
+        {
+          "id": "sop_inf",
+          "name": "Síndrome de ovario poliquístico",
+          "kind": "common",
+          "base": 2.6,
+          "supports": [
+            {
+              "finding": "oligomenorrea",
+              "weight": 1.4,
+              "reason": "Oligomenorrea"
+            },
+            {
+              "finding": "hirsutismo",
+              "weight": 1.6,
+              "reason": "Hirsutismo"
+            },
+            {
+              "finding": "acne",
+              "weight": 0.8,
+              "reason": "Acné"
+            }
+          ],
+          "against": [],
+          "reasoning": "Anovulación con hiperandrogenismo.",
+          "suggested_test": "Criterios de Rotterdam y estudio metabólico."
+        },
+        {
+          "id": "tubarica",
+          "name": "Factor tubárico",
+          "kind": "common",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "deseo_embarazo",
+              "weight": 0.8,
+              "reason": "Infertilidad"
+            },
+            {
+              "finding": "dolor_pelvico",
+              "weight": 0.8,
+              "reason": "Antecedente de EPI o dolor"
+            }
+          ],
+          "against": [],
+          "reasoning": "Antecedente de EPI, cirugía o endometriosis.",
+          "suggested_test": "Remisión para estudio de permeabilidad tubárica."
+        },
+        {
+          "id": "masculino",
+          "name": "Factor masculino",
+          "kind": "common",
+          "base": 2.4,
+          "supports": [
+            {
+              "finding": "deseo_embarazo",
+              "weight": 1.0,
+              "reason": "Infertilidad de la pareja"
+            }
+          ],
+          "against": [],
+          "reasoning": "El estudio de la pareja incluye semen.",
+          "suggested_test": "Espermograma."
+        },
+        {
+          "id": "edad_inf",
+          "name": "Disminución de reserva ovárica",
+          "kind": "common",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "edad_mayor_50",
+              "weight": 0.2,
+              "reason": ""
+            },
+            {
+              "finding": "deseo_embarazo",
+              "weight": 0.8,
+              "reason": "Edad reproductiva avanzada"
+            }
+          ],
+          "against": [],
+          "reasoning": "La edad de la mujer cambia el tiempo de estudio.",
+          "suggested_test": "Remisión antes si tiene 35 años o más."
+        },
+        {
+          "id": "endo_inf",
+          "name": "Endometriosis",
+          "kind": "common",
+          "base": 1.8,
+          "supports": [
+            {
+              "finding": "dismenorrea_ciclica",
+              "weight": 1.8,
+              "reason": "Dismenorrea"
+            },
+            {
+              "finding": "dispareunia",
+              "weight": 1.2,
+              "reason": "Dispareunia"
+            }
+          ],
+          "against": [],
+          "reasoning": "Dolor y dificultad para concebir.",
+          "suggested_test": "Examen, ecografía y remisión."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-INF-DOLOR",
+          "label": "Infertilidad con dolor pélvico intenso o masa",
+          "findings": [
+            "dolor_pelvico",
+            "masa_anexial"
+          ],
+          "reason": "Puede haber endometriosis, EPI o masa.",
+          "action": "Estudio y remisión.",
+          "severity": "alta",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "obgyn_rotterdam",
+          "reason": "Rotterdam si hay ciclos irregulares. Opcional.",
+          "when": [
+            "oligomenorrea",
+            "hirsutismo"
+          ],
+          "modules": [
+            "ginecologia_obstetricia"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Cuánto tiempo llevan buscando embarazo?",
+        "¿Los ciclos son regulares?",
+        "¿Hay dolor con la regla o antecedente de infección pélvica?",
+        "¿Qué edad tiene?"
+      ],
+      "management": {
+        "now": [
+          "Confirmar tiempo de búsqueda: 12 meses antes de 35 años, 6 meses desde los 35, y antes si hay más de 40 o factor de riesgo.",
+          "Ácido fólico preconcepcional.",
+          "Estudio de ambos miembros de la pareja."
+        ],
+        "workup_basic": [
+          "Historia menstrual y examen"
+        ],
+        "workup_lab": [
+          "TSH, prolactina",
+          "Espermograma"
+        ],
+        "workup_imaging": [
+          "Ecografía pélvica"
+        ],
+        "refer": [
+          "Remita a estudio de fertilidad según edad y hallazgos."
+        ],
+        "level1": [
+          "En primer nivel: historia, ácido fólico y remisión para estudio de pareja."
+        ],
+        "level4": [
+          "En cuarto nivel: estudio hormonal, semen, permeabilidad y manejo especializado."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "Infertility Workup for the Women's Health Specialist. Committee Opinion 781",
+          "organizacion": "ACOG",
+          "anio": 2019,
+          "url": "https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2019/06/infertility-workup-for-the-womens-health-specialist",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "International evidence-based guideline for the assessment and management of polycystic ovary syndrome",
+          "organizacion": "International PCOS Network",
+          "anio": 2023,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10505534/",
+          "licencia": "Acceso abierto (síntesis original)"
+        }
+      ],
+      "modules": [
+        "ginecologia_obstetricia"
+      ],
+      "fields": []
+    },
+    {
+      "id": "control_prenatal",
+      "label": "Control prenatal",
+      "synonyms": [
+        "control prenatal",
+        "estoy embarazada control",
+        "primera consulta prenatal",
+        "embarazo sin control"
+      ],
+      "differentials": [
+        {
+          "id": "cpn_normal",
+          "name": "Embarazo de curso habitual",
+          "kind": "common",
+          "base": 3.4,
+          "supports": [
+            {
+              "finding": "embarazo",
+              "weight": 1.6,
+              "reason": "Embarazo"
+            }
+          ],
+          "against": [
+            {
+              "finding": "hipertension",
+              "weight": 1.2,
+              "reason": "La hipertensión saca del curso habitual"
+            },
+            {
+              "finding": "sangrado_vaginal",
+              "weight": 1.4,
+              "reason": "Sangrado"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.0,
+              "reason": "Fiebre"
+            }
+          ],
+          "reasoning": "Control para confirmar edad gestacional y tamizajes.",
+          "suggested_test": "PA, peso, altura uterina, tamizaje de anemia, sífilis, VIH y hepatitis B según la ruta."
+        },
+        {
+          "id": "cpn_riesgo",
+          "name": "Embarazo con factor de riesgo",
+          "kind": "common",
+          "base": 2.4,
+          "supports": [
+            {
+              "finding": "hipertension",
+              "weight": 1.4,
+              "reason": "Hipertensión"
+            },
+            {
+              "finding": "cesarea_previa",
+              "weight": 1.0,
+              "reason": "Cesárea previa"
+            },
+            {
+              "finding": "diabetes_ph",
+              "weight": 0.1,
+              "reason": ""
+            }
+          ],
+          "against": [],
+          "reasoning": "Antecedente o hallazgo que cambia el seguimiento.",
+          "suggested_test": "Clasificar riesgo y remitir si el nivel no puede seguirlo."
+        },
+        {
+          "id": "cpn_anemia",
+          "name": "Anemia del embarazo",
+          "kind": "common",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "anemia",
+              "weight": 2.2,
+              "reason": "Anemia o palidez"
+            }
+          ],
+          "against": [],
+          "reasoning": "Hemoglobina baja en el embarazo.",
+          "suggested_test": "Hierro. OMS: tratar con 120 mg de hierro elemental al día hasta normalizar."
+        },
+        {
+          "id": "cpn_sifilis",
+          "name": "Sífilis gestacional",
+          "kind": "cant_miss",
+          "base": 1.8,
+          "supports": [
+            {
+              "finding": "ulcera_genital",
+              "weight": 1.6,
+              "reason": "Úlcera"
+            },
+            {
+              "finding": "embarazo",
+              "weight": 0.8,
+              "reason": "Embarazo"
+            }
+          ],
+          "against": [],
+          "reasoning": "Toda gestante se tamiza. Una prueba treponémica positiva se trata sin esperar.",
+          "suggested_test": "Penicilina benzatínica según estadio. Protocolo INS 2024."
+        },
+        {
+          "id": "cpn_itu",
+          "name": "Bacteriuria o infección urinaria",
+          "kind": "common",
+          "base": 1.6,
+          "supports": [
+            {
+              "finding": "disuria",
+              "weight": 1.8,
+              "reason": "Disuria"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 0.8,
+              "reason": "Fiebre"
+            }
+          ],
+          "against": [],
+          "reasoning": "La bacteriuria en el embarazo se trata.",
+          "suggested_test": "Urocultivo si está disponible."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-CPN-HTA",
+          "label": "Hipertensión en control prenatal",
+          "findings": [
+            "hipertension",
+            "pa_severa_embarazo"
+          ],
+          "reason": "Puede ser preeclampsia.",
+          "action": "Confirmar PA y remitir si es ≥ 140/90 con síntomas o ≥ 160/110.",
+          "severity": "alta",
+          "match": "any"
+        },
+        {
+          "id": "RF-CPN-SAN",
+          "label": "Sangrado en el control prenatal",
+          "findings": [
+            "sangrado_vaginal"
+          ],
+          "reason": "Sangrado del embarazo.",
+          "action": "Valorar edad gestacional y remitir si es de segunda mitad o hay dolor.",
+          "severity": "alta",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "obgyn_naegele",
+          "reason": "Edad gestacional por FUM. Opcional. Confirmar con ecografía.",
+          "when": [
+            "embarazo",
+            "siempre"
+          ],
+          "modules": [
+            "ginecologia_obstetricia"
+          ]
+        },
+        {
+          "id": "obgyn_vte_rcog",
+          "reason": "Riesgo de trombosis. Opcional.",
+          "when": [
+            "embarazo"
+          ],
+          "modules": [
+            "ginecologia_obstetricia"
+          ]
+        }
+      ],
+      "questions": [
+        "¿Cuál fue la fecha de la última regla?",
+        "¿Ha tenido cesárea, preeclampsia o pérdida previa?",
+        "¿Siente movimientos si ya pasó la semana 20?",
+        "¿Tiene resultados de sífilis, VIH o hemoglobina?"
+      ],
+      "management": {
+        "now": [
+          "Confirmar edad gestacional.",
+          "Medir presión arterial y buscar signos de alarma.",
+          "Ácido fólico, hierro y calcio según la guía prenatal y el riesgo."
+        ],
+        "workup_basic": [
+          "PA, peso, altura uterina, frecuencia fetal según edad"
+        ],
+        "workup_lab": [
+          "Hemoglobina, sífilis, VIH, hepatitis B, uroanálisis",
+          "PTOG 75 g entre semana 24 y 28"
+        ],
+        "workup_imaging": [
+          "Ecografía del primer trimestre para datar",
+          "Ecografía de detalle según la ruta"
+        ],
+        "refer": [
+          "Remita alto riesgo obstétrico, hipertensión, sangrado o movimientos disminuidos."
+        ],
+        "level1": [
+          "En primer nivel: control de bajo riesgo, tamizajes y remisión oportuna."
+        ],
+        "level4": [
+          "En cuarto nivel: control de alto riesgo y plan de parto."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "Resolución 3280 de 2018. Ruta integral de atención materno perinatal y detección temprana",
+          "organizacion": "MinSalud Colombia",
+          "anio": 2018,
+          "url": "https://www.minsalud.gov.co/sites/rid/lists/bibliotecadigital/ride/de/dij/resolucion-3280-de-2018.pdf",
+          "licencia": "Norma pública oficial de Colombia (síntesis original)"
+        },
+        {
+          "nombre": "WHO recommendations on antenatal care for a positive pregnancy experience",
+          "organizacion": "OMS",
+          "anio": 2016,
+          "url": "https://www.who.int/publications/i/item/9789241549912",
+          "licencia": "Documento público OMS (síntesis original)"
+        },
+        {
+          "nombre": "Protocolo de vigilancia de sífilis gestacional y congénita, versión 7",
+          "organizacion": "Instituto Nacional de Salud de Colombia",
+          "anio": 2024,
+          "url": "https://www.ins.gov.co/buscador-eventos/Lineamientos/Pro_Si%CC%81filis%20Gestacional%20y%20Conge%CC%81nita%202024.pdf",
+          "licencia": "Documento público gubernamental Colombia (síntesis original)"
+        },
+        {
+          "nombre": "GPC para la prevención, detección temprana y tratamiento de las complicaciones del embarazo, parto o puerperio",
+          "organizacion": "MinSalud Colombia / IETS",
+          "anio": 2013,
+          "url": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/INEC/IETS/Guia.completa.Embarazo.Parto.2013.pdf",
+          "licencia": "Documento público gubernamental Colombia (síntesis original)"
+        }
+      ],
+      "modules": [
+        "ginecologia_obstetricia"
+      ],
+      "fields": []
+    },
+    {
+      "id": "diabetes_gestacional",
+      "label": "Diabetes en el embarazo",
+      "synonyms": [
+        "diabetes gestacional",
+        "azucar alta en el embarazo",
+        "glucosa alta embarazada",
+        "ptog alterada"
+      ],
+      "differentials": [
+        {
+          "id": "dmg",
+          "name": "Diabetes gestacional",
+          "kind": "common",
+          "base": 3.6,
+          "supports": [
+            {
+              "finding": "hiperglucemia",
+              "weight": 2.0,
+              "reason": "Glucemia alta"
+            },
+            {
+              "finding": "embarazo",
+              "weight": 1.2,
+              "reason": "Embarazo"
+            }
+          ],
+          "against": [],
+          "reasoning": "Diabetes diagnosticada en el embarazo.",
+          "suggested_test": "Nutrición, automonitoreo e insulina si no hay metas.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "dm_pre",
+          "name": "Diabetes previa al embarazo",
+          "kind": "cant_miss",
+          "base": 2.4,
+          "supports": [
+            {
+              "finding": "hiperglucemia",
+              "weight": 1.4,
+              "reason": "Hiperglucemia"
+            },
+            {
+              "finding": "poliuria",
+              "weight": 1.0,
+              "reason": "Poliuria"
+            },
+            {
+              "finding": "polidipsia",
+              "weight": 1.0,
+              "reason": "Polidipsia"
+            }
+          ],
+          "against": [],
+          "reasoning": "Hiperglucemia desde el inicio del embarazo.",
+          "suggested_test": "Control preconcepcional o temprano. Remisión.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "ceto_dm",
+          "name": "Cetoacidosis",
+          "kind": "cant_miss",
+          "base": 1.6,
+          "supports": [
+            {
+              "finding": "vomito",
+              "weight": 1.2,
+              "reason": "Vómito"
+            },
+            {
+              "finding": "dolor_abdominal",
+              "weight": 1.0,
+              "reason": "Dolor"
+            },
+            {
+              "finding": "hiperglucemia",
+              "weight": 1.4,
+              "reason": "Hiperglucemia"
+            },
+            {
+              "finding": "deshidratacion",
+              "weight": 1.0,
+              "reason": "Deshidratación"
+            }
+          ],
+          "against": [],
+          "reasoning": "Emergencia. En el embarazo puede ocurrir con glucemias no tan altas.",
+          "suggested_test": "Hidratación, insulina y traslado.",
+          "requires_pregnancy": true
+        },
+        {
+          "id": "macrosomia",
+          "name": "Sospecha de feto grande",
+          "kind": "common",
+          "base": 1.5,
+          "supports": [
+            {
+              "finding": "embarazo",
+              "weight": 0.6,
+              "reason": "Altura uterina mayor"
+            }
+          ],
+          "against": [],
+          "reasoning": "Puede acompañar diabetes mal controlada.",
+          "suggested_test": "Ecografía y control glucémico.",
+          "requires_pregnancy": true
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-DM-CAD",
+          "label": "Hiperglucemia con vómito o deshidratación",
+          "findings": [
+            "vomito",
+            "deshidratacion",
+            "hiperglucemia"
+          ],
+          "reason": "Posible cetoacidosis.",
+          "action": "Hidratación y traslado.",
+          "severity": "critica",
+          "match": "any"
+        }
+      ],
+      "scales": [
+        {
+          "id": "obgyn_iadpsg",
+          "reason": "Interpretar PTOG 75 g. Opcional.",
+          "when": [
+            "hiperglucemia",
+            "siempre"
+          ],
+          "modules": [
+            "ginecologia_obstetricia"
+          ]
+        }
+      ],
+      "questions": [
+        "¿El diagnóstico fue con PTOG de 75 g?",
+        "¿Tiene diabetes desde antes del embarazo?",
+        "¿Hay vómito, dolor o poca orina?",
+        "¿Cómo están los controles de glucosa?"
+      ],
+      "management": {
+        "now": [
+          "Confirmar el valor y los síntomas.",
+          "Si hay vómito y deshidratación, no manejar como diabetes ambulatoria.",
+          "Plan de alimentación y control."
+        ],
+        "workup_basic": [
+          "Glucometría, PA, altura uterina"
+        ],
+        "workup_lab": [
+          "PTOG 75 g si no está hecha",
+          "HbA1c si se sospecha diabetes previa"
+        ],
+        "workup_imaging": [
+          "Ecografía de crecimiento"
+        ],
+        "refer": [
+          "Remita diabetes previa, mal control o sospecha de cetoacidosis."
+        ],
+        "level1": [
+          "En primer nivel: tamizaje, educación y remisión si requiere insulina o hay mal control."
+        ],
+        "level4": [
+          "En cuarto nivel: insulina, vigilancia fetal y plan de parto."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "Gestational Diabetes Mellitus. Practice Bulletin 190, reafirmado 2026",
+          "organizacion": "ACOG",
+          "anio": 2018,
+          "url": "https://www.acog.org/clinical/guidance/practice-bulletin/2018/02/gestational-diabetes-mellitus/",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "GPC para la prevención, detección temprana y tratamiento de las complicaciones del embarazo, parto o puerperio",
+          "organizacion": "MinSalud Colombia / IETS",
+          "anio": 2013,
+          "url": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/INEC/IETS/Guia.completa.Embarazo.Parto.2013.pdf",
+          "licencia": "Documento público gubernamental Colombia (síntesis original)"
+        }
+      ],
+      "modules": [
+        "ginecologia_obstetricia"
+      ],
+      "fields": []
+    },
+    {
+      "id": "sangrado_posmenopausico",
+      "label": "Sangrado después de la menopausia",
+      "synonyms": [
+        "sangrado despues de la menopausia",
+        "sangrado después de la menopausia",
+        "sangrado posmenopausico",
+        "sangrado posmenopáusico",
+        "volvi a sangrar despues de la menopausia"
+      ],
+      "differentials": [
+        {
+          "id": "atrofia_pm",
+          "name": "Atrofia endometrial o vaginal",
+          "kind": "common",
+          "base": 2.8,
+          "supports": [
+            {
+              "finding": "sangrado_posmenopausico",
+              "weight": 1.2,
+              "reason": "Sangrado posmenopáusico"
+            },
+            {
+              "finding": "sequedad_vaginal",
+              "weight": 1.2,
+              "reason": "Sequedad"
+            }
+          ],
+          "against": [
+            {
+              "finding": "sangrado_abundante",
+              "weight": 1.0,
+              "reason": "El sangrado abundante exige descartar cáncer"
+            }
+          ],
+          "reasoning": "Causa frecuente, pero es diagnóstico de exclusión.",
+          "suggested_test": "Espéculo y ecografía de endometrio."
+        },
+        {
+          "id": "ca_endo",
+          "name": "Cáncer de endometrio",
+          "kind": "cant_miss",
+          "base": 3.2,
+          "supports": [
+            {
+              "finding": "sangrado_posmenopausico",
+              "weight": 1.8,
+              "reason": "Sangrado posmenopáusico"
+            },
+            {
+              "finding": "edad_mayor_50",
+              "weight": 1.0,
+              "reason": "Edad"
+            },
+            {
+              "finding": "sangrado_abundante",
+              "weight": 0.8,
+              "reason": "Sangrado"
+            }
+          ],
+          "against": [],
+          "reasoning": "Todo sangrado posmenopáusico se estudia.",
+          "suggested_test": "Ecografía y biopsia endometrial."
+        },
+        {
+          "id": "ca_cx_pm",
+          "name": "Cáncer de cuello",
+          "kind": "cant_miss",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "sangrado_poscoital",
+              "weight": 1.6,
+              "reason": "Sangrado poscoital"
+            },
+            {
+              "finding": "sangrado_posmenopausico",
+              "weight": 1.0,
+              "reason": "Sangrado"
+            }
+          ],
+          "against": [],
+          "reasoning": "Ver el cuello.",
+          "suggested_test": "Espéculo y biopsia si hay lesión."
+        },
+        {
+          "id": "polipo_pm",
+          "name": "Pólipo endometrial",
+          "kind": "common",
+          "base": 2.0,
+          "supports": [
+            {
+              "finding": "sangrado_posmenopausico",
+              "weight": 1.0,
+              "reason": "Sangrado"
+            }
+          ],
+          "against": [],
+          "reasoning": "Causa benigna frecuente.",
+          "suggested_test": "Ecografía y estudio histológico."
+        },
+        {
+          "id": "thm_pm",
+          "name": "Sangrado por terapia hormonal",
+          "kind": "common",
+          "base": 1.6,
+          "supports": [
+            {
+              "finding": "sangrado_vaginal",
+              "weight": 0.6,
+              "reason": "Sangrado"
+            },
+            {
+              "finding": "sofocos",
+              "weight": 0.4,
+              "reason": "Usa o usó hormonas"
+            }
+          ],
+          "against": [],
+          "reasoning": "Puede haber sangrado con terapia, pero no se asume sin estudio si es nuevo o abundante.",
+          "suggested_test": "Revisar el esquema y estudiar si persiste."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-PM-CA",
+          "label": "Sangrado posmenopáusico",
+          "findings": [
+            "sangrado_posmenopausico",
+            "sangrado_vaginal"
+          ],
+          "reason": "Descartar cáncer de endometrio o cuello.",
+          "action": "Espéculo, ecografía y remisión prioritaria.",
+          "severity": "alta",
+          "match": "any"
+        },
+        {
+          "id": "RF-PM-INEST",
+          "label": "Sangrado posmenopáusico abundante",
+          "findings": [
+            "sangrado_abundante",
+            "hipotension"
+          ],
+          "reason": "Puede haber anemia o inestabilidad.",
+          "action": "Hemoglobina y remisión.",
+          "severity": "alta",
+          "match": "any"
+        }
+      ],
+      "scales": [],
+      "questions": [
+        "¿Cuánto tiempo llevaba sin regla?",
+        "¿Usa terapia hormonal?",
+        "¿El sangrado es con la relación?",
+        "¿Hay pérdida de peso?"
+      ],
+      "management": {
+        "now": [
+          "Espéculo.",
+          "No atribuir el sangrado solo a atrofia sin estudio.",
+          "Remisión prioritaria."
+        ],
+        "workup_basic": [
+          "Espéculo",
+          "PA y signos de anemia"
+        ],
+        "workup_lab": [
+          "Hemoglobina"
+        ],
+        "workup_imaging": [
+          "Ecografía transvaginal de endometrio"
+        ],
+        "refer": [
+          "Todo sangrado posmenopáusico se remite para estudio endometrial."
+        ],
+        "level1": [
+          "En primer nivel: espéculo, hemoglobina y remisión prioritaria."
+        ],
+        "level4": [
+          "En cuarto nivel: ecografía, biopsia y manejo según histología."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "FIGO systems for abnormal uterine bleeding, 2018 revisions",
+          "organizacion": "FIGO",
+          "anio": 2018,
+          "url": "https://obgyn.onlinelibrary.wiley.com/doi/full/10.1002/ijgo.12666",
+          "licencia": "Referencia bibliográfica (síntesis original)"
+        },
+        {
+          "nombre": "Resolución 3280 de 2018. Ruta integral de atención materno perinatal y detección temprana",
+          "organizacion": "MinSalud Colombia",
+          "anio": 2018,
+          "url": "https://www.minsalud.gov.co/sites/rid/lists/bibliotecadigital/ride/de/dij/resolucion-3280-de-2018.pdf",
+          "licencia": "Norma pública oficial de Colombia (síntesis original)"
+        }
+      ],
+      "modules": [
+        "ginecologia_obstetricia"
+      ],
+      "fields": []
+    },
+    {
+      "id": "ulcera_genital",
+      "label": "Úlcera o lesión genital",
+      "synonyms": [
+        "ulcera genital",
+        "úlcera genital",
+        "llaga en genitales",
+        "ampollas genitales",
+        "verrugas genitales",
+        "lesion en genitales"
+      ],
+      "differentials": [
+        {
+          "id": "herpes",
+          "name": "Herpes genital",
+          "kind": "common",
+          "base": 3.0,
+          "supports": [
+            {
+              "finding": "vesiculas_genitales",
+              "weight": 2.4,
+              "reason": "Vesículas o úlceras dolorosas"
+            },
+            {
+              "finding": "ulcera_genital",
+              "weight": 1.2,
+              "reason": "Úlcera"
+            }
+          ],
+          "against": [],
+          "reasoning": "Úlceras dolorosas agrupadas.",
+          "suggested_test": "Tratamiento antiviral según CDC 2021. En embarazo, manejo obstétrico."
+        },
+        {
+          "id": "sifilis_u",
+          "name": "Sífilis primaria",
+          "kind": "cant_miss",
+          "base": 2.8,
+          "supports": [
+            {
+              "finding": "ulcera_genital",
+              "weight": 1.6,
+              "reason": "Úlcera indolora"
+            },
+            {
+              "finding": "embarazo",
+              "weight": 1.2,
+              "reason": "Embarazo"
+            }
+          ],
+          "against": [],
+          "reasoning": "Úlcera única indolora. En gestante es urgencia de salud pública.",
+          "suggested_test": "Prueba treponémica y penicilina. Protocolo INS 2024."
+        },
+        {
+          "id": "chancro",
+          "name": "Chancroide u otra ITS ulcerativa",
+          "kind": "common",
+          "base": 1.4,
+          "supports": [
+            {
+              "finding": "ulcera_genital",
+              "weight": 1.0,
+              "reason": "Úlcera dolorosa"
+            }
+          ],
+          "against": [],
+          "reasoning": "Úlcera dolorosa con adenopatía.",
+          "suggested_test": "Tratamiento sindrómico si no hay pruebas y seguimiento."
+        },
+        {
+          "id": "vph_u",
+          "name": "Verrugas genitales",
+          "kind": "common",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "verruga_genital",
+              "weight": 2.6,
+              "reason": "Verrugas"
+            }
+          ],
+          "against": [],
+          "reasoning": "Lesiones verrugosas.",
+          "suggested_test": "Tratamiento local. Tamizaje de cuello según edad."
+        },
+        {
+          "id": "trauma_u",
+          "name": "Trauma o dermatosis",
+          "kind": "common",
+          "base": 1.3,
+          "supports": [
+            {
+              "finding": "ulcera_genital",
+              "weight": 0.6,
+              "reason": "Lesión"
+            }
+          ],
+          "against": [
+            {
+              "finding": "fiebre",
+              "weight": 0.4,
+              "reason": ""
+            }
+          ],
+          "reasoning": "No toda lesión es ITS.",
+          "suggested_test": "Examen y seguimiento."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-UG-EMB",
+          "label": "Úlcera genital en el embarazo",
+          "findings": [
+            "ulcera_genital",
+            "embarazo"
+          ],
+          "reason": "Descartar sífilis y herpes.",
+          "action": "Prueba de sífilis y tratamiento el mismo día si es positiva.",
+          "severity": "alta",
+          "match": "any"
+        }
+      ],
+      "scales": [],
+      "questions": [
+        "¿La lesión duele?",
+        "¿Está embarazada?",
+        "¿Hay flujo o dolor pélvico?",
+        "¿La pareja tiene lesiones?"
+      ],
+      "management": {
+        "now": [
+          "Examinar.",
+          "Si está embarazada, prueba de sífilis el mismo día.",
+          "Tratar sífilis con penicilina; no usar macrólidos en la gestante."
+        ],
+        "workup_basic": [
+          "Examen genital"
+        ],
+        "workup_lab": [
+          "Prueba treponémica y no treponémica",
+          "VIH"
+        ],
+        "workup_imaging": [
+          "No se requiere de rutina"
+        ],
+        "refer": [
+          "Remita sífilis en embarazo si no hay penicilina o hay neurosífilis, y herpes con retención urinaria."
+        ],
+        "level1": [
+          "En primer nivel: prueba rápida de sífilis y primera dosis de penicilina si es positiva y no hay alergia."
+        ],
+        "level4": [
+          "En cuarto nivel: confirmación, desensibilización si hay alergia y seguimiento serológico."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "Sexually Transmitted Infections Treatment Guidelines, 2021",
+          "organizacion": "CDC",
+          "anio": 2021,
+          "url": "https://www.cdc.gov/std/treatment-guidelines/default.htm",
+          "licencia": "Dominio público federal EE. UU. (síntesis original)"
+        },
+        {
+          "nombre": "Protocolo de vigilancia de sífilis gestacional y congénita, versión 7",
+          "organizacion": "Instituto Nacional de Salud de Colombia",
+          "anio": 2024,
+          "url": "https://www.ins.gov.co/buscador-eventos/Lineamientos/Pro_Si%CC%81filis%20Gestacional%20y%20Conge%CC%81nita%202024.pdf",
+          "licencia": "Documento público gubernamental Colombia (síntesis original)"
+        }
+      ],
+      "modules": [
+        "ginecologia_obstetricia"
+      ],
+      "fields": []
+    },
+    {
+      "id": "sintomas_urinarios_gine",
+      "label": "Pérdida de orina o masa vaginal",
+      "synonyms": [
+        "se me escapa la orina",
+        "incontinencia",
+        "prolapso",
+        "se me sale algo por la vagina",
+        "masa vaginal"
+      ],
+      "differentials": [
+        {
+          "id": "iue",
+          "name": "Incontinencia de esfuerzo",
+          "kind": "common",
+          "base": 3.2,
+          "supports": [
+            {
+              "finding": "incontinencia",
+              "weight": 1.8,
+              "reason": "Pérdida de orina"
+            },
+            {
+              "finding": "prolapso",
+              "weight": 0.4,
+              "reason": ""
+            }
+          ],
+          "against": [
+            {
+              "finding": "disuria",
+              "weight": 1.0,
+              "reason": "La disuria orienta a infección"
+            },
+            {
+              "finding": "fiebre",
+              "weight": 1.0,
+              "reason": "Fiebre"
+            }
+          ],
+          "reasoning": "Pérdida con tos, risa o esfuerzo.",
+          "suggested_test": "Descartar infección. Ejercicios de piso pélvico."
+        },
+        {
+          "id": "iuu",
+          "name": "Incontinencia de urgencia",
+          "kind": "common",
+          "base": 2.6,
+          "supports": [
+            {
+              "finding": "incontinencia",
+              "weight": 1.4,
+              "reason": "Pérdida de orina"
+            },
+            {
+              "finding": "polaquiuria",
+              "weight": 1.2,
+              "reason": "Urgencia"
+            }
+          ],
+          "against": [],
+          "reasoning": "Urgencia y pérdida antes de llegar al baño.",
+          "suggested_test": "Descartar infección y revisar fármacos."
+        },
+        {
+          "id": "itu_iu",
+          "name": "Infección urinaria",
+          "kind": "common",
+          "base": 2.2,
+          "supports": [
+            {
+              "finding": "disuria",
+              "weight": 2.0,
+              "reason": "Disuria"
+            },
+            {
+              "finding": "polaquiuria",
+              "weight": 1.2,
+              "reason": "Frecuencia"
+            },
+            {
+              "finding": "incontinencia",
+              "weight": 0.6,
+              "reason": "Pérdida"
+            }
+          ],
+          "against": [],
+          "reasoning": "Primero descartar infección.",
+          "suggested_test": "Parcial de orina."
+        },
+        {
+          "id": "prolapso_dx",
+          "name": "Prolapso de órganos pélvicos",
+          "kind": "common",
+          "base": 2.8,
+          "supports": [
+            {
+              "finding": "prolapso",
+              "weight": 2.6,
+              "reason": "Sensación de masa vaginal"
+            }
+          ],
+          "against": [],
+          "reasoning": "Masa que protruye.",
+          "suggested_test": "Examen. Remitir si hay úlcera, retención o el prolapso no se reduce."
+        },
+        {
+          "id": "fistula",
+          "name": "Fístula u otra causa de pérdida continua",
+          "kind": "cant_miss",
+          "base": 1.3,
+          "supports": [
+            {
+              "finding": "incontinencia",
+              "weight": 1.0,
+              "reason": "Pérdida continua"
+            }
+          ],
+          "against": [],
+          "reasoning": "Pérdida continua después de parto o cirugía.",
+          "suggested_test": "Remisión."
+        }
+      ],
+      "red_flags": [
+        {
+          "id": "RF-IU-RET",
+          "label": "Prolapso con retención o úlcera",
+          "findings": [
+            "prolapso",
+            "oliguria"
+          ],
+          "reason": "Puede haber retención o lesión de la mucosa.",
+          "action": "Remisión.",
+          "severity": "alta",
+          "match": "any"
+        },
+        {
+          "id": "RF-IU-ITU",
+          "label": "Fiebre con síntomas urinarios",
+          "findings": [
+            "fiebre",
+            "disuria"
+          ],
+          "reason": "Posible pielonefritis.",
+          "action": "Tratar y remitir si está embarazada o hay compromiso.",
+          "severity": "alta",
+          "match": "any"
+        }
+      ],
+      "scales": [],
+      "questions": [
+        "¿La pérdida es con esfuerzo o con urgencia?",
+        "¿Hay ardor o fiebre?",
+        "¿Siente una masa vaginal?",
+        "¿Hubo un parto reciente o cirugía?"
+      ],
+      "management": {
+        "now": [
+          "Descartar infección.",
+          "Examinar si hay masa.",
+          "No atribuir pérdida continua a incontinencia simple."
+        ],
+        "workup_basic": [
+          "Parcial de orina si hay",
+          "Examen pélvico"
+        ],
+        "workup_lab": [
+          "Urocultivo si hay síntomas o embarazo"
+        ],
+        "workup_imaging": [
+          "Ecografía si hay retención o masa dudosa"
+        ],
+        "refer": [
+          "Remita prolapso avanzado, fístula o infección alta."
+        ],
+        "level1": [
+          "En primer nivel: tratar infección no complicada y remitir prolapso sintomático."
+        ],
+        "level4": [
+          "En cuarto nivel: estudio urodinámico si está indicado y manejo de prolapso."
+        ]
+      },
+      "sources": [
+        {
+          "nombre": "Resolución 3280 de 2018. Ruta integral de atención materno perinatal y detección temprana",
+          "organizacion": "MinSalud Colombia",
+          "anio": 2018,
+          "url": "https://www.minsalud.gov.co/sites/rid/lists/bibliotecadigital/ride/de/dij/resolucion-3280-de-2018.pdf",
+          "licencia": "Norma pública oficial de Colombia (síntesis original)"
+        },
+        {
+          "nombre": "Sexually Transmitted Infections Treatment Guidelines, 2021",
+          "organizacion": "CDC",
+          "anio": 2021,
+          "url": "https://www.cdc.gov/std/treatment-guidelines/default.htm",
+          "licencia": "Dominio público federal EE. UU. (síntesis original)"
+        }
+      ],
+      "modules": [
+        "ginecologia_obstetricia"
+      ],
+      "fields": []
+    }
+  ]
+}
