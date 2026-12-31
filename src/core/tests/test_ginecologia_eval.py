@@ -145,7 +145,7 @@ def test_obgyn_rag_excludes_templates_and_retrieves_preeclampsia():
     assert not any(path.replace("\\", "/").endswith("/README.md") or path.replace("\\", "/").endswith("README.md") for path in paths)
     assert all("{{" not in (text or "") for text in texts)
     clinical_docs = {
-        path.split("/")[-1]
+        path.replace("\\", "/").split("/")[-1]
         for path in paths
         if path.replace("\\", "/").endswith(".md")
     }

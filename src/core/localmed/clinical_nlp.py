@@ -4,22 +4,8 @@ from __future__ import annotations
 import json
 import re
 import unicodedata
+from functools import lru_cache
 from typing import Any
-
-NEGATION_CUES = (
-    "niega",
-    "niego",
-    "sin",
-    "no presenta",
-    "no refiere",
-    "no tiene",
-    "no hay",
-    "ausencia de",
-    "ausente",
-    "negativo para",
-    "descarta",
-    "niegan",
-)
 
 # Hallazgos canónicos -> frases en español (ya normalizadas sin tildes al buscar).
 FINDING_LEXICON: dict[str, list[str]] = {
@@ -1319,6 +1305,26 @@ def normalize(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+# Palabras vacías que el paciente o el médico ponen o quitan sin cambiar el sentido:
+# "dolor en el pecho", "dolor de pecho" y "dolor del pecho" deben coincidir.
+_FILLER = {
+    "el", "la", "los", "las", "un", "una", "unos", "unas", "en", "de", "del", "al",
+    "mi", "mis", "su", "sus", "me", "le", "se", "muy",
+}
+_TOKEN = re.compile(r"\w+(?:[.,/]\d+)*|[^\w\s]")
+
+
+def canon(text: str) -> str:
+    """Texto normalizado, sin palabras vacías y con la puntuación como token aparte."""
+    text = normalize(re.sub(r"[\r\n]+", " . ", text or ""))
+    return " ".join(token for token in _TOKEN.findall(text) if token not in _FILLER)
+
+
+@lru_cache(maxsize=16384)
+def _canon_phrase(phrase: str) -> str:
+    return canon(phrase)
+
+
 def case_blob(case: dict[str, Any]) -> str:
     parts: list[str] = []
 
@@ -1329,85 +1335,220 @@ def case_blob(case: dict[str, Any]) -> str:
         elif isinstance(value, list):
             for item in value:
                 walk(item)
-        elif value not in (None, ""):
-            parts.append(str(value))
+        elif value not in (None, "") and not isinstance(value, bool):
+            parts.append(re.sub(r"[\r\n]+", " . ", str(value)))
 
     walk(case)
-    return normalize(" ".join(parts))
+    # El punto separa campos: una negación al final de uno no debe alcanzar al siguiente.
+    return normalize(" . ".join(parts))
 
 
-def _negated(text: str, start: int) -> bool:
-    window = text[max(0, start - 42) : start]
-    # Solo palabra completa: "sindrome" no contiene la negación "sin".
-    return any(re.search(rf"(?<!\w){re.escape(cue)}(?!\w)", window) for cue in NEGATION_CUES)
+_VERB = r"(?:presenta|presento|refiere|reporta|manifiesta|tiene|tuvo|hay|hubo|siente|describe|evidencia|observa|palpa|ausculta)"
+_CUE = re.compile(
+    r"(?<!\w)(?:"
+    r"(?P<list>niega|niegan|niego|negando|no (?:ha |han )?(?:" + _VERB + r"|presentado|tenido)|ausencia|negativo para|descarta)"
+    r"|(?P<short>sin|tampoco)"
+    r"|(?P<adjacent>no|ni)"
+    r")(?!\w)"
+)
+# Cierran el alcance de la negación.
+_BREAK = re.compile(
+    r"[.;:!?()]|(?<!\w)(?:pero|aunque|sin embargo|salvo|excepto|con|presenta|presento|refiere|tiene|consulta|acude|"
+    r"ingresa|ahora|actualmente|hoy|desde|ademas|si)(?!\w)"
+)
+# Rasgos que solo se describen de un síntoma que sí existe.
+_AFFIRMS = re.compile(
+    r"(?<!\w)(?:desde|hace|inicio|intens[oa]|sever[oa]|opresiv[oa]|irradiad[oa]|irradia|subit[oa]|progresiv[oa]|"
+    r"persistente|abundante|x \d+|\d+ (?:h|hora|horas|dia|dias|semana|semanas|mes|meses))(?!\w)"
+)
+_POST_NEGATION = re.compile(r"^ (?:(?::|=) (?:no|negativ[oa]|ausente|negad[oa])(?= [^\w]|$)|(?:negativ[oa]|ausente|negad[oa])s?(?!\w))")
+_FAMILY = re.compile(r"(?<!\w)antecedentes? (?:heredo ?)?familiar(?:es)?(?!\w)[^.;]*$")
 
 
+def is_negated(text: str, start: int, end: int | None = None) -> bool:
+    """Decide si la mención en text[start:end] está negada. `text` debe venir de canon().
+
+    Ante la duda se considera presente: una bandera roja de más es menos grave
+    que una omitida.
+    """
+    if end is not None and _POST_NEGATION.match(text[end:]):
+        return True
+    cue = None
+    for cue in _CUE.finditer(text, max(0, start - 160), start):
+        pass
+    if cue is None:
+        return False
+    between = text[cue.end() : start]
+    if _BREAK.search(between):
+        return False
+    if cue.group("adjacent"):
+        return not between.strip()
+    if "," not in between:
+        return True
+    segment = re.split(r"[,.;]", text[start:], maxsplit=1)[0]
+    if _AFFIRMS.search(segment):
+        return False
+    if cue.group("list"):
+        return True
+    # "sin fiebre, tos ni disnea" niega toda la lista; "sin fiebre, dolor toracico" no.
+    clause = re.split(r"[.;]", text[cue.end() :], maxsplit=1)[0]
+    clause = _BREAK.split(clause, maxsplit=1)[0]
+    joiner = max(clause.rfind(" ni "), clause.rfind(" o "))
+    return joiner >= 0 and cue.end() + joiner + 40 >= start
+
+
+def find_mentions(text: str, phrase: str) -> list[tuple[int, int]]:
+    """Posiciones de una frase como palabra completa (tolera plural). `text` viene de canon()."""
+    needle = _canon_phrase(phrase)
+    spans: list[tuple[int, int]] = []
+    if not needle:
+        return spans
+    start = 0
+    while (idx := text.find(needle, start)) >= 0:
+        end = idx + len(needle)
+        start = idx + 1
+        if idx and (text[idx - 1].isalnum()):
+            continue
+        for suffix in ("es", "s", ""):
+            if text.startswith(suffix, end) and not text[end + len(suffix) : end + len(suffix) + 1].isalnum():
+                spans.append((idx, end + len(suffix)))
+                break
+    return spans
+
+
+def affirmed(text: str, phrase: str) -> bool:
+    """True si la frase aparece al menos una vez sin negar. `text` viene de canon()."""
+    return any(not is_negated(text, a, b) for a, b in find_mentions(text, phrase))
+
+
+# Frases demasiado inespecíficas para el hallazgo al que estaban asignadas.
+# Ejemplo: "confusión" no demuestra hipoglucemia y "Glasgow 15" no es alteración de conciencia.
+_MISLEADING: dict[str, set[str]] = {
+    "alteracion_conciencia": {"glasgow"},
+    "glasgow_bajo": {"glasgow"},
+    "hipoglucemia": {"confusion", "sudoracion", "temblor"},
+    "encefalopatia_hep": {"confusion", "cirrosis"},
+    "infeccion_urinaria_anciano": {"confusion"},
+    "tirotoxicosis": {"tiroides", "bocio", "perdida peso", "temblor"},
+    "nefropatia": {"diabetes"},
+    "neuropatia": {"diabetes"},
+    "neumonia_pjp": {"vih", "neumonia", "tos seca"},
+    "neutropenia_fiebre": {"quimioterapia"},
+    "kawasaki": {"conjuntivitis", "exantema"},
+    "shock": {"llenado capilar"},
+    "deshidratacion": {"pliegue"},
+    "pliegue_lento": {"pliegue"},
+    "inicio_subito": {"golpe"},
+    "romaña": {"parpado hinchado"},
+    "muy_delgado": {"delgado"},
+    "dolor_anexial": {"anexo"},
+    "dolor_unilateral": {"anexo"},
+}
+# Hallazgos citados por el catálogo que no tenían ninguna frase asociada.
+_MISSING_PHRASES: dict[str, list[str]] = {
+    "acetaminofen": ["acetaminofen", "paracetamol"],
+    "arreflexia": ["arreflexia", "sin reflejos", "reflejos abolidos", "reflejos ausentes"],
+    "asimetria_facial": ["asimetria facial", "desviacion de la boca", "boca torcida", "cara torcida", "desviacion de la comisura"],
+    "ataxia": ["ataxia", "marcha inestable", "camina como borracho", "dismetria"],
+    "ayuno": ["ayuno", "ayunas", "no ha comido"],
+    "deformidad": ["deformidad", "deformado"],
+    "disartria": ["disartria", "habla enredada", "lengua enredada", "habla arrastrada", "no puede hablar bien"],
+    "dolor_dental": ["dolor dental", "dolor de muela", "dolor de dientes"],
+    "dolor_nocturno": ["dolor nocturno", "dolor que despierta en la noche"],
+    "dolor_al_mover": ["dolor al mover", "dolor con el movimiento"],
+    "escalofrios": ["escalofrios", "escalofrio"],
+    "espuma": ["espuma por la boca", "sialorrea espumosa"],
+    "estatus_epileptico": ["estatus epileptico", "convulsion prolongada", "convulsiona sin parar"],
+    "fibrilacion": ["fibrilacion auricular"],
+    "lentes": ["lentes de contacto"],
+    "mucosas": ["mucosas secas"],
+    "otorrea": ["otorrea", "supuracion de oido", "secrecion por el oido", "le sale pus del oido"],
+    "ronchas": ["ronchas", "habones"],
+    "sangrado": ["sangrado", "hemorragia", "sangra"],
+    "temblor": ["temblor", "tembloroso"],
+    "trismus": ["trismus", "no puede abrir la boca"],
+    "uretritis": ["uretritis", "secrecion uretral", "pus por el pene"],
+    "urticaria": ["urticaria", "habones"],
+    "vesiculas": ["vesiculas"],
+    "voz_gangosa": ["voz gangosa", "voz de papa caliente", "voz apagada"],
+    "somnolencia_hipercapnica": ["somnolencia", "somnoliento"],
+}
+
+
+@lru_cache(maxsize=1)
 def _finding_lexicon() -> dict[str, list[str]]:
     """Léxico base más ampliaciones por especialidad en knowledge-base/clinical/findings_*.json."""
     lexicon = {key: list(phrases) for key, phrases in FINDING_LEXICON.items()}
-    try:
-        from localmed.paths import repo_root
 
-        folder = repo_root() / "knowledge-base" / "clinical"
-    except Exception:
-        folder = None
-    if folder is not None and folder.is_dir():
-        for path in sorted(folder.glob("findings_*.json")):
-            try:
-                extra = json.loads(path.read_text(encoding="utf-8"))
-            except (OSError, json.JSONDecodeError):
+    def extend(extra: dict[str, Any]) -> None:
+        for finding, phrases in extra.items():
+            if str(finding).startswith("_") or not isinstance(phrases, list):
                 continue
-            if not isinstance(extra, dict):
-                continue
-            for finding, phrases in extra.items():
-                if str(finding).startswith("_") or not isinstance(phrases, list):
-                    continue
-                bucket = lexicon.setdefault(str(finding), [])
-                for phrase in phrases:
-                    if phrase and phrase not in bucket:
-                        bucket.append(str(phrase))
+            bucket = lexicon.setdefault(str(finding), [])
+            bucket.extend(str(phrase) for phrase in phrases if phrase and phrase not in bucket)
+
+    from localmed.paths import repo_root
+
+    for path in sorted((repo_root() / "knowledge-base" / "clinical").glob("findings_*.json")):
+        try:
+            extra = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if isinstance(extra, dict):
+            extend(extra)
     try:
         from localmed.clinical_nlp_pediatria import PEDIATRIC_FINDING_LEXICON
     except ImportError:
-        return lexicon
-    for finding, phrases in PEDIATRIC_FINDING_LEXICON.items():
-        current = list(lexicon.get(finding) or [])
-        for phrase in phrases:
-            if phrase and phrase not in current:
-                current.append(phrase)
-        lexicon[finding] = current
+        PEDIATRIC_FINDING_LEXICON = {}
+    extend(_MISSING_PHRASES)
+    extend(PEDIATRIC_FINDING_LEXICON)
     return lexicon
+
+
+@lru_cache(maxsize=1)
+def _used_findings() -> frozenset[str]:
+    """Hallazgos que algún motivo del catálogo usa para puntuar, alertar o sugerir escalas."""
+    from localmed.clinical_reasoner import catalog_findings
+
+    return catalog_findings()
+
+
+@lru_cache(maxsize=1)
+def _phrase_index() -> list[tuple[str, tuple[str, ...]]]:
+    """Frase canónica -> hallazgos del catálogo que la usan, de la más larga a la más corta.
+
+    Una frase sin hallazgo en uso conserva su lugar con una tupla vacía: "hipertensión
+    portal" no debe leerse como "hipertensión".
+    """
+    used = _used_findings()
+    index: dict[str, list[str]] = {}
+    for finding, phrases in _finding_lexicon().items():
+        for phrase in phrases:
+            key = _canon_phrase(phrase)
+            if not key:
+                continue
+            bucket = index.setdefault(key, [])
+            if finding in used and finding not in bucket and key not in _MISLEADING.get(finding, ()):
+                bucket.append(finding)
+    return [(key, tuple(index[key])) for key in sorted(index, key=len, reverse=True)]
 
 
 def extract_findings(text: str) -> dict[str, str]:
     """Devuelve hallazgo -> 'presente' | 'negado'."""
     found: dict[str, str] = {}
-    haystack = normalize(text)
-    # Frases más largas primero para no marcar subcadenas de forma ambigua.
-    pairs: list[tuple[str, str]] = []
-    for finding, phrases in _finding_lexicon().items():
-        for phrase in phrases:
-            if phrase:
-                pairs.append((normalize(phrase), finding))
-    pairs.sort(key=lambda item: len(item[0]), reverse=True)
-    occupied = [False] * (len(haystack) + 1)
-    for phrase, finding in pairs:
-        start = 0
-        while True:
-            idx = haystack.find(phrase, start)
-            if idx < 0:
-                break
-            end = idx + len(phrase)
+    haystack = canon(text)
+    occupied = bytearray(len(haystack) + 1)
+    for phrase, findings in _phrase_index():
+        for idx, end in find_mentions(haystack, phrase):
             if any(occupied[idx:end]):
-                start = idx + 1
                 continue
-            status = "negado" if _negated(haystack, idx) else "presente"
-            previous = found.get(finding)
-            if previous != "presente":
-                found[finding] = status
-            for i in range(idx, end):
-                occupied[i] = True
-            start = end
+            occupied[idx:end] = b"\x01" * (end - idx)
+            if _FAMILY.search(haystack[:idx]):
+                continue
+            status = "negado" if is_negated(haystack, idx, end) else "presente"
+            for finding in findings:
+                if found.get(finding) != "presente":
+                    found[finding] = status
     return found
 
 
@@ -1452,8 +1593,14 @@ def age_days(case: dict[str, Any]) -> float | None:
             return float(value)
     except (TypeError, ValueError):
         pass
+    try:
+        if case.get("age_months") not in (None, ""):
+            return float(case["age_months"]) * 30.4
+    except (TypeError, ValueError):
+        pass
     years = age_years(case)
-    if years is not None:
+    # "0 años" no dice si es un neonato de 3 días o un lactante de 11 meses.
+    if years:
         return years * 365.0
     return None
 

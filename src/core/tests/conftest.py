@@ -13,7 +13,7 @@ sys.path.insert(0, str(CORE))
 
 os.environ["LOCALMED_ROOT"] = str(ROOT)
 os.environ["LOCALMED_MOCK_LLM"] = "1"
-os.environ.setdefault("LOCALMED_DATA", str(ROOT / "data" / "test-run"))
+os.environ.setdefault("LOCALMED_DATA", str(ROOT / "data" / f"test-run-{os.environ.get('PYTEST_XDIST_WORKER', 'main')}"))
 
 
 @pytest.fixture(scope="session")

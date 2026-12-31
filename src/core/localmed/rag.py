@@ -2,9 +2,12 @@ from __future__ import annotations
 
 import hashlib
 import json
-import shutil
+import os
 import re
+import shutil
 import sqlite3
+import time
+import uuid
 from pathlib import Path
 from typing import Any
 
@@ -271,7 +274,9 @@ def source_fingerprint(module_id: str) -> str:
                 continue
             if _skip_source_path(path):
                 continue
-            digest.update(str(path).encode())
+            # Ruta relativa: con la absoluta, el índice incluido en el instalador siempre
+            # parecía desactualizado y se reconstruía en el primer arranque.
+            digest.update(path.relative_to(root).as_posix().encode())
             digest.update(path.read_bytes())
     embedder = Embedder()
     digest.update(embedder.backend.encode())
@@ -312,9 +317,9 @@ def build_index(module_id: str, embedder: Embedder | None = None) -> dict[str, A
         unique.append(chunk)
     chunks = unique
     embedder = embedder or Embedder()
-    db_path = index_path(module_id)
-    if db_path.exists():
-        db_path.unlink()
+    final_path = index_path(module_id)
+    # Se construye aparte y se reemplaza al final: si algo falla, el índice anterior sigue sirviendo.
+    db_path = final_path.with_name(f"{final_path.stem}.{uuid.uuid4().hex[:8]}.tmp")
     conn = _connect_index(db_path)
     conn.executescript(
         """
@@ -385,8 +390,22 @@ def build_index(module_id: str, embedder: Embedder | None = None) -> dict[str, A
         conn.execute("INSERT INTO index_metadata (key, value) VALUES (?, ?)", (key, value))
     conn.commit()
     conn.close()
+    _replace_index(db_path, final_path)
     _write_jsonl(module_id, chunks)
-    return {**meta, "chunk_count": len(chunks), "path": str(db_path)}
+    return {**meta, "chunk_count": len(chunks), "path": str(final_path)}
+
+
+def _replace_index(new: Path, final: Path) -> None:
+    """Windows no permite reemplazar un archivo que otra consulta tiene abierto: reintenta."""
+    for attempt in range(20):
+        try:
+            os.replace(new, final)
+            return
+        except PermissionError:
+            if attempt == 19:
+                new.unlink(missing_ok=True)
+                raise
+            time.sleep(0.1)
 
 
 def _write_jsonl(module_id: str, chunks: list[dict[str, Any]]) -> None:

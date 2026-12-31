@@ -40,13 +40,13 @@ function initialForm(moduleId: string) {
   const pediatric = moduleId === "pediatria";
   const obgyn = moduleId === "ginecologia_obstetricia";
   return {
-    age: pediatric ? "" : obgyn ? 29 : 55,
+    age: "" as number | string,
     age_days: "",
     age_months: "",
     gestational_age_weeks: "",
     weight_kg: "",
     height_cm: "",
-    sex: obgyn ? "F" : "M",
+    sex: obgyn ? "F" : "",
     chief_complaint: "",
     history_present_illness: "",
     past_history: "",
@@ -92,19 +92,14 @@ function preparePayload(moduleId: string, form: any) {
   for (const [key, value] of Object.entries(form.vitals || {})) {
     vitals[key] = emptyToNull(value);
   }
-  const payload: any = { ...form, vitals };
-  const contextNotes = Object.entries(form.hallazgos_contexto || {})
-    .filter(([, value]) => value)
-    .map(([key, value]) => `${key}: ${value}`)
-    .join(". ");
-  if (contextNotes) {
-    payload.history_present_illness = [form.history_present_illness, contextNotes].filter(Boolean).join(". ");
-  }
+  const payload: any = { ...form, vitals, age: emptyToNull(form.age) };
   if (moduleId === "pediatria") {
     payload.age = emptyToNull(form.age);
     payload.age_days = emptyToNull(form.age_days);
     payload.age_months = emptyToNull(form.age_months);
     payload.gestational_age_weeks = emptyToNull(form.gestational_age_weeks);
+    if (payload.age == null && payload.age_months != null) payload.age = Math.floor(payload.age_months / 12);
+    if (payload.age == null && payload.age_days != null) payload.age = Math.floor(payload.age_days / 365);
     payload.weight_kg = emptyToNull(form.weight_kg);
     payload.height_cm = emptyToNull(form.height_cm);
     payload.convulsion_duration_min = emptyToNull(form.convulsion_duration_min);
@@ -188,12 +183,15 @@ export default function ConsultFlow({ moduleId, busy, stream, onAnalyze }: any) 
   if (pediatric && (form.weight_kg === "" || form.weight_kg == null)) recommended.push("Peso (kg), recomendado para dosis");
   if (pediatric && (form.age === "" || form.age == null) && form.age_days === "" && form.age_months === "") recommended.push("Edad");
 
+  const hasAge = [form.age, form.age_months, form.age_days].some((value) => value !== "" && value != null);
+  const missingRequired = [!form.chief_complaint && "motivo de consulta", !hasAge && "edad", !form.sex && "sexo"].filter(Boolean);
+
   return (
     <form className="card" onSubmit={submit}>
       <h2>Consulta guiada · {MODULE_LABELS[moduleId] || moduleId}</h2>
       <p className="banner">Borrador de apoyo. Las escalas son opcionales: si no las llena, el análisis no las usa.</p>
       <div className="steps">{STEPS.map(([id, label], i) => <button type="button" key={id} className={step === id ? "primary" : "secondary"} onClick={() => setStep(id)}>{i + 1}. {label}</button>)}</div>
-      {recommended.length > 0 && <p className="muted">Recomendado completar: {recommended.join(" · ")}. Puede analizar solo con el motivo de consulta.</p>}
+      {recommended.length > 0 && <p className="muted">Recomendado completar: {recommended.join(" · ")}. Para analizar bastan motivo, edad y sexo.</p>}
       {alerts.map((alert) => <div className="flag" key={alert.id}><strong>{alert.severity}: {alert.title}</strong><div>{alert.reason}</div><div className="muted">{alert.trigger_text || alert.action || "Alerta clínica"}</div></div>)}
       {step === "motivo" && <>
         <div className="row">
@@ -233,11 +231,11 @@ export default function ConsultFlow({ moduleId, busy, stream, onAnalyze }: any) 
               <div><label>Edad (meses)</label><input type="number" min="0" value={form.age_months} onChange={(e) => set("age_months", e.target.value)} /></div>
               <div><label>Edad (días de vida)</label><input type="number" min="0" value={form.age_days} onChange={(e) => set("age_days", e.target.value)} /></div>
               <div><label>Edad gestacional (semanas)</label><input type="number" min="20" max="45" value={form.gestational_age_weeks} onChange={(e) => set("gestational_age_weeks", e.target.value)} /></div>
-              <div><label>Sexo</label><select value={form.sex} onChange={(e) => set("sex", e.target.value)}><option>M</option><option>F</option></select></div>
+              <div><label>Sexo</label><select value={form.sex} onChange={(e) => set("sex", e.target.value)}><option value="">Seleccione</option><option value="M">M</option><option value="F">F</option></select></div>
             </div>
           </>
         ) : (
-          <div className="row"><div><label>Edad</label><input type="number" value={form.age} onChange={(e) => set("age", Number(e.target.value))} /></div><div><label>Sexo</label><select value={form.sex} onChange={(e) => set("sex", e.target.value)}><option>M</option><option>F</option></select></div></div>
+          <div className="row"><div><label>Edad (años)</label><input type="number" min="0" max="120" value={form.age} onChange={(e) => set("age", e.target.value)} /></div><div><label>Sexo</label><select value={form.sex} onChange={(e) => set("sex", e.target.value)}><option value="">Seleccione</option><option value="M">M</option><option value="F">F</option></select></div></div>
         )}
         <label>Motivo de consulta</label><input required value={form.chief_complaint} onChange={(e) => set("chief_complaint", e.target.value)} placeholder="Ej. dolor de cabeza y vómito" />
         <label>Enfermedad actual</label><textarea value={form.history_present_illness} onChange={(e) => set("history_present_illness", e.target.value)} placeholder="Puede escribir lo que niega: niega fiebre, sin rigidez de nuca…" />
@@ -323,7 +321,7 @@ export default function ConsultFlow({ moduleId, busy, stream, onAnalyze }: any) 
         </div>)}
         <button type="button" className="secondary" onClick={() => persist()}>Guardar</button>
       </>}
-      {step === "analisis" && <><p><button className="primary" disabled={busy || !form.chief_complaint}>{busy ? "Analizando…" : "Analizar caso"}</button></p>{stream && <div className="stream">{stream}</div>}</>}
+      {step === "analisis" && <><p><button className="primary" disabled={busy || missingRequired.length > 0}>{busy ? "Analizando…" : "Analizar caso"}</button></p>{missingRequired.length > 0 && <p className="muted">Para analizar falta: {missingRequired.join(", ")}.</p>}{stream && <div className="stream">{stream}</div>}</>}
       {step === "plan" && <p>El plan se documenta en el resultado después del análisis. Puede volver a cualquier paso.</p>}
     </form>
   );

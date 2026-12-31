@@ -3,7 +3,10 @@ from __future__ import annotations
 import json
 import re
 import unicodedata
+from functools import lru_cache
 from typing import Any
+
+from localmed.clinical_nlp import affirmed, canon
 
 OP_ALIASES = {
     "<": "lt",
@@ -48,19 +51,14 @@ SYNDROME_HINTS = {
 }
 
 
+@lru_cache(maxsize=256)
+def _canon_text(text: str) -> str:
+    return canon(text)
+
+
 def _keyword_present(text: str, word: str) -> bool:
-    """True si la frase aparece y no está negada (niega, sin, no)."""
-    needle = _normalize_text(word)
-    haystack = _normalize_text(text)
-    start = 0
-    while True:
-        idx = haystack.find(needle, start)
-        if idx < 0:
-            return False
-        window = haystack[max(0, idx - 28) : idx]
-        if not any(cue in window for cue in ("niega", "niego", "sin ", "no presenta", "no refiere", "no tiene", "ausencia de")):
-            return True
-        start = idx + len(needle)
+    """True si la frase aparece como palabra completa y no está negada."""
+    return affirmed(_canon_text(text), word)
 
 
 def _normalize_text(text: str) -> str:
@@ -102,7 +100,7 @@ def _as_text(case: dict[str, Any]) -> str:
             parts.append(str(value))
 
     walk(case)
-    return " ".join(parts).lower()
+    return " . ".join(parts).lower()
 
 
 def enrich_case(case: dict[str, Any]) -> dict[str, Any]:
@@ -134,7 +132,7 @@ def enrich_case(case: dict[str, Any]) -> dict[str, Any]:
     if ecg not in (None, "", False):
         enriched["ecg_12_derivaciones"] = True if ecg is True else ecg
         ecg_text = _normalize_text(str(ecg) + " " + _as_text(case))
-        if any(token in ecg_text for token in ["elevacion del st", "stemi", "iamcest", "st de 3", "elevacion del segmento st"]):
+        if any(_keyword_present(ecg_text, token) for token in ["elevacion del st", "stemi", "iamcest", "st de 3", "elevacion del segmento st"]):
             enriched.setdefault("ecg_elevacion_st", True)
         if any(token in ecg_text for token in ["bloqueo", "qt", "isquem", "arritm", "fibril"]):
             enriched.setdefault("ecg_anormal_alto_riesgo", True)
@@ -142,7 +140,7 @@ def enrich_case(case: dict[str, Any]) -> dict[str, Any]:
     inferences = {
         "dolor_toracico": ["dolor toracico", "dolor torácico", "dolor precordial", "opresion", "opresión", "retroesternal"],
         "dolor_toracico_desgarrante": ["desgarrante", "desgarro"],
-        "dolor_abdominal": ["dolor abdominal", "abdomen"],
+        "dolor_abdominal": ["dolor abdominal", "dolor de abdomen", "dolor de barriga", "dolor de estomago", "abdomen agudo", "abdomen doloroso"],
         "disnea_subita": ["disnea subita", "disnea súbita"],
         "sincope": ["sincope", "síncope"],
         "sincope_en_ejercicio_o_decubito": ["sincope de esfuerzo", "síncope de esfuerzo", "mientras subia", "mientras subía", "en ejercicio"],
@@ -167,7 +165,7 @@ def enrich_case(case: dict[str, Any]) -> dict[str, Any]:
         "dolor_abdominal_intenso_continuo": ["dolor abdominal intenso"],
         "vomitos_persistentes": ["vomitos", "vómitos"],
         "sangrado_mucosas_o_grave": ["epistaxis", "sangrado"],
-        "hemoconcentracion_con_caida_plaquetas": ["hematocrito", "plaquetas"],
+        "hemoconcentracion_con_caida_plaquetas": ["hemoconcentracion", "caida de plaquetas", "plaquetas bajas", "trombocitopenia", "plaquetopenia"],
         "quimioterapia_reciente_sin_hemograma": ["quimioterapia", "posquimioterapia"],
         "sospecha_cirrosis_variceal": ["cirrosis", "variceal"],
         "dolor_hipocondrio_derecho": ["hipocondrio derecho"],
@@ -190,18 +188,18 @@ def enrich_case(case: dict[str, Any]) -> dict[str, Any]:
 
     # Numeric extraction from free text when structured fields are absent.
     patterns = {
-        "pas_mmhg": r"\bpa\s*[:=]?\s*(\d{2,3})\s*/\s*(\d{2,3})",
-        "frecuencia_cardiaca": r"\bfc\s*[:=]?\s*(\d{2,3})",
-        "frecuencia_respiratoria": r"\bfr\s*[:=]?\s*(\d{1,2})",
-        "spo2_pct": r"spo2\s*[:=]?\s*(\d{2,3})",
-        "temperatura_c": r"(?:fiebre|temperatura|t°|t)\s*[:=]?\s*(\d{2}(?:[.,]\d)?)",
+        "pas_mmhg": r"\b(?:pa|ta|presion arterial|tension arterial)\s*[:=]?\s*(?:de\s*)?(\d{2,3})\s*/\s*(\d{2,3})",
+        "frecuencia_cardiaca": r"\b(?:fc|frecuencia cardiaca)\s*[:=]?\s*(\d{2,3})",
+        "frecuencia_respiratoria": r"\b(?:fr|frecuencia respiratoria)\s*[:=]?\s*(\d{1,2})",
+        "spo2_pct": r"\b(?:spo2|sato2|sat|saturacion)(?: de oxigeno)?\s*[:=]?\s*(\d{2,3})",
+        "temperatura_c": r"\b(?:fiebre(?: de)?|temperatura(?: de)?|temp|t°|t)\s*[:=]?\s*((?:3[0-9]|4[0-3])(?:[.,]\d)?)(?!\d|\s*(?:dias|horas|semanas|anos|h\b))",
         "glasgow": r"glasgow\s*[:=]?\s*(\d{1,2})",
-        "glucometria_mg_dl": r"glucemia\s*[:=]?\s*(\d{2,3})",
+        "glucometria_mg_dl": r"\b(?:glucemia|glucometria|glicemia)\s*[:=]?\s*(\d{2,3})",
         "potasio_meq_l": r"(?:potasio|k\+)\s*(?:sérico|serico)?\s*[:=]?\s*(\d(?:[.,]\d)?)",
-        "ph_arterial": r"ph(?:\s+arterial|\s+venoso)?\s*[:=]?\s*(\d(?:[.,]\d+)?)",
+        "ph_arterial": r"\bph(?:\s+arterial|\s+venoso)?\s*[:=]?\s*([67][.,]\d+)",
         "paco2_mmhg": r"paco2\s*[:=]?\s*(\d{2,3})",
         "lactato_mmol_l": r"lactato\s*[:=]?\s*(\d(?:[.,]\d)?)",
-        "hemoglobina_g_dl": r"hb(?:\s+inicial)?\s*[:=]?\s*(\d(?:[.,]\d)?)",
+        "hemoglobina_g_dl": r"\b(?:hb|hemoglobina)(?:\s+inicial)?\s*[:=]?\s*(\d{1,2}(?:[.,]\d+)?)(?!\d)",
     }
     pa = re.search(patterns["pas_mmhg"], text)
     if pa and enriched.get("pas_mmhg") in (None, ""):
@@ -228,7 +226,7 @@ def enrich_case(case: dict[str, Any]) -> dict[str, Any]:
         enriched["ecg_12_derivaciones"] = None
     elif "ecg" in text and enriched.get("ecg_12_derivaciones") in (None, ""):
         enriched["ecg_12_derivaciones"] = True
-    if any(token in text for token in ["elevacion del st", "stemi", "iamcest", "elevacion del segmento st"]):
+    if any(_keyword_present(text, token) for token in ["elevacion del st", "stemi", "iamcest", "elevacion del segmento st"]):
         enriched["ecg_elevacion_st"] = True
         enriched.setdefault("ecg_12_derivaciones", True)
 
@@ -240,7 +238,7 @@ def enrich_case(case: dict[str, Any]) -> dict[str, Any]:
     if enriched.get("ph_arterial") in (None, "") and enriched.get("ph_sangre") not in (None, ""):
         enriched["ph_arterial"] = enriched["ph_sangre"]
     if "ph venoso" in text or "ph " in text:
-        ph = re.search(r"ph(?:\s+venoso|\s+arterial)?\s*[:=]?\s*(\d(?:[.,]\d+)?)", text)
+        ph = re.search(r"\bph(?:\s+venoso|\s+arterial)?\s*[:=]?\s*([67][.,]\d+)", text)
         if ph:
             enriched.setdefault("ph_sangre", float(ph.group(1).replace(",", ".")))
             enriched.setdefault("ph_arterial", float(ph.group(1).replace(",", ".")))
@@ -320,7 +318,7 @@ def _syndrome_applies(syndrome: str | None, text: str, case: dict[str, Any]) -> 
     if case.get("sindrome") == syndrome or case.get("expected_syndrome") == syndrome:
         return True
     hints = SYNDROME_HINTS.get(syndrome, [syndrome.replace("_", " ")])
-    return any(hint in text for hint in hints)
+    return any(_keyword_present(text, hint) for hint in hints)
 
 
 def evaluate_rules(rules_doc: dict[str, Any], case: dict[str, Any]) -> dict[str, Any]:

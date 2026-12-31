@@ -24,22 +24,22 @@
       ],
       "fields": [
         {
-          "id": "inicio_cefalea",
+          "id": "inicio_thunderclap",
           "label": "¿El dolor llegó al máximo en segundos o minutos?",
           "why": "Una cefalea en trueno obliga a descartar hemorragia subaracnoidea."
         },
         {
-          "id": "fiebre_rigidez",
-          "label": "¿Hay fiebre, rigidez de nuca o manchas en la piel?",
+          "id": "rigidez_nuca",
+          "label": "¿Hay rigidez de nuca?",
           "why": "Orienta a meningitis o meningococcemia."
         },
         {
-          "id": "deficit",
+          "id": "deficit_focal",
           "label": "¿Hay debilidad, dificultad para hablar o alteración visual nueva?",
           "why": "Sugiere evento vascular o masa."
         },
         {
-          "id": "embarazo_cefalea",
+          "id": "embarazo",
           "label": "¿Hay embarazo o puerperio reciente?",
           "why": "Cambia el diferencial: preeclampsia, trombosis venosa cerebral."
         }
