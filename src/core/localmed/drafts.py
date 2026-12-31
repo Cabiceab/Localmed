@@ -206,7 +206,7 @@ def draft_internal_medicine(case: dict[str, Any], hits: list[dict[str, Any]], ru
         plan = workup[:4]
     citations = citations_from_hits(hits)
     summary = (
-        f"Paciente {sex} de {age} años. Motivo: {complaint}. "
+        f"Paciente {sex} de {_plain_number(age)} años. Motivo: {complaint}. "
         f"Enfermedad actual: {case.get('history_present_illness') or 'no detallada'}. "
         f"Síndrome de trabajo inferido: {syndrome.replace('_', ' ')}. "
         f"Banderas deterministas: {len(rules.get('red_flags') or [])}."

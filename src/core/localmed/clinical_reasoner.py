@@ -549,6 +549,23 @@ GLOBAL_FLAGS: list[tuple[str, str, tuple[tuple[str, ...], ...], str]] = [
 ]
 
 
+_LABELS = {
+    "dolor_toracico": "dolor torácico", "irradiacion_brazo": "irradiación al brazo", "deficit_focal": "déficit focal",
+    "asimetria_facial": "asimetría facial", "inicio_thunderclap": "cefalea de inicio explosivo", "rigidez_nuca": "rigidez de nuca",
+    "ideacion_suicida": "ideas de muerte o suicidio", "plan_suicida": "plan, medio o intento suicida", "hipotension": "hipotensión",
+    "pierna_fria_palida": "extremidad fría o pálida", "perdida_vision_h": "pérdida de visión", "cortina_vision": "cortina o destellos en la visión",
+    "debilidad_ascendente": "debilidad de piernas", "articulacion_caliente": "articulación caliente", "mucosas_afectadas": "mucosas o piel desprendida",
+    "ojo_doloroso_halos": "halos alrededor de las luces", "hernia_incarcerada": "hernia que no reduce", "vomito": "vómito",
+    "alteracion_conciencia": "alteración de conciencia", "pierna_hinchada_unilateral": "hinchazón de una pierna", "no_gases": "no elimina gases",
+    "distension": "distensión abdominal", "necrosis_pie": "necrosis", "plaguicida_h": "contacto con plaguicida o tóxico",
+    "utero_duro_h": "abdomen o útero duro", "pirosis": "ardor epigástrico",
+}
+
+
+def finding_label(key: str) -> str:
+    return _LABELS.get(key, key.replace("_", " "))
+
+
 def _red_flags(complaints: list[dict[str, Any]], findings: dict[str, str], ctx: dict[str, Any], case: dict[str, Any]) -> list[dict[str, Any]]:
     flags: list[dict[str, Any]] = []
     seen: set[str] = set()
@@ -582,7 +599,7 @@ def _red_flags(complaints: list[dict[str, Any]], findings: dict[str, str], ctx: 
     for flag_id, label, options, action in GLOBAL_FLAGS:
         for keys in options:
             if all(present(findings, key) for key in keys):
-                reason_text = "Hallazgos: " + ", ".join(key.replace("_", " ") for key in keys) + "."
+                reason_text = "Hallazgos: " + ", ".join(finding_label(key) for key in keys) + "."
                 add(flag_id, label, reason_text, "critica", action)
                 break
 

@@ -534,7 +534,7 @@ class MockLLM:
         age = case.get("age", "?")
         sex = case.get("sex", "?")
         summary = (
-            f"Paciente {sex} de {age} años. Motivo: {complaint}. "
+            f"Paciente {sex} de {str(age).removesuffix(".0")} años. Motivo: {complaint}. "
             f"Enfermedad actual: {case.get('history_present_illness') or 'no detallada'}."
         )
         differentials = _clinical_differentials(complaint, hits)
