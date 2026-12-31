@@ -48,6 +48,7 @@ function initialForm(moduleId: string) {
     height_cm: "",
     sex: obgyn ? "F" : "",
     chief_complaint: "",
+    motivo_id: "",
     history_present_illness: "",
     past_history: "",
     perinatal_history: "",
@@ -130,6 +131,11 @@ export default function ConsultFlow({ moduleId, busy, stream, onAnalyze }: any) 
   const [contextFields, setContextFields] = useState<any[]>([]);
   const [contextQuestions, setContextQuestions] = useState<string[]>([]);
   const [complaints, setComplaints] = useState<any[]>([]);
+  const [catalog, setCatalog] = useState<any[]>([]);
+  useEffect(() => {
+    setCatalog([]);
+    api.moduleComplaints(moduleId).then((d) => setCatalog(d.complaints || [])).catch(() => undefined);
+  }, [moduleId]);
   const [openScale, setOpenScale] = useState<string>("");
   const [scaleInputs, setScaleInputs] = useState<Record<string, any>>({});
   const [results, setResults] = useState<Record<string, any>>({});
@@ -239,7 +245,15 @@ export default function ConsultFlow({ moduleId, busy, stream, onAnalyze }: any) 
         )}
         <label>Motivo de consulta</label><input required value={form.chief_complaint} onChange={(e) => set("chief_complaint", e.target.value)} placeholder="Ej. dolor de cabeza y vómito" />
         <label>Enfermedad actual</label><textarea value={form.history_present_illness} onChange={(e) => set("history_present_illness", e.target.value)} placeholder="Puede escribir lo que niega: niega fiebre, sin rigidez de nuca…" />
-        {complaints.length > 0 && <p className="muted">Motivo interpretado: {complaints.map((item) => item.label).join(" · ")}</p>}
+        {complaints.length > 0 && (complaints[0].id === "no_clasificado"
+          ? <p className="banner">No se reconoció el motivo. Elíjalo en la lista para recibir diferenciales y alertas específicas.</p>
+          : <p className="muted">Motivo interpretado: {complaints.map((item) => item.label).join(" · ")}</p>)}
+        <label htmlFor="motivo-id">Confirme o cambie el motivo</label>
+        <select id="motivo-id" value={form.motivo_id || ""} onChange={(e) => set("motivo_id", e.target.value)}>
+          <option value="">Automático, según el texto</option>
+          <optgroup label="De esta especialidad">{catalog.filter((item) => item.own).map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}</optgroup>
+          <optgroup label="Otras especialidades">{catalog.filter((item) => !item.own).map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}</optgroup>
+        </select>
         {contextFields.length > 0 && <>
           <h3>Preguntas según el motivo</h3>
           {contextFields.map((field) => (

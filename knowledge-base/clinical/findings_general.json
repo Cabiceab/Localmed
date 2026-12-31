@@ -1,0 +1,957 @@
+{
+ "sangrado_incoagulable": [
+  "no para de sangrar",
+  "sangra por las encias",
+  "gingivorragia",
+  "sangre incoagulable",
+  "sangrado por el sitio de la mordedura",
+  "sangra*+encias/nariz/herida"
+ ],
+ "ptosis_neurotoxica": [
+  "ptosis",
+  "parpados caidos",
+  "se le caen los parpados",
+  "vision doble",
+  "diplopia"
+ ],
+ "edema_progresivo": [
+  "edema progresivo",
+  "la hinchazon sube",
+  "hinchazon que avanza",
+  "edema que avanza",
+  "hinchazon/hinchad*/edema+va/sube/avanza/llega/llego/subiendo"
+ ],
+ "serpiente_coral": [
+  "coral",
+  "serpiente coral",
+  "culebra de colores"
+ ],
+ "serpiente_cascabel": [
+  "cascabel"
+ ],
+ "animal_sospechoso_rabia": [
+  "murcielago",
+  "perro callejero",
+  "perro desconocido",
+  "animal salvaje",
+  "zorro",
+  "perro que murio",
+  "gato callejero",
+  "perro/gato+calle/callejero/desconocido/suelto",
+  "murcielago",
+  "no+sabe+perro/gato/dueño"
+ ],
+ "herida_cabeza_manos": [
+  "mordio la cara",
+  "mordida en la cara",
+  "mordedura en la cara",
+  "mordio la mano",
+  "mordedura en la mano",
+  "mordida en la mano",
+  "mord*+mano/cara/cabeza/dedo/cuello"
+ ],
+ "hidrofobia": [
+  "hidrofobia",
+  "miedo al agua",
+  "aerofobia"
+ ],
+ "sialorrea": [
+  "sialorrea",
+  "saliva mucho",
+  "babea mucho",
+  "salivacion excesiva",
+  "babea*",
+  "baba",
+  "saliva"
+ ],
+ "picaduras_multiples": [
+  "muchas abejas",
+  "enjambre",
+  "multiples picaduras",
+  "varias picaduras"
+ ],
+ "siempre_ofidismo": [
+  "serpiente",
+  "culebra",
+  "accidente ofidico",
+  "ofidismo",
+  "mord*/pic*+culebra/serpiente/vibora/mapana/coral/cascabel"
+ ],
+ "plan_suicida": [
+  "escribi una carta",
+  "escribio una carta",
+  "tiene un plan",
+  "plan suicida",
+  "dejo una carta",
+  "carta de despedida",
+  "consiguio pastillas",
+  "compro veneno",
+  "tiene un arma",
+  "intento de suicidio",
+  "intento suicida",
+  "intento ahorcarse",
+  "se corto las venas",
+  "se tomo un frasco de pastillas",
+  "se tomo unas pastillas para morir",
+  "compro/consiguio/guardo/tiene+veneno/pastillas/arma/pistola/soga"
+ ],
+ "ideacion_suicida": [
+  "ideas suicidas",
+  "ideacion suicida",
+  "quitarse la vida",
+  "quitarme la vida",
+  "quiere morir",
+  "quiero morir",
+  "no quiere vivir",
+  "no quiero vivir",
+  "pensamientos de muerte",
+  "ideas de muerte",
+  "matarse",
+  "matarme",
+  "suicidio",
+  "suicidarse",
+  "preferiria/estar+muert*",
+  "no+sentido+vida",
+  "acabar+vida/todo",
+  "no+quiero/quiere+viv*",
+  "quiero/quiere/ganas+morir*/matar*",
+  "mejor+muert*"
+ ],
+ "animo_bajo": [
+  "tristeza",
+  "triste",
+  "animo bajo",
+  "llora todo el tiempo",
+  "desesperanza",
+  "sin esperanza",
+  "anhedonia",
+  "nada lo motiva",
+  "nada me motiva",
+  "deprimido",
+  "deprimida",
+  "depresion"
+ ],
+ "mania": [
+  "no necesita dormir",
+  "euforia",
+  "gasta mucho dinero",
+  "habla sin parar",
+  "episodio maniaco",
+  "grandiosidad"
+ ],
+ "psicosis": [
+  "oye voces",
+  "escucha voces",
+  "escucho voces",
+  "alucinaciones",
+  "alucina",
+  "delirios",
+  "ideas delirantes",
+  "lo persiguen",
+  "paranoia",
+  "ve cosas",
+  "ve/oye/escucha+bichos/voces/animales/cosas"
+ ],
+ "ansiedad": [
+  "ansiedad",
+  "ansioso",
+  "ansiosa",
+  "nervios",
+  "ataque de panico",
+  "crisis de panico",
+  "crisis de ansiedad",
+  "miedo a morir",
+  "preocupacion excesiva"
+ ],
+ "abstinencia_alcohol": [
+  "dejo de tomar",
+  "dejo de beber",
+  "dejo el alcohol",
+  "suspendio el alcohol",
+  "ultimo trago",
+  "abstinencia alcoholica",
+  "dejo/deje/suspendio+tomar/beber/trago/alcohol/licor"
+ ],
+ "insomnio": [
+  "insomnio",
+  "no duerme",
+  "no puede dormir",
+  "no puedo dormir",
+  "despierta en la madrugada"
+ ],
+ "agitacion": [
+  "agitado",
+  "agitada",
+  "agresivo",
+  "agresiva",
+  "agitacion"
+ ],
+ "debilidad_ascendente": [
+  "debilidad ascendente",
+  "debilidad que sube",
+  "las piernas no le responden",
+  "las piernas no me responden",
+  "no siente las piernas",
+  "no puede mover las piernas",
+  "debilidad en las piernas",
+  "debilidad en piernas",
+  "debilidad de ambas piernas",
+  "hormigueo que sube",
+  "perdi/perdio/sin/poca+fuerza+piernas",
+  "hormigueo/debilidad/adormec*+subiendo/sube",
+  "duermen/siento/mueve/responden+piernas",
+  "no+puedo/puede+caminar"
+ ],
+ "nivel_sensitivo": [
+  "nivel sensitivo",
+  "no siente de la cintura para abajo",
+  "adormecido de la cintura para abajo"
+ ],
+ "retencion_orina": [
+  "retencion urinaria",
+  "retencion de orina",
+  "no puede orinar",
+  "no puedo orinar",
+  "globo vesical"
+ ],
+ "infeccion_previa": [
+  "gripa hace",
+  "diarrea hace",
+  "infeccion reciente",
+  "cuadro gripal previo",
+  "despues de una diarrea",
+  "despues de una gripa",
+  "diarrea/gripa/infeccion+semana"
+ ],
+ "bulbar": [
+  "le cuesta tragar",
+  "dificultad para tragar",
+  "voz nasal",
+  "se ahoga con los liquidos",
+  "disartria"
+ ],
+ "fatigabilidad": [
+  "empeora en la tarde",
+  "mejora con el reposo",
+  "peor al final del dia",
+  "se cansa al masticar"
+ ],
+ "no_cierra_ojo": [
+  "no puede cerrar el ojo",
+  "no cierra el ojo",
+  "no arruga la frente",
+  "no puede arrugar la frente",
+  "no+puedo/puede/logra+cerrar+ojo",
+  "tampoco/no+arruga*+frente"
+ ],
+ "frente_respetada": [
+  "si arruga la frente",
+  "frente conservada",
+  "arruga la frente normal"
+ ],
+ "vesiculas_oido": [
+  "vesiculas en el oido",
+  "ampollas en el oido",
+  "vesiculas en pabellon"
+ ],
+ "temblor_reposo": [
+  "temblor en reposo",
+  "temblor de reposo",
+  "tiembla cuando esta quieto",
+  "movimientos lentos",
+  "bradicinesia",
+  "rigidez al moverse"
+ ],
+ "temblor_accion": [
+  "tiembla al coger",
+  "tiembla al escribir",
+  "temblor al tomar un vaso",
+  "temblor de accion",
+  "temblor postural"
+ ],
+ "pierna_hinchada_unilateral": [
+  "una pierna hinchada",
+  "hinchazon de una pierna",
+  "hinchazon de la pantorrilla",
+  "pantorrilla hinchada",
+  "dolor en la pantorrilla",
+  "dolor de pantorrilla",
+  "edema unilateral",
+  "pierna=/pantorrilla=+hinchad*/inflamad*/hincho"
+ ],
+ "inmovilidad_reciente": [
+  "viaje largo",
+  "viaje de",
+  "estuvo en cama",
+  "yeso",
+  "inmovilizado",
+  "operado hace",
+  "operada hace",
+  "cirugia hace",
+  "viaje+largo/bus/avion",
+  "operad*/cirugia+hace",
+  "yeso+pierna"
+ ],
+ "pierna_fria_palida": [
+  "pierna fria",
+  "pie frio",
+  "pierna palida",
+  "pie palido",
+  "pie morado",
+  "sin pulso en el pie",
+  "ausencia de pulsos",
+  "pierna/pie+fri*/blanc*/palid*/helad*"
+ ],
+ "claudicacion_intermitente": [
+  "duele al caminar y mejora al parar",
+  "dolor en las piernas al caminar",
+  "claudicacion intermitente"
+ ],
+ "ulcera_pie": [
+  "ulcera en el pie",
+  "herida en el pie",
+  "llaga en el pie",
+  "herida en el pie que no cierra",
+  "dedo negro",
+  "dedo del pie negro"
+ ],
+ "necrosis_pie": [
+  "dedo negro",
+  "necrosis",
+  "gangrena",
+  "tejido negro",
+  "pie/dedo/dedos+negro/negra"
+ ],
+ "dolor_escrotal": [
+  "dolor testicular",
+  "dolor en el testiculo",
+  "dolor en un testiculo",
+  "me duele un testiculo",
+  "le duele un testiculo",
+  "testiculo hinchado",
+  "escroto hinchado",
+  "dolor en los testiculos",
+  "dolor/duele+bola/bolas+hinchad*",
+  "dolor/duele/hinchad*+testiculo/escroto"
+ ],
+ "cremasterico_ausente": [
+  "reflejo cremasterico ausente",
+  "sin reflejo cremasterico",
+  "testiculo alto",
+  "testiculo ascendido",
+  "testiculo horizontal"
+ ],
+ "inicio_subito_escroto": [
+  "de repente",
+  "subito",
+  "de golpe",
+  "lo desperto"
+ ],
+ "masa_testicular": [
+  "masa en el testiculo",
+  "bola en el testiculo",
+  "testiculo duro"
+ ],
+ "chorro_debil": [
+  "chorro debil",
+  "gotea al orinar",
+  "chorro delgado",
+  "chorro+debil/delgad*/poco"
+ ],
+ "anticolinergicos": [
+  "antigripal",
+  "antihistaminico",
+  "difenhidramina",
+  "amitriptilina",
+  "hioscina"
+ ],
+ "sangrado_posterior": [
+  "sangre por la garganta",
+  "sangra por ambas fosas",
+  "traga sangre",
+  "sangrado posterior"
+ ],
+ "cortina_vision": [
+  "cortina",
+  "sombra en la vision",
+  "destellos",
+  "moscas volantes",
+  "relampagos en el ojo",
+  "cortina",
+  "destellos",
+  "sombra+ojo/vista"
+ ],
+ "ojo_rojo_doloroso": [
+  "ojo rojo y doloroso",
+  "dolor en el ojo",
+  "dolor ocular",
+  "dolor de ojo",
+  "halos alrededor de las luces",
+  "ojo+duele/dolor"
+ ],
+ "dolor_mandibula": [
+  "dolor al masticar",
+  "claudicacion mandibular",
+  "dolor en la sien",
+  "cuero cabelludo doloroso",
+  "duele/dolor+sien/masticar/mandibula"
+ ],
+ "perdida_vision_h": [
+  "perdida de la vision",
+  "perdida de vision",
+  "no ve por un ojo",
+  "no veo por un ojo",
+  "dejo de ver",
+  "deje de ver",
+  "ceguera subita",
+  "ciego/ciega+ojo",
+  "perdi/perdio/fue/apago+vista/vision",
+  "no+veo/ve+ojo"
+ ],
+ "miopia": [
+  "miope",
+  "miopia"
+ ],
+ "trauma_ocular": [
+  "golpe en el ojo",
+  "trauma ocular"
+ ],
+ "tinnitus": [
+  "tinnitus",
+  "zumbido",
+  "pito en el oido",
+  "acufenos"
+ ],
+ "pirosis": [
+  "acidez",
+  "agriera",
+  "reflujo",
+  "ardor en el estomago",
+  "ardor en la boca del estomago",
+  "pirosis",
+  "llenura",
+  "arde/ardor/quema+estomago"
+ ],
+ "vomito_cafe": [
+  "vomito en cuncho de cafe",
+  "cuncho de cafe"
+ ],
+ "no_gases": [
+  "no expulsa gases",
+  "no elimina gases",
+  "no pasa gases",
+  "sin flatos",
+  "no/ni+boto/bota/pasa/paso/elimina/expulsa/sale+gases"
+ ],
+ "distension": [
+  "distension abdominal",
+  "abdomen distendido",
+  "barriga hinchada",
+  "abdomen hinchado",
+  "abdomen+hinchad*/inflamad*",
+  "barriga+tambor/inflad*/globo"
+ ],
+ "sangre_en_heces": [
+  "sangre en las heces",
+  "sangre al defecar",
+  "sangre en la deposicion",
+  "rectorragia",
+  "hematoquecia"
+ ],
+ "disfagia_progresiva": [
+  "primero solidos y luego liquidos",
+  "cada vez le cuesta mas tragar",
+  "se le atora la comida",
+  "se me atora la comida",
+  "se atasca la comida",
+  "no+pasa/baja+comida",
+  "comida+pegada/atora*/atasc*"
+ ],
+ "no_traga_saliva": [
+  "no puede tragar ni saliva",
+  "no puedo tragar ni la saliva",
+  "no pasa ni la saliva"
+ ],
+ "regurgitacion": [
+  "regurgita",
+  "regurgitacion",
+  "devuelve la comida"
+ ],
+ "cansancio": [
+  "cansancio",
+  "cansado",
+  "cansada",
+  "fatiga",
+  "agotamiento",
+  "sin energia",
+  "decaimiento"
+ ],
+ "intolerancia_frio": [
+  "siente mucho frio",
+  "intolerancia al frio",
+  "piel seca",
+  "siento/siente/mucho+frio+mucho/siempre/tod*"
+ ],
+ "ronca": [
+  "ronca",
+  "ronquidos",
+  "se queda sin respirar dormido",
+  "somnolencia diurna",
+  "apnea del sueño"
+ ],
+ "adenopatia": [
+  "ganglios",
+  "ganglio inflamado",
+  "bola en el cuello",
+  "bolita en el cuello",
+  "adenopatia",
+  "masa en el cuello",
+  "bola en la axila",
+  "bola/bolita/masa/ganglio/pepa+cuello/axila/ingle"
+ ],
+ "adenopatia_alarma": [
+  "ganglio duro",
+  "bola dura",
+  "ganglio que crece",
+  "bola que crece",
+  "supraclavicular",
+  "ganglio fijo",
+  "masa dura",
+  "bola/bolita/masa/ganglio+crec*/dura/fija"
+ ],
+ "menorragia": [
+  "menstruacion abundante",
+  "regla abundante",
+  "mucho sangrado en la regla"
+ ],
+ "hiperpigmentacion": [
+  "hiperpigmentacion",
+  "piel oscura en pliegues"
+ ],
+ "obesidad": [
+  "obesidad",
+  "obeso",
+  "obesa"
+ ],
+ "disfonia": [
+  "disfonia",
+  "ronquera",
+  "voz ronca"
+ ],
+ "trauma_articular": [
+  "se torcio",
+  "me torci",
+  "se doblo",
+  "golpe en la rodilla",
+  "golpe en el hombro"
+ ],
+ "articulacion_caliente": [
+  "articulacion caliente",
+  "rodilla caliente",
+  "rodilla roja",
+  "rodilla hinchada y roja",
+  "articulacion roja",
+  "dedo gordo rojo",
+  "dedo gordo hinchado",
+  "rodilla/tobillo/codo/hombro+inflamad*/hinchad*+fiebre",
+  "rodilla/tobillo/codo/hombro/muñeca/dedo gordo+roj*/calient*"
+ ],
+ "podagra": [
+  "dedo gordo",
+  "gota",
+  "acido urico alto",
+  "dedo gordo+roj*/hinchad*/dolor/duele"
+ ],
+ "rigidez_matutina": [
+  "rigidez matutina",
+  "rigidez en la mañana",
+  "amanece tieso",
+  "amanece tiesa"
+ ],
+ "violencia_sexual_h": [
+  "violencia sexual",
+  "abuso sexual",
+  "violacion",
+  "la violaron",
+  "me violaron",
+  "lo violaron",
+  "fue violada",
+  "agresion sexual",
+  "acceso carnal violento",
+  "abus*+sexual*",
+  "viol*+sexual*",
+  "obligo/forzo/forzaron+relaciones/sexo",
+  "me/la/lo+violo/violaron"
+ ],
+ "corriente_alta": [
+  "alta tension",
+  "alto voltaje",
+  "cable de alta",
+  "rayo",
+  "lo alcanzo un rayo"
+ ],
+ "sumersion_grave": [
+  "inconsciente en el agua",
+  "sin respirar",
+  "necesito reanimacion",
+  "le hicieron reanimacion",
+  "espuma por la boca"
+ ],
+ "hipotermia": [
+  "hipotermia",
+  "temperatura baja",
+  "muy frio al tacto"
+ ],
+ "pila_boton": [
+  "pila",
+  "bateria",
+  "pila de boton",
+  "pila boton",
+  "bateria de reloj",
+  "pila",
+  "bateria"
+ ],
+ "iman": [
+  "iman",
+  "imanes",
+  "bolitas magneticas",
+  "iman*"
+ ],
+ "atragantamiento_h": [
+  "se atraganto",
+  "se atoro",
+  "episodio de tos subita",
+  "se puso morado",
+  "atoro/atraganto/ahogo+comiendo/mani/juguete/tos*/quedo",
+  "quedo+tosiendo"
+ ],
+ "llanto_inconsolable_h": [
+  "llanto inconsolable",
+  "no para de llorar",
+  "llora sin parar",
+  "llora mucho",
+  "irritable",
+  "llora/llanto+para/parar/calma"
+ ],
+ "hernia_ingle": [
+  "bola en la ingle",
+  "masa en la ingle",
+  "hernia inguinal"
+ ],
+ "moretones_lactante": [
+  "moretones",
+  "morados",
+  "equimosis",
+  "hematomas"
+ ],
+ "piernas_encoge": [
+  "encoge las piernas",
+  "dolor intermitente",
+  "gelatina de grosella",
+  "heces con sangre",
+  "encoge+piern*",
+  "popo/heces+sangre"
+ ],
+ "rechazo_alimento": [
+  "no quiere comer",
+  "rechaza el seno",
+  "rechaza el alimento",
+  "no quiere el tetero",
+  "no come"
+ ],
+ "eccema": [
+  "eccema",
+  "dermatitis atopica"
+ ],
+ "mucosas_afectadas": [
+  "ampollas en la boca",
+  "llagas en la boca",
+  "lesiones en la boca y ojos",
+  "se le pela la piel",
+  "se me pela la piel",
+  "pel*/ampollas/llagas+labios/boca/ojos",
+  "pel*+piel"
+ ],
+ "medicamento_nuevo": [
+  "empezo un medicamento",
+  "medicamento nuevo",
+  "despues de tomar antibiotico",
+  "alopurinol",
+  "carbamazepina",
+  "lamotrigina",
+  "trimetoprim",
+  "empezo/empece/inicio/tomando+alopurinol/antibiotico/medicamento/pastilla/anticonvulsivante"
+ ],
+ "dermatomal": [
+  "culebrilla",
+  "en banda de un solo lado",
+  "un solo lado del torax con ampollas",
+  "herpes zoster",
+  "ampollas/granitos+fila/costado/lado/banda"
+ ],
+ "prurito_nocturno": [
+  "rasquiña en la noche",
+  "pica mas en la noche",
+  "prurito nocturno",
+  "a todos en la casa les pica"
+ ],
+ "lunar_cambiante": [
+  "lunar que cambio",
+  "lunar que crecio",
+  "lunar que sangra",
+  "lunar nuevo",
+  "lunar que cambia"
+ ],
+ "ulcera_pene": [
+  "ulcera en el pene",
+  "llaga en el pene",
+  "ulcera genital",
+  "chancro"
+ ],
+ "contacto_respiratorio": [
+  "contacto con covid",
+  "familiares con gripa",
+  "todos en la casa tienen gripa"
+ ],
+ "anosmia": [
+  "no huele",
+  "no huelo",
+  "perdida del olfato",
+  "anosmia",
+  "perdida del gusto"
+ ],
+ "zona_dengue": [
+  "zona de dengue",
+  "hay dengue en",
+  "vive en zona endemica",
+  "tierra caliente",
+  "vive/viajo/viene+girardot/melgar/villavicencio/cucuta/barranquilla/cali/neiva/tierra caliente"
+ ],
+ "dolor_retroocular": [
+  "dolor detras de los ojos",
+  "dolor retroocular",
+  "dolor retro ocular"
+ ],
+ "dolor_facial": [
+  "dolor facial",
+  "dolor en la cara",
+  "presion en la cara"
+ ],
+ "dolor_intenso": [
+  "dolor intenso",
+  "dolor severo",
+  "mucho dolor",
+  "dolor muy fuerte",
+  "dolor insoportable"
+ ],
+ "dolor_local": [
+  "duele al tocar",
+  "dolorosa al tacto",
+  "dolor local"
+ ],
+ "opioides": [
+  "tramadol",
+  "morfina",
+  "codeina",
+  "oxicodona",
+  "opioides",
+  "hidromorfona"
+ ],
+ "secrecion_purulenta": [
+  "secrecion purulenta",
+  "pus",
+  "supura",
+  "mal olor"
+ ],
+ "taquipnea": [
+  "taquipnea",
+  "respiracion rapida",
+  "respira rapido",
+  "polipnea"
+ ],
+ "varices": [
+  "varices",
+  "venas varices",
+  "venas brotadas"
+ ],
+ "ingesta_toxica": [
+  "sobredosis",
+  "tomo/trago/ingirio/bebio/tomaron+frasco/pastillas/veneno/clorox/limpido/insecticida/raticida/tabletas",
+  "tomo/trago/ingirio+acetaminofen+frasco/muchas/caja"
+ ],
+ "plaguicida_h": [
+  "fumig*",
+  "plaguicida",
+  "insecticida",
+  "herbicida",
+  "organofosforado",
+  "raticida"
+ ],
+ "utero_duro_h": [
+  "barriga/vientre/utero+dura/duro/tenso+sangre/sangr*",
+  "barriga+dura"
+ ],
+ "dolor_toracico": [
+  "dolor/duele+quijada/mandibula",
+  "dolor/duele/peso/presion/opresion/apret*/punzad*+pecho"
+ ],
+ "vomito": [
+  "trasboc*",
+  "vomit*"
+ ],
+ "urticaria": [
+  "brote+pica",
+  "ronchas"
+ ],
+ "hematemesis": [
+  "sangre+trasboc*",
+  "vomit*+sangre"
+ ],
+ "deficit_focal": [
+  "arrastra*+pierna/pie",
+  "no+mueve/mover/muevo+brazo/pierna/mano/lado",
+  "debil*/durmio/adormec*/paraliz*+lado/brazo/medio cuerpo"
+ ],
+ "disartria": [
+  "enred*+lengua",
+  "no+salen+palabras",
+  "habl*+raro/enred*/arrastr*"
+ ],
+ "diaforesis": [
+  "sudoros*",
+  "sud*+frio/frios/mucho/empapad*"
+ ],
+ "inicio_thunderclap": [
+  "comenzo/empezo+segundo+otro",
+  "nunca+dolido+asi",
+  "peor+vida",
+  "llego/empezo/vino+golpe/repente+cabeza",
+  "cabeza+golpe/repente+llego/empezo/vino",
+  "dolor cabeza+golpe/repente+llego/empezo/vino"
+ ],
+ "alteracion_conciencia": [
+  "no+reconoce/reconocen+hijos/familia/esposa/esposo/nadie/casa"
+ ],
+ "dolor_opresivo": [
+  "peso/presion/opresion/apret*+pecho"
+ ],
+ "irradiacion_brazo": [
+  "corre/baja/pasa/irradia*+brazo/mandibula"
+ ],
+ "disnea": [
+  "falta/faltando+aire",
+  "cuesta/dificil+respirar",
+  "no+puedo/puede+respirar"
+ ],
+ "sibilancias": [
+  "silb*/pit*+pecho"
+ ],
+ "inicio_subito": [
+  "momento+otro",
+  "de repente",
+  "llego/empezo/vino+golpe/repente"
+ ],
+ "melena": [
+  "popo/heces/deposicion*/materia+negr*"
+ ],
+ "sudoracion_nocturna": [
+  "sud*+noche/noches"
+ ],
+ "perdida_peso": [
+  "bajado/baje/perdido/bajo+kilos/peso",
+  "adelgaz*"
+ ],
+ "letargo": [
+  "decaid*/dormid*/flojit*+muy/todo"
+ ],
+ "poliuria": [
+  "orin*+mucho/cada/seguido"
+ ],
+ "polidipsia": [
+  "sed+mucha/tiempo/siempre"
+ ],
+ "kussmaul": [
+  "respira*+profundo/hondo"
+ ],
+ "hemoptisis": [
+  "tos/tose/flema/esputo+sangre"
+ ],
+ "ictericia": [
+  "ojos/piel+amarill*"
+ ],
+ "rigidez_nuca": [
+  "cuello/nuca+tieso/tiesa/rigid*"
+ ],
+ "fotofobia": [
+  "molesta/fastidia+luz"
+ ],
+ "petequias": [
+  "manch*/punt*+piel/roj*"
+ ],
+ "dengue_alarma": [
+  "dolor/duele+abdominal/barriga/abdomen+fuerte/intenso/severo/mucho"
+ ],
+ "malaria_zona": [
+  "choco",
+  "amazonas",
+  "guaviare",
+  "vichada",
+  "tumaco",
+  "bajo cauca",
+  "pacifico",
+  "quibdo",
+  "mina",
+  "mineria"
+ ],
+ "orina_oscura": [
+  "orina+oscura/cola/negra/te"
+ ],
+ "ortopnea": [
+  "no+dormir/duerme+acostad*"
+ ],
+ "defensa": [
+  "abdomen+duro/tabla"
+ ],
+ "trauma_penetrante_abd": [
+  "chuzon/puñal*/apuñal*/cuchill*/balazo/disparo/bala/navaja+abdomen/barriga/estomago"
+ ],
+ "via_aerea_quemadura": [
+  "holl*+nariz/boca",
+  "voz+ronca",
+  "quem*+cara"
+ ],
+ "vision_preeclampsia": [
+  "veo/ve+luces/lucecitas/estrellas/borroso"
+ ],
+ "ojo_doloroso_halos": [
+  "aro+luces/luz"
+ ],
+ "hernia_incarcerada": [
+  "hernia+no+entra/mete/reduce",
+  "hernia+dura/morada"
+ ],
+ "equimosis": [
+  "morad*+lleno/llena/cuerpo/piernas/todo"
+ ],
+ "palidez": [
+  "palid*"
+ ],
+ "edema": [
+  "hinchad*/hinchazon+pies/tobillos"
+ ],
+ "coluria": [
+  "orina+coca cola/oscura/te"
+ ],
+ "tvp_signos": [
+  "pantorrilla+dura/caliente/hinchad*"
+ ],
+ "anticoagulacion": [
+  "warfarina",
+  "rivaroxaban",
+  "apixaban",
+  "anticoagul*"
+ ],
+ "caida_reciente": [
+  "cayo/caida/cai+hace"
+ ]
+}

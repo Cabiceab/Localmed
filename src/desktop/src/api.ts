@@ -189,6 +189,7 @@ export const api = {
     };
   },
   scales: (moduleId: string) => request(`/api/v1/modules/${moduleId}/scales`),
+  moduleComplaints: (moduleId: string) => request(`/api/v1/modules/${moduleId}/complaints`),
   clinicalContext: (payload: unknown) => request("/api/v1/clinical/context", { method: "POST", body: JSON.stringify(payload) }),
   computeScale: (scale_id: string, inputs: unknown) => request("/api/v1/scales/compute", { method: "POST", body: JSON.stringify({ scale_id, inputs }) }),
   checklists: (moduleId: string, studyType?: string) => request(`/api/v1/modules/${moduleId}/checklists${studyType ? `?study_type=${encodeURIComponent(studyType)}` : ""}`),

@@ -1078,6 +1078,13 @@ def create_app() -> FastAPI:
         _module(module_id)
         return {"scales": [public_scale(item) for item in load_scale_defs(module_id)]}
 
+    @app.get(f"{API_PREFIX}/modules/{{module_id}}/complaints")
+    def module_complaints(module_id: str) -> dict[str, Any]:
+        from localmed.clinical_reasoner import list_complaints
+
+        _module(module_id)
+        return {"complaints": list_complaints(module_id)}
+
     @app.post(f"{API_PREFIX}/clinical/context")
     def clinical_context(body: AlertBody) -> dict[str, Any]:
         from localmed.clinical_reasoner import contextual_fields, detect_complaints, reason, suggest_scales
@@ -1481,7 +1488,7 @@ def _normalize_cg_input(payload: dict[str, Any], case_id: str) -> dict[str, Any]
         "examen_fisico": {"hallazgos_texto": payload.get("physical_exam") or ""},
         "paraclinicos": {},
     }
-    for key in ("nivel_atencion", "recursos", "hallazgos_contexto", "past_history", "labs", "imaging", "pregnancy_status"):
+    for key in ("nivel_atencion", "recursos", "hallazgos_contexto", "past_history", "labs", "imaging", "pregnancy_status", "motivo_id"):
         if payload.get(key) not in (None, "", {}):
             data[key] = payload[key]
     if payload.get("allergies"):

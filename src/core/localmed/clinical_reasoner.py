@@ -6,6 +6,7 @@ resultado. El contenido es un borrador pendiente de revisión médica.
 from __future__ import annotations
 
 import json
+import re
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -18,6 +19,7 @@ from localmed.clinical_nlp import (
     case_blob,
     denied,
     extract_findings,
+    is_pattern,
     normalize,
     present,
     vital,
@@ -114,6 +116,9 @@ def catalog_findings() -> frozenset[str]:
             used.update(flag.get("findings") or [])
         for scale in item.get("scales") or []:
             used.update(scale.get("when") or [])
+    for _, _, options, _ in GLOBAL_FLAGS:
+        for keys in options:
+            used.update(keys)
     used.discard(None)
     return frozenset(used)
 
@@ -172,14 +177,99 @@ def detect_complaints(case: dict[str, Any], module_id: str | None = None) -> lis
     Un dolor torácico escrito en Cirugía o Ginecología no debe quedar "sin clasificar"
     solo porque el médico eligió otro módulo.
     """
-    found = _detect(case, module_id, [item for item in _complaints() if _in_module(item, module_id)])
-    if found or not module_id:
-        return found
+    own = [item for item in _complaints() if _in_module(item, module_id)]
     others = [
         item for item in _complaints()
-        if not _in_module(item, module_id) and (item.get("modules") or []) != ["radiologia"]
+        if module_id and not _in_module(item, module_id) and (item.get("modules") or []) != ["radiologia"]
     ]
-    return [{**item, "from_other_module": True} for item in _detect(case, module_id, others)[:2]]
+    # Lo que se escribió como motivo pesa más que lo mencionado de paso en la historia,
+    # aunque pertenezca a otra especialidad.
+    found = _detect(case, module_id, own)
+    # El motivo que confirma el médico manda sobre lo que interpretó el texto.
+    chosen_id = str(case.get("motivo_id") or "")
+    if chosen_id:
+        chosen = next((item for item in [*own, *others] if item.get("id") == chosen_id), None)
+        if chosen:
+            found = [chosen, *[item for item in found if item.get("id") != chosen_id][:1]]
+            return [item if _in_module(item, module_id) else {**item, "from_other_module": True} for item in found]
+    years, days = age_years(case), age_days(case)
+    neonate = days is not None and days <= 28
+    child = (years is not None and years < 18) or neonate or module_id == "pediatria"
+    if not _named_in_chief(case, [item for item in own if _age_allows(item, neonate, child)]):
+        elsewhere = _detect(case, module_id, others)[:2]
+        if _named_in_chief(case, elsewhere):
+            found = elsewhere
+        else:
+            by_findings = _detect_by_findings(case, module_id, 5 if found else 3)
+            found = by_findings or found or elsewhere
+    # Un hallazgo fuerte de otro cuadro no se pierde aunque el motivo escrito sea vago
+    # ("dolor de barriga" con dolor escrotal en la historia).
+    present_keys = {key for key, value in case_findings(case).items() if value == "presente"}
+    for key, complaint_id in SIGNATURE_COMPLAINT.items():
+        if key not in present_keys or complaint_id in {other.get("id") for other in found}:
+            continue
+        match = next((item for item in [*own, *others] if item.get("id") == complaint_id), None)
+        if match and len(found) < 4:
+            found = [*found, match]
+    return [item if _in_module(item, module_id) else {**item, "from_other_module": True} for item in found]
+
+
+# Hallazgos que por sí solos abren su propio motivo.
+SIGNATURE_COMPLAINT = {
+    "dolor_escrotal": "escroto_agudo",
+    "ideacion_suicida": "riesgo_suicida",
+    "plan_suicida": "riesgo_suicida",
+    "siempre_ofidismo": "accidente_ofidico",
+    "violencia_sexual_h": "violencia_sexual",
+    "perdida_vision_h": "perdida_vision",
+    "ingesta_toxica": "intoxicacion",
+}
+
+
+def list_complaints(module_id: str) -> list[dict[str, Any]]:
+    """Motivos que el médico puede elegir a mano: primero los de su especialidad."""
+    items: dict[str, dict[str, Any]] = {}
+    for item in sorted(_complaints(), key=lambda entry: not _in_module(entry, module_id)):
+        if (item.get("modules") or []) == ["radiologia"] and module_id != "radiologia":
+            continue
+        items.setdefault(item["id"], {"id": item["id"], "label": item["label"], "own": _in_module(item, module_id)})
+    return sorted(items.values(), key=lambda entry: (not entry["own"], normalize(entry["label"])))
+
+
+def _named_in_chief(case: dict[str, Any], items: list[dict[str, Any]]) -> bool:
+    chief = canon(" . ".join(str(case.get(key) or "") for key in ("chief_complaint", "motivo_consulta")))
+    return any(affirmed(chief, synonym) for item in items for synonym in item.get("synonyms") or [])
+
+
+def _age_allows(item: dict[str, Any], neonate: bool, child: bool) -> bool:
+    gate = AGE_GATED.get(item.get("id"), item.get("age_gate"))
+    return not ((gate == "neonate" and not neonate) or (gate == "child" and not child) or (gate == "adult" and child))
+
+
+def _detect_by_findings(case: dict[str, Any], module_id: str | None, minimum: float = 4) -> list[dict[str, Any]]:
+    """Último recurso: el motivo cuyos diferenciales explican mejor los hallazgos presentes."""
+    findings = {key for key, value in case_findings(case).items() if value == "presente"}
+    if not findings:
+        return []
+    years, days = age_years(case), age_days(case)
+    neonate = days is not None and days <= 28
+    child = (years is not None and years < 18) or neonate or module_id == "pediatria"
+    best: tuple[float, dict[str, Any]] | None = None
+    for item in _complaints():
+        if (item.get("modules") or []) == ["radiologia"] != [module_id] or not _age_allows(item, neonate, child):
+            continue
+        if (item.get("modules") or []) == ["ginecologia_obstetricia"] and str(case.get("sex") or "F").upper() == "M":
+            continue
+        score = max(
+            (sum(float(rule.get("weight") or 1) for rule in diff.get("supports") or [] if rule.get("finding") in findings)
+             for diff in item.get("differentials") or []),
+            default=0.0,
+        )
+        if _in_module(item, module_id):
+            score += 1
+        if best is None or score > best[0]:
+            best = (score, item)
+    return [best[1]] if best and best[0] >= minimum else []
 
 
 def _detect(case: dict[str, Any], module_id: str | None, items: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -193,17 +283,19 @@ def _detect(case: dict[str, Any], module_id: str | None, items: list[dict[str, A
     child = (years is not None and years < 18) or neonate or module_id == "pediatria"
     scored: list[tuple[int, int, dict[str, Any]]] = []
     for item in items:
-        gate = AGE_GATED.get(item.get("id"), item.get("age_gate"))
-        if gate == "neonate" and not neonate and not neonate_text:
+        if not _age_allows(item, neonate or neonate_text, child):
             continue
-        if gate == "child" and not child:
-            continue
-        if gate == "adult" and child:
-            continue
+        if item.get("id") == "fiebre_nino" and (neonate or neonate_text):
+            # En el neonato la fiebre siempre se trata como fiebre neonatal.
+            neonatal = next((other for other in items if other.get("id") == "fiebre_neonato"), None)
+            if neonatal is None:
+                continue
+            item = {**neonatal, "synonyms": [*neonatal.get("synonyms", []), *item.get("synonyms", [])]}
         score = 0
         chief_len = 0
         for synonym in item.get("synonyms") or []:
-            size = len(canon(synonym))
+            # Un patrón de conceptos vale como una frase de longitud media.
+            size = 6 + 5 * synonym.count("+") if is_pattern(synonym) else len(canon(synonym))
             if not size or str(synonym).startswith("___"):
                 continue
             if affirmed(chief_text, synonym):
@@ -222,7 +314,7 @@ def _detect(case: dict[str, Any], module_id: str | None, items: list[dict[str, A
             if item.get("module_exclusive"):
                 score += 24
             if module_id == "pediatria" and modules == ["pediatria"]:
-                score += 40
+                score += 100 if chief_len else 40
         scored.append((score, chief_len, item))
     if not scored:
         return []
@@ -324,6 +416,27 @@ def _context_flags(case: dict[str, Any], findings: dict[str, str]) -> dict[str, 
     }
 
 
+_FEMALE_ONLY = re.compile(
+    r"\b(embarazo|ectopico|\w*ovari\w*|uterin\w*|preeclampsia|eclampsia|hellp|endometri\w*|pelvica inflamatoria|"
+    r"vaginitis|vulvovaginitis|placenta\w*|gestacional|hemorragia posparto|aborto)\b"
+)
+_MALE_ONLY = re.compile(r"\b(testicular|prostat\w*|epididimitis|orquitis)\b")
+
+
+def _sex_allows(diff: dict[str, Any], ctx: dict[str, Any]) -> bool:
+    """Descarta diagnósticos imposibles para el sexo registrado. Los nombres mixtos se conservan."""
+    name = normalize(diff.get("name") or "")
+    female, male = bool(_FEMALE_ONLY.search(name)), bool(_MALE_ONLY.search(name))
+    if female == male:
+        return True
+    if ctx.get("sex") == "M":
+        return not female
+    if ctx.get("sex") == "F":
+        # "Prostatitis o infección urinaria" conserva una parte válida en mujeres.
+        return not male or " o infeccion" in name or name.startswith("hernia")
+    return True
+
+
 def _score_differential(diff: dict[str, Any], findings: dict[str, str], ctx: dict[str, Any]) -> dict[str, Any]:
     score = float(diff.get("base") or 1)
     supports: list[str] = []
@@ -393,6 +506,49 @@ def _score_differential(diff: dict[str, Any], findings: dict[str, str], ctx: dic
     }
 
 
+# Combinaciones que alertan siempre, aunque el motivo no se reconozca.
+# (id, título, alternativas; cada alternativa exige todos sus hallazgos, acción)
+GLOBAL_FLAGS: list[tuple[str, str, tuple[tuple[str, ...], ...], str]] = [
+    ("RF-G-TOXICO", "Exposición a plaguicida u otro tóxico", (("plaguicida_h",),),
+     "Retire la ropa contaminada, use protección, busque signos colinérgicos y llame a la línea toxicológica."),
+    ("RF-G-OBSTRUCCION", "Posible obstrucción intestinal", (("no_gases", "vomito"), ("no_gases", "distension"), ("vomito", "distension")),
+     "Ayuno, líquidos, imagen y valoración quirúrgica. No dé laxantes."),
+    ("RF-G-NECROSIS", "Necrosis de una extremidad", (("necrosis_pie",),), "Valoración vascular y quirúrgica urgente."),
+    ("RF-G-ABDOMEN-EMBARAZO", "Útero tenso con sangrado: posible desprendimiento de placenta", (("utero_duro_h",),),
+     "Emergencia obstétrica: monitoría fetal, accesos venosos y obstetricia inmediata."),
+    ("RF-G-SCA", "Posible síndrome coronario agudo",
+     (("dolor_toracico", "diaforesis"), ("dolor_toracico", "irradiacion_brazo"), ("epigastralgia", "diaforesis"), ("pirosis", "diaforesis")),
+     "Tome ECG en los primeros 10 minutos."),
+    ("RF-G-ACV", "Posible ataque cerebrovascular", (("deficit_focal",), ("disartria",), ("asimetria_facial", "deficit_focal")),
+     "Registre la última hora en que se vio bien, mida glucometría y active la ruta de ACV."),
+    ("RF-G-TRUENO", "Cefalea en trueno: posible hemorragia subaracnoidea", (("inicio_thunderclap",),),
+     "TC de cráneo sin contraste urgente."),
+    ("RF-G-MENINGITIS", "Posible meningitis", (("fiebre", "rigidez_nuca"),),
+     "No retrase el antibiótico por la punción lumbar o la imagen."),
+    ("RF-G-SUICIDIO", "Riesgo suicida: no dejar solo al paciente", (("ideacion_suicida",), ("plan_suicida",)),
+     "Acompañamiento permanente, retire medios letales y solicite salud mental hoy."),
+    ("RF-G-HEMORRAGIA", "Sangrado digestivo", (("hematemesis",), ("melena",)),
+     "Accesos venosos, hemograma, pruebas cruzadas y endoscopia según gravedad."),
+    ("RF-G-ANAFILAXIA", "Posible anafilaxia", (("urticaria", "disnea"), ("ronchas", "disnea"), ("urticaria", "hipotension"), ("ronchas", "hipotension")),
+     "Adrenalina intramuscular inmediata en la cara lateral del muslo."),
+    ("RF-G-EXTREMIDAD", "Posible isquemia aguda de extremidad", (("pierna_fria_palida",),), "Compruebe pulsos y consulte a cirugía vascular de inmediato."),
+    ("RF-G-VISION", "Pérdida visual súbita", (("perdida_vision_h",), ("cortina_vision",)), "Oftalmología el mismo día; descarte ACV."),
+    ("RF-G-MEDULA", "Posible compresión medular o debilidad aguda progresiva",
+     (("nivel_sensitivo",), ("debilidad_ascendente",), ("arreflexia",)), "Examine reflejos, nivel sensitivo y esfínteres; vigile la respiración."),
+    ("RF-G-ESCROTO", "Escroto agudo: sospecha de torsión", (("dolor_escrotal",),), "Valoración quirúrgica inmediata."),
+    ("RF-G-SEPTICA", "Posible artritis séptica", (("articulacion_caliente", "fiebre"),), "Artrocentesis antes del antibiótico."),
+    ("RF-G-SJS", "Posible Stevens-Johnson / NET", (("mucosas_afectadas", "fiebre"), ("mucosas_afectadas", "medicamento_nuevo")),
+     "Suspenda el fármaco sospechoso y hospitalice."),
+    ("RF-G-OJO", "Ojo rojo doloroso con halos o vómito", (("ojo_rojo_doloroso", "ojo_doloroso_halos"), ("ojo_rojo_doloroso", "vomito")),
+     "Mida presión intraocular: posible glaucoma agudo."),
+    ("RF-G-HERNIA", "Hernia posiblemente incarcerada", (("hernia_incarcerada",),), "Valoración quirúrgica urgente; no fuerce la reducción."),
+    ("RF-G-CONCIENCIA", "Alteración aguda de la conciencia", (("alteracion_conciencia",),), "Glucometría, SpO2 y signos vitales inmediatos."),
+    ("RF-G-TEP", "Posible embolia pulmonar", (("disnea", "pierna_hinchada_unilateral"), ("disnea", "inmovilidad_reciente")), "Evalúe probabilidad de embolia pulmonar ahora."),
+    ("RF-G-HEMATO", "Palidez con sangrado en piel", (("palidez", "equimosis"), ("palidez", "petequias"), ("fiebre", "petequias")),
+     "Hemograma con frotis hoy; si hay fiebre, descarte meningococcemia y dengue grave."),
+]
+
+
 def _red_flags(complaints: list[dict[str, Any]], findings: dict[str, str], ctx: dict[str, Any], case: dict[str, Any]) -> list[dict[str, Any]]:
     flags: list[dict[str, Any]] = []
     seen: set[str] = set()
@@ -422,6 +578,13 @@ def _red_flags(complaints: list[dict[str, Any]], findings: dict[str, str], ctx: 
         add("RF-GCS", "Glasgow ≤ 8", "Proteger vía aérea y trasladar a un nivel con soporte avanzado.", "critica")
     if ctx.get("glucose") is not None and ctx["glucose"] < ctx["low_glucose"]:
         add("RF-HIPOGLUCEMIA", "Hipoglucemia", f"Glucometría {ctx['glucose']:.0f} mg/dL. Corregir de inmediato.", "critica")
+
+    for flag_id, label, options, action in GLOBAL_FLAGS:
+        for keys in options:
+            if all(present(findings, key) for key in keys):
+                reason_text = "Hallazgos: " + ", ".join(key.replace("_", " ") for key in keys) + "."
+                add(flag_id, label, reason_text, "critica", action)
+                break
 
     adult = ctx.get("years") is not None and ctx["years"] >= 18
     if adult and ctx.get("rr") is not None and (ctx["rr"] >= 30 or ctx["rr"] <= 8):
@@ -674,6 +837,8 @@ def reason(case: dict[str, Any], module_id: str) -> dict[str, Any]:
     seen_names: set[str] = set()
     for complaint in complaints:
         for diff in complaint.get("differentials") or []:
+            if not _sex_allows(diff, ctx):
+                continue
             scored = _score_differential(diff, findings, ctx)
             key = normalize(scored["name"])
             if key in seen_names:
@@ -686,6 +851,11 @@ def reason(case: dict[str, Any], module_id: str) -> dict[str, Any]:
     top = primary_ranked[:6]
     # Los no omitibles que quedaron fuera se agregan al final; no desplazan a los más probables.
     top += [item for item in primary_ranked[6:] if item.get("kind") == "cant_miss"][:4]
+    # Con dos motivos ("dolor torácico y pierna hinchada"), lo grave del segundo también se muestra.
+    top += [
+        item for item in ranked
+        if item not in top and item not in primary_ranked and item.get("kind") == "cant_miss" and item["score"] >= 4
+    ][:3]
     flags = _red_flags(complaints, findings, ctx, case)
     scales = suggest_scales(case, module_id, complaints)
     plan = _plan(complaints, ctx, flags)

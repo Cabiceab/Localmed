@@ -1311,13 +1311,35 @@ _FILLER = {
     "el", "la", "los", "las", "un", "una", "unos", "unas", "en", "de", "del", "al",
     "mi", "mis", "su", "sus", "me", "le", "se", "muy",
 }
+# Coloquialismos llevados a una sola palabra, tanto en el texto como en el léxico.
+_THESAURUS = {
+    alias: word
+    for word, aliases in {
+        "barriga": "panza guata tripa buche",
+        "bola": "pelota pelotica pelotita bolita bulto pepa chichon bolas bolitas",
+        "seno": "teta tetas senos chichi",
+        "fiebre": "calentura calenturas",
+        "diarrea": "soltura churria churrias churrio",
+        "heces": "popo caca materia popis",
+        "serpiente": "culebra vibora serpientes culebras",
+        "escorpion": "alacran alacranes escorpiones",
+        "rigido": "tieso tiesa rigida",
+        "gripa": "gripe",
+        "costilla": "costillas",
+        "horrible": "terrible insoportable espantoso berraco",
+        "aro": "aros halo halos",
+        "respiracion": "respiro",
+        "infante": "bebe bebecito",
+    }.items()
+    for alias in aliases.split()
+}
 _TOKEN = re.compile(r"\w+(?:[.,/]\d+)*|[^\w\s]")
 
 
 def canon(text: str) -> str:
     """Texto normalizado, sin palabras vacías y con la puntuación como token aparte."""
     text = normalize(re.sub(r"[\r\n]+", " . ", text or ""))
-    return " ".join(token for token in _TOKEN.findall(text) if token not in _FILLER)
+    return " ".join(_THESAURUS.get(token, token) for token in _TOKEN.findall(text) if token not in _FILLER)
 
 
 @lru_cache(maxsize=16384)
@@ -1397,8 +1419,54 @@ def is_negated(text: str, start: int, end: int | None = None) -> bool:
     return joiner >= 0 and cue.end() + joiner + 40 >= start
 
 
+@lru_cache(maxsize=4096)
+def _pattern_parts(phrase: str) -> tuple[re.Pattern[str], ...]:
+    parts = []
+    for part in phrase.split("+"):
+        part = part.strip()
+        options = []
+        for option in part.split("/"):
+            stem = normalize(option.rstrip("*="))
+            stem = _THESAURUS.get(stem, stem)
+            ending = r"\w*" if option.endswith("*") else "" if option.endswith("=") else r"(?:s|es)?"
+            options.append(re.escape(stem) + ending)
+        parts.append(re.compile(r"(?<!\w)(?:" + "|".join(options) + r")(?!\w)"))
+    return tuple(parts)
+
+
+@lru_cache(maxsize=256)
+def _segments(text: str) -> tuple[tuple[int, str], ...]:
+    """Tramos entre signos de puntuación con su posición de inicio."""
+    out, start = [], 0
+    for match in re.finditer(r"[.,;:()?!]", text):
+        out.append((start, text[start : match.start()]))
+        start = match.end()
+    out.append((start, text[start:]))
+    return tuple(out)
+
+
+def is_pattern(phrase: str) -> bool:
+    return "+" in phrase or phrase.endswith("*")
+
+
+def _find_pattern(text: str, phrase: str) -> list[tuple[int, int]]:
+    """Patrón de conceptos: "hinchad*+pierna" = ambas ideas en el mismo tramo, en cualquier orden.
+
+    "/" separa alternativas, "*" acepta cualquier terminación y "=" exige el singular.
+    """
+    spans = []
+    parts = _pattern_parts(phrase)
+    for offset, segment in _segments(text):
+        found = [part.search(segment) for part in parts]
+        if all(found):
+            spans.append((offset + min(m.start() for m in found), offset + max(m.end() for m in found)))
+    return spans
+
+
 def find_mentions(text: str, phrase: str) -> list[tuple[int, int]]:
     """Posiciones de una frase como palabra completa (tolera plural). `text` viene de canon()."""
+    if is_pattern(phrase):
+        return _find_pattern(text, phrase)
     needle = _canon_phrase(phrase)
     spans: list[tuple[int, int]] = []
     if not needle:
@@ -1524,7 +1592,7 @@ def _phrase_index() -> list[tuple[str, tuple[str, ...]]]:
     index: dict[str, list[str]] = {}
     for finding, phrases in _finding_lexicon().items():
         for phrase in phrases:
-            key = _canon_phrase(phrase)
+            key = phrase if is_pattern(phrase) else _canon_phrase(phrase)
             if not key:
                 continue
             bucket = index.setdefault(key, [])
@@ -1539,10 +1607,13 @@ def extract_findings(text: str) -> dict[str, str]:
     haystack = canon(text)
     occupied = bytearray(len(haystack) + 1)
     for phrase, findings in _phrase_index():
+        loose = is_pattern(phrase)
         for idx, end in find_mentions(haystack, phrase):
-            if any(occupied[idx:end]):
-                continue
-            occupied[idx:end] = b"\x01" * (end - idx)
+            # Un patrón abarca palabras sueltas: no bloquea ni es bloqueado por frases exactas.
+            if not loose:
+                if any(occupied[idx:end]):
+                    continue
+                occupied[idx:end] = b"\x01" * (end - idx)
             if _FAMILY.search(haystack[:idx]):
                 continue
             status = "negado" if is_negated(haystack, idx, end) else "presente"

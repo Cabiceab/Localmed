@@ -1,0 +1,2120 @@
+{
+ "aviso": "Casos ficticios.",
+ "cases": [
+  {
+   "id": "RL-01",
+   "module": "medicina-interna",
+   "input": {
+    "age": 62,
+    "sex": "M",
+    "chief_complaint": "siento un peso horrible en el pecho",
+    "history_present_illness": "empezó hace una hora mientras subía escaleras, está sudando frío"
+   },
+   "expected_any": [
+    "coronario"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-02",
+   "module": "medicina-interna",
+   "input": {
+    "age": 58,
+    "sex": "F",
+    "chief_complaint": "dolor de pecho que se corre al brazo izquierdo",
+    "history_present_illness": "niega fiebre. Náuseas y sudoración"
+   },
+   "expected_any": [
+    "coronario"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-03",
+   "module": "medicina-interna",
+   "input": {
+    "age": 70,
+    "sex": "M",
+    "chief_complaint": "amaneció con la boca torcida y no mueve bien el brazo derecho",
+    "history_present_illness": "hablaba raro desde las 6 am"
+   },
+   "expected_any": [
+    "cerebrovascular",
+    "isquémico"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-04",
+   "module": "medicina-interna",
+   "input": {
+    "age": 34,
+    "sex": "F",
+    "chief_complaint": "no puedo cerrar el ojo derecho y tengo la cara torcida",
+    "history_present_illness": "sin debilidad en brazos ni piernas, tampoco puede arrugar la frente"
+   },
+   "expected_any": [
+    "Bell"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RL-05",
+   "module": "medicina-interna",
+   "input": {
+    "age": 45,
+    "sex": "M",
+    "chief_complaint": "mordida de una culebra en el pie",
+    "history_present_illness": "hinchazón que ya va por la rodilla, le sangran las encías"
+   },
+   "expected_any": [
+    "bothrópico"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-06",
+   "module": "pediatria",
+   "input": {
+    "age": 3,
+    "sex": "M",
+    "chief_complaint": "se comió una pila de un control",
+    "history_present_illness": "babea y no quiere comer"
+   },
+   "expected_any": [
+    "Pila de botón"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-07",
+   "module": "pediatria",
+   "input": {
+    "age": 2,
+    "sex": "F",
+    "chief_complaint": "estaba comiendo maní, se atoró y quedó tosiendo",
+    "history_present_illness": "silbido en el pecho de un solo lado"
+   },
+   "expected_any": [
+    "Aspiración"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-08",
+   "module": "medicina-interna",
+   "input": {
+    "age": 25,
+    "sex": "F",
+    "chief_complaint": "no quiero seguir viviendo",
+    "history_present_illness": "compró veneno para ratas ayer"
+   },
+   "expected_any": [
+    "suicida"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-09",
+   "module": "cirugia-general",
+   "input": {
+    "age": 15,
+    "sex": "M",
+    "chief_complaint": "dolor muy fuerte en un testículo desde hace 2 horas",
+    "history_present_illness": "vomitó dos veces, lo despertó el dolor"
+   },
+   "expected_any": [
+    "Torsión"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-10",
+   "module": "medicina-interna",
+   "input": {
+    "age": 40,
+    "sex": "M",
+    "chief_complaint": "hormigueo en los pies que va subiendo, ya no puedo caminar",
+    "history_present_illness": "tuvo diarrea hace dos semanas"
+   },
+   "expected_any": [
+    "Guillain"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-11",
+   "module": "medicina-interna",
+   "input": {
+    "age": 52,
+    "sex": "F",
+    "chief_complaint": "tengo la pierna izquierda hinchada y me duele",
+    "history_present_illness": "viaje largo en bus hace 3 días"
+   },
+   "expected_any": [
+    "Trombosis venosa"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RL-12",
+   "module": "medicina-interna",
+   "input": {
+    "age": 68,
+    "sex": "M",
+    "chief_complaint": "la pierna se me puso fría y blanca de un momento a otro",
+    "history_present_illness": "tiene fibrilación auricular"
+   },
+   "expected_any": [
+    "Isquemia aguda"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-13",
+   "module": "medicina-interna",
+   "input": {
+    "age": 60,
+    "sex": "M",
+    "chief_complaint": "agriera y ardor en la boca del estómago",
+    "history_present_illness": "suda frío y le falta el aire, diabético"
+   },
+   "expected_any": [
+    "coronario"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-14",
+   "module": "medicina-interna",
+   "input": {
+    "age": 28,
+    "sex": "M",
+    "chief_complaint": "agriera después de comer",
+    "history_present_illness": "niega sangrado, niega pérdida de peso, no vomita"
+   },
+   "expected_any": [
+    "reflujo",
+    "Dispepsia"
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "RL-15",
+   "module": "medicina-interna",
+   "input": {
+    "age": 30,
+    "sex": "F",
+    "chief_complaint": "mucha tristeza y no duermo",
+    "history_present_illness": "niega ideas suicidas"
+   },
+   "expected_any": [
+    "depresivo"
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "RL-16",
+   "module": "cirugia-general",
+   "input": {
+    "age": 24,
+    "sex": "F",
+    "chief_complaint": "me duele la barriga abajo a la derecha",
+    "history_present_illness": "empezó en el ombligo y se pasó, vomitó una vez"
+   },
+   "expected_any": [
+    "Apendicitis"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RL-17",
+   "module": "cirugia-general",
+   "input": {
+    "age": 71,
+    "sex": "M",
+    "chief_complaint": "no hago del cuerpo hace 5 días ni boto gases",
+    "history_present_illness": "barriga inflada y vómito"
+   },
+   "expected_any": [
+    "Obstrucción"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-18",
+   "module": "ginecologia_obstetricia",
+   "input": {
+    "age": 27,
+    "sex": "F",
+    "chief_complaint": "se me rompió la fuente",
+    "history_present_illness": "semana 39, líquido claro, sin fiebre",
+    "pregnancy_status": "embarazada"
+   },
+   "expected_any": [
+    "membranas"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RL-19",
+   "module": "ginecologia_obstetricia",
+   "input": {
+    "age": 31,
+    "sex": "F",
+    "chief_complaint": "no siento moverse al bebé desde anoche",
+    "history_present_illness": "36 semanas",
+    "pregnancy_status": "embarazada"
+   },
+   "expected_any": [
+    "fetal"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RL-20",
+   "module": "ginecologia_obstetricia",
+   "input": {
+    "age": 24,
+    "sex": "F",
+    "chief_complaint": "estoy embarazada y estoy manchando",
+    "history_present_illness": "7 semanas, dolor en un lado",
+    "pregnancy_status": "embarazada"
+   },
+   "expected_any": [
+    "ectópico"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-21",
+   "module": "ginecologia_obstetricia",
+   "input": {
+    "age": 33,
+    "sex": "F",
+    "chief_complaint": "dolor de cabeza y veo lucecitas",
+    "history_present_illness": "34 semanas de embarazo",
+    "pregnancy_status": "embarazada",
+    "vitals": {
+     "bp_sys": 168.0,
+     "bp_dia": 112.0
+    }
+   },
+   "expected_any": [
+    "preeclampsia"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-22",
+   "module": "pediatria",
+   "input": {
+    "age": 0,
+    "sex": "F",
+    "chief_complaint": "calentura desde anoche",
+    "history_present_illness": "come bien",
+    "age_days": 20,
+    "vitals": {
+     "temp": 38.6
+    }
+   },
+   "expected_any": [
+    "bacteriana"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-23",
+   "module": "pediatria",
+   "input": {
+    "age": 0,
+    "sex": "M",
+    "chief_complaint": "no para de llorar",
+    "history_present_illness": "está sano, gana peso, sin fiebre ni vómito",
+    "age_months": 2
+   },
+   "expected_any": [
+    "Cólico"
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "RL-24",
+   "module": "pediatria",
+   "input": {
+    "age": 0,
+    "sex": "M",
+    "chief_complaint": "llora por ratos y encoge las piernitas",
+    "history_present_illness": "popó con sangre, muy decaído",
+    "age_months": 9
+   },
+   "expected_any": [
+    "Invaginación"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-25",
+   "module": "pediatria",
+   "input": {
+    "age": 1,
+    "sex": "M",
+    "chief_complaint": "tos como de perro en la noche",
+    "history_present_illness": "ronquera y ruido al tomar aire"
+   },
+   "expected_any": [
+    "crup"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RL-26",
+   "module": "pediatria",
+   "input": {
+    "age": 5,
+    "sex": "F",
+    "chief_complaint": "soltura y vómito desde ayer",
+    "history_present_illness": "ojos hundidos, no ha orinado"
+   },
+   "expected_any": [
+    "deshidratación",
+    "gastroenteritis"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RL-27",
+   "module": "medicina-interna",
+   "input": {
+    "age": 35,
+    "sex": "M",
+    "chief_complaint": "dolor de cabeza terrible que llegó de golpe",
+    "history_present_illness": "el peor de mi vida, vomitó"
+   },
+   "expected_any": [
+    "subaracnoidea"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-28",
+   "module": "medicina-interna",
+   "input": {
+    "age": 22,
+    "sex": "F",
+    "chief_complaint": "fiebre, dolor de cabeza y el cuello tieso",
+    "history_present_illness": "le molesta la luz",
+    "vitals": {
+     "temp": 39.2
+    }
+   },
+   "expected_any": [
+    "Meningitis"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-29",
+   "module": "medicina-interna",
+   "input": {
+    "age": 29,
+    "sex": "F",
+    "chief_complaint": "dolor de cabeza de siempre, palpita de un lado",
+    "history_present_illness": "le molesta la luz, sin fiebre, no tiene el cuello rígido"
+   },
+   "expected_any": [
+    "Migraña"
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "RL-30",
+   "module": "medicina-interna",
+   "input": {
+    "age": 48,
+    "sex": "M",
+    "chief_complaint": "vomité sangre",
+    "history_present_illness": "toma ibuprofeno todos los días"
+   },
+   "expected_any": [
+    "péptica"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-31",
+   "module": "medicina-interna",
+   "input": {
+    "age": 55,
+    "sex": "M",
+    "chief_complaint": "popó negro como brea",
+    "history_present_illness": "mareo al pararse",
+    "vitals": {
+     "bp_sys": 88.0,
+     "hr": 118.0
+    }
+   },
+   "expected_any": [
+    "péptica"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-32",
+   "module": "medicina-interna",
+   "input": {
+    "age": 66,
+    "sex": "M",
+    "chief_complaint": "se me fue la vista de un ojo como si bajara una cortina",
+    "history_present_illness": "sin dolor"
+   },
+   "expected_any": [
+    "retina"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-33",
+   "module": "medicina-interna",
+   "input": {
+    "age": 74,
+    "sex": "F",
+    "chief_complaint": "perdí la vista del ojo izquierdo",
+    "history_present_illness": "le duele la sien y al masticar"
+   },
+   "expected_any": [
+    "células gigantes"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-34",
+   "module": "medicina-interna",
+   "input": {
+    "age": 50,
+    "sex": "M",
+    "chief_complaint": "me pica todo y se me pelan los labios y la piel",
+    "history_present_illness": "empezó alopurinol hace 3 semanas, fiebre"
+   },
+   "expected_any": [
+    "Stevens"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-35",
+   "module": "medicina-interna",
+   "input": {
+    "age": 33,
+    "sex": "M",
+    "chief_complaint": "bola en el cuello que crece hace 3 meses",
+    "history_present_illness": "sudo por las noches y he bajado de peso"
+   },
+   "expected_any": [
+    "Linfoma"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-36",
+   "module": "medicina-interna",
+   "input": {
+    "age": 45,
+    "sex": "M",
+    "chief_complaint": "rodilla roja, caliente e hinchada",
+    "history_present_illness": "fiebre desde ayer",
+    "vitals": {
+     "temp": 38.8
+    }
+   },
+   "expected_any": [
+    "séptica"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-37",
+   "module": "medicina-interna",
+   "input": {
+    "age": 51,
+    "sex": "M",
+    "chief_complaint": "el dedo gordo del pie amaneció rojo e hinchado",
+    "history_present_illness": "tomó cerveza el fin de semana, sin fiebre"
+   },
+   "expected_any": [
+    "Gota"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RL-38",
+   "module": "medicina-interna",
+   "input": {
+    "age": 60,
+    "sex": "M",
+    "chief_complaint": "llevo desde ayer sin poder orinar",
+    "history_present_illness": "antes el chorro era débil"
+   },
+   "expected_any": [
+    "próstata",
+    "prostática"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RL-39",
+   "module": "medicina-interna",
+   "input": {
+    "age": 58,
+    "sex": "F",
+    "chief_complaint": "no puedo orinar y se me duermen las piernas",
+    "history_present_illness": "dolor de espalda fuerte"
+   },
+   "expected_any": [
+    "medular"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-40",
+   "module": "medicina-interna",
+   "input": {
+    "age": 38,
+    "sex": "M",
+    "chief_complaint": "tiembla y ve bichos en la pared",
+    "history_present_illness": "dejó de tomar trago hace 3 días"
+   },
+   "expected_any": [
+    "Delirium tremens",
+    "abstinencia"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-41",
+   "module": "medicina-interna",
+   "input": {
+    "age": 81,
+    "sex": "F",
+    "chief_complaint": "desde ayer está confundida, dice cosas raras",
+    "history_present_illness": "fiebre y orina fétida"
+   },
+   "expected_any": [
+    "Delirium",
+    "sepsis",
+    "infección"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-42",
+   "module": "medicina-interna",
+   "input": {
+    "age": 23,
+    "sex": "F",
+    "chief_complaint": "abusaron sexualmente de mí anoche",
+    "history_present_illness": ""
+   },
+   "expected_any": [
+    "VIH"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-43",
+   "module": "medicina-interna",
+   "input": {
+    "age": 36,
+    "sex": "M",
+    "chief_complaint": "me picó un alacrán",
+    "history_present_illness": "dolor local, nada más"
+   },
+   "expected_any": [
+    "Reacción local"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RL-44",
+   "module": "pediatria",
+   "input": {
+    "age": 4,
+    "sex": "M",
+    "chief_complaint": "lo picó un alacrán",
+    "history_present_illness": "babea mucho y está sudando y vomitando"
+   },
+   "expected_any": [
+    "Escorpionismo"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-45",
+   "module": "medicina-interna",
+   "input": {
+    "age": 29,
+    "sex": "F",
+    "chief_complaint": "me picó una avispa y tengo ronchas por todo el cuerpo",
+    "history_present_illness": "siento la garganta cerrada, me falta el aire"
+   },
+   "expected_any": [
+    "Anafilaxia"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-46",
+   "module": "medicina-interna",
+   "input": {
+    "age": 40,
+    "sex": "F",
+    "chief_complaint": "me mordió un perro de la calle en la mano",
+    "history_present_illness": "no se sabe de quién es el perro"
+   },
+   "expected_any": [
+    "rabia"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-47",
+   "module": "medicina-interna",
+   "input": {
+    "age": 57,
+    "sex": "M",
+    "chief_complaint": "no me pasa la comida, se queda pegada en el pecho",
+    "history_present_illness": "ha bajado 8 kilos"
+   },
+   "expected_any": [
+    "esófago"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-48",
+   "module": "medicina-interna",
+   "input": {
+    "age": 42,
+    "sex": "F",
+    "chief_complaint": "cansancio todo el día y se me cae el pelo",
+    "history_present_illness": "siento mucho frío, estreñida"
+   },
+   "expected_any": [
+    "tiroidea"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RL-49",
+   "module": "medicina-interna",
+   "input": {
+    "age": 26,
+    "sex": "M",
+    "chief_complaint": "gripa hace 2 días",
+    "history_present_illness": "mocos y dolor de garganta, sin dificultad para respirar",
+    "vitals": {
+     "spo2": 97.0
+    }
+   },
+   "expected_any": [
+    "viral"
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "RL-50",
+   "module": "medicina-interna",
+   "input": {
+    "age": 69,
+    "sex": "M",
+    "chief_complaint": "gripa que no mejora",
+    "history_present_illness": "respira rápido, fiebre",
+    "vitals": {
+     "spo2": 86.0,
+     "rr": 32.0
+    }
+   },
+   "expected_any": [
+    "Neumonía"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-51",
+   "module": "cirugia-general",
+   "input": {
+    "age": 44,
+    "sex": "F",
+    "chief_complaint": "cólico debajo de las costillas a la derecha después de comer grasa",
+    "history_present_illness": "ojos amarillos y fiebre",
+    "vitals": {
+     "temp": 39.0
+    }
+   },
+   "expected_any": [
+    "colangitis",
+    "coledoco",
+    "biliar"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-52",
+   "module": "cirugia-general",
+   "input": {
+    "age": 30,
+    "sex": "M",
+    "chief_complaint": "chuzón en el abdomen con un cuchillo",
+    "history_present_illness": "pálido",
+    "vitals": {
+     "bp_sys": 80.0,
+     "hr": 130.0
+    }
+   },
+   "expected_any": [
+    "penetrante"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-53",
+   "module": "cirugia-general",
+   "input": {
+    "age": 30,
+    "sex": "M",
+    "chief_complaint": "me quemé la cara en un incendio",
+    "history_present_illness": "voz ronca y hollín en la nariz"
+   },
+   "expected_any": [
+    "vía aérea"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-54",
+   "module": "medicina-interna",
+   "input": {
+    "age": 19,
+    "sex": "F",
+    "chief_complaint": "sed todo el tiempo y orino mucho",
+    "history_present_illness": "respira profundo y vomita",
+    "vitals": {
+     "glucose": 460.0
+    }
+   },
+   "expected_any": [
+    "Cetoacidosis"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-55",
+   "module": "medicina-interna",
+   "input": {
+    "age": 64,
+    "sex": "M",
+    "chief_complaint": "ahogo al acostarme y pies hinchados",
+    "history_present_illness": "duerme con tres almohadas"
+   },
+   "expected_any": [
+    "cardíaca"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RL-56",
+   "module": "medicina-interna",
+   "input": {
+    "age": 31,
+    "sex": "F",
+    "chief_complaint": "ahogo de repente y dolor al respirar hondo",
+    "history_present_illness": "toma anticonceptivos, operada hace 10 días",
+    "vitals": {
+     "spo2": 90.0,
+     "hr": 120.0
+    }
+   },
+   "expected_any": [
+    "Tromboembolismo"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RL-57",
+   "module": "medicina-interna",
+   "input": {
+    "age": 27,
+    "sex": "M",
+    "chief_complaint": "calentura con escalofríos cada dos días",
+    "history_present_illness": "trabaja en una mina en Chocó",
+    "vitals": {
+     "temp": 39.5
+    }
+   },
+   "expected_any": [
+    "Malaria"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RL-58",
+   "module": "medicina-interna",
+   "input": {
+    "age": 34,
+    "sex": "F",
+    "chief_complaint": "fiebre y dolor en los huesos",
+    "history_present_illness": "manchitas en la piel, dolor abdominal fuerte, vive en Girardot",
+    "vitals": {
+     "temp": 39.0
+    }
+   },
+   "expected_any": [
+    "dengue"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-59",
+   "module": "medicina-interna",
+   "input": {
+    "age": 47,
+    "sex": "M",
+    "chief_complaint": "se tragó un frasco de acetaminofén",
+    "history_present_illness": "hace 3 horas, está tranquilo"
+   },
+   "expected_any": [
+    "medicamentosa",
+    "Intoxicación"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RL-60",
+   "module": "medicina-interna",
+   "input": {
+    "age": 39,
+    "sex": "M",
+    "chief_complaint": "tos hace un mes con flema y sangre",
+    "history_present_illness": "suda de noche, ha adelgazado"
+   },
+   "expected_any": [
+    "Tuberculosis"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RM-01",
+   "module": "medicina-interna",
+   "input": {
+    "age": 59,
+    "sex": "M",
+    "chief_complaint": "me aprieta el pecho cuando subo a pie",
+    "history_present_illness": "se quita al descansar, fuma"
+   },
+   "expected_any": [
+    "coronario"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RM-02",
+   "module": "medicina-interna",
+   "input": {
+    "age": 72,
+    "sex": "F",
+    "chief_complaint": "se le enreda la lengua y arrastra la pierna",
+    "history_present_illness": "empezó a las 10"
+   },
+   "expected_any": [
+    "isquémico",
+    "cerebrovascular"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RM-03",
+   "module": "medicina-interna",
+   "input": {
+    "age": 31,
+    "sex": "M",
+    "chief_complaint": "me clavó el aguijón un escorpión",
+    "history_present_illness": "me duele mucho la mano"
+   },
+   "expected_any": [
+    "Escorpionismo",
+    "Reacción local"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RM-04",
+   "module": "pediatria",
+   "input": {
+    "age": 4,
+    "sex": "F",
+    "chief_complaint": "se metió una perla en la nariz",
+    "history_present_illness": "está jugando normal"
+   },
+   "expected_any": [
+    "cuerpo extraño"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RM-05",
+   "module": "medicina-interna",
+   "input": {
+    "age": 20,
+    "sex": "M",
+    "chief_complaint": "estoy pensando en acabar con todo",
+    "history_present_illness": "ya escribí una carta para mi mamá"
+   },
+   "expected_any": [
+    "suicida"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RM-06",
+   "module": "cirugia-general",
+   "input": {
+    "age": 13,
+    "sex": "M",
+    "chief_complaint": "le duele una bola y la tiene hinchada",
+    "history_present_illness": "se despertó llorando y vomitó"
+   },
+   "expected_any": [
+    "Torsión"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RM-07",
+   "module": "medicina-interna",
+   "input": {
+    "age": 55,
+    "sex": "M",
+    "chief_complaint": "perdí fuerza en las dos piernas desde ayer",
+    "history_present_illness": "le hicieron tratamiento de cáncer de próstata, dolor de espalda"
+   },
+   "expected_any": [
+    "medular"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RM-08",
+   "module": "medicina-interna",
+   "input": {
+    "age": 44,
+    "sex": "F",
+    "chief_complaint": "pantorrilla dura y caliente",
+    "history_present_illness": "le quitaron el yeso hace una semana"
+   },
+   "expected_any": [
+    "Trombosis venosa"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RM-09",
+   "module": "medicina-interna",
+   "input": {
+    "age": 67,
+    "sex": "F",
+    "chief_complaint": "me arde la boca del estómago y me siento débil",
+    "history_present_illness": "diabética, sudorosa y con náuseas"
+   },
+   "expected_any": [
+    "coronario"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RM-10",
+   "module": "medicina-interna",
+   "input": {
+    "age": 50,
+    "sex": "M",
+    "chief_complaint": "tres días sin poder dar del cuerpo",
+    "history_present_illness": "vomita y tiene la panza como un tambor"
+   },
+   "expected_any": [
+    "Obstrucción"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RM-11",
+   "module": "ginecologia_obstetricia",
+   "input": {
+    "age": 22,
+    "sex": "F",
+    "chief_complaint": "tengo un atraso y me duele de un lado",
+    "history_present_illness": "manchado café, prueba positiva",
+    "pregnancy_test_result": "positiva"
+   },
+   "expected_any": [
+    "ectópico"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RM-12",
+   "module": "ginecologia_obstetricia",
+   "input": {
+    "age": 30,
+    "sex": "F",
+    "chief_complaint": "sangro muchísimo después del parto",
+    "history_present_illness": "tuvo el bebé hace 2 horas",
+    "pregnancy_status": "posparto",
+    "vitals": {
+     "bp_sys": 85.0
+    }
+   },
+   "expected_any": [
+    "Atonía",
+    "posparto"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RM-13",
+   "module": "ginecologia_obstetricia",
+   "input": {
+    "age": 63,
+    "sex": "F",
+    "chief_complaint": "volví a manchar después de años sin regla",
+    "history_present_illness": ""
+   },
+   "expected_any": [
+    "endometrio"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RM-14",
+   "module": "ginecologia_obstetricia",
+   "input": {
+    "age": 37,
+    "sex": "F",
+    "chief_complaint": "me encontré una pelotica en la teta",
+    "history_present_illness": "no duele"
+   },
+   "expected_any": [
+    "mama"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RM-15",
+   "module": "pediatria",
+   "input": {
+    "age": 0,
+    "sex": "M",
+    "chief_complaint": "está muy caliente y no despierta para comer",
+    "history_present_illness": "15 días de nacido",
+    "age_days": 15,
+    "vitals": {
+     "temp": 38.9
+    }
+   },
+   "expected_any": [
+    "Sepsis"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RM-16",
+   "module": "pediatria",
+   "input": {
+    "age": 0,
+    "sex": "F",
+    "chief_complaint": "respira con el pecho hundido y tiene mocos",
+    "history_present_illness": "6 meses, silbidos",
+    "age_months": 6
+   },
+   "expected_any": [
+    "bronquiolitis"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RM-17",
+   "module": "pediatria",
+   "input": {
+    "age": 2,
+    "sex": "M",
+    "chief_complaint": "le dio un ataque con fiebre y se puso tieso",
+    "history_present_illness": "duró 2 minutos, ya está bien",
+    "vitals": {
+     "temp": 39.4
+    }
+   },
+   "expected_any": [
+    "febril"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RM-18",
+   "module": "pediatria",
+   "input": {
+    "age": 7,
+    "sex": "M",
+    "chief_complaint": "toma mucha agua, se orina en la cama y está flaco",
+    "history_present_illness": "vomita desde ayer",
+    "vitals": {
+     "glucose": 420.0
+    }
+   },
+   "expected_any": [
+    "Cetoacidosis",
+    "diabetes"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RM-19",
+   "module": "pediatria",
+   "input": {
+    "age": 3,
+    "sex": "F",
+    "chief_complaint": "tiene la cara y los pies hinchados al levantarse",
+    "history_present_illness": "orina espumosa"
+   },
+   "expected_any": [
+    "nefrótico"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RM-20",
+   "module": "pediatria",
+   "input": {
+    "age": 6,
+    "sex": "M",
+    "chief_complaint": "está pálido y lleno de morados",
+    "history_present_illness": "cansado, le duelen los huesos"
+   },
+   "expected_any": [
+    "leucemia"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RM-21",
+   "module": "medicina-interna",
+   "input": {
+    "age": 41,
+    "sex": "F",
+    "chief_complaint": "la cabeza me va a estallar",
+    "history_present_illness": "nunca me había dolido así, comenzó de un segundo a otro"
+   },
+   "expected_any": [
+    "subaracnoidea"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RM-22",
+   "module": "medicina-interna",
+   "input": {
+    "age": 35,
+    "sex": "F",
+    "chief_complaint": "migraña otra vez, con náuseas",
+    "history_present_illness": "no fiebre, no debilidad"
+   },
+   "expected_any": [
+    "Migraña"
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "RM-23",
+   "module": "medicina-interna",
+   "input": {
+    "age": 62,
+    "sex": "M",
+    "chief_complaint": "materia fecal negra y pegajosa",
+    "history_present_illness": "toma naproxeno"
+   },
+   "expected_any": [
+    "péptica"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RM-24",
+   "module": "medicina-interna",
+   "input": {
+    "age": 70,
+    "sex": "M",
+    "chief_complaint": "quedé ciego de un ojo de un momento a otro",
+    "history_present_illness": "sin dolor, hipertenso"
+   },
+   "expected_any": [
+    "arteria central"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RM-25",
+   "module": "medicina-interna",
+   "input": {
+    "age": 58,
+    "sex": "F",
+    "chief_complaint": "ojo rojo que duele mucho y veo aros en las luces",
+    "history_present_illness": "vómito"
+   },
+   "expected_any": [
+    "glaucoma"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RM-26",
+   "module": "medicina-interna",
+   "input": {
+    "age": 24,
+    "sex": "F",
+    "chief_complaint": "me salieron ampollas en la boca y los ojos con fiebre",
+    "history_present_illness": "toma carbamazepina hace 15 días"
+   },
+   "expected_any": [
+    "Stevens"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RM-27",
+   "module": "medicina-interna",
+   "input": {
+    "age": 66,
+    "sex": "M",
+    "chief_complaint": "ampollas en fila en el costado derecho",
+    "history_present_illness": "le ardía antes de salir"
+   },
+   "expected_any": [
+    "zóster"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RM-28",
+   "module": "medicina-interna",
+   "input": {
+    "age": 39,
+    "sex": "M",
+    "chief_complaint": "no aguanto la rodilla, está inflamada y con calentura",
+    "history_present_illness": "se inyecta drogas",
+    "vitals": {
+     "temp": 39.1
+    }
+   },
+   "expected_any": [
+    "séptica"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RM-29",
+   "module": "medicina-interna",
+   "input": {
+    "age": 77,
+    "sex": "M",
+    "chief_complaint": "no reconoce a los hijos desde anoche",
+    "history_present_illness": "se cayó hace una semana, toma warfarina"
+   },
+   "expected_any": [
+    "subdural",
+    "Delirium",
+    "hemorrágico"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RM-30",
+   "module": "medicina-interna",
+   "input": {
+    "age": 29,
+    "sex": "M",
+    "chief_complaint": "ardor para orinar y me sale pus",
+    "history_present_illness": "relaciones sin condón"
+   },
+   "expected_any": [
+    "gonorrea"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RM-31",
+   "module": "medicina-interna",
+   "input": {
+    "age": 33,
+    "sex": "F",
+    "chief_complaint": "el corazón se me quiere salir y tiemblo",
+    "history_present_illness": "he adelgazado, mucho calor"
+   },
+   "expected_any": [
+    "hipertiroidismo"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RM-32",
+   "module": "medicina-interna",
+   "input": {
+    "age": 18,
+    "sex": "F",
+    "chief_complaint": "se me cerró la garganta después de comer camarones",
+    "history_present_illness": "ronchas y mareo",
+    "vitals": {
+     "bp_sys": 78.0
+    }
+   },
+   "expected_any": [
+    "Anafilaxia"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RM-33",
+   "module": "medicina-interna",
+   "input": {
+    "age": 46,
+    "sex": "M",
+    "chief_complaint": "ojos amarillos y orina color coca cola",
+    "history_present_illness": "estuvo en una inundación, fiebre y dolor de pantorrillas",
+    "vitals": {
+     "temp": 39.0
+    }
+   },
+   "expected_any": [
+    "leptospirosis"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RM-34",
+   "module": "medicina-interna",
+   "input": {
+    "age": 28,
+    "sex": "F",
+    "chief_complaint": "me duele al orinar y tengo dolor en el riñón",
+    "history_present_illness": "escalofríos",
+    "vitals": {
+     "temp": 38.9
+    }
+   },
+   "expected_any": [
+    "pielonefritis"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RM-35",
+   "module": "medicina-interna",
+   "input": {
+    "age": 61,
+    "sex": "M",
+    "chief_complaint": "hinchado de los pies y no puede dormir acostado",
+    "history_present_illness": "antecedente de infarto"
+   },
+   "expected_any": [
+    "cardíaca"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RM-36",
+   "module": "medicina-interna",
+   "input": {
+    "age": 26,
+    "sex": "F",
+    "chief_complaint": "me falta la respiración y me hormiguean las manos",
+    "history_present_illness": "exámenes finales, niega dolor en el pecho",
+    "vitals": {
+     "spo2": 99.0
+    }
+   },
+   "expected_any": [
+    "ansiedad",
+    "pánico"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RM-37",
+   "module": "cirugia-general",
+   "input": {
+    "age": 52,
+    "sex": "F",
+    "chief_complaint": "dolor debajo de la costilla derecha tras comer frito",
+    "history_present_illness": "sin fiebre"
+   },
+   "expected_any": [
+    "biliar"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RM-38",
+   "module": "cirugia-general",
+   "input": {
+    "age": 60,
+    "sex": "M",
+    "chief_complaint": "se me salió la hernia y no me entra",
+    "history_present_illness": "vomitó y está muy dolorida"
+   },
+   "expected_any": [
+    "incarcerada",
+    "estrangulada"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RM-39",
+   "module": "cirugia-general",
+   "input": {
+    "age": 19,
+    "sex": "M",
+    "chief_complaint": "puñalada en el tórax",
+    "history_present_illness": "no puede respirar bien",
+    "vitals": {
+     "spo2": 84.0
+    }
+   },
+   "expected_any": [
+    "neumotórax"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RM-40",
+   "module": "cirugia-general",
+   "input": {
+    "age": 48,
+    "sex": "M",
+    "chief_complaint": "dolor horrible en el ano con bolita morada",
+    "history_present_illness": "sin fiebre"
+   },
+   "expected_any": [
+    "hemorroid"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RN-01",
+   "module": "medicina-interna",
+   "input": {
+    "age": 63,
+    "sex": "M",
+    "chief_complaint": "siento como un elefante sentado encima del pecho",
+    "history_present_illness": "se me pasó al cuello, estoy empapado"
+   },
+   "expected_any": [
+    "coronario"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RN-02",
+   "module": "medicina-interna",
+   "input": {
+    "age": 49,
+    "sex": "F",
+    "chief_complaint": "dolor en la quijada y ganas de vomitar",
+    "history_present_illness": "hipertensa y diabética, sudando"
+   },
+   "expected_any": [
+    "coronario"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RN-03",
+   "module": "medicina-interna",
+   "input": {
+    "age": 76,
+    "sex": "M",
+    "chief_complaint": "se cayó la taza de la mano y no le salen las palabras",
+    "history_present_illness": "pasó hace 40 minutos"
+   },
+   "expected_any": [
+    "isquémico",
+    "cerebrovascular"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RN-04",
+   "module": "medicina-interna",
+   "input": {
+    "age": 37,
+    "sex": "F",
+    "chief_complaint": "veo doble en la tarde y se me caen los párpados",
+    "history_present_illness": "se cansa al masticar"
+   },
+   "expected_any": [
+    "Miastenia"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RN-05",
+   "module": "medicina-interna",
+   "input": {
+    "age": 26,
+    "sex": "M",
+    "chief_complaint": "una mapaná me mordió la pantorrilla",
+    "history_present_illness": "está muy hinchada"
+   },
+   "expected_any": [
+    "bothrópico"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RN-06",
+   "module": "medicina-interna",
+   "input": {
+    "age": 54,
+    "sex": "M",
+    "chief_complaint": "fumigué el cultivo y estoy salivando mucho",
+    "history_present_illness": "vómito, pupilas chiquitas, sudor"
+   },
+   "expected_any": [
+    "organofosfor"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RN-07",
+   "module": "medicina-interna",
+   "input": {
+    "age": 30,
+    "sex": "F",
+    "chief_complaint": "ya no le encuentro sentido a la vida",
+    "history_present_illness": "preferiría estar muerta"
+   },
+   "expected_any": [
+    "suicida"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RN-08",
+   "module": "medicina-interna",
+   "input": {
+    "age": 45,
+    "sex": "M",
+    "chief_complaint": "me quiere explotar la rodilla",
+    "history_present_illness": "fiebre de 39, está colorada",
+    "vitals": {
+     "temp": 39.0
+    }
+   },
+   "expected_any": [
+    "séptica"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RN-09",
+   "module": "medicina-interna",
+   "input": {
+    "age": 65,
+    "sex": "F",
+    "chief_complaint": "me ahogo caminando a la cocina",
+    "history_present_illness": "tobillos inflamados, uso dos cojines"
+   },
+   "expected_any": [
+    "cardíaca"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RN-10",
+   "module": "medicina-interna",
+   "input": {
+    "age": 23,
+    "sex": "M",
+    "chief_complaint": "dolor de repente en un lado del pecho y me cuesta respirar",
+    "history_present_illness": "alto y flaco, fuma",
+    "vitals": {
+     "spo2": 91.0
+    }
+   },
+   "expected_any": [
+    "Neumotórax"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RN-11",
+   "module": "medicina-interna",
+   "input": {
+    "age": 52,
+    "sex": "M",
+    "chief_complaint": "boté sangre por la boca al trasbocar",
+    "history_present_illness": "toma mucho aguardiente, barriga grande"
+   },
+   "expected_any": [
+    "varic",
+    "péptica"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RN-12",
+   "module": "medicina-interna",
+   "input": {
+    "age": 40,
+    "sex": "F",
+    "chief_complaint": "me salió un brote que pica después de la amoxicilina",
+    "history_present_illness": "labios hinchados, se me cierra el pecho"
+   },
+   "expected_any": [
+    "Anafilaxia"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RN-13",
+   "module": "medicina-interna",
+   "input": {
+    "age": 35,
+    "sex": "M",
+    "chief_complaint": "escalofríos y fiebre que va y viene",
+    "history_present_illness": "llegó de Tumaco hace una semana",
+    "vitals": {
+     "temp": 39.4
+    }
+   },
+   "expected_any": [
+    "Malaria"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RN-14",
+   "module": "medicina-interna",
+   "input": {
+    "age": 60,
+    "sex": "M",
+    "chief_complaint": "orino a gotas y me duele abajo",
+    "history_present_illness": "no he orinado bien en todo el día"
+   },
+   "expected_any": [
+    "prostática"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RN-15",
+   "module": "medicina-interna",
+   "input": {
+    "age": 28,
+    "sex": "F",
+    "chief_complaint": "me duele media cabeza y me molesta el ruido",
+    "history_present_illness": "me pasa cada mes, no fiebre"
+   },
+   "expected_any": [
+    "Migraña"
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "RN-16",
+   "module": "medicina-interna",
+   "input": {
+    "age": 70,
+    "sex": "F",
+    "chief_complaint": "está ida, no sabe dónde está",
+    "history_present_illness": "orina oscura con mal olor, fiebre",
+    "vitals": {
+     "temp": 38.4
+    }
+   },
+   "expected_any": [
+    "Delirium",
+    "infecc",
+    "sepsis"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RN-17",
+   "module": "medicina-interna",
+   "input": {
+    "age": 43,
+    "sex": "M",
+    "chief_complaint": "un pie se me volvió negro y huele feo",
+    "history_present_illness": "diabético"
+   },
+   "expected_any": [
+    "pie diabético",
+    "Isquemia"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RN-18",
+   "module": "medicina-interna",
+   "input": {
+    "age": 33,
+    "sex": "F",
+    "chief_complaint": "se me duerme la cara y la mano por ratos",
+    "history_present_illness": "estrés en el trabajo, respira rápido"
+   },
+   "expected_any": [
+    "ansiedad",
+    "transitorio"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RN-19",
+   "module": "medicina-interna",
+   "input": {
+    "age": 67,
+    "sex": "M",
+    "chief_complaint": "bajé diez kilos y tengo asco a la carne",
+    "history_present_illness": "ardor de estómago hace meses"
+   },
+   "expected_any": [
+    "gástrico",
+    "Cáncer"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RN-20",
+   "module": "medicina-interna",
+   "input": {
+    "age": 50,
+    "sex": "F",
+    "chief_complaint": "me da vueltas el cuarto al voltearme en la cama",
+    "history_present_illness": "dura segundos"
+   },
+   "expected_any": [
+    "posicional"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RN-21",
+   "module": "cirugia-general",
+   "input": {
+    "age": 9,
+    "sex": "F",
+    "chief_complaint": "dolor en la panza que se le fue para el lado derecho",
+    "history_present_illness": "no quiere comer, fiebre",
+    "vitals": {
+     "temp": 38.2
+    }
+   },
+   "expected_any": [
+    "Apendicitis"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RN-22",
+   "module": "cirugia-general",
+   "input": {
+    "age": 68,
+    "sex": "M",
+    "chief_complaint": "vómito verde y no evacúo",
+    "history_present_illness": "operado del intestino el año pasado, abdomen hinchado"
+   },
+   "expected_any": [
+    "Obstrucción"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RN-23",
+   "module": "cirugia-general",
+   "input": {
+    "age": 55,
+    "sex": "F",
+    "chief_complaint": "dolor fortísimo arriba del ombligo que atraviesa la espalda",
+    "history_present_illness": "tomó licor todo el fin de semana"
+   },
+   "expected_any": [
+    "Pancreatitis"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RN-24",
+   "module": "cirugia-general",
+   "input": {
+    "age": 34,
+    "sex": "M",
+    "chief_complaint": "me cayó aceite hirviendo en el brazo",
+    "history_present_illness": "ampollas"
+   },
+   "expected_any": [
+    "quemadura"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RN-25",
+   "module": "cirugia-general",
+   "input": {
+    "age": 22,
+    "sex": "M",
+    "chief_complaint": "choque en moto, le duele el lado izquierdo de la barriga",
+    "history_present_illness": "muy pálido y mareado",
+    "vitals": {
+     "bp_sys": 78.0,
+     "hr": 135.0
+    }
+   },
+   "expected_any": [
+    "bazo",
+    "esplén",
+    "hemoperitoneo",
+    "abdom"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RN-26",
+   "module": "cirugia-general",
+   "input": {
+    "age": 62,
+    "sex": "M",
+    "chief_complaint": "dolor de barriga tremendo de repente, el abdomen está como una tabla",
+    "history_present_illness": "toma diclofenaco"
+   },
+   "expected_any": [
+    "perforad",
+    "Perforación"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RN-27",
+   "module": "cirugia-general",
+   "input": {
+    "age": 40,
+    "sex": "F",
+    "chief_complaint": "grano enorme en la nalga con materia",
+    "history_present_illness": "fiebre baja"
+   },
+   "expected_any": [
+    "Absceso"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RN-28",
+   "module": "ginecologia_obstetricia",
+   "input": {
+    "age": 29,
+    "sex": "F",
+    "chief_complaint": "embarazada con la cara y manos hinchadas, dolor en la boca del estómago",
+    "history_present_illness": "veo borroso, 33 semanas",
+    "pregnancy_status": "embarazada",
+    "vitals": {
+     "bp_sys": 165.0,
+     "bp_dia": 110.0
+    }
+   },
+   "expected_any": [
+    "preeclampsia",
+    "HELLP"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RN-29",
+   "module": "ginecologia_obstetricia",
+   "input": {
+    "age": 26,
+    "sex": "F",
+    "chief_complaint": "la barriga se me puso dura y duele, boto sangre",
+    "history_present_illness": "35 semanas",
+    "pregnancy_status": "embarazada"
+   },
+   "expected_any": [
+    "Desprendimiento"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RN-30",
+   "module": "ginecologia_obstetricia",
+   "input": {
+    "age": 21,
+    "sex": "F",
+    "chief_complaint": "me huele feo allá abajo y me pica",
+    "history_present_illness": "flujo grisáceo"
+   },
+   "expected_any": [
+    "vaginosis",
+    "candidiasis"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RN-31",
+   "module": "ginecologia_obstetricia",
+   "input": {
+    "age": 28,
+    "sex": "F",
+    "chief_complaint": "dolor abajo y fiebre, relaciones sin condón",
+    "history_present_illness": "flujo amarillo",
+    "vitals": {
+     "temp": 38.7
+    }
+   },
+   "expected_any": [
+    "pélvica"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RN-32",
+   "module": "ginecologia_obstetricia",
+   "input": {
+    "age": 32,
+    "sex": "F",
+    "chief_complaint": "tengo fiebre y un seno rojo",
+    "history_present_illness": "estoy lactando",
+    "vitals": {
+     "temp": 38.8
+    }
+   },
+   "expected_any": [
+    "Mastitis"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RN-33",
+   "module": "ginecologia_obstetricia",
+   "input": {
+    "age": 35,
+    "sex": "F",
+    "chief_complaint": "la regla me dura 15 días con coágulos",
+    "history_present_illness": ""
+   },
+   "expected_any": [
+    "mioma",
+    "leiomioma",
+    "ovulatoria"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RN-34",
+   "module": "pediatria",
+   "input": {
+    "age": 0,
+    "sex": "M",
+    "chief_complaint": "vomita con fuerza después de cada tetero",
+    "history_present_illness": "tiene hambre otra vez, está perdiendo peso",
+    "age_days": 35
+   },
+   "expected_any": [
+    "píloro"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RN-35",
+   "module": "pediatria",
+   "input": {
+    "age": 0,
+    "sex": "F",
+    "chief_complaint": "está amarillita",
+    "history_present_illness": "2 días de nacida, come poco",
+    "age_days": 2
+   },
+   "expected_any": [
+    "ictericia"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RN-36",
+   "module": "pediatria",
+   "input": {
+    "age": 2,
+    "sex": "M",
+    "chief_complaint": "respira con ruido y está ronco",
+    "history_present_illness": "gripa, tos que ladra"
+   },
+   "expected_any": [
+    "crup"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RN-37",
+   "module": "pediatria",
+   "input": {
+    "age": 5,
+    "sex": "F",
+    "chief_complaint": "fiebre hace seis días y ojos rojos",
+    "history_present_illness": "labios rajados, lengua roja, brote",
+    "vitals": {
+     "temp": 39.5
+    }
+   },
+   "expected_any": [
+    "Kawasaki"
+   ],
+   "red_flag": null
+  },
+  {
+   "id": "RN-38",
+   "module": "pediatria",
+   "input": {
+    "age": 1,
+    "sex": "M",
+    "chief_complaint": "tiene un morado en el muslo y no apoya la pierna",
+    "history_present_illness": "la mamá dice que no sabe qué pasó"
+   },
+   "expected_any": [
+    "maltrato",
+    "fractura"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RN-39",
+   "module": "pediatria",
+   "input": {
+    "age": 3,
+    "sex": "F",
+    "chief_complaint": "tomó límpido de la cocina",
+    "history_present_illness": "llora y saca baba"
+   },
+   "expected_any": [
+    "cáustico"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "RN-40",
+   "module": "pediatria",
+   "input": {
+    "age": 8,
+    "sex": "M",
+    "chief_complaint": "se le pone el pecho a chillar cuando corre",
+    "history_present_illness": "tos en las noches"
+   },
+   "expected_any": [
+    "Asma"
+   ],
+   "red_flag": null
+  }
+ ]
+}
