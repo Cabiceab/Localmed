@@ -1,0 +1,107 @@
+{
+  "id": "orads_us",
+  "name": "O-RADS ecografía v2022 (categoría)",
+  "kind": "formula",
+  "formula": "orads_us_category",
+  "citation": "American College of Radiology. O-RADS US v2022 Assessment Categories. Release November 2022. Riesgo de malignidad: O-RADS 2 < 1 %; 3: 1 a < 10 %; 4: 10 a < 50 %; 5: ≥ 50 %. La asignación fina de tamaño, septos y color Doppler la confirma el médico; esta calculadora usa descriptores ya caracterizados.",
+  "inputs": [
+    {
+      "id": "incomplete",
+      "label": "Evaluación incompleta",
+      "type": "bool"
+    },
+    {
+      "id": "normal_ovary",
+      "label": "Ovario normal o quiste fisiológico ≤ 3 cm",
+      "type": "bool"
+    },
+    {
+      "id": "simple_cyst",
+      "label": "Quiste simple",
+      "type": "bool"
+    },
+    {
+      "id": "classic_benign",
+      "label": "Lesión clásica benigna",
+      "type": "bool"
+    },
+    {
+      "id": "size_cm",
+      "label": "Tamaño (cm)",
+      "type": "number"
+    },
+    {
+      "id": "unilocular_irregular",
+      "label": "Quiste unilocular irregular",
+      "type": "bool"
+    },
+    {
+      "id": "solid_component",
+      "label": "Componente sólido",
+      "type": "bool"
+    },
+    {
+      "id": "irregular_multilocular",
+      "label": "Multilocular irregular",
+      "type": "bool"
+    },
+    {
+      "id": "color_score",
+      "label": "Puntaje de color (1–4)",
+      "type": "text"
+    },
+    {
+      "id": "four_or_more_papillary",
+      "label": "4 o más proyecciones papilares",
+      "type": "bool"
+    },
+    {
+      "id": "irregular_solid",
+      "label": "Lesión sólida irregular",
+      "type": "bool"
+    },
+    {
+      "id": "ascites_or_peritoneal_nodules",
+      "label": "Ascitis o nódulos peritoneales",
+      "type": "bool"
+    }
+  ],
+  "bands": [
+    {
+      "id": "2",
+      "severity": "low",
+      "interpretation": "O-RADS 2: casi ciertamente benigno (< 1 %).",
+      "action": "Seguimiento según tamaño y estado menopáusico."
+    },
+    {
+      "id": "3",
+      "severity": "info",
+      "interpretation": "O-RADS 3: riesgo bajo (1 a < 10 %).",
+      "action": "Ecografía de control o especialista."
+    },
+    {
+      "id": "4",
+      "severity": "moderate",
+      "interpretation": "O-RADS 4: riesgo intermedio (10 a < 50 %).",
+      "action": "Ecografista experto, RM O-RADS o ginecología oncológica."
+    },
+    {
+      "id": "5",
+      "severity": "high",
+      "interpretation": "O-RADS 5: riesgo alto (≥ 50 %).",
+      "action": "Remisión a ginecología oncológica."
+    },
+    {
+      "id": "0",
+      "severity": "info",
+      "interpretation": "O-RADS 0: incompleto.",
+      "action": "Repetir ecografía o RM."
+    },
+    {
+      "id": "1",
+      "severity": "low",
+      "interpretation": "O-RADS 1: normal.",
+      "action": "Sin seguimiento por la lesión."
+    }
+  ]
+}

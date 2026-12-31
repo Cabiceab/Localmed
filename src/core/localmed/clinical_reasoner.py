@@ -89,6 +89,8 @@ def detect_complaints(case: dict[str, Any], module_id: str | None = None) -> lis
                 continue
             if module_id == "ginecologia_obstetricia" and "ginecologia_obstetricia" not in (item.get("modules") or []) and item.get("id") not in {"cefalea", "hipertension", "edema", "dolor_abdominal", "disuria", "sincope", "convulsiones"}:
                 continue
+            if module_id == "radiologia" and "radiologia" not in (item.get("modules") or []):
+                continue
         score = 0
         for synonym in item.get("synonyms") or []:
             token = normalize(synonym)
@@ -189,6 +191,7 @@ def _context_flags(case: dict[str, Any], findings: dict[str, str]) -> dict[str, 
         "infant": (days is not None and days < 365) or (years is not None and years < 1),
         "child": years is not None and years < 18,
         "older": years is not None and years >= 50,
+        "older65": years is not None and years >= 65,
         "level": int(case.get("nivel_atencion") or case.get("care_level") or 2),
         "resources": case.get("recursos") or case.get("resources") or {},
     }
@@ -302,6 +305,9 @@ def _red_flags(complaints: list[dict[str, Any]], findings: dict[str, str], ctx: 
                 if key == "edad_mayor_50" and ctx.get("older"):
                     hit = True
                     reasons.append("edad mayor de 50 años")
+                elif key == "edad_mayor_65" and ctx.get("older65"):
+                    hit = True
+                    reasons.append("edad mayor de 65 años")
                 elif key == "embarazo" and ctx.get("pregnant"):
                     hit = True
                     reasons.append("embarazo o puerperio")

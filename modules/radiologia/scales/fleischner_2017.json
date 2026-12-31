@@ -1,0 +1,100 @@
+{
+  "id": "fleischner_2017",
+  "name": "Fleischner 2017 (nódulo incidental)",
+  "kind": "formula",
+  "formula": "fleischner_2017",
+  "citation": "MacMahon H et al. Guidelines for Management of Incidental Pulmonary Nodules Detected on CT Images: From the Fleischner Society 2017. Radiology. 2017;284:228-243. No aplica a cribado, inmunosupresión ni cáncer conocido. Diámetro medio redondeado al milímetro.",
+  "inputs": [
+    {
+      "id": "nodule_type",
+      "label": "Tipo",
+      "type": "select",
+      "options": [
+        {
+          "value": "solid",
+          "label": "Sólido"
+        },
+        {
+          "value": "ground_glass",
+          "label": "Vidrio deslustrado"
+        },
+        {
+          "value": "part_solid",
+          "label": "Parcialmente sólido"
+        }
+      ]
+    },
+    {
+      "id": "mean_diameter_mm",
+      "label": "Diámetro medio (mm)",
+      "type": "number"
+    },
+    {
+      "id": "risk",
+      "label": "Riesgo clínico",
+      "type": "select",
+      "options": [
+        {
+          "value": "low",
+          "label": "Bajo"
+        },
+        {
+          "value": "high",
+          "label": "Alto"
+        }
+      ]
+    },
+    {
+      "id": "multiple",
+      "label": "Nódulos múltiples",
+      "type": "bool"
+    },
+    {
+      "id": "screening",
+      "label": "Es cribado (usar Lung-RADS)",
+      "type": "bool"
+    },
+    {
+      "id": "immunocompromised",
+      "label": "Inmunosupresión",
+      "type": "bool"
+    },
+    {
+      "id": "known_cancer",
+      "label": "Cáncer conocido",
+      "type": "bool"
+    }
+  ],
+  "bands": [
+    {
+      "id": "bajo",
+      "severity": "low",
+      "interpretation": "Riesgo bajo según Fleischner 2017.",
+      "action": "Ver recomendación de seguimiento en el detalle."
+    },
+    {
+      "id": "opcional",
+      "severity": "info",
+      "interpretation": "Seguimiento opcional.",
+      "action": "Ver detalle."
+    },
+    {
+      "id": "seguimiento",
+      "severity": "moderate",
+      "interpretation": "Requiere seguimiento tomográfico.",
+      "action": "Ver intervalo en el detalle."
+    },
+    {
+      "id": "estudio",
+      "severity": "high",
+      "interpretation": "Nódulo de mayor riesgo.",
+      "action": "TC a corto plazo, PET/TC o muestreo según el caso."
+    },
+    {
+      "id": "no_aplicable",
+      "severity": "info",
+      "interpretation": "Fleischner no aplica.",
+      "action": "Usar Lung-RADS o la vía oncológica correspondiente."
+    }
+  ]
+}
