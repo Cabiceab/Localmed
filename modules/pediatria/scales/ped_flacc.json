@@ -1,0 +1,242 @@
+{
+  "id": "ped_flacc",
+  "name": "Escala FLACC de dolor",
+  "kind": "sum",
+  "citation": "Merkel SI, Voepel-Lewis T, Shayevitz JR, Malviya S. The FLACC: a behavioral scale for scoring postoperative pain in young children. Pediatr Nurs. 1997;23(3):293-297. PMID 9220806. Ítems 0–2 verificados en la referencia de bolsillo de Stanford Pediatric Pain Service.",
+  "population": "Niños que no pueden autoinformar dolor, aproximadamente desde 2 meses",
+  "inputs": [
+    {
+      "id": "face",
+      "label": "Cara",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "Sin expresión particular o sonrisa (0)"
+        },
+        {
+          "value": "1",
+          "label": "Mueca ocasional, retraído (1)"
+        },
+        {
+          "value": "2",
+          "label": "Mentón tembloroso o mandíbula apretada (2)"
+        }
+      ]
+    },
+    {
+      "id": "legs",
+      "label": "Piernas",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "Posición normal o relajadas (0)"
+        },
+        {
+          "value": "1",
+          "label": "Inquietas, tensas (1)"
+        },
+        {
+          "value": "2",
+          "label": "Patalea o piernas encogidas (2)"
+        }
+      ]
+    },
+    {
+      "id": "activity",
+      "label": "Actividad",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "Acostado tranquilo, se mueve fácil (0)"
+        },
+        {
+          "value": "1",
+          "label": "Se retuerce, tenso (1)"
+        },
+        {
+          "value": "2",
+          "label": "Arqueado, rígido o con sacudidas (2)"
+        }
+      ]
+    },
+    {
+      "id": "cry",
+      "label": "Llanto",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "No llora (0)"
+        },
+        {
+          "value": "1",
+          "label": "Gemidos o quejas ocasionales (1)"
+        },
+        {
+          "value": "2",
+          "label": "Llanto continuo, gritos o sollozos (2)"
+        }
+      ]
+    },
+    {
+      "id": "consolability",
+      "label": "Consuelo",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "Contento, relajado (0)"
+        },
+        {
+          "value": "1",
+          "label": "Se tranquiliza al tocarlo o hablarle (1)"
+        },
+        {
+          "value": "2",
+          "label": "Difícil de consolar (2)"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "face_1",
+      "label": "face = 1",
+      "points": 1,
+      "when": {
+        "field": "face",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "face_2",
+      "label": "face = 2",
+      "points": 2,
+      "when": {
+        "field": "face",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "legs_1",
+      "label": "legs = 1",
+      "points": 1,
+      "when": {
+        "field": "legs",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "legs_2",
+      "label": "legs = 2",
+      "points": 2,
+      "when": {
+        "field": "legs",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "activity_1",
+      "label": "activity = 1",
+      "points": 1,
+      "when": {
+        "field": "activity",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "activity_2",
+      "label": "activity = 2",
+      "points": 2,
+      "when": {
+        "field": "activity",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "cry_1",
+      "label": "cry = 1",
+      "points": 1,
+      "when": {
+        "field": "cry",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "cry_2",
+      "label": "cry = 2",
+      "points": 2,
+      "when": {
+        "field": "cry",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "consolability_1",
+      "label": "consolability = 1",
+      "points": 1,
+      "when": {
+        "field": "consolability",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "consolability_2",
+      "label": "consolability = 2",
+      "points": 2,
+      "when": {
+        "field": "consolability",
+        "op": "eq",
+        "value": "2"
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 0,
+      "severity": "low",
+      "interpretation": "FLACC 0: sin conductas de dolor observadas.",
+      "action": "Reevaluar si cambia el cuadro."
+    },
+    {
+      "min": 1,
+      "max": 3,
+      "severity": "low",
+      "interpretation": "FLACC 1–3: dolor leve.",
+      "action": "Medidas de confort y analgesia según peso si hay malestar."
+    },
+    {
+      "min": 4,
+      "max": 6,
+      "severity": "moderate",
+      "interpretation": "FLACC 4–6: dolor moderado.",
+      "action": "Considerar analgesia; un puntaje > 4 que no cede con confort suele requerir tratamiento."
+    },
+    {
+      "min": 7,
+      "max": 10,
+      "severity": "high",
+      "interpretation": "FLACC 7–10: dolor intenso o distrés grave.",
+      "action": "Analgesia y buscar la causa. FLACC no distingue dolor de otro distrés."
+    }
+  ],
+  "notes": "Observar 2–5 minutos. Opcional. Pendiente de revisión médica."
+}

@@ -1,0 +1,162 @@
+{
+  "id": "ped_pas",
+  "name": "Pediatric Appendicitis Score (PAS)",
+  "kind": "sum",
+  "citation": "Samuel M. Pediatric appendicitis score. J Pediatr Surg. 2002;37(6):877-881. PMID 12037754. Corte original: ≤ 5 no compatible, ≥ 6 compatible, 7–10 alta probabilidad. Goldman RD et al. J Pediatr. 2008;153:278-282: ≤ 2 baja probabilidad y 3–6 requiere observación o imagen.",
+  "population": "Niños con dolor abdominal sugestivo de apendicitis",
+  "inputs": [
+    {
+      "id": "cough_hop",
+      "label": "Dolor en FID al toser, percutir o saltar",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "anorexia",
+      "label": "Anorexia",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "fever",
+      "label": "Fiebre",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "nausea_vomiting",
+      "label": "Náuseas o vómito",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "rlq_tenderness",
+      "label": "Dolor a la palpación en fosa iliaca derecha",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "leukocytosis",
+      "label": "Leucocitosis",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "neutrophilia",
+      "label": "Neutrofilia",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "migration",
+      "label": "Migración del dolor a FID",
+      "type": "boolean",
+      "required": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "cough_hop",
+      "label": "Dolor al toser/percutir/saltar (2)",
+      "points": 2,
+      "when": {
+        "field": "cough_hop",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "anorexia",
+      "label": "Anorexia (1)",
+      "points": 1,
+      "when": {
+        "field": "anorexia",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "fever",
+      "label": "Fiebre (1)",
+      "points": 1,
+      "when": {
+        "field": "fever",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "nausea_vomiting",
+      "label": "Náuseas o vómito (1)",
+      "points": 1,
+      "when": {
+        "field": "nausea_vomiting",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "rlq_tenderness",
+      "label": "Dolor en FID (2)",
+      "points": 2,
+      "when": {
+        "field": "rlq_tenderness",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "leukocytosis",
+      "label": "Leucocitosis (1)",
+      "points": 1,
+      "when": {
+        "field": "leukocytosis",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "neutrophilia",
+      "label": "Neutrofilia (1)",
+      "points": 1,
+      "when": {
+        "field": "neutrophilia",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "migration",
+      "label": "Migración del dolor (1)",
+      "points": 1,
+      "when": {
+        "field": "migration",
+        "op": "truthy"
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 2,
+      "severity": "low",
+      "interpretation": "PAS 0–2: baja probabilidad de apendicitis en la validación de Goldman 2008.",
+      "action": "Observación y signos de alarma; no descarta si el examen es dudoso."
+    },
+    {
+      "min": 3,
+      "max": 5,
+      "severity": "moderate",
+      "interpretation": "PAS 3–5: zona intermedia. Samuel consideró ≤ 5 no compatible; validaciones posteriores piden no dar de alta sin reevaluar.",
+      "action": "Reevaluar, laboratorio si hay, e imagen o remisión si el dolor persiste."
+    },
+    {
+      "min": 6,
+      "max": 6,
+      "severity": "moderate",
+      "interpretation": "PAS 6: compatible con apendicitis según Samuel 2002.",
+      "action": "Valoración quirúrgica. En primer nivel, remita."
+    },
+    {
+      "min": 7,
+      "max": 10,
+      "severity": "high",
+      "interpretation": "PAS 7–10: alta probabilidad de apendicitis.",
+      "action": "Cirugía / remisión urgente. No retrasar por falta de imagen si el abdomen es quirúrgico."
+    }
+  ],
+  "notes": "Los cortes no son idénticos entre Samuel 2002 y Goldman 2008; se muestran ambos. Opcional. Pendiente de revisión médica."
+}

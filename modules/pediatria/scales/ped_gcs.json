@@ -1,0 +1,276 @@
+{
+  "id": "ped_gcs",
+  "name": "Escala de coma de Glasgow pediátrica",
+  "kind": "sum",
+  "citation": "Teasdale G, Jennett B. Lancet. 1974; adaptaciones pediátricas de la respuesta verbal usadas en PALS. Componentes ocular 1–4, verbal 1–5 y motora 1–6. AHA/AAP PALS 2025: Lasa et al. Circulation. 2025;152(suppl 2):S479-S537. https://www.ahajournals.org/doi/10.1161/CIR.0000000000001368",
+  "population": "Lactantes y niños; la respuesta verbal se interpreta según la edad",
+  "inputs": [
+    {
+      "id": "eye",
+      "label": "Apertura ocular",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "1",
+          "label": "No abre (1)"
+        },
+        {
+          "value": "2",
+          "label": "Al dolor (2)"
+        },
+        {
+          "value": "3",
+          "label": "A la voz (3)"
+        },
+        {
+          "value": "4",
+          "label": "Espontánea (4)"
+        }
+      ]
+    },
+    {
+      "id": "verbal",
+      "label": "Respuesta verbal (pediátrica)",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "1",
+          "label": "Ninguna (1)"
+        },
+        {
+          "value": "2",
+          "label": "Sonidos incomprensibles o llanto inconsolable (2)"
+        },
+        {
+          "value": "3",
+          "label": "Llanto consolable o palabras inapropiadas (3)"
+        },
+        {
+          "value": "4",
+          "label": "Irritable, llanto consolable o conversación confusa (4)"
+        },
+        {
+          "value": "5",
+          "label": "Sonríe, orientado, balbucea o habla acorde a la edad (5)"
+        }
+      ]
+    },
+    {
+      "id": "motor",
+      "label": "Respuesta motora",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "1",
+          "label": "Ninguna (1)"
+        },
+        {
+          "value": "2",
+          "label": "Extensión al dolor (2)"
+        },
+        {
+          "value": "3",
+          "label": "Flexión anormal (3)"
+        },
+        {
+          "value": "4",
+          "label": "Retira al dolor (4)"
+        },
+        {
+          "value": "5",
+          "label": "Localiza el dolor o retira al tacto (5)"
+        },
+        {
+          "value": "6",
+          "label": "Obedece órdenes o movimientos espontáneos normales (6)"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "eye_1",
+      "label": "eye = 1",
+      "points": 1,
+      "when": {
+        "field": "eye",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "eye_2",
+      "label": "eye = 2",
+      "points": 2,
+      "when": {
+        "field": "eye",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "eye_3",
+      "label": "eye = 3",
+      "points": 3,
+      "when": {
+        "field": "eye",
+        "op": "eq",
+        "value": "3"
+      }
+    },
+    {
+      "id": "eye_4",
+      "label": "eye = 4",
+      "points": 4,
+      "when": {
+        "field": "eye",
+        "op": "eq",
+        "value": "4"
+      }
+    },
+    {
+      "id": "verbal_1",
+      "label": "verbal = 1",
+      "points": 1,
+      "when": {
+        "field": "verbal",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "verbal_2",
+      "label": "verbal = 2",
+      "points": 2,
+      "when": {
+        "field": "verbal",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "verbal_3",
+      "label": "verbal = 3",
+      "points": 3,
+      "when": {
+        "field": "verbal",
+        "op": "eq",
+        "value": "3"
+      }
+    },
+    {
+      "id": "verbal_4",
+      "label": "verbal = 4",
+      "points": 4,
+      "when": {
+        "field": "verbal",
+        "op": "eq",
+        "value": "4"
+      }
+    },
+    {
+      "id": "verbal_5",
+      "label": "verbal = 5",
+      "points": 5,
+      "when": {
+        "field": "verbal",
+        "op": "eq",
+        "value": "5"
+      }
+    },
+    {
+      "id": "motor_1",
+      "label": "motor = 1",
+      "points": 1,
+      "when": {
+        "field": "motor",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "motor_2",
+      "label": "motor = 2",
+      "points": 2,
+      "when": {
+        "field": "motor",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "motor_3",
+      "label": "motor = 3",
+      "points": 3,
+      "when": {
+        "field": "motor",
+        "op": "eq",
+        "value": "3"
+      }
+    },
+    {
+      "id": "motor_4",
+      "label": "motor = 4",
+      "points": 4,
+      "when": {
+        "field": "motor",
+        "op": "eq",
+        "value": "4"
+      }
+    },
+    {
+      "id": "motor_5",
+      "label": "motor = 5",
+      "points": 5,
+      "when": {
+        "field": "motor",
+        "op": "eq",
+        "value": "5"
+      }
+    },
+    {
+      "id": "motor_6",
+      "label": "motor = 6",
+      "points": 6,
+      "when": {
+        "field": "motor",
+        "op": "eq",
+        "value": "6"
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 3,
+      "max": 8,
+      "severity": "critical",
+      "interpretation": "Glasgow ≤ 8: compromiso grave de conciencia.",
+      "action": "Proteger vía aérea y trasladar a un nivel con soporte avanzado."
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "severity": "high",
+      "interpretation": "Glasgow 9–12: compromiso moderado.",
+      "action": "ABC, glucemia, buscar causa y vigilancia estrecha o remisión."
+    },
+    {
+      "min": 13,
+      "max": 14,
+      "severity": "moderate",
+      "interpretation": "Glasgow 13–14: compromiso leve.",
+      "action": "Reevaluar de forma seriada; no atribuir solo a postictal prolongado."
+    },
+    {
+      "min": 15,
+      "max": 15,
+      "severity": "low",
+      "interpretation": "Glasgow 15: alerta, con respuesta acorde a la edad.",
+      "action": "Continuar la evaluación del motivo de consulta."
+    }
+  ],
+  "notes": "En lactantes la respuesta verbal se adapta al llanto y la interacción. Opcional. Pendiente de revisión médica."
+}

@@ -1,0 +1,242 @@
+{
+  "id": "ped_silverman",
+  "name": "Puntaje de Silverman-Andersen",
+  "kind": "sum",
+  "citation": "Silverman WA, Andersen DH. Pediatrics. 1956. Componentes 0–2 y bandas 0 / 1–3 / 4–6 / 7–10 verificados en: Respiratory distress syndrome management in resource limited settings. 2022. PMC9372546, y en material de clasificación de SDR (Clin Exp Pediatr 2025, tabla suplementaria). https://pmc.ncbi.nlm.nih.gov/articles/PMC9372546/",
+  "population": "Recién nacidos con dificultad respiratoria, en especial prematuros",
+  "inputs": [
+    {
+      "id": "upper_chest",
+      "label": "Movimiento del tórax superior",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "Sincronizado (0)"
+        },
+        {
+          "value": "1",
+          "label": "Retraso en la inspiración (1)"
+        },
+        {
+          "value": "2",
+          "label": "Movimiento en balancín (2)"
+        }
+      ]
+    },
+    {
+      "id": "lower_chest",
+      "label": "Tiraje intercostal / tórax inferior",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "Ausente (0)"
+        },
+        {
+          "value": "1",
+          "label": "Apenas visible (1)"
+        },
+        {
+          "value": "2",
+          "label": "Marcado (2)"
+        }
+      ]
+    },
+    {
+      "id": "xiphoid",
+      "label": "Tiraje xifoideo",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "Ausente (0)"
+        },
+        {
+          "value": "1",
+          "label": "Apenas visible (1)"
+        },
+        {
+          "value": "2",
+          "label": "Marcado (2)"
+        }
+      ]
+    },
+    {
+      "id": "nasal_flaring",
+      "label": "Aleteo nasal",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "Ausente (0)"
+        },
+        {
+          "value": "1",
+          "label": "Mínimo (1)"
+        },
+        {
+          "value": "2",
+          "label": "Marcado (2)"
+        }
+      ]
+    },
+    {
+      "id": "grunting",
+      "label": "Quejido espiratorio",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "Ausente (0)"
+        },
+        {
+          "value": "1",
+          "label": "Solo con estetoscopio (1)"
+        },
+        {
+          "value": "2",
+          "label": "Audible sin estetoscopio (2)"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "upper_chest_1",
+      "label": "upper_chest = 1",
+      "points": 1,
+      "when": {
+        "field": "upper_chest",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "upper_chest_2",
+      "label": "upper_chest = 2",
+      "points": 2,
+      "when": {
+        "field": "upper_chest",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "lower_chest_1",
+      "label": "lower_chest = 1",
+      "points": 1,
+      "when": {
+        "field": "lower_chest",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "lower_chest_2",
+      "label": "lower_chest = 2",
+      "points": 2,
+      "when": {
+        "field": "lower_chest",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "xiphoid_1",
+      "label": "xiphoid = 1",
+      "points": 1,
+      "when": {
+        "field": "xiphoid",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "xiphoid_2",
+      "label": "xiphoid = 2",
+      "points": 2,
+      "when": {
+        "field": "xiphoid",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "nasal_flaring_1",
+      "label": "nasal_flaring = 1",
+      "points": 1,
+      "when": {
+        "field": "nasal_flaring",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "nasal_flaring_2",
+      "label": "nasal_flaring = 2",
+      "points": 2,
+      "when": {
+        "field": "nasal_flaring",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "grunting_1",
+      "label": "grunting = 1",
+      "points": 1,
+      "when": {
+        "field": "grunting",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "grunting_2",
+      "label": "grunting = 2",
+      "points": 2,
+      "when": {
+        "field": "grunting",
+        "op": "eq",
+        "value": "2"
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 0,
+      "severity": "low",
+      "interpretation": "Silverman 0: sin dificultad respiratoria.",
+      "action": "Continuar observación y control térmico."
+    },
+    {
+      "min": 1,
+      "max": 3,
+      "severity": "low",
+      "interpretation": "Silverman 1–3: dificultad leve.",
+      "action": "Oxígeno si hace falta, vigilar y reevaluar."
+    },
+    {
+      "min": 4,
+      "max": 6,
+      "severity": "moderate",
+      "interpretation": "Silverman 4–6: dificultad moderada.",
+      "action": "Soporte respiratorio (CPAP si está disponible) y remisión neonatal."
+    },
+    {
+      "min": 7,
+      "max": 10,
+      "severity": "high",
+      "interpretation": "Silverman 7–10: dificultad grave; un puntaje > 6 sugiere falla respiratoria inminente.",
+      "action": "Estabilizar vía aérea, oxígeno y traslado neonatal inmediato."
+    }
+  ],
+  "notes": "A diferencia de Apgar, un puntaje más alto es peor. Opcional. Pendiente de revisión médica."
+}

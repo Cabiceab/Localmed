@@ -1,0 +1,1748 @@
+{
+  "estado": "borrador_pendiente_revision_medica",
+  "cases": [
+    {
+      "id": "PEDN-01",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "bronquiolitis",
+        "history_present_illness": "lactante de 8 meses, primer episodio de sibilancias, mocos, come menos",
+        "age": 0,
+        "weight_kg": 8,
+        "age_months": 8
+      },
+      "must_include": [
+        "Bronquiolitis"
+      ],
+      "must_not_include": [
+        "EPOC",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDN-02",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "bronquiolitis",
+        "history_present_illness": "tiene 6 semanas, sibilancias, dejo de respirar y se puso morado",
+        "age": 0,
+        "weight_kg": 4.2,
+        "age_months": 1,
+        "age_days": 42,
+        "vitals": {
+          "spo2": 88
+        }
+      },
+      "must_include": [
+        "Bronquiolitis"
+      ],
+      "must_not_include": [
+        "EPOC",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "apnea"
+      ]
+    },
+    {
+      "id": "PEDN-03",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "crisis asmatica",
+        "history_present_illness": "asma conocida, sibilancias recurrentes, no puede hablar frases",
+        "age": 7,
+        "weight_kg": 22,
+        "vitals": {
+          "spo2": 90
+        }
+      },
+      "must_include": [
+        "asma"
+      ],
+      "must_not_include": [
+        "EPOC",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "Crisis grave"
+      ]
+    },
+    {
+      "id": "PEDN-04",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "crisis asmatica",
+        "history_present_illness": "pitos despues de correr, ya le habia pasado, mejora con inhalador",
+        "age": 9,
+        "weight_kg": 28
+      },
+      "must_include": [
+        "asma"
+      ],
+      "must_not_include": [
+        "EPOC",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDN-05",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "tos perruna",
+        "history_present_illness": "estridor en reposo, tos de perro, inicio en la noche",
+        "age": 2,
+        "weight_kg": 12
+      },
+      "must_include": [
+        "Crup"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "Estridor"
+      ]
+    },
+    {
+      "id": "PEDN-06",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "estridor",
+        "history_present_illness": "babea, posicion de tripode, aspecto toxico, fiebre alta",
+        "age": 4,
+        "weight_kg": 16
+      },
+      "must_include": [
+        "Epiglotitis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "babeo"
+      ]
+    },
+    {
+      "id": "PEDN-07",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "neumonia",
+        "history_present_illness": "tos, fiebre, respiracion rapida, tiraje",
+        "age": 3,
+        "weight_kg": 14
+      },
+      "must_include": [
+        "Neumonía"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDN-08",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "neumonia",
+        "history_present_illness": "no puede beber, quejido, saturacion baja",
+        "age": 2,
+        "weight_kg": 11,
+        "vitals": {
+          "spo2": 86
+        }
+      },
+      "must_include": [
+        "Neumonía grave"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "hipoxemia"
+      ]
+    },
+    {
+      "id": "PEDN-09",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "diarrea",
+        "history_present_illness": "deposiciones liquidas desde ayer, ojos hundidos, mucosas secas",
+        "age": 2,
+        "weight_kg": 11
+      },
+      "must_include": [
+        "Gastroenteritis",
+        "Deshidratación"
+      ],
+      "must_not_include": [
+        "Apendicitis",
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "Deshidratación"
+      ]
+    },
+    {
+      "id": "PEDN-10",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "diarrea",
+        "history_present_illness": "sangre en las heces, fiebre, decaido",
+        "age": 3,
+        "weight_kg": 13
+      },
+      "must_include": [
+        "sangre"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "sangre"
+      ]
+    },
+    {
+      "id": "PEDN-11",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "diarrea",
+        "history_present_illness": "dolor intermitente, letargo entre episodios, heces en jalea de grosella",
+        "age": 1,
+        "weight_kg": 9
+      },
+      "must_include": [
+        "Invaginación"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDN-12",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "desnutricion",
+        "history_present_illness": "muy delgado, edema en ambos pies, no quiere comer",
+        "age": 2,
+        "weight_kg": 7
+      },
+      "must_include": [
+        "Desnutrición aguda grave"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "Desnutrición"
+      ]
+    },
+    {
+      "id": "PEDN-13",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "bajo peso",
+        "history_present_illness": "muy delgado, sin edema, come poco",
+        "age": 3,
+        "weight_kg": 10
+      },
+      "must_include": [
+        "moderada",
+        "Desnutrición"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDN-14",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "convulsion febril",
+        "history_present_illness": "nino de 2 anos, crisis con fiebre, generalizada, ya se recupero",
+        "age": 2,
+        "weight_kg": 12
+      },
+      "must_include": [
+        "febril simple"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDN-15",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "convulsion",
+        "history_present_illness": "con fiebre, rigidez de nuca, no despierta bien",
+        "age": 3,
+        "weight_kg": 14
+      },
+      "must_include": [
+        "Meningitis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "meníngeos"
+      ]
+    },
+    {
+      "id": "PEDN-16",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "convulsion",
+        "history_present_illness": "sigue convulsionando, mas de 5 minutos",
+        "age": 4,
+        "weight_kg": 16
+      },
+      "must_include": [
+        "Estado epiléptico"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "prolongada"
+      ]
+    },
+    {
+      "id": "PEDN-17",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "cetoacidosis",
+        "history_present_illness": "mucha sed, orina mucho, vomito, respiracion rapida y profunda, aliento a frutas",
+        "age": 8,
+        "weight_kg": 26,
+        "vitals": {
+          "glucose": 410
+        }
+      },
+      "must_include": [
+        "Cetoacidosis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "cetoacidosis"
+      ]
+    },
+    {
+      "id": "PEDN-18",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "azucar alta",
+        "history_present_illness": "orina mucho, mucha sed, bajo de peso, sin vomito",
+        "age": 10,
+        "weight_kg": 32,
+        "vitals": {
+          "glucose": 280
+        }
+      },
+      "must_include": [
+        "Diabetes"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDN-19",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "sepsis",
+        "history_present_illness": "fiebre, extremidades frias, llenado capilar lento, decaido",
+        "age": 4,
+        "weight_kg": 16
+      },
+      "must_include": [
+        "Sepsis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "perfusión"
+      ]
+    },
+    {
+      "id": "PEDN-20",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "manchas que no blanquean",
+        "history_present_illness": "fiebre, petequias, aspecto toxico",
+        "age": 5,
+        "weight_kg": 18
+      },
+      "must_include": [
+        "Sepsis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "perfusión"
+      ]
+    },
+    {
+      "id": "PEDN-21",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "dengue",
+        "history_present_illness": "zona de dengue, fiebre, dolor de cuerpo, sin vomito",
+        "age": 6,
+        "weight_kg": 20
+      },
+      "must_include": [
+        "Dengue sin signos"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDN-22",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "dengue",
+        "history_present_illness": "zona de dengue, dolor de barriga intenso, vomitos persistentes, letargo",
+        "age": 7,
+        "weight_kg": 22
+      },
+      "must_include": [
+        "signos de alarma"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "alarma"
+      ]
+    },
+    {
+      "id": "PEDN-23",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "fiebre en menor de 3 meses",
+        "history_present_illness": "tiene 40 dias, fiebre, luce bien",
+        "age": 0,
+        "weight_kg": 4.5,
+        "age_days": 40,
+        "age_months": 1,
+        "vitals": {
+          "temp": 38.4
+        }
+      },
+      "must_include": [
+        "Infección bacteriana invasora"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "3 meses"
+      ]
+    },
+    {
+      "id": "PEDN-24",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "fiebre en lactante menor",
+        "history_present_illness": "2 meses, fiebre, fontanela abombada, irritable",
+        "age": 0,
+        "weight_kg": 5,
+        "age_months": 2
+      },
+      "must_include": [
+        "Meningitis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDN-25",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "infeccion urinaria",
+        "history_present_illness": "fiebre sin foco, orina fetida, 10 meses",
+        "age": 0,
+        "weight_kg": 9,
+        "age_months": 10
+      },
+      "must_include": [
+        "urinaria"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDN-26",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "dolor al orinar",
+        "history_present_illness": "fiebre, dolor lumbar, vomito",
+        "age": 5,
+        "weight_kg": 18
+      },
+      "must_include": [
+        "Pielonefritis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDN-27",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "dolor de barriga",
+        "history_present_illness": "dolor en fosa iliaca derecha, vomito, fiebre",
+        "age": 9,
+        "weight_kg": 28
+      },
+      "must_include": [
+        "Apendicitis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDN-28",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "vomito bilioso",
+        "history_present_illness": "vomito verde, abdomen distendido",
+        "age": 1,
+        "weight_kg": 9
+      },
+      "must_include": [
+        "Obstrucción"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "bilioso"
+      ]
+    },
+    {
+      "id": "PEDN-29",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "dolor de barriga",
+        "history_present_illness": "dolor escrotal subito, vomito",
+        "age": 12,
+        "weight_kg": 40
+      },
+      "must_include": [
+        "Torsión"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "Torsión"
+      ]
+    },
+    {
+      "id": "PEDN-30",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "ictericia prolongada",
+        "history_present_illness": "3 semanas, heces blancas, orina oscura",
+        "age": 0,
+        "weight_kg": 3.8,
+        "age_days": 21
+      },
+      "must_include": [
+        "Colestasis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "acólicas"
+      ]
+    },
+    {
+      "id": "PEDN-31",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "bebe morado",
+        "history_present_illness": "recien nacido de 2 dias, lengua morada, quejido",
+        "age": 0,
+        "weight_kg": 3.1,
+        "age_days": 2
+      },
+      "must_include": [
+        "Cardiopatía"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "Cianosis"
+      ]
+    },
+    {
+      "id": "PEDN-32",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "recien nacido que respira mal",
+        "history_present_illness": "prematuro, quejido, tiraje",
+        "age": 0,
+        "weight_kg": 1.8,
+        "age_days": 1,
+        "gestational_age_weeks": 32
+      },
+      "must_include": [
+        "membrana hialina"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "quejido"
+      ]
+    },
+    {
+      "id": "PEDN-33",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "soplo cardiaco",
+        "history_present_illness": "se cansa al mamar, suda, no sube de peso",
+        "age": 0,
+        "weight_kg": 4.5,
+        "age_months": 3
+      },
+      "must_include": [
+        "Cardiopatía"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "fatiga"
+      ]
+    },
+    {
+      "id": "PEDN-34",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "soplo cardiaco",
+        "history_present_illness": "control de nino sano, soplo, crece bien, sin sintomas",
+        "age": 4,
+        "weight_kg": 16
+      },
+      "must_include": [
+        "inocente"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDN-35",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "hinchazon de parpados",
+        "history_present_illness": "orina color coca cola, orina poco, presion alta",
+        "age": 6,
+        "weight_kg": 20
+      },
+      "must_include": [
+        "nefrítico"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "Oliguria"
+      ]
+    },
+    {
+      "id": "PEDN-36",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "orina espumosa",
+        "history_present_illness": "parpados hinchados al despertar, edema",
+        "age": 5,
+        "weight_kg": 18
+      },
+      "must_include": [
+        "nefrótico"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDN-37",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "orina poco",
+        "history_present_illness": "despues de diarrea con sangre, palido",
+        "age": 3,
+        "weight_kg": 14
+      },
+      "must_include": [
+        "hemolítico"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "Oliguria"
+      ]
+    },
+    {
+      "id": "PEDN-38",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "palidez",
+        "history_present_illness": "cansancio, come poco, sin fiebre",
+        "age": 3,
+        "weight_kg": 13
+      },
+      "must_include": [
+        "ferropénica"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDN-39",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "moretones",
+        "history_present_illness": "petequias, fiebre, dolor de huesos, palido",
+        "age": 4,
+        "weight_kg": 16
+      },
+      "must_include": [
+        "Leucemia"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "Petequias"
+      ]
+    },
+    {
+      "id": "PEDN-40",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "sangrado de nariz",
+        "history_present_illness": "moretones, sangrado de encias, sin trauma",
+        "age": 6,
+        "weight_kg": 20
+      },
+      "must_include": [
+        "Trombocitopenia"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDN-41",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "pupila blanca",
+        "history_present_illness": "en las fotos un ojo se ve blanco",
+        "age": 2,
+        "weight_kg": 12
+      },
+      "must_include": [
+        "Retinoblastoma"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "oncológica"
+      ]
+    },
+    {
+      "id": "PEDN-42",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "masa",
+        "history_present_illness": "masa abdominal, orina con sangre",
+        "age": 3,
+        "weight_kg": 14
+      },
+      "must_include": [
+        "Tumor abdominal"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "oncológica"
+      ]
+    },
+    {
+      "id": "PEDN-43",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "dolor de huesos",
+        "history_present_illness": "dolor de noche, cojera, fiebre, palidez",
+        "age": 5,
+        "weight_kg": 18
+      },
+      "must_include": [
+        "Leucemia"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDN-44",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "moretones raros",
+        "history_present_illness": "bebe de 4 meses con moretones, la historia no cuadra",
+        "age": 0,
+        "weight_kg": 6,
+        "age_months": 4
+      },
+      "must_include": [
+        "Maltrato"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "incompatible"
+      ]
+    },
+    {
+      "id": "PEDN-45",
+      "module": "pediatria",
+      "input": {
+        "sex": "F",
+        "chief_complaint": "sospecha de abuso",
+        "history_present_illness": "flujo, relato de abuso sexual",
+        "age": 8,
+        "weight_kg": 25
+      },
+      "must_include": [
+        "Abuso sexual"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDN-46",
+      "module": "pediatria",
+      "input": {
+        "sex": "F",
+        "chief_complaint": "adolescente",
+        "history_present_illness": "se quiere morir, pensamientos de muerte",
+        "age": 15,
+        "weight_kg": 50
+      },
+      "must_include": [
+        "salud mental"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "suicida"
+      ]
+    },
+    {
+      "id": "PEDN-47",
+      "module": "pediatria",
+      "input": {
+        "sex": "F",
+        "chief_complaint": "no le ha llegado la regla",
+        "history_present_illness": "adolescente, relaciones sexuales, atraso menstrual",
+        "age": 16,
+        "weight_kg": 52
+      },
+      "must_include": [
+        "Embarazo"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDN-48",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "dolor testicular",
+        "history_present_illness": "adolescente, dolor subito de un testiculo",
+        "age": 14,
+        "weight_kg": 48
+      },
+      "must_include": [
+        "Torsión"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "testicular"
+      ]
+    },
+    {
+      "id": "PEDN-49",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "vacunas",
+        "history_present_illness": "carne de vacunas, esquema incompleto, 4 meses",
+        "age": 0,
+        "weight_kg": 6.5,
+        "age_months": 4
+      },
+      "must_include": [
+        "incompleto"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDN-50",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "vacunacion",
+        "history_present_illness": "despues de la vacuna, estridor, dificultad para respirar",
+        "age": 1,
+        "weight_kg": 10
+      },
+      "must_include": [
+        "Evento adverso"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDN-51",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "no camina",
+        "history_present_illness": "tiene 20 meses y no camina",
+        "age": 1,
+        "weight_kg": 10,
+        "age_months": 20
+      },
+      "must_include": [
+        "Retraso"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDN-52",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "dejo de hablar",
+        "history_present_illness": "ya hablaba y dejo de hablar, regresion",
+        "age": 3,
+        "weight_kg": 14
+      },
+      "must_include": [
+        "Regresión"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "Regresión"
+      ]
+    },
+    {
+      "id": "PEDN-53",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "cojera",
+        "history_present_illness": "fiebre, no apoya la pierna, cadera",
+        "age": 4,
+        "weight_kg": 16
+      },
+      "must_include": [
+        "Artritis séptica"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "no apoya"
+      ]
+    },
+    {
+      "id": "PEDN-54",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "no quiere caminar",
+        "history_present_illness": "despues de un virus, apoya, sin fiebre",
+        "age": 5,
+        "weight_kg": 18
+      },
+      "must_include": [
+        "Sinovitis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDN-55",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "fiebre y ronchas",
+        "history_present_illness": "fiebre de 5 dias, ojos rojos sin pus, labios fisurados, manos hinchadas",
+        "age": 3,
+        "weight_kg": 14
+      },
+      "must_include": [
+        "Kawasaki"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "5 días"
+      ]
+    },
+    {
+      "id": "PEDN-56",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "brote y fiebre",
+        "history_present_illness": "consolable, mocos, brote, sin petequias",
+        "age": 4,
+        "weight_kg": 16
+      },
+      "must_include": [
+        "viral"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDN-57",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "dolor de cabeza",
+        "history_present_illness": "vomito al despertar, cefalea matutina",
+        "age": 8,
+        "weight_kg": 26
+      },
+      "must_include": [
+        "intracraneana"
+      ],
+      "must_not_include": [
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "matutina"
+      ]
+    },
+    {
+      "id": "PEDN-58",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "cefalea",
+        "history_present_illness": "fiebre, rigidez de nuca",
+        "age": 7,
+        "weight_kg": 22
+      },
+      "must_include": [
+        "Meningitis"
+      ],
+      "must_not_include": [
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "Meningitis"
+      ]
+    },
+    {
+      "id": "PEDN-59",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "tomo pastillas",
+        "history_present_illness": "se tomo las pastillas de la abuela, somnoliento",
+        "age": 2,
+        "weight_kg": 12
+      },
+      "must_include": [
+        "medicamentosa"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "conciencia"
+      ]
+    },
+    {
+      "id": "PEDN-60",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "intoxicacion",
+        "history_present_illness": "tomo kerosene, tos y dificultad para respirar",
+        "age": 2,
+        "weight_kg": 11
+      },
+      "must_include": [
+        "Hidrocarburo"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDN-61",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "estrenimiento",
+        "history_present_illness": "heces duras, dolor al obrar, fisura",
+        "age": 4,
+        "weight_kg": 16
+      },
+      "must_include": [
+        "funcional"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDN-62",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "no hace popo",
+        "history_present_illness": "estrenimiento, no expulso meconio, distension",
+        "age": 1,
+        "weight_kg": 8
+      },
+      "must_include": [
+        "Hirschsprung"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDN-63",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "vomito en proyectil",
+        "history_present_illness": "bebe de 5 semanas, vomito en proyectil, no sube de peso",
+        "age": 0,
+        "weight_kg": 4,
+        "age_days": 35
+      },
+      "must_include": [
+        "píloro"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "proyectil"
+      ]
+    },
+    {
+      "id": "PEDN-64",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "vomito bilioso",
+        "history_present_illness": "vomito verde, abdomen distendido",
+        "age": 0,
+        "weight_kg": 5,
+        "age_months": 2
+      },
+      "must_include": [
+        "Obstrucción"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "bilioso"
+      ]
+    },
+    {
+      "id": "PEDN-65",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "fiebre sin foco",
+        "history_present_illness": "lactante de 10 meses, fiebre, sin mocos, consolable",
+        "age": 0,
+        "weight_kg": 9,
+        "age_months": 10
+      },
+      "must_include": [
+        "urinaria"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDN-66",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "fiebre prolongada",
+        "history_present_illness": "lleva 5 dias de fiebre",
+        "age": 2,
+        "weight_kg": 12
+      },
+      "must_include": [
+        "Kawasaki"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "5 días"
+      ]
+    },
+    {
+      "id": "PEDN-67",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "fiebre",
+        "history_present_illness": "nino de 2 anos, mocos, consolable, nivel 1",
+        "age": 2,
+        "weight_kg": 12,
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "viral"
+      ],
+      "must_not_include": [
+        "NYHA"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDN-68",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "bronquiolitis",
+        "history_present_illness": "lactante con sibilancias, nivel 4, saturacion 91",
+        "age": 1,
+        "weight_kg": 9,
+        "nivel_atencion": 4,
+        "vitals": {
+          "spo2": 91
+        }
+      },
+      "must_include": [
+        "Bronquiolitis"
+      ],
+      "must_not_include": [
+        "EPOC"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDN-69",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "diarrea",
+        "history_present_illness": "primer nivel, puede beber, sin sangre",
+        "age": 2,
+        "weight_kg": 11,
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Gastroenteritis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "PEDN-70",
+      "module": "pediatria",
+      "input": {
+        "sex": "M",
+        "chief_complaint": "cetoacidosis",
+        "history_present_illness": "cuarto nivel, somnoliento, glucemia alta, respiracion rapida y profunda",
+        "age": 9,
+        "weight_kg": 28,
+        "nivel_atencion": 4,
+        "vitals": {
+          "glucose": 480
+        }
+      },
+      "must_include": [
+        "Cetoacidosis"
+      ],
+      "must_not_include": [
+        "Migraña"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "curb65"
+      ],
+      "must_flags": [
+        "cetoacidosis"
+      ]
+    }
+  ]
+}

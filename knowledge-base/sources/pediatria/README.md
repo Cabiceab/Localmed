@@ -35,6 +35,7 @@ Base de conocimiento RAG 100 % offline para el módulo `pediatria` de Localmed (
 | `urgencias-alergologia/anafilaxia-pediatrica.md` | Reconocimiento, adrenalina IM 0,01 mg/kg, líquidos, observación |
 | `crecimiento-vacunacion/crecimiento-desarrollo-y-pai-colombia.md` | Estándares OMS, banderas rojas del desarrollo, esquema PAI 2026 |
 | `farmacologia-ponderal/tabla-dosificacion-ponderal-referenciada.md` | Dosis por kg de medicamentos pediátricos esenciales con fuente |
+| `motivos-consulta/*.md` | Motivos pediátricos añadidos en v0.2: fiebre por edad, respiratorio, diarrea, desnutrición, neonatología, neurología, CAD, sepsis, dengue, riñón, hematología, cáncer, maltrato, adolescencia, PAI y desarrollo. Borrador pendiente de revisión médica. |
 
 ## 2. Esquema de metadatos (YAML front matter)
 

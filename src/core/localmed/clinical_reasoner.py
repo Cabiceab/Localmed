@@ -112,10 +112,24 @@ AGE_GATED = {
     "dificultad_respiratoria_pediatrica": "child",
     "ictericia_neonatal": "neonate",
     "deshidratacion": None,
+    "cianosis_neonatal": "neonate",
+    "succion_debil_neonato": "neonate",
+    "apnea_neonatal": "neonate",
+    "fiebre_lactante_menor": "child",
+    "bronquiolitis": "child",
+    "asma_pediatrica": "child",
+    "crup_pediatrico": "child",
+    "neumonia_pediatrica": "child",
+    "diarrea_pediatrica": "child",
+    "desnutricion_aguda": "child",
+    "convulsion_pediatrica": "child",
+    "cetoacidosis_pediatrica": "child",
+    "sepsis_pediatrica": "child",
+    "dengue_pediatrico": "child",
 }
 
 # Motivos genéricos que no deben desplazar un motivo más específico.
-GENERIC_IDS = {"fiebre_adulto", "fiebre_nino", "vomito_diarrea", "tos", "edema", "anemia"}
+GENERIC_IDS = {"fiebre_adulto", "fiebre_nino", "vomito_diarrea", "tos", "edema", "anemia", "ictericia"}
 
 
 def detect_complaints(case: dict[str, Any], module_id: str | None = None) -> list[dict[str, Any]]:
@@ -142,11 +156,11 @@ def detect_complaints(case: dict[str, Any], module_id: str | None = None) -> lis
             if item.get("module_exclusive"):
                 continue
             # Pediatría puede usar motivos generales si el módulo los declara; si no, se omite.
-            if module_id == "pediatria" and "pediatria" not in (item.get("modules") or []) and item.get("id") not in {"ictericia", "dolor_abdominal", "vomito_diarrea", "deshidratacion", "tos", "fiebre_nino"}:
+            if module_id == "pediatria" and "pediatria" not in (item.get("modules") or []) and item.get("id") not in {"ictericia", "dolor_abdominal", "vomito_diarrea", "deshidratacion", "tos", "fiebre_nino", "convulsiones", "cefalea", "disuria", "erupcion", "intoxicacion", "odinofagia", "otalgia", "ojo_rojo"}:
                 continue
             if module_id == "ginecologia_obstetricia" and "ginecologia_obstetricia" not in (item.get("modules") or []) and item.get("id") not in {"cefalea", "hipertension", "edema", "dolor_abdominal", "disuria", "sincope", "convulsiones"}:
                 continue
-            if module_id == "radiologia" and "radiologia" not in (item.get("modules") or []):
+            if module_id not in {"pediatria", "ginecologia_obstetricia"}:
                 continue
         score = 0
         for synonym in item.get("synonyms") or []:
@@ -165,6 +179,10 @@ def detect_complaints(case: dict[str, Any], module_id: str | None = None) -> lis
                 # Un motivo propio del módulo activo gana al motivo genérico que comparte palabras.
                 if item.get("module_exclusive"):
                     score += 24
+            # En Pediatría, un motivo solo pediátrico gana a un síndrome de adulto
+            # que comparte el mismo síntoma (disnea, ictericia, tos).
+            if module_id == "pediatria" and (item.get("modules") or []) == ["pediatria"]:
+                score += 40
             scored.append((score, item))
     scored.sort(key=lambda pair: pair[0], reverse=True)
     if not scored:
@@ -179,6 +197,8 @@ def detect_complaints(case: dict[str, Any], module_id: str | None = None) -> lis
             continue
         if any(normalize(syn) and normalize(syn) in chief_text for syn in item.get("synonyms") or []):
             chief_hits.append(item)
+    score_by_id = {item["id"]: score for score, item in scored}
+    chief_hits.sort(key=lambda item: score_by_id.get(item["id"], 0), reverse=True)
     specific_chief = [item for item in chief_hits if item["id"] not in GENERIC_IDS]
     score_by_id = {item["id"]: score for score, item in scored}
     specific_chief.sort(key=lambda item: score_by_id.get(item["id"], 0), reverse=True)

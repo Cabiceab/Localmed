@@ -1,0 +1,235 @@
+{
+  "id": "ped_pram",
+  "name": "PRAM (Pediatric Respiratory Assessment Measure)",
+  "kind": "sum",
+  "citation": "Ducharme FM et al. The Pediatric Respiratory Assessment Measure: a valid clinical score for assessing acute asthma severity from toddlers to teenagers. J Pediatr. 2008;152(4):476-480. Tabla de puntos y cortes 0–3 / 4–7 / 8–12 verificada en la tabla PRAM de CHU Sainte-Justine y Child Health BC (2024): https://www.chusj.org/en/Care-Services/A/Asthma/Healthcare-professionals/Acute-care-setting/Paediatric-Respiratory-Assessment-Measure-(PRAM)",
+  "population": "Niños de 2 a 17 años con exacerbación de asma; uso prometedor también en menores de 2 años",
+  "inputs": [
+    {
+      "id": "spo2",
+      "label": "Saturación de oxígeno en aire ambiente",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "≥ 95 % (0)"
+        },
+        {
+          "value": "1",
+          "label": "92–94 % (1)"
+        },
+        {
+          "value": "2",
+          "label": "< 92 % (2)"
+        }
+      ]
+    },
+    {
+      "id": "suprasternal",
+      "label": "Tiraje supraesternal",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "Ausente (0)"
+        },
+        {
+          "value": "2",
+          "label": "Presente (2)"
+        }
+      ]
+    },
+    {
+      "id": "scalene",
+      "label": "Contracción de escalenos",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "Ausente (0)"
+        },
+        {
+          "value": "2",
+          "label": "Presente (2)"
+        }
+      ]
+    },
+    {
+      "id": "air_entry",
+      "label": "Entrada de aire",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "Normal (0)"
+        },
+        {
+          "value": "1",
+          "label": "Disminuida en bases (1)"
+        },
+        {
+          "value": "2",
+          "label": "Disminuida en ápice y base (2)"
+        },
+        {
+          "value": "3",
+          "label": "Mínima o ausente (3)"
+        }
+      ]
+    },
+    {
+      "id": "wheezing",
+      "label": "Sibilancias",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "Ausentes (0)"
+        },
+        {
+          "value": "1",
+          "label": "Solo espiratorias (1)"
+        },
+        {
+          "value": "2",
+          "label": "Inspiratorias ± espiratorias (2)"
+        },
+        {
+          "value": "3",
+          "label": "Audibles sin estetoscopio o tórax silente (3)"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "spo2_1",
+      "label": "spo2 = 1",
+      "points": 1,
+      "when": {
+        "field": "spo2",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "spo2_2",
+      "label": "spo2 = 2",
+      "points": 2,
+      "when": {
+        "field": "spo2",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "suprasternal_2",
+      "label": "suprasternal = 2",
+      "points": 2,
+      "when": {
+        "field": "suprasternal",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "scalene_2",
+      "label": "scalene = 2",
+      "points": 2,
+      "when": {
+        "field": "scalene",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "air_entry_1",
+      "label": "air_entry = 1",
+      "points": 1,
+      "when": {
+        "field": "air_entry",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "air_entry_2",
+      "label": "air_entry = 2",
+      "points": 2,
+      "when": {
+        "field": "air_entry",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "air_entry_3",
+      "label": "air_entry = 3",
+      "points": 3,
+      "when": {
+        "field": "air_entry",
+        "op": "eq",
+        "value": "3"
+      }
+    },
+    {
+      "id": "wheezing_1",
+      "label": "wheezing = 1",
+      "points": 1,
+      "when": {
+        "field": "wheezing",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "wheezing_2",
+      "label": "wheezing = 2",
+      "points": 2,
+      "when": {
+        "field": "wheezing",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "wheezing_3",
+      "label": "wheezing = 3",
+      "points": 3,
+      "when": {
+        "field": "wheezing",
+        "op": "eq",
+        "value": "3"
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 3,
+      "severity": "low",
+      "interpretation": "PRAM 0–3: obstrucción leve.",
+      "action": "Salbutamol inhalado, reevaluar y considerar alta con plan escrito si mejora."
+    },
+    {
+      "min": 4,
+      "max": 7,
+      "severity": "moderate",
+      "interpretation": "PRAM 4–7: obstrucción moderada.",
+      "action": "Salbutamol repetido, bromuro de ipratropio si es moderada-grave, corticoide sistémico y oxígeno si SpO2 < 92–94 % según GINA."
+    },
+    {
+      "min": 8,
+      "max": 12,
+      "severity": "high",
+      "interpretation": "PRAM 8–12: obstrucción grave.",
+      "action": "Oxígeno, broncodilatador continuo o repetido, corticoide y traslado a un nivel con soporte avanzado. Un cambio de ≥ 3 puntos es clínicamente relevante."
+    }
+  ],
+  "notes": "La SpO2 se mide en aire ambiente. Si cae por debajo de 92 % se reanuda el oxígeno y el ítem puntúa 2. Opcional: si no se llena, no cambia el análisis. Pendiente de revisión médica."
+}
