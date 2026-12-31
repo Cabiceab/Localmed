@@ -1,0 +1,45 @@
+{
+  "id": "fena",
+  "name": "FENa",
+  "kind": "formula",
+  "formula": "fena",
+  "citation": "FENa % = (Na urinario × creatinina plasmática) / (Na plasmático × creatinina urinaria) × 100.",
+  "inputs": [
+    {
+      "id": "urine_na",
+      "label": "Sodio urinario",
+      "type": "number"
+    },
+    {
+      "id": "plasma_na",
+      "label": "Sodio plasmático",
+      "type": "number"
+    },
+    {
+      "id": "urine_cr",
+      "label": "Creatinina urinaria",
+      "type": "number"
+    },
+    {
+      "id": "plasma_cr",
+      "label": "Creatinina plasmática",
+      "type": "number"
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 1,
+      "severity": "moderate",
+      "interpretation": "FENa < 1 % sugiere causa prerrenal si no hay diurético.",
+      "action": "Interpretar con el contexto; los diuréticos invalidan el corte."
+    },
+    {
+      "min": 1.01,
+      "max": 100,
+      "severity": "info",
+      "interpretation": "FENa > 1 % puede verse en necrosis tubular.",
+      "action": "No usar aislado."
+    }
+  ]
+}

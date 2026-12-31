@@ -309,6 +309,12 @@ FORMULAS = {
 }
 FORMULAS.update(OBGYN_FORMULAS)
 try:
+    from localmed.mi_formulas import MI_FORMULAS
+
+    FORMULAS.update(MI_FORMULAS)
+except ImportError:
+    pass
+try:
     from localmed.cirugia_formulas import CIRUGIA_FORMULAS
 
     FORMULAS.update(CIRUGIA_FORMULAS)

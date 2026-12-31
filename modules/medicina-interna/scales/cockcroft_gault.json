@@ -1,0 +1,51 @@
+{
+  "id": "cockcroft_gault",
+  "name": "Cockcroft-Gault",
+  "kind": "formula",
+  "formula": "cockcroft_gault",
+  "citation": "Depuración = ((140 − edad) × peso kg) / (72 × creatinina). En mujeres × 0.85. No es TFGe indexada.",
+  "inputs": [
+    {
+      "id": "age",
+      "label": "Edad",
+      "type": "number",
+      "unit": "años"
+    },
+    {
+      "id": "weight_kg",
+      "label": "Peso",
+      "type": "number",
+      "unit": "kg"
+    },
+    {
+      "id": "creatinine_mg_dl",
+      "label": "Creatinina",
+      "type": "number",
+      "unit": "mg/dL"
+    },
+    {
+      "id": "sex",
+      "label": "Sexo",
+      "type": "select",
+      "options": [
+        {
+          "value": "M",
+          "label": "M"
+        },
+        {
+          "value": "F",
+          "label": "F"
+        }
+      ]
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 300,
+      "severity": "info",
+      "interpretation": "Depuración estimada en mL/min.",
+      "action": "Útil para ajuste de algunos fármacos; KDIGO prefiere ecuaciones de TFGe para clasificar ERC."
+    }
+  ]
+}

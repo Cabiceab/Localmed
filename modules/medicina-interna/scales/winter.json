@@ -1,0 +1,30 @@
+{
+  "id": "winter",
+  "name": "Fórmula de Winter",
+  "kind": "formula",
+  "formula": "winter",
+  "citation": "PaCO2 esperada = 1.5 × HCO3 + 8 ± 2 en acidosis metabólica.",
+  "inputs": [
+    {
+      "id": "bicarbonate",
+      "label": "Bicarbonato",
+      "type": "number",
+      "unit": "mEq/L"
+    },
+    {
+      "id": "paco2",
+      "label": "PaCO2 medida",
+      "type": "number",
+      "unit": "mmHg"
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 80,
+      "severity": "info",
+      "interpretation": "PaCO2 esperada por compensación.",
+      "action": "Si la PaCO2 medida está fuera de ±2, hay trastorno respiratorio mixto."
+    }
+  ]
+}

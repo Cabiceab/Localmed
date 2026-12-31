@@ -41,6 +41,8 @@ a = Analysis(
         "localmed.clinical_nlp",
         "localmed.clinical_reasoner",
         "localmed.obgyn_formulas",
+        "localmed.clinical_nlp_mi",
+        "localmed.mi_formulas",
         "localmed.vision_onnx",
         "localmed.catalog",
         "localmed.crypto",

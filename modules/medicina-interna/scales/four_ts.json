@@ -1,0 +1,133 @@
+{
+  "id": "four_ts",
+  "name": "4Ts",
+  "kind": "sum",
+  "citation": "Lo GK et al. J Thromb Haemost. 2006;4:759-765. Cada dominio puntúa 0, 1 o 2. Baja 0-3, intermedia 4-5, alta 6-8.",
+  "inputs": [
+    {
+      "id": "thrombocytopenia_points",
+      "label": "Caída de plaquetas 0-2",
+      "type": "number"
+    },
+    {
+      "id": "timing_points",
+      "label": "Tiempo de la caída 0-2",
+      "type": "number"
+    },
+    {
+      "id": "thrombosis_points",
+      "label": "Trombosis u otras secuelas 0-2",
+      "type": "number"
+    },
+    {
+      "id": "other_causes_points",
+      "label": "Otras causas 0-2",
+      "type": "number"
+    }
+  ],
+  "rules": [
+    {
+      "id": "thrombocytopenia_points_1",
+      "label": "thrombocytopenia_points 1",
+      "points": 1,
+      "when": {
+        "field": "thrombocytopenia_points",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "thrombocytopenia_points_2",
+      "label": "thrombocytopenia_points 2",
+      "points": 2,
+      "when": {
+        "field": "thrombocytopenia_points",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "timing_points_1",
+      "label": "timing_points 1",
+      "points": 1,
+      "when": {
+        "field": "timing_points",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "timing_points_2",
+      "label": "timing_points 2",
+      "points": 2,
+      "when": {
+        "field": "timing_points",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "thrombosis_points_1",
+      "label": "thrombosis_points 1",
+      "points": 1,
+      "when": {
+        "field": "thrombosis_points",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "thrombosis_points_2",
+      "label": "thrombosis_points 2",
+      "points": 2,
+      "when": {
+        "field": "thrombosis_points",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "other_causes_points_1",
+      "label": "other_causes_points 1",
+      "points": 1,
+      "when": {
+        "field": "other_causes_points",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "other_causes_points_2",
+      "label": "other_causes_points 2",
+      "points": 2,
+      "when": {
+        "field": "other_causes_points",
+        "op": "eq",
+        "value": "2"
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 3,
+      "severity": "low",
+      "interpretation": "4Ts 0-3: probabilidad baja.",
+      "action": "HIT poco probable; no suspender heparina solo por este puntaje."
+    },
+    {
+      "min": 4,
+      "max": 5,
+      "severity": "moderate",
+      "interpretation": "4Ts 4-5: probabilidad intermedia.",
+      "action": "Suspender heparina, anticoagular con alternativa y pedir prueba."
+    },
+    {
+      "min": 6,
+      "max": 8,
+      "severity": "high",
+      "interpretation": "4Ts 6-8: probabilidad alta.",
+      "action": "Suspender heparina y anticoagular con alternativa mientras se confirma."
+    }
+  ]
+}

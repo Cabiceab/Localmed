@@ -25,12 +25,50 @@ from localmed.paths import repo_root
 PENDING = "Contenido pendiente de revisión médica. Borrador de apoyo, no es una orden ni un diagnóstico cerrado."
 
 
+def _merge_overlay(catalog: dict[str, Any], overlay: dict[str, Any]) -> None:
+    """Añade motivos nuevos y profundiza motivos existentes sin borrar el catálogo base."""
+    by_id = {item.get("id"): item for item in catalog.get("complaints") or []}
+    for item in overlay.get("complaints") or []:
+        complaint_id = item.get("id")
+        if not complaint_id or complaint_id in by_id or not item.get("differentials"):
+            continue
+        catalog.setdefault("complaints", []).append(item)
+        by_id[complaint_id] = item
+    for complaint_id, extra in (overlay.get("deepen") or {}).items():
+        target = by_id.get(complaint_id)
+        if not target:
+            continue
+        for key in ("differentials", "red_flags", "scales", "questions", "sources", "fields"):
+            def _marker(entry):
+                if isinstance(entry, dict):
+                    return entry.get("id") or entry.get("nombre") or str(entry)
+                return str(entry)
+
+            seen = {_marker(entry) for entry in target.get(key) or []}
+            for entry in extra.get(key) or []:
+                marker = _marker(entry)
+                if marker in seen:
+                    continue
+                target.setdefault(key, []).append(entry)
+                seen.add(marker)
+        management = target.setdefault("management", {})
+        for key, values in (extra.get("management") or {}).items():
+            bucket = management.setdefault(key, [])
+            for value in values or []:
+                if value not in bucket:
+                    bucket.append(value)
+
+
 @lru_cache(maxsize=1)
 def load_catalog() -> dict[str, Any]:
     path = repo_root() / "knowledge-base" / "clinical" / "chief_complaints.json"
     if not path.is_file():
         path = Path(__file__).resolve().parent / "clinical_data" / "chief_complaints.json"
     catalog = json.loads(path.read_text(encoding="utf-8"))
+    overlay_dir = repo_root() / "knowledge-base" / "clinical" / "overlays"
+    if overlay_dir.is_dir():
+        for overlay_path in sorted(overlay_dir.glob("*.json")):
+            _merge_overlay(catalog, json.loads(overlay_path.read_text(encoding="utf-8")))
     # Catálogos adicionales por especialidad. No reescriben el archivo compartido.
     folder = path.parent
     if folder.is_dir():
