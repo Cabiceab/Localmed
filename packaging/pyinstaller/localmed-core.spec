@@ -48,6 +48,7 @@ a = Analysis(
         "localmed.crypto",
         "localmed.learning",
         "localmed.ask",
+        "localmed.urgency",
         "localmed.model_manager",
         "localmed.cirugia_formulas",
         "localmed.clinical_nlp_pediatria",

@@ -8,6 +8,7 @@ archivo existente, porque puede tener anotaciones del médico.
 from __future__ import annotations
 
 import argparse
+import gc
 import re
 import sys
 from datetime import date
@@ -70,20 +71,33 @@ def question_rows(with_llm: bool) -> list[list]:
     questions = list(dict.fromkeys([q for q, _ in (*COVERED, *CONTENT, *REGRESSION)] + EXTRA))
     order = [name for name, _ in AREAS] + ["General"]
     questions.sort(key=lambda q: order.index(area(q)))
-    embedder, modules, llm = Embedder(), [*discover_modules(), ask.LIBRARY], None
-    if with_llm:
-        from localmed.llm import LocalGGUFLLM
+    embedder, modules, llm, found = Embedder(), [*discover_modules(), ask.LIBRARY], None, {}
+    for number, question in enumerate(questions, 1):
+        found[question] = ask.retrieve(question, modules, embedder)
+        print("búsqueda", number, len(questions), question, flush=True)
+    # El buscador se libera antes de cargar el modelo: juntos no caben en equipos con poca memoria.
+    del embedder
+    gc.collect()
+    retrieve, ask.retrieve = ask.retrieve, lambda question, *_: found[question]
 
-        llm = LocalGGUFLLM()
-        if not llm.start():
-            raise SystemExit(llm.last_error)
+    def run(question: str) -> tuple[list, dict]:
+        sources, done = [], {}
+        for event in ask.answer(question, modules, None, llm):
+            sources = event.get("sources", sources)
+            done = event if event["event"] == "done" else done
+        return sources, done
+
     rows = []
     try:
         for number, question in enumerate(questions, 1):
-            sources, done = [], {}
-            for event in ask.answer(question, modules, embedder, llm):
-                sources = event.get("sources", sources)
-                done = event if event["event"] == "done" else done
+            sources, done = run(question)
+            if with_llm and sources and not done.get("note") and done["mode"] != "modelo":  # le toca redactar al modelo
+                from localmed.llm import LocalGGUFLLM
+
+                llm = LocalGGUFLLM()
+                if not llm.start():
+                    raise SystemExit(llm.last_error)
+                sources, done = run(question)
             if not sources:
                 mode, shown = "Sin respuesta", ask.NOT_COVERED
             elif done["mode"] == "modelo":
@@ -97,6 +111,7 @@ def question_rows(with_llm: bool) -> list[list]:
             rows.append([number, "Alta" if area(question) != "General" else "Normal", area(question), question, mode, shown, first, listed])
             print(number, len(questions), question, mode, flush=True)
     finally:
+        ask.retrieve = retrieve
         if llm:
             llm.stop()
     return rows
