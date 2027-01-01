@@ -264,6 +264,20 @@ export async function askStream(question: string, onEvent: (event: any) => void)
   await readEvents(res, onEvent);
 }
 
+export async function chatStream(messages: { role: string; content: string }[], onEvent: (event: any) => void, signal: AbortSignal) {
+  const res = await fetch(`${API}/api/v1/chat`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Localmed-Token": token },
+    body: JSON.stringify({ messages }),
+    signal,
+  });
+  if (!res.ok) {
+    const body = await res.json().catch(() => null);
+    throw new Error(typeof body?.detail === "string" ? body.detail : "No se pudo consultar a la IA.");
+  }
+  await readEvents(res, onEvent);
+}
+
 async function readEvents(res: Response, onEvent: (event: any) => void) {
   if (!res.ok || !res.body) throw new Error(await res.text());
   const reader = res.body.getReader();

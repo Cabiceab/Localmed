@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import os
 import re
 import shutil
@@ -146,6 +147,18 @@ def free_port() -> int:
         return int(sock.getsockname()[1])
 
 
+def compute_args(gpu_available: bool) -> list[list[str]]:
+    """Opciones de cómputo por orden de preferencia: GPU dedicada si la hay y, si falla, procesador.
+
+    Con GPU, llama.cpp decide cuántas capas caben en la memoria de video libre.
+    """
+    layers = os.environ.get("LOCALMED_NGL")
+    if layers is not None:
+        return [["-ngl", layers]]
+    cpu = ["--device", "none"]
+    return [[], cpu] if gpu_available else [cpu]
+
+
 class LlamaServer:
     def __init__(self) -> None:
         self.proc: subprocess.Popen | None = None
@@ -170,7 +183,6 @@ class LlamaServer:
         if not self.model_path:
             self.last_error = "No se encontró un modelo GGUF en models/"
             return False
-        self.port = free_port()
         hardware = {}
         try:
             from localmed.hardware import detect_hardware
@@ -179,38 +191,42 @@ class LlamaServer:
         except Exception:
             hardware = {}
         threads = os.environ.get("LOCALMED_THREADS") or str(hardware.get("recommended_threads") or max(1, (os.cpu_count() or 2) - 0))
-        ngl = os.environ.get("LOCALMED_NGL")
-        if ngl is None:
-            ngl = str(hardware.get("recommended_gpu_layers") or 0)
-        cmd = [
+        base = [
             str(self.binary),
-            "-m", str(self.model_path),
+            "-m", str(Path(self.model_path).resolve()),  # El proceso arranca en otra carpeta.
             "--host", "127.0.0.1",
-            "--port", str(self.port),
             "-c", os.environ.get("LOCALMED_CTX", "4096"),
-            "-ngl", str(ngl),
             "-t", str(threads),
             "--jinja",
         ]
         if mmproj:
-            cmd.extend(["--mmproj", str(mmproj)])
+            base.extend(["--mmproj", str(mmproj)])
         if extra_args:
-            cmd.extend(extra_args)
-        try:
-            self.proc = subprocess.Popen(
-                cmd,
-                stdout=subprocess.PIPE,
-                stderr=subprocess.STDOUT,
-                cwd=str(self.binary.parent),
-            )
-        except OSError as exc:
-            self.last_error = str(exc)
-            return False
-        if not self._wait_ready(timeout=120):
-            self.last_error = "llama-server no respondió a tiempo"
+            base.extend(extra_args)
+        attempts = compute_args(bool(hardware.get("gpu_available")))
+        for number, compute in enumerate(attempts, 1):
+            self.port = free_port()
+            try:
+                self.proc = subprocess.Popen(
+                    [*base, "--port", str(self.port), *compute],
+                    # Sin PIPE: nadie lee esa salida y, al llenarse, el servidor se congela a mitad de una respuesta.
+                    stdin=subprocess.DEVNULL,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    cwd=str(self.binary.parent),
+                )
+            except OSError as exc:
+                self.last_error = str(exc)
+                self.port = None
+                return False
+            self.last_error = None
+            if self._wait_ready(timeout=120):
+                return True
+            self.last_error = self.last_error or "llama-server no respondió a tiempo"
             self.stop()
-            return False
-        return True
+            if number < len(attempts):
+                logging.getLogger("localmed").warning("El modelo no arrancó con la GPU; se usa el procesador.")
+        return False
 
     def _wait_ready(self, timeout: int) -> bool:
         deadline = time.time() + timeout
@@ -221,6 +237,7 @@ class LlamaServer:
                 return False
             try:
                 response = httpx.get(url, timeout=1.5)
+                # Mientras carga los pesos responde 503.
                 if response.status_code < 500:
                     return True
             except httpx.HTTPError:

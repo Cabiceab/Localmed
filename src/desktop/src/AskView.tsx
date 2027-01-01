@@ -56,7 +56,7 @@ export default function AskView() {
 
   return (
     <div className="card">
-      <h2>Pregúntele a Localmed</h2>
+      <h2>Buscar en guías</h2>
       <p className="muted">Responde con las guías, fichas de medicamentos y temas instalados en este equipo, sin internet. No escriba nombres ni documentos del paciente.</p>
       {engine && !engine.llm_ready && <p className="banner">{engine.llm_starting ? "El modelo local está arrancando. Mientras tanto verá los fragmentos encontrados." : "No hay un modelo local activo: verá los fragmentos encontrados, sin respuesta redactada. Descárguelo en Modelos locales."}</p>}
       {engine?.library === "preparando" && <p className="muted">Preparando la biblioteca general. Por ahora se busca solo en las especialidades.</p>}

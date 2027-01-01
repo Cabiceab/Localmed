@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { analyzeStream, api, bootstrap, downloadResponse, readCoreDiagnostics, retryCore } from "./api";
 import AskView from "./AskView";
+import ChatView from "./ChatView";
 import ConsultFlow from "./ConsultFlow";
 import ModelManager from "./ModelManager";
 import RadiologyErrorBoundary from "./RadiologyErrorBoundary";
 import RadiologyStation from "./RadiologyStation";
 
-type View = "license" | "home" | "case" | "radiology" | "settings" | "result" | "models" | "about" | "ask";
+type View = "license" | "home" | "case" | "radiology" | "settings" | "result" | "models" | "about" | "ask" | "chat";
 
 const emptyVitals = { bp_sys: null, bp_dia: null, hr: null, rr: null, spo2: null, temp: null, glucose: null, gcs: null };
 const vitalLabels: Record<string, string> = {
@@ -141,7 +142,8 @@ export default function App() {
         <h1>Localmed · apoyo clínico offline</h1>
         <nav>
           <button onClick={() => { setError(""); setView("home"); }}>Inicio</button>
-          <button onClick={() => { setError(""); setView("ask"); }}>Preguntar</button>
+          <button onClick={() => { setError(""); setView("chat"); }}>Consultar IA</button>
+          <button onClick={() => { setError(""); setView("ask"); }}>Buscar en guías</button>
           <button onClick={() => { setError(""); setView("models"); }}>Modelos locales</button>
           <button onClick={() => { setError(""); api.settings().then(setSettings); setView("settings"); }}>Ajustes</button>
           <button onClick={() => { setError(""); api.settings().then(setSettings); setView("settings"); }}>Fuentes</button>
@@ -222,6 +224,7 @@ export default function App() {
           />
         )}
         {view === "ask" && <AskView />}
+        {view !== "license" && <div hidden={view !== "chat"}><ChatView active={view === "chat"} onModels={() => setView("models")} /></div>}
         {view === "models" && <ModelManager onChanged={async () => { setHealth(await api.health()); }} onAbout={() => setView("about")} />}
         {view === "about" && <AboutView />}
         {view === "settings" && <SettingsView settings={settings} onRebuild={async () => { await api.rebuild(); setSettings(await api.settings()); }} />}

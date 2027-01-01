@@ -13,6 +13,7 @@ Prototipo de escritorio **100 % offline** de apoyo a la decisión clínica para 
 - Núcleo Python FastAPI con módulos cargados por manifiesto.
 - RAG local híbrido: BM25/FTS5 + embeddings semánticos `multilingual-e5-small` ONNX (`hybrid-semantic-onnx`); si el ONNX no está descargado, `lexical-fallback`.
 - LLM local GGUF vía `LocalGGUFLLM` (`llama-server` o `llama-cpp-python`). Sin pesos: **Modo demostración (sin modelo GGUF instalado)**.
+- **Consultar IA**: conversación directa con el modelo local, con alertas, pasos literales de las guías y cifras sin respaldo marcadas.
 - Gestor de modelos en la UI: catálogo por RAM, descarga con SHA-256, importación `.gguf` desde USB.
 - Historial clínico cifrado en reposo. Firma Authenticode / notarización Apple en CI cuando hay secretos.
 - Radiología: DICOM y PNG/JPG, calidad, desidentificación, vista previa, informe editable y firma.

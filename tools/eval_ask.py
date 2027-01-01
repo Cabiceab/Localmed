@@ -185,7 +185,11 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--llm", type=int, default=0)
     parser.add_argument("--verbose", action="store_true")
+    parser.add_argument("--part", default="1/1", help="medir solo una parte, para repartir el trabajo: 1/3, 2/3, 3/3")
     args = parser.parse_args()
+    part, parts = (int(n) for n in args.part.split("/"))
+    for group in (COVERED, CONTENT, REGRESSION, NOT_COVERED):
+        group[:] = group[part - 1 :: parts]
     sys.stdout.reconfigure(encoding="utf-8")
     modules = [*discover_modules(), ask.LIBRARY]
     embedder = Embedder()

@@ -240,8 +240,8 @@ def resolve_installed_path(model_id: str) -> Path | None:
         return None
     if entry.get("kind") == "embeddings":
         return embeddings_dir() if embeddings_installed() else None
-    path = models_dir() / entry["filename"]
-    return path if path.is_file() else None
+    # Igual que list_models: también en subcarpetas.
+    return next((path for path in installed_gguf_files() if path.name.lower() == entry["filename"].lower()), None)
 
 
 def activate_model(model_id: str) -> dict[str, Any]:

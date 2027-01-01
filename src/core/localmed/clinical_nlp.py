@@ -28,7 +28,7 @@ FINDING_LEXICON: dict[str, list[str]] = {
     "cambio_patron": ["cambio de patron", "cefalea nueva", "nunca habia tenido"],
     "aura": ["aura", "escotomas", "fotopsias"],
     "unilateral": ["unilateral", "hemicraneal", "un lado de la cabeza"],
-    "bilateral_opresiva": ["en banda", "opresiva", "casco", "tension"],
+    "bilateral_opresiva": ["en banda", "opresiva", "casco", "tensional", "cefalea de tension", "dolor de cabeza de tension", "tension en la cabeza", "tension en la frente", "tension en la nuca"],
     "dolor_toracico": ["dolor toracico", "dolor de pecho", "dolor precordial", "opresion toracica", "retroesternal", "dolor en el pecho"],
     "dolor_opresivo": ["opresivo", "opresion", "peso en el pecho", "aprieta"],
     "irradiacion_brazo": ["brazo izquierdo", "mandibula", "cuello", "irradiado"],

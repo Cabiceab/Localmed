@@ -9,7 +9,7 @@ import secrets
 import threading
 import uuid
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 import numpy as np
 
@@ -21,6 +21,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from localmed import ask as ask_engine
+from localmed import chat as chat_engine
 from localmed import learning, urgency
 from localmed.clinical_nlp import affirmed, canon
 from localmed.constants import API_PREFIX, APP_NAME
@@ -107,6 +108,15 @@ class ValidateBody(BaseModel):
 
 class AskBody(BaseModel):
     question: str = Field(min_length=3, max_length=600)
+
+
+class ChatMessage(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(min_length=1, max_length=8000)
+
+
+class ChatBody(BaseModel):
+    messages: list[ChatMessage] = Field(min_length=1, max_length=60)
 
 
 class LearningBody(BaseModel):
@@ -501,29 +511,54 @@ def create_app() -> FastAPI:
     @app.get(f"{API_PREFIX}/ask")
     def ask_status() -> dict[str, Any]:
         state = get_state()
-        return {"library": state.library_status, "llm_ready": not state.mock, "llm_starting": state.llama_starting}
+        return {"library": state.library_status, "llm_ready": not state.mock, "llm_starting": state.llama_starting,
+                "model": Path(state.llama.model_path).name if not state.mock and state.llama.model_path else None}
 
-    @app.post(f"{API_PREFIX}/ask")
-    def ask(body: AskBody) -> StreamingResponse:
-        state = get_state()
+    def searchable_modules(state: SettingsState) -> list[str]:
         modules = [module_id for module_id in state.modules if module_enabled(state.conn, module_id)]
         if not modules:
             raise HTTPException(402, "Licencia ausente o vencida")
         if state.library_status == "lista":
             modules.append(ask_engine.LIBRARY)
-        # Se registra que hubo una consulta, no su texto: puede traer datos del paciente.
-        audit(state.conn, "ask", "ask", None, {"model": not state.mock})
+        return modules
 
+    def event_stream(source: Any, failure: str) -> StreamingResponse:
         def events():
             try:
-                for event in ask_engine.answer(body.question.strip(), modules, state.embedder, None if state.mock else state.llama):
+                for event in source:
                     yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
             except Exception as exc:  # noqa: BLE001
-                logging.getLogger("localmed").error("Falló una pregunta libre: %s", type(exc).__name__)
+                logging.getLogger("localmed").error("%s: %s", failure, type(exc).__name__)
                 event = {"event": "error", "message": f"No se pudo responder: {type(exc).__name__}."}
                 yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
 
         return StreamingResponse(events(), media_type="text/event-stream")
+
+    @app.post(f"{API_PREFIX}/ask")
+    def ask(body: AskBody) -> StreamingResponse:
+        state = get_state()
+        modules = searchable_modules(state)
+        # Se registra que hubo una consulta, no su texto: puede traer datos del paciente.
+        audit(state.conn, "ask", "ask", None, {"model": not state.mock})
+        return event_stream(
+            ask_engine.answer(body.question.strip(), modules, state.embedder, None if state.mock else state.llama),
+            "Falló una pregunta libre",
+        )
+
+    @app.post(f"{API_PREFIX}/chat")
+    def chat(body: ChatBody) -> StreamingResponse:
+        state = get_state()
+        modules = searchable_modules(state)
+        messages = [{"role": m.role, "content": m.content} for m in body.messages]
+        last = messages[-1]
+        if last["role"] != "user" or not last["content"].strip():
+            raise HTTPException(422, "El último mensaje debe ser una pregunta")
+        if len(last["content"]) > 2000:
+            raise HTTPException(422, "La pregunta es demasiado larga: máximo 2000 caracteres")
+        if state.mock:
+            raise HTTPException(503, "El modelo local está arrancando" if state.llama_starting else "No hay un modelo local activo")
+        audit(state.conn, "chat", "ask", None, {"turns": len(messages)})
+        return event_stream(chat_engine.reply(messages, modules, state.embedder, state.llama), "Falló el chat con la IA")
 
     @app.get(f"{API_PREFIX}/learning")
     def learning_status() -> dict[str, Any]:

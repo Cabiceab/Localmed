@@ -83,3 +83,25 @@ Medido con tres grupos de frases escritas para esta prueba, sin validación méd
 - Que no aparezca una alerta no descarta una urgencia.
 
 Entrenar y medir: `python tools/train_urgency.py`. Solo medir: `python tools/train_urgency.py --check --final`.
+
+## Chat directo con la IA («Consultar IA», 2027-01-01)
+
+El modelo local siempre contesta y puede usar lo que sabe, también en tratamiento. Por eso el programa lo rodea de controles:
+
+- En preguntas de conducta muestra, junto a la respuesta, la sección de pasos completa de la guía, sin pasar por el modelo.
+- Marca con ⚠ las cifras con unidad que no están en las fuentes. No detecta una cifra real usada en el lugar equivocado.
+- Si el mensaje describe a un paciente, las reglas clínicas muestran sus alertas sin depender del modelo.
+- Avisa cuando ninguna fuente cubre la pregunta. La conversación no se guarda.
+
+`python tools/eval_chat.py` hace 12 preguntas y busca palabras esperadas y errores peligrosos. Llama 3.2 3B pasó entre 9 y 10 según la corrida,
+con instrucciones ajustadas viendo esas mismas preguntas: la cifra es optimista y no es una validación clínica. Las respuestas cambian
+de una vez a otra. En pruebas omitió la aspirina en un posible infarto, ofreció glucosa oral a un paciente inconsciente y se negó a contestar;
+se corrigió con guías nuevas y con los pasos literales, pero un modelo de 3B no tiene todo el conocimiento médico y seguirá cometiendo errores.
+
+Guías nuevas en borrador: gasometría, asma o EPOC, primeros pasos en síndrome coronario e hipoglucemia con inconsciencia. Solo se pudo leer
+completa la fuente de asma y EPOC; las demás se apoyan en resúmenes de búsqueda y omiten dosis y fórmulas no confirmadas. Revisarlas primero.
+
+Con GPU dedicada, Llama escribe 32 palabras parciales por segundo frente a 6,7 en procesador (GTX 1650 Ti, i5-10300H). Si la GPU falla, se usa el procesador.
+
+Detector de urgencias: con un cuarto grupo de frases nunca visto detectó 20 de 20 urgencias (las reglas solas, 12), con 3 falsas alarmas en 20
+consultas benignas. Después se reentrenó con el grupo 3. El grupo 4 no se usa para entrenar.
