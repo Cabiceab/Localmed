@@ -20,6 +20,8 @@ from fastapi.responses import FileResponse, JSONResponse, Response, StreamingRes
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from localmed import ask as ask_engine
+from localmed import learning, urgency
 from localmed.clinical_nlp import affirmed, canon
 from localmed.constants import API_PREFIX, APP_NAME
 from localmed.db import audit, connect, row_to_dict, utcnow
@@ -103,6 +105,14 @@ class ValidateBody(BaseModel):
     critical_communication_log: dict[str, Any] | None = None
 
 
+class AskBody(BaseModel):
+    question: str = Field(min_length=3, max_length=600)
+
+
+class LearningBody(BaseModel):
+    enabled: bool
+
+
 class CriticalCommunicationBody(BaseModel):
     notified_physician: str = ""
     channel: str = "telefono"
@@ -117,8 +127,9 @@ class SettingsState:
         self.token = os.environ.get("LOCALMED_API_TOKEN") or secrets.token_urlsafe(24)
         self.mock = os.environ.get("LOCALMED_MOCK_LLM", "").lower() in {"1", "true", "yes"}
         self.conn = connect()
+        learning.reload(self.conn)
         self.modules = discover_modules()
-        self.embedder = Embedder()
+        self.embedder = urgency.use(Embedder())
         self.llama = LocalGGUFLLM()
         self.vision = LlamaServer()
         self.llama_started = False
@@ -130,6 +141,8 @@ class SettingsState:
             except Exception:
                 pass
         self.orchestrator = Orchestrator(self.modules, self.llama, mock=True, vision_runtime=None)
+        self.library_status = "preparando"
+        threading.Thread(target=self._build_library, name="localmed-library", daemon=True).start()
         if not self.mock:
             # No bloquear /health ni /session: en un portátil con GGUF, llama-server
             # puede tardar más que el tiempo de espera de la interfaz (sobre todo
@@ -137,6 +150,15 @@ class SettingsState:
             self.llama_starting = True
             self.mock = True
             threading.Thread(target=self._boot_llm, name="localmed-llm-boot", daemon=True).start()
+
+    def _build_library(self) -> None:
+        """La biblioteca es grande: se indexa aparte para no demorar el arranque."""
+        self.library_status = "preparando"
+        try:
+            self.library_status = "lista" if ensure_index(ask_engine.LIBRARY, embedder=self.embedder)["chunk_count"] else "ausente"
+        except Exception:  # noqa: BLE001 - sin biblioteca, las preguntas usan las fuentes de cada especialidad.
+            logging.getLogger("localmed").exception("No se pudo indexar la biblioteca general")
+            self.library_status = "error"
 
     def _boot_llm(self) -> None:
         try:
@@ -177,12 +199,13 @@ class SettingsState:
         }
 
     def reload_embedder(self) -> None:
-        self.embedder = Embedder()
+        self.embedder = urgency.use(Embedder())
         for module_id in self.modules:
             try:
                 ensure_index(module_id, embedder=self.embedder)
             except Exception:
                 pass
+        self._build_library()
 
     def ensure_vision(self) -> bool:
         if self.vision_started and self.vision.base_url:
@@ -283,6 +306,7 @@ def create_app() -> FastAPI:
         state.llama.stop()
         state.vision.stop()
         state.conn.close()
+        learning.clear_memory()
 
     @app.get(f"{API_PREFIX}/health")
     def health() -> dict[str, Any]:
@@ -469,7 +493,54 @@ def create_app() -> FastAPI:
         )
         get_state().conn.commit()
         audit(get_state().conn, "case.validate", "case", case_id, {"physician": body.physician_name})
-        return {"id": case_id, "status": "validated", "edited": edited}
+        learned = learning.learn_safely(get_state().conn, case_id, row["module_id"], decrypt_json(row["input_json"]) or {})
+        if learned:
+            audit(get_state().conn, "learning.add", "case", case_id)
+        return {"id": case_id, "status": "validated", "edited": edited, "learned": learned}
+
+    @app.get(f"{API_PREFIX}/ask")
+    def ask_status() -> dict[str, Any]:
+        state = get_state()
+        return {"library": state.library_status, "llm_ready": not state.mock, "llm_starting": state.llama_starting}
+
+    @app.post(f"{API_PREFIX}/ask")
+    def ask(body: AskBody) -> StreamingResponse:
+        state = get_state()
+        modules = [module_id for module_id in state.modules if module_enabled(state.conn, module_id)]
+        if not modules:
+            raise HTTPException(402, "Licencia ausente o vencida")
+        if state.library_status == "lista":
+            modules.append(ask_engine.LIBRARY)
+        # Se registra que hubo una consulta, no su texto: puede traer datos del paciente.
+        audit(state.conn, "ask", "ask", None, {"model": not state.mock})
+
+        def events():
+            try:
+                for event in ask_engine.answer(body.question.strip(), modules, state.embedder, None if state.mock else state.llama):
+                    yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
+            except Exception as exc:  # noqa: BLE001
+                logging.getLogger("localmed").error("Falló una pregunta libre: %s", type(exc).__name__)
+                event = {"event": "error", "message": f"No se pudo responder: {type(exc).__name__}."}
+                yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
+
+        return StreamingResponse(events(), media_type="text/event-stream")
+
+    @app.get(f"{API_PREFIX}/learning")
+    def learning_status() -> dict[str, Any]:
+        return learning.status(get_state().conn)
+
+    @app.put(f"{API_PREFIX}/learning")
+    def learning_toggle(body: LearningBody) -> dict[str, Any]:
+        learning.set_enabled(get_state().conn, body.enabled)
+        audit(get_state().conn, "learning.toggle", "settings", None, {"enabled": body.enabled})
+        return learning.status(get_state().conn)
+
+    @app.delete(f"{API_PREFIX}/learning/{{case_id}}")
+    def learning_forget(case_id: str) -> dict[str, Any]:
+        if not learning.forget(get_state().conn, case_id):
+            raise HTTPException(404, "Ese aprendizaje ya no existe")
+        audit(get_state().conn, "learning.forget", "case", case_id)
+        return learning.status(get_state().conn)
 
     @app.post(f"{API_PREFIX}/cases/{{case_id}}/export")
     def export_case(case_id: str, body: ExportBody) -> FileResponse:
@@ -534,7 +605,11 @@ def create_app() -> FastAPI:
                 })
         items.extend(_catalog_sources("medicina-interna", sources_dir() / "medicina-interna" / "catalogo-fuentes-y-licencias.md"))
         items.extend(_catalog_sources("pediatria", sources_dir() / "pediatria" / "catalogo-fuentes-y-licencias.md"))
+        library_path = sources_dir() / ask_engine.LIBRARY / "sources.json"
+        library = json.loads(library_path.read_text(encoding="utf-8")).get("sources") or [] if library_path.is_file() else []
         return {
+            "library": library,
+            "library_note": "Biblioteca general: cortesía de MedlinePlus de la National Library of Medicine; fichas de medicamentos de openFDA (CC0), no validadas para uso clínico por la FDA; guías con licencia CC BY, extractadas y divididas en fragmentos.",
             "attribution_note": "Las fuentes de Cirugía General incluidas en el RAG son CC BY 4.0 (y una CC BY 2.0 según el especialista) y requieren atribución. Radiología, Medicina Interna, Pediatría y Ginecología y Obstetricia usan síntesis originales; los catálogos indican qué fuentes son solo referencia.",
             "sources": items,
         }
@@ -1311,7 +1386,9 @@ def create_app() -> FastAPI:
     async def security_unlock(request: Request) -> dict[str, Any]:
         body = await request.json()
         try:
-            return unlock_with_passphrase(str(body.get("passphrase") or ""))
+            status = unlock_with_passphrase(str(body.get("passphrase") or ""))
+            learning.reload(get_state().conn)
+            return status
         except CryptoError as exc:
             raise HTTPException(400, str(exc)) from exc
 

@@ -1322,6 +1322,21 @@
               "finding": "hemoptisis",
               "weight": 1.4,
               "reason": "Hemoptisis"
+            },
+            {
+              "finding": "inicio_subito",
+              "weight": 1.4,
+              "reason": "Inicio súbito"
+            },
+            {
+              "finding": "cirugia_reciente",
+              "weight": 2.2,
+              "reason": "Cirugía reciente"
+            },
+            {
+              "finding": "pierna_hinchada_unilateral",
+              "weight": 2.2,
+              "reason": "Hinchazón de una pierna"
             }
           ],
           "against": [],
@@ -1343,6 +1358,16 @@
               "finding": "murmullo_abolido",
               "weight": 2.4,
               "reason": "Silencio auscultatorio"
+            },
+            {
+              "finding": "inicio_subito",
+              "weight": 1.6,
+              "reason": "Inicio súbito"
+            },
+            {
+              "finding": "dolor_toracico",
+              "weight": 1.0,
+              "reason": "Dolor torácico"
             }
           ],
           "against": [],

@@ -62,6 +62,12 @@ CREATE TABLE IF NOT EXISTS settings (
   key TEXT PRIMARY KEY,
   value TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS learned_motives (
+  case_id TEXT PRIMARY KEY,
+  module_id TEXT NOT NULL,
+  data_json TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS study_annotations (
   id TEXT PRIMARY KEY,
   study_id TEXT NOT NULL,

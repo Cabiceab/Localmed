@@ -69,7 +69,7 @@ Dar líquidos adicionales (SRO tras cada deposición, líquidos caseros apropiad
 
 ## 5. Plan B: alguna deshidratación (SRO en servicio de salud)
 
-SRO durante 4 horas según peso (o edad si no se conoce el peso). Dar con cucharita cada 1–2 minutos en menores de 2 años; si vomita, esperar 10 minutos y reiniciar más despacio. Reevaluar a las 4 horas y reclasificar. Si aparece deshidratación grave, pasar a Plan C.
+SRO durante 4 horas según peso: cerca de 75 mL/kg en total (use la edad solo si no se conoce el peso). Dar con cucharita cada 1–2 minutos en menores de 2 años; si vomita, esperar 10 minutos y reiniciar más despacio. Reevaluar a las 4 horas y reclasificar. Si aparece deshidratación grave, pasar a Plan C.
 
 ## 6. Plan C: deshidratación grave
 

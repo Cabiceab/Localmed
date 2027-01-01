@@ -46,6 +46,8 @@ a = Analysis(
         "localmed.vision_onnx",
         "localmed.catalog",
         "localmed.crypto",
+        "localmed.learning",
+        "localmed.ask",
         "localmed.model_manager",
         "localmed.cirugia_formulas",
         "localmed.clinical_nlp_pediatria",

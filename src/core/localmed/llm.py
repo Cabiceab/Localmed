@@ -438,6 +438,12 @@ class LocalGGUFLLM:
              temperature: float = 0.2, max_tokens: int = 1800) -> str:
         return self.runtime.chat(messages, schema=schema, temperature=temperature, max_tokens=max_tokens)
 
+    def stream_chat(self, messages: list[dict[str, Any]], temperature: float = 0.2, max_tokens: int = 1800) -> Iterator[str]:
+        if isinstance(self.runtime, LlamaServer):
+            yield from self.runtime.stream_chat(messages, temperature=temperature, max_tokens=max_tokens)
+        else:
+            yield self.runtime.chat(messages, temperature=temperature, max_tokens=max_tokens)
+
     def chat_vision(self, prompt: str, image_paths: list[Path], schema: dict[str, Any] | None = None,
                     max_tokens: int = 1800) -> str:
         if isinstance(self.runtime, LlamaServer):

@@ -1,0 +1,253 @@
+{
+ "_nota": "Expresiones comunes de pacientes y familiares. Patrones: + une ideas, / alternativas, * cualquier terminación. Sin validación médica.",
+ "fiebre": [
+  "hirviendo+cuerpo/frente/niño",
+  "prendido/prendida+fiebre"
+ ],
+ "angioedema": [
+  "hinch*/inflam*+labio/lengua",
+  "garganta+cierra/cerr*/cerrando"
+ ],
+ "disnea": [
+  "cierra/cerr*/cerrando+pecho/garganta",
+  "no+alcanza/llega/entra+aire",
+  "ahog*",
+  "asfixi*",
+  "cuesta/trabajo/dificil/duro+respirar/respiracion",
+  "respira*+mal/corto/agitad*",
+  "no+pasa/entra+aire",
+  "aire+entra+no"
+ ],
+ "tiraje": [
+  "hunde*/hundid*/hundiend*+costilla/pecho/pechito",
+  "marca*+costilla"
+ ],
+ "diaforesis": [
+  "sudo",
+  "sudando",
+  "sudado",
+  "sudada",
+  "sudoros*",
+  "suda",
+  "sudor"
+ ],
+ "dolor_mandibula": [
+  "dolor/duele+quijada"
+ ],
+ "irradiacion_brazo": [
+  "pecho/peso+brazo/mandibula/quijada+duerm*/corre/va/baja/pasa/dolor/duele",
+  "duerm*/adormec*+brazo+izquierdo"
+ ],
+ "asimetria_facial": [
+  "boca/cara+torcid*/torcio/torci*/chuec*/desvi*/caid*",
+  "cara/boca+fue+lado"
+ ],
+ "brazo_sin_fuerza": [
+  "no+levantar/mover/alzar/mueve/levanta/levanto/muevo+brazo/mano",
+  "fuerza+brazo/mano+no/sin/perdi/perdio"
+ ],
+ "deficit_focal": [
+  "mitad/lado+cuerpo+duerm*/dormid*/adormec*/debil*/fuerza/mueve/muevo",
+  "fuerza/debil*/dormid*/adormecid*/duerm*+brazo/mano+pierna/cara/boca+derech*/izquierd*/lado/mismo",
+  "no/sin+mover/mueve+medio/mitad+cuerpo",
+  "paraliz*+lado/mitad/medio/brazo/pierna"
+ ],
+ "disartria": [
+  "habla/hablar/hablando/hablo/palabras+enredad*/trabad*/arrastr*/raro",
+  "no+salen/salir+palabras",
+  "no+entiende/entendia/entendiamos+habla/decia/dice/hablaba",
+  "no+puede/podia+hablar"
+ ],
+ "inicio_thunderclap": [
+  "peor+dolor+cabeza",
+  "dolor+cabeza+explo*/estall*+repente/golpe"
+ ],
+ "rigidez_nuca": [
+  "no+doblar/mover/agachar+cuello/nuca",
+  "cuello/nuca+rigido/duro/dura"
+ ],
+ "anestesia_silla": [
+  "duerm*/dormid*/adormec*+nalga/entrepierna/genital/genitales",
+  "no+siento/siente+baño/orinar/orina/evacuar"
+ ],
+ "incontinencia": [
+  "orina/heces/pipi/chichi+escap*/encima/sola/sale",
+  "no+controlo/controla/aguanto/aguanta+orina/heces/esfinter"
+ ],
+ "perdida_vision_h": [
+  "veo/ve/vi+negro/negra/oscuro/nada+ojo/repente",
+  "no+ve/veo/ver+repente"
+ ],
+ "alteracion_conciencia": [
+  "confundid*",
+  "desorientad*",
+  "adormilad*",
+  "somnolient*",
+  "incoherencia",
+  "no+reconoce+familia/gente/nadie/hijo/hija/casa",
+  "no+despierta/reacciona",
+  "dormid*+responde/despierta+no",
+  "habla*/dice+disparates/incoherencias/bobadas"
+ ],
+ "no_gases": [
+  "no+botar/expulsar/eliminar/botado/expulsado/tirar+gas/gases/pedos/flatos"
+ ],
+ "llanto_sin_lagrimas": [
+  "llora*/llanto+sin/no+lagrima"
+ ],
+ "oliguria": [
+  "orina poquito",
+  "orina muy poquito",
+  "orinando poco",
+  "no ha orinado",
+  "no he orinado",
+  "no moja pañal",
+  "no ha mojado pañal",
+  "pañales secos",
+  "lleva sin orinar",
+  "casi no orina"
+ ],
+ "exposicion_co": [
+  "gas/estufa/carbon/leña+olor/fuga/encerrad*/prendid*/escape"
+ ],
+ "estridor": [
+  "ruido/ronquido+respirar/respira/aire+perro/ronco/ronca/agudo/chillido"
+ ],
+ "tos_perruna": [
+  "tos/tose/ruido/ladr*+perro/foca"
+ ],
+ "petequias": [
+  "mancha/punto/puntico/pepa+morada/morado",
+  "no+desaparec*/blanque*+apret*/presion*/estir*/oprim*"
+ ],
+ "cianosis": [
+  "puso/pone/ponia/puse+azul/azulito/azulita"
+ ],
+ "convulsion": [
+  "convulsion*",
+  "le dio ataque",
+  "ojos+blanco+tiembl*/rigido/sacud*",
+  "sacud*+desmay*/inconsciente/espuma"
+ ],
+ "movimientos_disminuidos": [
+  "no/poco/menos+siento/siente/mueve/mover/moverse/movido/patea+infante",
+  "infante+quiet*"
+ ],
+ "atraso_menstrual": [
+  "retraso/atraso+regla/periodo/menstruacion/semana/dia/mes",
+  "no+baja/bajado/viene/venido/llega/llegado+regla/periodo/menstruacion",
+  "no+baja/bajado/llega+mes/semana"
+ ],
+ "sangrado_vaginal": [
+  "mancho",
+  "manchando",
+  "manchado de sangre",
+  "sangr*+vagina/abajo/relaciones/parto"
+ ],
+ "sangrado_abundante": [
+  "sangr*+mucho/mucha/muchisimo/muchisima/chorros/parar/para",
+  "empap*+toalla/toallas/cama/sabana"
+ ],
+ "sangrado_posparto": [
+  "sangr*+parto/cesarea+despues/hace/ayer"
+ ],
+ "dolor_pelvico": [
+  "dolor/duele+abajo+lado/vientre/barriga/ovario",
+  "dolor/duele+bajito",
+  "dolor/duele+ovario"
+ ],
+ "cirugia_reciente": [
+  "operaron/operacion/operado/operada/cirugia/opere+hace/semana/dias/mes/ayer"
+ ],
+ "equimosis": [
+  "morado/morada/moreton/cardenal+muslo/brazo/pierna/espalda/cara/nalga/nalgas/costilla/oreja"
+ ],
+ "mecanismo_no_explicado": [
+  "no+sabe*/explica*+paso/hizo/golpe*/como"
+ ],
+ "necrosante_h": [
+  "piel/herida/pierna/brazo+morada/morado/negra/negro+ampolla/ampollas",
+  "dolor desproporcionado",
+  "piel/herida+morada/negra/negro+horrible/olor/huele"
+ ],
+ "rechazo_marcha": [
+  "no+apoya/apoyar/camina/caminar/pisar/pararse+pierna/pie/quiere/puede"
+ ],
+ "posparto_h": [
+  "posparto",
+  "puerperio",
+  "tuve/tuvo/nacio+infante",
+  "parto/cesarea+hace/ayer/despues",
+  "pari/pario",
+  "di/dio luz"
+ ],
+ "dolor_opresivo": [
+  "elefante/aplast*/pisa*/apriet*/apreta*/ladrillo+pecho"
+ ],
+ "dolor_toracico": [
+  "peso/presion/opresion/apriet*/apreta*/elefante/aplast*+pecho"
+ ],
+ "melena": [
+  "cuerpo+negro/negra"
+ ],
+ "rigidez_abdominal": [
+  "barriga/estomago/abdomen+tabla/rigido"
+ ],
+ "palpitaciones": [
+  "corazon+mil/acelerad*/rapido/desboc*/brinca*/salta*"
+ ],
+ "embarazo_h": [
+  "embarazada",
+  "estoy en embarazo",
+  "gestante",
+  "semanas de embarazo",
+  "semanas de gestacion",
+  "meses de embarazo"
+ ],
+ "ideacion_suicida": [
+  "no+vale/sentido+vivir/vida",
+  "no+quiero/quiere+vivir",
+  "mejor+muerto/muerta/morir/morirme",
+  "acabar/quitar*/terminar+vida",
+  "regale/regalo/regalando+cosas",
+  "quiero/quiere+morir*/matar*",
+  "no+quiero/quiere+seguir+viviendo"
+ ],
+ "ortopnea": [
+  "acuesto/acostado/acostada/acostar*+aire/ahog*/respir*"
+ ],
+ "espuma_rosada_h": [
+  "tos*/escup*+espuma"
+ ],
+ "hemoptisis": [
+  "escup*/tos*+sangre"
+ ],
+ "golpe_cabeza_h": [
+  "golpe*+cabeza"
+ ],
+ "caida_reciente": [
+  "se cayo",
+  "me cai"
+ ],
+ "ingesta_grave_h": [
+  "tome/tomo/trago/trague+frasco/veneno/insecticida/limpido/cloro/blanqueador/gasolina/soda/raton/ratas/herbicida/matamaleza",
+  "tome/tomo+muchas/monton/todas+pastilla/pepa/tableta"
+ ],
+ "corriente_h": [
+  "corrientazo",
+  "corriente+cogio/paso/dio",
+  "electrocut*",
+  "descarga electrica"
+ ],
+ "fontanela_hundida_h": [
+  "mollera/fontanela+hundid*"
+ ],
+ "hematuria_coagulos_h": [
+  "orin*+coagulo",
+  "orin*+pura+sangre"
+ ],
+ "liquido_verde_h": [
+  "liquido/fuente+verde/verdoso",
+  "meconio"
+ ]
+}

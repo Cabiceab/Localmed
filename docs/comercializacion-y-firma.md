@@ -88,7 +88,7 @@ La verificación de licencia es local (Ed25519). El instalador firmado y la lice
 - El historial de consultas se cifra en reposo (Fernet). Por defecto la clave vive en el llavero del sistema o en un archivo local con permisos restringidos. En Ajustes se puede añadir una frase de cifrado.
 - No envíe bases `localmed.db` de pacientes a soporte sin un procedimiento de desidentificación.
 - Solo se recomiendan modelos con `commercial_ok`. Qwen2.5 3B es **solo evaluación / no comercial** (Qwen RESEARCH LICENSE AGREEMENT). Qwen2.5 72B no se ofrece.
-- En equipos de ~8 GB el modelo recomendado es **Localmed Consultorio** (Llama 3.2 3B). Hay que mostrar **Built with Llama** y conservar la Llama 3.2 Community License. Detalle: [licencias-modelos.md](licencias-modelos.md).
+- En equipos de ~8 GB el modelo recomendado es **Localmed Ligero** (Qwen2.5 1.5B). Localmed Consultorio (Llama 3.2 3B) queda como opcional; si se usa, hay que mostrar **Built with Llama** y conservar la Llama 3.2 Community License. Detalle: [licencias-modelos.md](licencias-modelos.md).
 
 ## 5. Lista de comprobación de release
 

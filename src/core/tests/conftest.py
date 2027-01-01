@@ -13,6 +13,7 @@ sys.path.insert(0, str(CORE))
 
 os.environ["LOCALMED_ROOT"] = str(ROOT)
 os.environ["LOCALMED_MOCK_LLM"] = "1"
+os.environ["LOCALMED_EMBEDDER"] = "hashed"
 os.environ.setdefault("LOCALMED_DATA", str(ROOT / "data" / f"test-run-{os.environ.get('PYTEST_XDIST_WORKER', 'main')}"))
 
 
@@ -22,13 +23,16 @@ def repo_root() -> Path:
 
 
 @pytest.fixture()
-def client(tmp_path, monkeypatch):
+def client(request, tmp_path, monkeypatch):
     monkeypatch.setenv("LOCALMED_DATA", str(tmp_path / "data"))
     monkeypatch.setenv("LOCALMED_MOCK_LLM", "1")
     monkeypatch.setenv("LOCALMED_ROOT", str(ROOT))
     from localmed import api as api_mod
 
     api_mod.STATE = None
+    if "library" not in request.fixturenames:
+        # Indexar los miles de fragmentos en cada prueba la haría lentísima; ver test_ask.library.
+        monkeypatch.setattr(api_mod.SettingsState, "_build_library", lambda self: None)
     from localmed.crypto import reset_runtime_key
 
     reset_runtime_key()

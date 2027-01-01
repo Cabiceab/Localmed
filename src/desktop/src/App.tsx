@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { analyzeStream, api, bootstrap, downloadResponse, readCoreDiagnostics, retryCore } from "./api";
+import AskView from "./AskView";
 import ConsultFlow from "./ConsultFlow";
 import ModelManager from "./ModelManager";
 import RadiologyErrorBoundary from "./RadiologyErrorBoundary";
 import RadiologyStation from "./RadiologyStation";
 
-type View = "license" | "home" | "case" | "radiology" | "settings" | "result" | "models" | "about";
+type View = "license" | "home" | "case" | "radiology" | "settings" | "result" | "models" | "about" | "ask";
 
 const emptyVitals = { bp_sys: null, bp_dia: null, hr: null, rr: null, spo2: null, temp: null, glucose: null, gcs: null };
 const vitalLabels: Record<string, string> = {
@@ -140,6 +141,7 @@ export default function App() {
         <h1>Localmed · apoyo clínico offline</h1>
         <nav>
           <button onClick={() => { setError(""); setView("home"); }}>Inicio</button>
+          <button onClick={() => { setError(""); setView("ask"); }}>Preguntar</button>
           <button onClick={() => { setError(""); setView("models"); }}>Modelos locales</button>
           <button onClick={() => { setError(""); api.settings().then(setSettings); setView("settings"); }}>Ajustes</button>
           <button onClick={() => { setError(""); api.settings().then(setSettings); setView("settings"); }}>Fuentes</button>
@@ -219,6 +221,7 @@ export default function App() {
             onBack={() => { refresh(); setView("home"); }}
           />
         )}
+        {view === "ask" && <AskView />}
         {view === "models" && <ModelManager onChanged={async () => { setHealth(await api.health()); }} onAbout={() => setView("about")} />}
         {view === "about" && <AboutView />}
         {view === "settings" && <SettingsView settings={settings} onRebuild={async () => { await api.rebuild(); setSettings(await api.settings()); }} />}
@@ -535,6 +538,30 @@ function PassphraseBox() {
   );
 }
 
+function LearningBox() {
+  const [data, setData] = useState<any>(null);
+  const [msg, setMsg] = useState("");
+  const run = (call: Promise<any>) => call.then((d) => { setData(d); setMsg(""); }).catch((err) => setMsg(String(err)));
+  useEffect(() => { run(api.learning()); }, []);
+  return (
+    <div className="scale-card">
+      <strong>Aprendizaje en este equipo</strong>
+      <p className="muted">Cuando usted elige el motivo en la lista y firma el caso, Localmed recuerda cómo estaba escrito. Con {data?.min_cases ?? 2} casos que coincidan, lo propone solo. Queda cifrado aquí y no se envía a nadie.</p>
+      {data && <label><input type="checkbox" checked={data.enabled} onChange={(e) => run(api.setLearning(e.target.checked))} /> Aprender de los casos firmados</label>}
+      {data?.items.length === 0 && <p>Aún no ha aprendido nada.</p>}
+      {data?.items.length > 0 && <ul>
+        {data.items.map((item: any) => (
+          <li key={item.case_id}>
+            «{item.phrase}» → {item.label} · {item.active ? "en uso" : "sin usar todavía"}{" "}
+            <button className="secondary" onClick={() => run(api.forgetLearning(item.case_id))}>Olvidar</button>
+          </li>
+        ))}
+      </ul>}
+      {msg && <p>{msg}</p>}
+    </div>
+  );
+}
+
 function SettingsView({ settings, onRebuild }: any) {
   const [sources, setSources] = useState<any>(null);
   useEffect(() => { api.sources().then(setSources).catch(() => setSources({ sources: [] })); }, []);
@@ -549,6 +576,7 @@ function SettingsView({ settings, onRebuild }: any) {
       <p>Embeddings: {settings.embedding_backend} · RAG {settings.retrieval_mode || "lexical-fallback"}</p>
       <p>Cifrado en reposo: {settings.encryption?.enabled ? `activo (${settings.encryption.backend})` : "inactivo"}</p>
       <PassphraseBox />
+      <LearningBox />
       <p>Visión: {settings.vision_ready ? `activa · ${settings.vision_model}` : (settings.vision_model || "no hay modelo de visión; Radiología no lee píxeles y lo declara")}</p>
       {settings.vision_error && <p className="muted">Visión: {settings.vision_error}</p>}
       <p>Hardware: {settings.hardware?.os} · RAM {settings.hardware?.ram_gb} GB · CPU {settings.hardware?.cpu_count} · {settings.hardware?.gpu}</p>
@@ -561,6 +589,17 @@ function SettingsView({ settings, onRebuild }: any) {
           <li key={`${src.module}-${src.source_id}`}>{src.module}: {src.title} · {src.license} · {src.source_id}</li>
         ))}
       </ul>
+      {sources?.library?.length > 0 && <>
+        <p className="muted">{sources.library_note}</p>
+        <details>
+          <summary>Ver las {sources.library.length} fuentes de la biblioteca general</summary>
+          <ul>
+            {sources.library.map((src: any) => (
+              <li key={src.source_id}>{src.authors ? `${src.authors} ` : ""}{src.title}. {src.organization_or_journal}{src.year ? `, ${src.year}` : ""} · {src.license_url || src.license} · {src.url}</li>
+            ))}
+          </ul>
+        </details>
+      </>}
     </div>
   );
 }

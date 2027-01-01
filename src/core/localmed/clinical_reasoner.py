@@ -24,6 +24,7 @@ from localmed.clinical_nlp import (
     present,
     vital,
 )
+from localmed import learning, urgency
 from localmed.paths import repo_root
 
 PENDING = "Contenido pendiente de revisión médica. Borrador de apoyo, no es una orden ni un diagnóstico cerrado."
@@ -195,10 +196,11 @@ def detect_complaints(case: dict[str, Any], module_id: str | None = None) -> lis
     years, days = age_years(case), age_days(case)
     neonate = days is not None and days <= 28
     child = (years is not None and years < 18) or neonate or module_id == "pediatria"
-    if not _named_in_chief(case, [item for item in own if _age_allows(item, neonate, child)]):
+    named = _named_in_chief(case, [item for item in own if _age_allows(item, neonate, child)])
+    if not named:
         elsewhere = _detect(case, module_id, others)[:2]
         if _named_in_chief(case, elsewhere):
-            found = elsewhere
+            found, named = elsewhere, True
         else:
             by_findings = _detect_by_findings(case, module_id, 5 if found else 3)
             found = by_findings or found or elsewhere
@@ -211,6 +213,16 @@ def detect_complaints(case: dict[str, Any], module_id: str | None = None) -> lis
         match = next((item for item in [*own, *others] if item.get("id") == complaint_id), None)
         if match and len(found) < 4:
             found = [*found, match]
+    # Lo aprendido de casos firmados va primero solo si el catálogo no reconoció el motivo
+    # escrito; si lo reconoció, se agrega al final. Nunca quita un motivo ya detectado.
+    learned_id = learning.suggest(case, module_id)
+    learned = next((item for item in [*own, *others] if item.get("id") == learned_id), None) if learned_id else None
+    if learned and _age_allows(learned, neonate, child) and not _wrong_sex(learned, case):
+        rest = [item for item in found if item.get("id") != learned_id]
+        if not named:
+            found = [{**learned, "learned": True}, *rest]
+        elif len(rest) == len(found):
+            found = [*found, {**learned, "learned": True}]
     return [item if _in_module(item, module_id) else {**item, "from_other_module": True} for item in found]
 
 
@@ -222,6 +234,9 @@ SIGNATURE_COMPLAINT = {
     "siempre_ofidismo": "accidente_ofidico",
     "violencia_sexual_h": "violencia_sexual",
     "perdida_vision_h": "perdida_vision",
+    "angioedema": "anafilaxia",
+    "necrosante_h": "celulitis",
+    "utero_duro_h": "sangrado_embarazo",
     "ingesta_toxica": "intoxicacion",
 }
 
@@ -241,14 +256,22 @@ def _named_in_chief(case: dict[str, Any], items: list[dict[str, Any]]) -> bool:
     return any(affirmed(chief, synonym) for item in items for synonym in item.get("synonyms") or [])
 
 
+def _wrong_sex(item: dict[str, Any], case: dict[str, Any]) -> bool:
+    return (item.get("modules") or []) == ["ginecologia_obstetricia"] and str(case.get("sex") or "F").upper() == "M"
+
+
 def _age_allows(item: dict[str, Any], neonate: bool, child: bool) -> bool:
     gate = AGE_GATED.get(item.get("id"), item.get("age_gate"))
     return not ((gate == "neonate" and not neonate) or (gate == "child" and not child) or (gate == "adult" and child))
 
 
+_CONTEXT_ONLY = {"inicio_subito", "inicio_subito_escroto", "dolor_subito", "embarazo", "embarazo_h", "nino", "neonato", "mujer", "diaforesis", "posparto_h", "insulina", "babeo", "sialorrea", "sangrado_abundante"}
+
+
 def _detect_by_findings(case: dict[str, Any], module_id: str | None, minimum: float = 4) -> list[dict[str, Any]]:
     """Último recurso: el motivo cuyos diferenciales explican mejor los hallazgos presentes."""
-    findings = {key for key, value in case_findings(case).items() if value == "presente"}
+    # "De repente", "embarazo" o "sudo" describen el contexto, no el motivo: un control prenatal no es una cefalea.
+    findings = {key for key, value in case_findings(case).items() if value == "presente"} - _CONTEXT_ONLY
     if not findings:
         return []
     years, days = age_years(case), age_days(case)
@@ -258,7 +281,7 @@ def _detect_by_findings(case: dict[str, Any], module_id: str | None, minimum: fl
     for item in _complaints():
         if (item.get("modules") or []) == ["radiologia"] != [module_id] or not _age_allows(item, neonate, child):
             continue
-        if (item.get("modules") or []) == ["ginecologia_obstetricia"] and str(case.get("sex") or "F").upper() == "M":
+        if _wrong_sex(item, case):
             continue
         score = max(
             (sum(float(rule.get("weight") or 1) for rule in diff.get("supports") or [] if rule.get("finding") in findings)
@@ -517,10 +540,49 @@ GLOBAL_FLAGS: list[tuple[str, str, tuple[tuple[str, ...], ...], str]] = [
     ("RF-G-ABDOMEN-EMBARAZO", "Útero tenso con sangrado: posible desprendimiento de placenta", (("utero_duro_h",),),
      "Emergencia obstétrica: monitoría fetal, accesos venosos y obstetricia inmediata."),
     ("RF-G-SCA", "Posible síndrome coronario agudo",
-     (("dolor_toracico", "diaforesis"), ("dolor_toracico", "irradiacion_brazo"), ("epigastralgia", "diaforesis"), ("pirosis", "diaforesis")),
+     (("dolor_toracico", "diaforesis"), ("dolor_toracico", "irradiacion_brazo"), ("epigastralgia", "diaforesis"), ("pirosis", "diaforesis"),
+      ("dolor_mandibula", "diaforesis"), ("dolor_mandibula", "disnea"), ("dolor_mandibula", "dolor_toracico")),
      "Tome ECG en los primeros 10 minutos."),
-    ("RF-G-ACV", "Posible ataque cerebrovascular", (("deficit_focal",), ("disartria",), ("asimetria_facial", "deficit_focal")),
+    ("RF-G-ACV", "Posible ataque cerebrovascular", (("deficit_focal",), ("disartria",), ("asimetria_facial", "brazo_sin_fuerza"), ("brazo_sin_fuerza", "cefalea")),
      "Registre la última hora en que se vio bien, mida glucometría y active la ruta de ACV."),
+    ("RF-G-TORAX", "Dolor torácico con dificultad para respirar", (("dolor_toracico", "disnea"),),
+     "Mida SpO2 y signos vitales y tome ECG; descarte síndrome coronario, embolia pulmonar y neumotórax."),
+    ("RF-G-DISNEA-SUBITA", "Dificultad para respirar de inicio súbito", (("disnea", "inicio_subito"), ("disnea", "dolor_subito")),
+     "Mida SpO2 y ausculte ya; descarte embolia pulmonar, neumotórax, anafilaxia y cuerpo extraño."),
+    ("RF-G-ATRAGANTAMIENTO", "Posible cuerpo extraño en la vía aérea",
+     (("atragantamiento_h", "cianosis"), ("atragantamiento_h", "sincope"), ("atragantamiento_h", "disnea"), ("atragantamiento_h", "estridor")),
+     "Si no puede toser, hablar o llorar, inicie maniobras de desobstrucción. Valoración urgente aunque haya mejorado."),
+    ("RF-G-DESHIDRATACION", "Posible deshidratación importante",
+     (("llanto_sin_lagrimas", "diarrea"), ("llanto_sin_lagrimas", "vomito"), ("llanto_sin_lagrimas", "oliguria"), ("oliguria", "diarrea"),
+      ("oliguria", "vomito"), ("ojos_hundidos", "diarrea"), ("ojos_hundidos", "vomito")),
+     "Clasifique la hidratación ahora e inicie el plan que corresponda."),
+    ("RF-G-ECTOPICO", "Atraso menstrual con dolor o sangrado: posible embarazo ectópico",
+     (("atraso_menstrual", "dolor_pelvico"), ("atraso_menstrual", "dolor_abdominal"), ("atraso_menstrual", "sangrado_vaginal"), ("atraso_menstrual", "sincope")),
+     "Prueba de embarazo inmediata y ecografía; si hay inestabilidad, traslado urgente."),
+    ("RF-G-POSPARTO", "Sangrado abundante después del parto", (("posparto_h", "sangrado_abundante"),),
+     "Active código rojo: masaje uterino, oxitocina, dos accesos venosos y cuantifique el sangrado."),
+    ("RF-G-TIRAJE", "Trabajo respiratorio aumentado", (("tiraje",), ("disnea", "cianosis")), "Mida SpO2, dé oxígeno si lo necesita y trate la causa de inmediato."),
+    ("RF-G-INMUNO", "Fiebre en paciente con defensas bajas", (("fiebre", "inmunosupresion"),), "Hemograma y cultivos urgentes; no retrase el antibiótico si hay neutropenia."),
+    ("RF-G-PUERPERIO", "Fiebre después del parto", (("posparto_h", "fiebre"),), "Descarte endometritis y sepsis puerperal hoy."),
+    ("RF-G-TABLA", "Abdomen en tabla: posible perforación", (("rigidez_abdominal", "dolor_abdominal"), ("rigidez_abdominal", "dolor_subito"), ("rigidez_abdominal", "inicio_subito")),
+     "Ayuno, accesos venosos, imagen y cirugía de inmediato."),
+    ("RF-G-PALPITACIONES", "Palpitaciones con desmayo", (("palpitaciones", "sincope"),), "Monitor y ECG inmediatos."),
+    ("RF-G-EMBARAZO-SANGRADO", "Sangrado en el embarazo", (("embarazo_h", "sangrado_abundante"), ("embarazo_h", "sangrado_vaginal")),
+     "Signos vitales, edad gestacional y ecografía. No haga tacto vaginal hasta descartar placenta previa."),
+    ("RF-G-ORTOPNEA", "Falta de aire al acostarse", (("disnea", "ortopnea"), ("disnea", "espuma_rosada_h")), "Descarte edema pulmonar: SpO2, auscultación y ECG ahora."),
+    ("RF-G-HEMOPTISIS", "Tos con sangre", (("hemoptisis",),), "Cuantifique el sangrado, mida SpO2 y descarte embolia pulmonar y tuberculosis."),
+    ("RF-G-TCE", "Golpe o caída con signos de riesgo",
+     (("caida_reciente", "vomito"), ("caida_reciente", "anticoagulacion"), ("trauma", "anticoagulacion"), ("golpe_cabeza_h", "anticoagulacion"), ("golpe_cabeza_h", "vomito")),
+     "Glasgow, pupilas y TC de cráneo según reglas; revierta el anticoagulante si hay sangrado."),
+    ("RF-G-INGESTA", "Ingestión de un tóxico o de muchas pastillas", (("ingesta_grave_h",),), "Identifique sustancia, cantidad y hora; línea toxicológica. Pregunte por intención suicida."),
+    ("RF-G-ELECTRICA", "Descarga eléctrica con síntomas", (("corriente_h", "palpitaciones"), ("corriente_h", "sincope"), ("corriente_h", "quemadura"), ("corriente_h", "dolor_toracico")),
+     "ECG y monitor; busque quemadura profunda y rabdomiólisis."),
+    ("RF-G-FONTANELA", "Fontanela hundida", (("fontanela_hundida_h",),), "Evalúe deshidratación grave de inmediato."),
+    ("RF-G-HEMATURIA", "Orina con coágulos o sin salida de orina", (("hematuria_coagulos_h",),), "Descarte retención por coágulos; sonda de tres vías si corresponde."),
+    ("RF-G-MECONIO", "Líquido amniótico verde", (("liquido_verde_h",),), "Monitoría fetal y obstetricia ahora."),
+    ("RF-G-FASCITIS", "Posible infección necrosante de piel", (("necrosante_h",),), "Valoración quirúrgica inmediata, antibiótico y líquidos."),
+    ("RF-G-SIN-EXPLICACION", "Lesión sin explicación clara", (("equimosis", "mecanismo_no_explicado"), ("quemadura", "mecanismo_no_explicado"), ("trauma", "mecanismo_no_explicado"), ("rechazo_marcha", "mecanismo_no_explicado")),
+     "Examine todo el cuerpo, considere maltrato y active la ruta de protección si corresponde."),
     ("RF-G-TRUENO", "Cefalea en trueno: posible hemorragia subaracnoidea", (("inicio_thunderclap",),),
      "TC de cráneo sin contraste urgente."),
     ("RF-G-MENINGITIS", "Posible meningitis", (("fiebre", "rigidez_nuca"),),
@@ -529,8 +591,11 @@ GLOBAL_FLAGS: list[tuple[str, str, tuple[tuple[str, ...], ...], str]] = [
      "Acompañamiento permanente, retire medios letales y solicite salud mental hoy."),
     ("RF-G-HEMORRAGIA", "Sangrado digestivo", (("hematemesis",), ("melena",)),
      "Accesos venosos, hemograma, pruebas cruzadas y endoscopia según gravedad."),
-    ("RF-G-ANAFILAXIA", "Posible anafilaxia", (("urticaria", "disnea"), ("ronchas", "disnea"), ("urticaria", "hipotension"), ("ronchas", "hipotension")),
+    ("RF-G-ANAFILAXIA", "Posible anafilaxia", (("urticaria", "disnea"), ("ronchas", "disnea"), ("urticaria", "hipotension"), ("ronchas", "hipotension"), ("angioedema", "disnea"),
+      ("angioedema", "urticaria"), ("angioedema", "ronchas"), ("angioedema", "vomito"), ("angioedema", "sincope")),
      "Adrenalina intramuscular inmediata en la cara lateral del muslo."),
+    ("RF-G-ANGIOEDEMA", "Hinchazón de labios, lengua o garganta: vía aérea en riesgo", (("angioedema",),),
+     "Vigile la vía aérea. Si hay dificultad para respirar, hipotensión, vómito o ronchas, trate como anafilaxia."),
     ("RF-G-EXTREMIDAD", "Posible isquemia aguda de extremidad", (("pierna_fria_palida",),), "Compruebe pulsos y consulte a cirugía vascular de inmediato."),
     ("RF-G-VISION", "Pérdida visual súbita", (("perdida_vision_h",), ("cortina_vision",)), "Oftalmología el mismo día; descarte ACV."),
     ("RF-G-MEDULA", "Posible compresión medular o debilidad aguda progresiva",
@@ -543,7 +608,7 @@ GLOBAL_FLAGS: list[tuple[str, str, tuple[tuple[str, ...], ...], str]] = [
      "Mida presión intraocular: posible glaucoma agudo."),
     ("RF-G-HERNIA", "Hernia posiblemente incarcerada", (("hernia_incarcerada",),), "Valoración quirúrgica urgente; no fuerce la reducción."),
     ("RF-G-CONCIENCIA", "Alteración aguda de la conciencia", (("alteracion_conciencia",),), "Glucometría, SpO2 y signos vitales inmediatos."),
-    ("RF-G-TEP", "Posible embolia pulmonar", (("disnea", "pierna_hinchada_unilateral"), ("disnea", "inmovilidad_reciente")), "Evalúe probabilidad de embolia pulmonar ahora."),
+    ("RF-G-TEP", "Posible embolia pulmonar", (("disnea", "pierna_hinchada_unilateral"), ("disnea", "inmovilidad_reciente"), ("disnea", "cirugia_reciente")), "Evalúe probabilidad de embolia pulmonar ahora."),
     ("RF-G-HEMATO", "Palidez con sangrado en piel", (("palidez", "equimosis"), ("palidez", "petequias"), ("fiebre", "petequias")),
      "Hemograma con frotis hoy; si hay fiebre, descarte meningococcemia y dengue grave."),
 ]
@@ -558,7 +623,14 @@ _LABELS = {
     "ojo_doloroso_halos": "halos alrededor de las luces", "hernia_incarcerada": "hernia que no reduce", "vomito": "vómito",
     "alteracion_conciencia": "alteración de conciencia", "pierna_hinchada_unilateral": "hinchazón de una pierna", "no_gases": "no elimina gases",
     "distension": "distensión abdominal", "necrosis_pie": "necrosis", "plaguicida_h": "contacto con plaguicida o tóxico",
-    "utero_duro_h": "abdomen o útero duro", "pirosis": "ardor epigástrico",
+    "dolor_mandibula": "dolor de mandíbula", "inicio_subito": "inicio súbito", "dolor_subito": "inicio súbito", "atragantamiento_h": "atragantamiento",
+    "llanto_sin_lagrimas": "llanto sin lágrimas", "oliguria": "orina poco", "atraso_menstrual": "atraso menstrual", "dolor_pelvico": "dolor pélvico",
+    "necrosante_h": "piel morada con ampollas o dolor desproporcionado", "mecanismo_no_explicado": "mecanismo no explicado", "rechazo_marcha": "no apoya la pierna", "posparto_h": "parto reciente", "embarazo_h": "embarazo",
+    "espuma_rosada_h": "tos con espuma", "golpe_cabeza_h": "golpe en la cabeza", "caida_reciente": "caída", "anticoagulacion": "anticoagulante",
+    "ingesta_grave_h": "ingestión referida", "corriente_h": "descarga eléctrica", "fontanela_hundida_h": "fontanela hundida",
+    "hematuria_coagulos_h": "orina con coágulos", "liquido_verde_h": "líquido verde", "rigidez_abdominal": "abdomen rígido", "inmunosupresion": "defensas bajas", "sangrado_abundante": "sangrado abundante",
+    "angioedema": "hinchazón de labios, lengua o garganta", "cirugia_reciente": "cirugía reciente", "brazo_sin_fuerza": "pérdida de fuerza en una extremidad",
+    "sincope": "desmayo", "utero_duro_h": "abdomen o útero duro", "pirosis": "ardor epigástrico",
 }
 
 
@@ -571,7 +643,7 @@ def _red_flags(complaints: list[dict[str, Any]], findings: dict[str, str], ctx: 
     seen: set[str] = set()
 
     def add(flag_id: str, label: str, reason: str, severity: str = "alta", action: str | None = None) -> None:
-        if flag_id in seen:
+        if flag_id in seen or any(flag["label"] == label for flag in flags):
             return
         seen.add(flag_id)
         flags.append(
@@ -873,6 +945,12 @@ def reason(case: dict[str, Any], module_id: str) -> dict[str, Any]:
         item for item in ranked
         if item not in top and item not in primary_ranked and item.get("kind") == "cant_miss" and item["score"] >= 4
     ][:3]
+    # Y de cada motivo adicional se muestra al menos su causa más probable.
+    for complaint in complaints[1:]:
+        names = {normalize(diff["name"]) for diff in complaint.get("differentials") or []}
+        best = next((item for item in ranked if normalize(item["name"]) in names), None)
+        if best and best not in top:
+            top.append(best)
     flags = _red_flags(complaints, findings, ctx, case)
     scales = suggest_scales(case, module_id, complaints)
     plan = _plan(complaints, ctx, flags)
@@ -904,10 +982,15 @@ def reason(case: dict[str, Any], module_id: str) -> dict[str, Any]:
         missing.append(note)
     if module_id == "pediatria" and ctx.get("days") is None and (ctx.get("years") is None or ctx["years"] < 1):
         missing.append("Precise la edad en días o meses: en menores de 1 año cambia los diferenciales y las banderas rojas.")
+    if any(item.get("learned") for item in complaints):
+        summary_bits.append("Un motivo se propuso por casos anteriores firmados en este equipo. Confírmelo.")
     if any(v == "negado" for v in findings.values()):
         summary_bits.append("Se tuvieron en cuenta negaciones explícitas (niega / sin / no).")
-    return {
-        "complaints": [{"id": item.get("id"), "label": item.get("label")} for item in complaints],
+    result = {
+        "complaints": [
+            {"id": item.get("id"), "label": item.get("label"), **({"learned": True} if item.get("learned") else {})}
+            for item in complaints
+        ],
         "findings": findings,
         "differentials": top,
         "red_flags": flags,
@@ -924,6 +1007,7 @@ def reason(case: dict[str, Any], module_id: str) -> dict[str, Any]:
         "notes": PENDING,
         "sources": [src for item in complaints for src in (item.get("sources") or [])],
     }
+    return result if module_id == "radiologia" else urgency.add_flag(result, case)
 
 
 def apply_to_output(output: dict[str, Any], reasoned: dict[str, Any], module_id: str) -> dict[str, Any]:

@@ -18,7 +18,7 @@ Estos niveles describen **recursos clínicos disponibles**, no la potencia del c
 En paralelo, el video de instalación muestra el modelo Localmed según el equipo:
 
 - 4 GB: **Localmed Ligero**
-- ~8 GB (portátil típico): **Localmed Consultorio** · Built with Llama
+- ~8 GB (portátil típico): **Localmed Ligero**
 - 16 GB: **Localmed Estándar**
 - 32 GB: **Localmed Pro**
 

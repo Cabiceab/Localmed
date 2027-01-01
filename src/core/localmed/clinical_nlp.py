@@ -1369,6 +1369,7 @@ _VERB = r"(?:presenta|presento|refiere|reporta|manifiesta|tiene|tuvo|hay|hubo|si
 _CUE = re.compile(
     r"(?<!\w)(?:"
     r"(?P<list>niega|niegan|niego|negando|no (?:ha |han )?(?:" + _VERB + r"|presentado|tenido)|ausencia|negativo para|descarta)"
+    r"|(?P<first>no (?:tengo|siento|he (?:tenido|sentido|presentado)))"
     r"|(?P<short>sin|tampoco)"
     r"|(?P<adjacent>no|ni)"
     r")(?!\w)"
@@ -1405,6 +1406,9 @@ def is_negated(text: str, start: int, end: int | None = None) -> bool:
         return False
     if cue.group("adjacent"):
         return not between.strip()
+    # "No tengo apetito y dolor abdominal": en primera persona la "y" abre una queja nueva.
+    if cue.group("first") and re.search(r"(?<!\w)y(?!\w)", between):
+        return False
     if "," not in between:
         return True
     segment = re.split(r"[,.;]", text[start:], maxsplit=1)[0]
@@ -1493,6 +1497,8 @@ def affirmed(text: str, phrase: str) -> bool:
 # Ejemplo: "confusión" no demuestra hipoglucemia y "Glasgow 15" no es alteración de conciencia.
 _MISLEADING: dict[str, set[str]] = {
     "alteracion_conciencia": {"glasgow"},
+    "angioedema": {"lengua"},
+    "exposicion_co": {"gas"},
     "glasgow_bajo": {"glasgow"},
     "hipoglucemia": {"confusion", "sudoracion", "temblor"},
     "encefalopatia_hep": {"confusion", "cirrosis"},
@@ -1581,6 +1587,13 @@ def _used_findings() -> frozenset[str]:
     return catalog_findings()
 
 
+_SYMPTOMS = {
+    "fiebre", "disnea", "dolor_toracico", "vomito", "convulsion", "alteracion_conciencia", "cefalea", "dolor_abdominal", "diarrea",
+    "sangrado_vaginal", "sincope", "deficit_focal", "petequias", "tiraje", "estridor",
+}
+_NOT_A_SYMPTOM = ("fiebre amarilla", "fiebre reumatica", "ataque ")
+
+
 @lru_cache(maxsize=1)
 def _phrase_index() -> list[tuple[str, tuple[str, ...]]]:
     """Frase canónica -> hallazgos del catálogo que la usan, de la más larga a la más corta.
@@ -1598,6 +1611,12 @@ def _phrase_index() -> list[tuple[str, tuple[str, ...]]]:
             bucket = index.setdefault(key, [])
             if finding in used and finding not in bucket and key not in _MISLEADING.get(finding, ()):
                 bucket.append(finding)
+    # "Fiebre alta" o "disnea progresiva" siguen siendo fiebre y disnea aunque la frase larga sea de otro hallazgo.
+    basic = [(key, finding) for key, findings in index.items() if not is_pattern(key) for finding in findings if finding in _SYMPTOMS]
+    for key, bucket in index.items():
+        if is_pattern(key) or key.startswith(_NOT_A_SYMPTOM):
+            continue
+        bucket.extend({finding for base, finding in basic if key.startswith(base + " ") and finding not in bucket})
     return [(key, tuple(index[key])) for key in sorted(index, key=len, reverse=True)]
 
 

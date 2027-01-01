@@ -247,7 +247,7 @@ export default function ConsultFlow({ moduleId, busy, stream, onAnalyze }: any) 
         <label>Enfermedad actual</label><textarea value={form.history_present_illness} onChange={(e) => set("history_present_illness", e.target.value)} placeholder="Puede escribir lo que niega: niega fiebre, sin rigidez de nuca…" />
         {complaints.length > 0 && (complaints[0].id === "no_clasificado"
           ? <p className="banner">No se reconoció el motivo. Elíjalo en la lista para recibir diferenciales y alertas específicas.</p>
-          : <p className="muted">Motivo interpretado: {complaints.map((item) => item.label).join(" · ")}</p>)}
+          : <p className="muted">Motivo interpretado: {complaints.map((item) => item.learned ? `${item.label} (aprendido de sus casos firmados)` : item.label).join(" · ")}</p>)}
         <label htmlFor="motivo-id">Confirme o cambie el motivo</label>
         <select id="motivo-id" value={form.motivo_id || ""} onChange={(e) => set("motivo_id", e.target.value)}>
           <option value="">Automático, según el texto</option>

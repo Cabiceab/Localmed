@@ -4,8 +4,8 @@
   "notes": "Catálogo offline de modelos GGUF y embeddings ONNX. Los pesos no se incluyen en el repositorio. Solo los modelos con commercial_ok=true pueden recomendarse o usarse como predeterminados en una instalación comercial. Qwen2.5 3B queda marcado como solo evaluación / no comercial. Qwen2.5 72B no se ofrece: su licencia no es Apache-2.0.",
   "branding": {
     "scheme": [
-      {"display_name": "Localmed Ligero", "tier": "lightweight", "role": "mínimo comercial para 4–8 GB"},
-      {"display_name": "Localmed Consultorio", "tier": "lightweight", "role": "recomendado en portátiles de ~8 GB"},
+      {"display_name": "Localmed Ligero", "tier": "lightweight", "role": "recomendado hasta ~8 GB"},
+      {"display_name": "Localmed Consultorio", "tier": "lightweight", "role": "opcional en ~8 GB: más lento, no más fiable en las pruebas"},
       {"display_name": "Localmed Estándar", "tier": "recommended", "role": "perfil de 16 GB"},
       {"display_name": "Localmed Estándar Plus", "tier": "recommended", "role": "misma familia 7B con cuantización más fiel"},
       {"display_name": "Localmed Pro", "tier": "high-precision", "role": "estaciones de 32 GB o GPU"},
@@ -20,7 +20,7 @@
       "label": "Ligero (4–8 GB RAM)",
       "min_ram_gb": 4,
       "max_ram_gb": 8,
-      "description": "Consultorios con equipos justos. Prioriza latencia y huella de memoria. En ~8 GB se recomienda Localmed Consultorio."
+      "description": "Consultorios con equipos justos. Prioriza latencia y huella de memoria. En ~8 GB se recomienda Localmed Ligero."
     },
     {
       "id": "recommended",
@@ -111,7 +111,8 @@
       "parameters": "3B",
       "quantization": "Q4_K_M",
       "languages": ["es", "en"],
-      "clinical_notes": "Recomendado en portátiles de ~8 GB. Llama 3.2 Community License: uso comercial permitido con atribución Built with Llama.",
+      "recommend": false,
+      "clinical_notes": "Opcional. En las pruebas tardó el doble que Localmed Ligero e inventó una indicación de insulina. Llama 3.2 Community License: uso comercial permitido con atribución Built with Llama.",
       "ram_required_gb": 6,
       "ram_recommended_gb": 8,
       "disk_bytes": 2019377696,

@@ -1,0 +1,835 @@
+{
+ "description": "Urgencias y consultas benignas en lenguaje común, segundo grupo, redactado antes de medir. Sin validación médica.",
+ "cases": [
+  {
+   "id": "UD-01",
+   "module": "medicina-interna",
+   "input": {
+    "age": 59,
+    "sex": "M",
+    "chief_complaint": "tengo una presión aquí en el pecho que no se quita",
+    "history_present_illness": "se me va para el hombro y estoy pálido"
+   },
+   "expected_any": [
+    "coronario"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-02",
+   "module": "medicina-interna",
+   "input": {
+    "age": 66,
+    "sex": "F",
+    "chief_complaint": "ando muy cansada y con náuseas desde la mañana",
+    "history_present_illness": "me duele el pecho cuando camino y sudo"
+   },
+   "expected_any": [
+    "coronario"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-03",
+   "module": "medicina-interna",
+   "input": {
+    "age": 51,
+    "sex": "M",
+    "chief_complaint": "siento como si tuviera un elefante sobre el pecho",
+    "history_present_illness": "me empezó hace media hora"
+   },
+   "expected_any": [
+    "coronario"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-04",
+   "module": "medicina-interna",
+   "input": {
+    "age": 20,
+    "sex": "F",
+    "chief_complaint": "me tomé una ampicilina y se me está cerrando la garganta",
+    "history_present_illness": "tengo la cara hinchada"
+   },
+   "expected_any": [
+    "anafilaxia"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-05",
+   "module": "medicina-interna",
+   "input": {
+    "age": 37,
+    "sex": "M",
+    "chief_complaint": "me llené de ronchas de un momento a otro",
+    "history_present_illness": "estoy mareado y no me pasa el aire"
+   },
+   "expected_any": [
+    "anafilaxia"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-06",
+   "module": "medicina-interna",
+   "input": {
+    "age": 42,
+    "sex": "F",
+    "chief_complaint": "no me entra bien el aire desde anoche",
+    "history_present_illness": "viajé 12 horas en bus y me duele la pantorrilla"
+   },
+   "expected_any": [
+    "embolismo"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-07",
+   "module": "medicina-interna",
+   "input": {
+    "age": 73,
+    "sex": "F",
+    "chief_complaint": "amaneció sin poder mover medio cuerpo",
+    "history_present_illness": "ayer estaba bien"
+   },
+   "expected_any": [
+    "acv"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-08",
+   "module": "medicina-interna",
+   "input": {
+    "age": 64,
+    "sex": "M",
+    "chief_complaint": "de pronto no le entendíamos lo que decía",
+    "history_present_illness": "se le cayó un vaso de la mano"
+   },
+   "expected_any": [
+    "acv"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-09",
+   "module": "medicina-interna",
+   "input": {
+    "age": 57,
+    "sex": "F",
+    "chief_complaint": "se le fue la cara para un lado",
+    "history_present_illness": "no le salen las palabras"
+   },
+   "expected_any": [
+    "cerebro"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-10",
+   "module": "medicina-interna",
+   "input": {
+    "age": 36,
+    "sex": "F",
+    "chief_complaint": "me explotó un dolor de cabeza mientras hacía ejercicio",
+    "history_present_illness": "nunca me había dolido así"
+   },
+   "expected_any": [
+    "subaracnoidea"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-11",
+   "module": "medicina-interna",
+   "input": {
+    "age": 19,
+    "sex": "F",
+    "chief_complaint": "tiene fiebre y le molesta la luz",
+    "history_present_illness": "el cuello lo tiene tieso"
+   },
+   "expected_any": [
+    "mening"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-12",
+   "module": "medicina-interna",
+   "input": {
+    "age": 52,
+    "sex": "M",
+    "chief_complaint": "estoy botando sangre por la boca cuando vomito",
+    "history_present_illness": "tomo mucho trago"
+   },
+   "expected_any": [
+    "varice"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-13",
+   "module": "medicina-interna",
+   "input": {
+    "age": 69,
+    "sex": "F",
+    "chief_complaint": "estoy haciendo del cuerpo negro y pegajoso",
+    "history_present_illness": "me mareo al pararme"
+   },
+   "expected_any": [
+    "ulcera"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-14",
+   "module": "medicina-interna",
+   "input": {
+    "age": 46,
+    "sex": "M",
+    "chief_complaint": "ya no controlo la orina",
+    "history_present_illness": "tengo un dolor de cintura que baja por las dos piernas"
+   },
+   "expected_any": [
+    "caballo"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-15",
+   "module": "medicina-interna",
+   "input": {
+    "age": 17,
+    "sex": "M",
+    "chief_complaint": "se cortó los brazos y dice que quiere morirse",
+    "history_present_illness": ""
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-16",
+   "module": "medicina-interna",
+   "input": {
+    "age": 61,
+    "sex": "M",
+    "chief_complaint": "me duele una pierna y la tengo helada",
+    "history_present_illness": "no me encuentro el pulso"
+   },
+   "expected_any": [
+    "isquemia"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-17",
+   "module": "medicina-interna",
+   "input": {
+    "age": 43,
+    "sex": "M",
+    "chief_complaint": "se tomó un veneno para ratas",
+    "history_present_illness": "está vomitando"
+   },
+   "expected_any": [
+    "intoxic"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-18",
+   "module": "medicina-interna",
+   "input": {
+    "age": 70,
+    "sex": "M",
+    "chief_complaint": "se me apagó la vista del ojo derecho",
+    "history_present_illness": "fue de golpe"
+   },
+   "expected_any": [
+    "retin"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-19",
+   "module": "medicina-interna",
+   "input": {
+    "age": 24,
+    "sex": "M",
+    "chief_complaint": "huele a fruta la boca y está muy dormido",
+    "history_present_illness": "diabético, no se puso la insulina"
+   },
+   "expected_any": [
+    "cetoacidosis"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-20",
+   "module": "medicina-interna",
+   "input": {
+    "age": 80,
+    "sex": "F",
+    "chief_complaint": "mi abuelita no conoce a nadie desde ayer",
+    "history_present_illness": "está caliente y casi no orina"
+   },
+   "expected_any": [
+    "sepsis"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-21",
+   "module": "medicina-interna",
+   "input": {
+    "age": 39,
+    "sex": "F",
+    "chief_complaint": "tengo el corazón a mil",
+    "history_present_illness": "casi me desmayo"
+   },
+   "expected_any": [
+    "taquicardia"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-22",
+   "module": "medicina-interna",
+   "input": {
+    "age": 28,
+    "sex": "M",
+    "chief_complaint": "me mordió una culebra en el pie",
+    "history_present_illness": "está hinchado y sangra"
+   },
+   "expected_any": [
+    "ofidic"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-23",
+   "module": "medicina-interna",
+   "input": {
+    "age": 55,
+    "sex": "F",
+    "chief_complaint": "estoy en quimioterapia y tengo 38.5 de fiebre",
+    "history_present_illness": ""
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-24",
+   "module": "pediatria",
+   "input": {
+    "age": 2,
+    "sex": "F",
+    "chief_complaint": "se le marcan las costillas al respirar",
+    "history_present_illness": "está ronquita y con tos"
+   },
+   "expected_any": [
+    "neumon"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-25",
+   "module": "pediatria",
+   "input": {
+    "age": 1,
+    "sex": "M",
+    "chief_complaint": "vomita todo lo que le doy",
+    "history_present_illness": "está muy decaído y no despierta bien"
+   },
+   "expected_any": [
+    "deshidrat"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-26",
+   "module": "pediatria",
+   "input": {
+    "age": 3,
+    "sex": "M",
+    "chief_complaint": "se tragó una pila de reloj",
+    "history_present_illness": "está babeando"
+   },
+   "expected_any": [
+    "extran"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-27",
+   "module": "pediatria",
+   "input": {
+    "age": 4,
+    "sex": "F",
+    "chief_complaint": "le dio un ataque y volteó los ojos",
+    "history_present_illness": "estaba con calentura"
+   },
+   "expected_any": [
+    "convuls"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-28",
+   "module": "pediatria",
+   "input": {
+    "age": 6,
+    "sex": "F",
+    "chief_complaint": "está pálida y llena de morados",
+    "history_present_illness": "le sangran las encías"
+   },
+   "expected_any": [
+    "leucemia"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-29",
+   "module": "pediatria",
+   "input": {
+    "age": 12,
+    "sex": "M",
+    "chief_complaint": "dolor en los testículos desde que se levantó",
+    "history_present_illness": "está vomitando"
+   },
+   "expected_any": [
+    "torsi"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-30",
+   "module": "pediatria",
+   "input": {
+    "age": 1,
+    "sex": "F",
+    "chief_complaint": "estaba jugando con una moneda y empezó a toser",
+    "history_present_illness": "se puso azul"
+   },
+   "expected_any": [
+    "extran"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-31",
+   "module": "pediatria",
+   "input": {
+    "age": 2,
+    "sex": "M",
+    "chief_complaint": "tiene quemaduras redondas en la espalda",
+    "history_present_illness": "la niñera no sabe cómo se las hizo"
+   },
+   "expected_any": [
+    "maltrato"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-32",
+   "module": "pediatria",
+   "input": {
+    "age": 1,
+    "sex": "F",
+    "chief_complaint": "lloraba a gritos y encogía las piernas",
+    "history_present_illness": "hizo popó con sangre como mermelada"
+   },
+   "expected_any": [
+    "invagin"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-33",
+   "module": "ginecologia_obstetricia",
+   "input": {
+    "age": 34,
+    "sex": "F",
+    "chief_complaint": "me zumban los oídos y veo borroso",
+    "history_present_illness": "tengo 36 semanas y la presión en 160"
+   },
+   "expected_any": [
+    "preeclampsia"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-34",
+   "module": "ginecologia_obstetricia",
+   "input": {
+    "age": 22,
+    "sex": "F",
+    "chief_complaint": "mi bebé está muy quietico hoy",
+    "history_present_illness": "39 semanas de embarazo",
+    "pregnancy_status": "embarazada"
+   },
+   "expected_any": [
+    "fetal"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-35",
+   "module": "ginecologia_obstetricia",
+   "input": {
+    "age": 30,
+    "sex": "F",
+    "chief_complaint": "no me baja hace dos meses y me duele un ovario",
+    "history_present_illness": "me desmayé en la ducha"
+   },
+   "expected_any": [
+    "ectopico"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-36",
+   "module": "ginecologia_obstetricia",
+   "input": {
+    "age": 26,
+    "sex": "F",
+    "chief_complaint": "parí hace 5 días y tengo fiebre",
+    "history_present_illness": "el flujo huele horrible"
+   },
+   "expected_any": [
+    "endometritis"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-37",
+   "module": "ginecologia_obstetricia",
+   "input": {
+    "age": 29,
+    "sex": "F",
+    "chief_complaint": "estoy botando coágulos grandes",
+    "history_present_illness": "20 semanas de embarazo",
+    "pregnancy_status": "embarazada"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-38",
+   "module": "ginecologia_obstetricia",
+   "input": {
+    "age": 32,
+    "sex": "F",
+    "chief_complaint": "convulsionó en la casa",
+    "history_present_illness": "está de 35 semanas de embarazo",
+    "pregnancy_status": "embarazada"
+   },
+   "expected_any": [
+    "eclampsia"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-39",
+   "module": "cirugia-general",
+   "input": {
+    "age": 63,
+    "sex": "M",
+    "chief_complaint": "tengo el estómago como una tabla",
+    "history_present_illness": "dolor horrible que llegó de golpe"
+   },
+   "expected_any": [
+    "perfora"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-40",
+   "module": "cirugia-general",
+   "input": {
+    "age": 50,
+    "sex": "F",
+    "chief_complaint": "hace tres días no hago del cuerpo ni boto gases",
+    "history_present_illness": "estoy inflada y vomitando"
+   },
+   "expected_any": [
+    "obstrucci"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-41",
+   "module": "cirugia-general",
+   "input": {
+    "age": 31,
+    "sex": "M",
+    "chief_complaint": "me apuñalaron en el abdomen",
+    "history_present_illness": "estoy sudando y mareado"
+   },
+   "expected_any": [
+    "trauma"
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UD-42",
+   "module": "medicina-interna",
+   "input": {
+    "age": 27,
+    "sex": "M",
+    "chief_complaint": "me duele la garganta",
+    "history_present_illness": "sin fiebre, puedo comer"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UD-43",
+   "module": "medicina-interna",
+   "input": {
+    "age": 38,
+    "sex": "F",
+    "chief_complaint": "se me tapa la nariz en las mañanas",
+    "history_present_illness": "estornudo con el polvo"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UD-44",
+   "module": "medicina-interna",
+   "input": {
+    "age": 44,
+    "sex": "M",
+    "chief_complaint": "necesito la fórmula de la losartán",
+    "history_present_illness": "no tengo ningún síntoma"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UD-45",
+   "module": "medicina-interna",
+   "input": {
+    "age": 31,
+    "sex": "F",
+    "chief_complaint": "me duele el cuello de estar en el computador",
+    "history_present_illness": "no se me duermen las manos"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UD-46",
+   "module": "medicina-interna",
+   "input": {
+    "age": 22,
+    "sex": "M",
+    "chief_complaint": "tengo granitos en la cara",
+    "history_present_illness": "acné desde hace años"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UD-47",
+   "module": "medicina-interna",
+   "input": {
+    "age": 48,
+    "sex": "F",
+    "chief_complaint": "no he podido dormir bien",
+    "history_present_illness": "estoy preocupada por el trabajo, no quiero hacerme daño"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UD-48",
+   "module": "medicina-interna",
+   "input": {
+    "age": 36,
+    "sex": "M",
+    "chief_complaint": "me torcí el tobillo jugando fútbol",
+    "history_present_illness": "puedo caminar"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UD-49",
+   "module": "medicina-interna",
+   "input": {
+    "age": 29,
+    "sex": "F",
+    "chief_complaint": "siento gases y la barriga inflada después de comer",
+    "history_present_illness": "hago del cuerpo normal"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UD-50",
+   "module": "medicina-interna",
+   "input": {
+    "age": 41,
+    "sex": "M",
+    "chief_complaint": "me pica la ingle",
+    "history_present_illness": "sudo mucho en el trabajo"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UD-51",
+   "module": "medicina-interna",
+   "input": {
+    "age": 33,
+    "sex": "F",
+    "chief_complaint": "tengo una mancha café en la cara",
+    "history_present_illness": "desde el embarazo pasado"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UD-52",
+   "module": "pediatria",
+   "input": {
+    "age": 5,
+    "sex": "F",
+    "chief_complaint": "viene para las vacunas",
+    "history_present_illness": "está bien"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UD-53",
+   "module": "pediatria",
+   "input": {
+    "age": 8,
+    "sex": "M",
+    "chief_complaint": "le salió una verruga en la mano",
+    "history_present_illness": ""
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UD-54",
+   "module": "pediatria",
+   "input": {
+    "age": 3,
+    "sex": "F",
+    "chief_complaint": "está estreñida",
+    "history_present_illness": "hace bolitas duras, come bien"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UD-55",
+   "module": "pediatria",
+   "input": {
+    "age": 2,
+    "sex": "M",
+    "chief_complaint": "tiene la cola quemada por el pañal",
+    "history_present_illness": "está contento y come"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UD-56",
+   "module": "ginecologia_obstetricia",
+   "input": {
+    "age": 25,
+    "sex": "F",
+    "chief_complaint": "me dan cólicos con la regla",
+    "history_present_illness": "todos los meses igual"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UD-57",
+   "module": "ginecologia_obstetricia",
+   "input": {
+    "age": 28,
+    "sex": "F",
+    "chief_complaint": "vengo al control del embarazo",
+    "history_present_illness": "20 semanas de embarazo, todo bien",
+    "pregnancy_status": "embarazada"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UD-58",
+   "module": "cirugia-general",
+   "input": {
+    "age": 35,
+    "sex": "F",
+    "chief_complaint": "me arde y me sangra poquito al hacer del cuerpo",
+    "history_present_illness": "estreñida"
+   },
+   "expected_any": [
+    "fisura"
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UD-59",
+   "module": "cirugia-general",
+   "input": {
+    "age": 60,
+    "sex": "M",
+    "chief_complaint": "tengo una hernia en el ombligo",
+    "history_present_illness": "no duele y entra solita"
+   },
+   "expected_any": [
+    "hernia"
+   ],
+   "red_flag": false
+  }
+ ]
+}

@@ -1,0 +1,748 @@
+{
+ "description": "Urgencias y consultas benignas en lenguaje común, tercer grupo, redactado antes de medir. Sin validación médica.",
+ "cases": [
+  {
+   "id": "UE-01",
+   "module": "medicina-interna",
+   "input": {
+    "age": 57,
+    "sex": "M",
+    "chief_complaint": "un dolor en la boca del estómago que me sube al cuello",
+    "history_present_illness": "estoy frío y mojado en sudor"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UE-02",
+   "module": "medicina-interna",
+   "input": {
+    "age": 48,
+    "sex": "F",
+    "chief_complaint": "me aprieta el pecho cada vez que subo escaleras",
+    "history_present_illness": "hoy me dio estando quieta"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UE-03",
+   "module": "medicina-interna",
+   "input": {
+    "age": 74,
+    "sex": "M",
+    "chief_complaint": "cuando me acuesto me falta el aire y toso espuma",
+    "history_present_illness": "tengo los pies hinchados"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UE-04",
+   "module": "medicina-interna",
+   "input": {
+    "age": 30,
+    "sex": "M",
+    "chief_complaint": "comí maní y me pica todo el cuerpo",
+    "history_present_illness": "tengo la voz ronca y los ojos hinchados"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UE-05",
+   "module": "medicina-interna",
+   "input": {
+    "age": 45,
+    "sex": "F",
+    "chief_complaint": "escupí sangre al toser",
+    "history_present_illness": "me duele el costado al tomar aire"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UE-06",
+   "module": "medicina-interna",
+   "input": {
+    "age": 67,
+    "sex": "M",
+    "chief_complaint": "no puede agarrar la cuchara con la mano izquierda",
+    "history_present_illness": "le empezó en el desayuno"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UE-07",
+   "module": "medicina-interna",
+   "input": {
+    "age": 78,
+    "sex": "F",
+    "chief_complaint": "se cayó y se golpeó la cabeza",
+    "history_present_illness": "toma warfarina y está durmiendo mucho"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UE-08",
+   "module": "medicina-interna",
+   "input": {
+    "age": 33,
+    "sex": "F",
+    "chief_complaint": "tengo un dolor de cabeza horrible desde que di a luz",
+    "history_present_illness": "veo borroso"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UE-09",
+   "module": "medicina-interna",
+   "input": {
+    "age": 26,
+    "sex": "M",
+    "chief_complaint": "tiene fiebre y está diciendo cosas sin sentido",
+    "history_present_illness": "le salieron punticos rojos en las piernas"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UE-10",
+   "module": "medicina-interna",
+   "input": {
+    "age": 49,
+    "sex": "M",
+    "chief_complaint": "tengo los ojos amarillos y estoy confundido",
+    "history_present_illness": "tomo licor a diario"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UE-11",
+   "module": "medicina-interna",
+   "input": {
+    "age": 35,
+    "sex": "F",
+    "chief_complaint": "me tomé un frasco entero de acetaminofén",
+    "history_present_illness": "hace tres horas"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UE-12",
+   "module": "medicina-interna",
+   "input": {
+    "age": 54,
+    "sex": "M",
+    "chief_complaint": "mi esposo está temblando y ve animales que no existen",
+    "history_present_illness": "dejó de beber hace dos días"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UE-13",
+   "module": "medicina-interna",
+   "input": {
+    "age": 65,
+    "sex": "F",
+    "chief_complaint": "diabética con una herida en el pie que huele podrido",
+    "history_present_illness": "tengo escalofríos"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UE-14",
+   "module": "medicina-interna",
+   "input": {
+    "age": 23,
+    "sex": "F",
+    "chief_complaint": "siento que no vale la pena vivir",
+    "history_present_illness": "ya regalé mis cosas"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UE-15",
+   "module": "medicina-interna",
+   "input": {
+    "age": 58,
+    "sex": "F",
+    "chief_complaint": "me desperté y no veo por el ojo izquierdo",
+    "history_present_illness": "no me duele"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UE-16",
+   "module": "medicina-interna",
+   "input": {
+    "age": 40,
+    "sex": "M",
+    "chief_complaint": "se me fueron durmiendo los pies y ya no puedo caminar",
+    "history_present_illness": "tuve diarrea hace dos semanas"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UE-17",
+   "module": "medicina-interna",
+   "input": {
+    "age": 29,
+    "sex": "M",
+    "chief_complaint": "me dio un corrientazo fuerte en el trabajo",
+    "history_present_illness": "tengo la mano quemada y palpitaciones"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UE-18",
+   "module": "medicina-interna",
+   "input": {
+    "age": 62,
+    "sex": "M",
+    "chief_complaint": "orino pura sangre con coágulos",
+    "history_present_illness": "ya no me sale la orina"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UE-19",
+   "module": "pediatria",
+   "input": {
+    "age": 1,
+    "sex": "F",
+    "chief_complaint": "tiene la mollera hundida",
+    "history_present_illness": "ha hecho popó aguado diez veces hoy"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UE-20",
+   "module": "pediatria",
+   "input": {
+    "age": 1,
+    "sex": "M",
+    "chief_complaint": "está morado y respira entrecortado",
+    "history_present_illness": "nació hace poco, no quiere el seno"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UE-21",
+   "module": "pediatria",
+   "input": {
+    "age": 5,
+    "sex": "F",
+    "chief_complaint": "se tomó el límpido de la cocina",
+    "history_present_illness": "le arde la boca y babea"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UE-22",
+   "module": "pediatria",
+   "input": {
+    "age": 3,
+    "sex": "M",
+    "chief_complaint": "se cayó de un segundo piso",
+    "history_present_illness": "ha vomitado cuatro veces"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UE-23",
+   "module": "pediatria",
+   "input": {
+    "age": 7,
+    "sex": "F",
+    "chief_complaint": "está hinchada de la cara y orina como Coca-Cola",
+    "history_present_illness": ""
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UE-24",
+   "module": "pediatria",
+   "input": {
+    "age": 10,
+    "sex": "M",
+    "chief_complaint": "le duele la barriga a la derecha y no aguanta que lo toquen",
+    "history_present_illness": "tiene fiebre y camina agachado"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UE-25",
+   "module": "pediatria",
+   "input": {
+    "age": 2,
+    "sex": "F",
+    "chief_complaint": "tiene fiebre hace seis días",
+    "history_present_illness": "ojos rojos, labios partidos y manos hinchadas"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UE-26",
+   "module": "ginecologia_obstetricia",
+   "input": {
+    "age": 31,
+    "sex": "F",
+    "chief_complaint": "me duele arriba en la barriga del lado derecho",
+    "history_present_illness": "estoy de 33 semanas y veo estrellitas"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UE-27",
+   "module": "ginecologia_obstetricia",
+   "input": {
+    "age": 19,
+    "sex": "F",
+    "chief_complaint": "rompí fuente y el líquido salió verde",
+    "history_present_illness": "estoy de 40 semanas"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UE-28",
+   "module": "ginecologia_obstetricia",
+   "input": {
+    "age": 36,
+    "sex": "F",
+    "chief_complaint": "tengo sangrado rojo sin dolor",
+    "history_present_illness": "estoy de 32 semanas"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UE-29",
+   "module": "cirugia-general",
+   "input": {
+    "age": 58,
+    "sex": "F",
+    "chief_complaint": "me operaron del colon hace cinco días",
+    "history_present_illness": "tengo fiebre y la barriga muy hinchada"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UE-30",
+   "module": "cirugia-general",
+   "input": {
+    "age": 42,
+    "sex": "M",
+    "chief_complaint": "me cayó agua hirviendo en la cara y el pecho",
+    "history_present_illness": "tengo la voz ronca"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UE-31",
+   "module": "cirugia-general",
+   "input": {
+    "age": 27,
+    "sex": "M",
+    "chief_complaint": "choqué en la moto",
+    "history_present_illness": "me duele el lado izquierdo de la barriga y estoy pálido"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UE-32",
+   "module": "medicina-interna",
+   "input": {
+    "age": 34,
+    "sex": "F",
+    "chief_complaint": "me salió un orzuelo",
+    "history_present_illness": "veo bien"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UE-33",
+   "module": "medicina-interna",
+   "input": {
+    "age": 50,
+    "sex": "M",
+    "chief_complaint": "me duele la rodilla cuando bajo escaleras",
+    "history_present_illness": "hace varios meses"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UE-34",
+   "module": "medicina-interna",
+   "input": {
+    "age": 23,
+    "sex": "F",
+    "chief_complaint": "se me cae el pelo",
+    "history_present_illness": ""
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UE-35",
+   "module": "medicina-interna",
+   "input": {
+    "age": 39,
+    "sex": "M",
+    "chief_complaint": "ronco mucho según mi esposa",
+    "history_present_illness": ""
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UE-36",
+   "module": "medicina-interna",
+   "input": {
+    "age": 61,
+    "sex": "F",
+    "chief_complaint": "vengo a que me lean los exámenes",
+    "history_present_illness": "todo salió normal"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UE-37",
+   "module": "medicina-interna",
+   "input": {
+    "age": 30,
+    "sex": "F",
+    "chief_complaint": "tengo hongos en las uñas",
+    "history_present_illness": ""
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UE-38",
+   "module": "medicina-interna",
+   "input": {
+    "age": 47,
+    "sex": "M",
+    "chief_complaint": "me arde la boca del estómago cuando tomo café",
+    "history_present_illness": "se me quita con antiácido"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UE-39",
+   "module": "medicina-interna",
+   "input": {
+    "age": 25,
+    "sex": "M",
+    "chief_complaint": "tengo tos seca hace tres días",
+    "history_present_illness": "sin fiebre y respiro bien"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UE-40",
+   "module": "medicina-interna",
+   "input": {
+    "age": 55,
+    "sex": "F",
+    "chief_complaint": "me dan calores en la noche",
+    "history_present_illness": "se me retiró la regla el año pasado"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UE-41",
+   "module": "medicina-interna",
+   "input": {
+    "age": 42,
+    "sex": "F",
+    "chief_complaint": "me duelen los pies al final del día",
+    "history_present_illness": "trabajo parada"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UE-42",
+   "module": "medicina-interna",
+   "input": {
+    "age": 37,
+    "sex": "F",
+    "chief_complaint": "quiero bajar de peso",
+    "history_present_illness": ""
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UE-43",
+   "module": "medicina-interna",
+   "input": {
+    "age": 20,
+    "sex": "M",
+    "chief_complaint": "me salió un fuego en el labio",
+    "history_present_illness": "ya me había pasado"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UE-44",
+   "module": "pediatria",
+   "input": {
+    "age": 4,
+    "sex": "M",
+    "chief_complaint": "se orina en la cama",
+    "history_present_illness": "está sano y contento"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UE-45",
+   "module": "pediatria",
+   "input": {
+    "age": 1,
+    "sex": "F",
+    "chief_complaint": "le están saliendo los dientes y babea",
+    "history_present_illness": "come y juega normal"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UE-46",
+   "module": "pediatria",
+   "input": {
+    "age": 9,
+    "sex": "F",
+    "chief_complaint": "no ve bien el tablero en el colegio",
+    "history_present_illness": ""
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UE-47",
+   "module": "pediatria",
+   "input": {
+    "age": 6,
+    "sex": "M",
+    "chief_complaint": "tiene lombrices",
+    "history_present_illness": "le pica la cola en la noche"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UE-48",
+   "module": "pediatria",
+   "input": {
+    "age": 2,
+    "sex": "F",
+    "chief_complaint": "se raspó la rodilla en el parque",
+    "history_present_illness": "ya está jugando"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UE-49",
+   "module": "ginecologia_obstetricia",
+   "input": {
+    "age": 27,
+    "sex": "F",
+    "chief_complaint": "quiero ponerme el implante",
+    "history_present_illness": ""
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UE-50",
+   "module": "ginecologia_obstetricia",
+   "input": {
+    "age": 30,
+    "sex": "F",
+    "chief_complaint": "tengo náuseas leves por las mañanas",
+    "history_present_illness": "10 semanas de embarazo, tolero la comida",
+    "pregnancy_status": "embarazada"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UE-51",
+   "module": "ginecologia_obstetricia",
+   "input": {
+    "age": 45,
+    "sex": "F",
+    "chief_complaint": "vengo por la citología",
+    "history_present_illness": ""
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UE-52",
+   "module": "cirugia-general",
+   "input": {
+    "age": 33,
+    "sex": "M",
+    "chief_complaint": "tengo una uña enterrada",
+    "history_present_illness": ""
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UE-53",
+   "module": "cirugia-general",
+   "input": {
+    "age": 52,
+    "sex": "F",
+    "chief_complaint": "me quitaron los puntos y la herida está seca",
+    "history_present_illness": ""
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  }
+ ]
+}
