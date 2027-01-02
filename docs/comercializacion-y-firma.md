@@ -27,7 +27,13 @@ Cree estos secretos en el repositorio (Settings → Secrets and variables → Ac
 | `WINDOWS_CERT_PFX_BASE64` | Certificado `.pfx` / `.p12` codificado en Base64 |
 | `WINDOWS_CERT_PASSWORD` | Contraseña del PFX |
 
-Preparar el PFX:
+> **Estado (enero de 2027): este paso solo sirve con un PFX, y las autoridades públicas ya no lo entregan.** Desde junio de 2023 la clave debe vivir en un token físico o en un servicio en la nube (HSM). Hay que adaptar el paso «Sign Windows installer» al proveedor que se elija.
+>
+> Además, hoy se firma después de empaquetar: queda firmado el instalador, pero no los ejecutables que instala. Al adaptarlo, firme `localmed-core.exe` y los binarios de `llama/` antes de `tauri build`, y use `bundle.windows.signCommand` para la app y el instalador.
+>
+> Un certificado EV ya no evita el aviso de SmartScreen: según [Microsoft](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation), la reputación se gana igual que con uno OV. No compensa pagar más por EV solo por eso.
+
+Preparar el PFX (solo si ya se tiene uno):
 
 ```powershell
 [Convert]::ToBase64String([IO.File]::ReadAllBytes("localmed-codesign.pfx")) | Set-Content pfx.b64

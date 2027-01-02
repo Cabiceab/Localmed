@@ -9,6 +9,9 @@ import RadiologyStation from "./RadiologyStation";
 
 type View = "license" | "home" | "case" | "radiology" | "settings" | "result" | "models" | "about" | "ask" | "chat";
 
+// Igual que BETA_NOTICE en src/core/localmed/__init__.py (lo comprueba test_beta_notice.py).
+const BETA_NOTICE = "Versión beta de prueba. No usar con pacientes: contenido pendiente de revisión médica.";
+
 const emptyVitals = { bp_sys: null, bp_dia: null, hr: null, rr: null, spo2: null, temp: null, glucose: null, gcs: null };
 const vitalLabels: Record<string, string> = {
   bp_sys: "PA sistólica (mmHg)", bp_dia: "PA diastólica (mmHg)", hr: "FC (lpm)", rr: "FR (rpm)",
@@ -150,6 +153,7 @@ export default function App() {
           <button onClick={() => { setError(""); setView("about"); }}>Acerca de</button>
         </nav>
       </header>
+      <p className="beta-notice" role="note">{BETA_NOTICE}</p>
       <main>
         {error && <p className="error">{error}</p>}
         {view === "license" && <LicenseScreen onActivated={refresh} />}

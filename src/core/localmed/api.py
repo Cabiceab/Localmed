@@ -20,6 +20,7 @@ from fastapi.responses import FileResponse, JSONResponse, Response, StreamingRes
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from localmed import __version__
 from localmed import ask as ask_engine
 from localmed import chat as chat_engine
 from localmed import learning, urgency
@@ -258,7 +259,7 @@ def get_state() -> SettingsState:
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title=APP_NAME, version="0.1.0")
+    app = FastAPI(title=APP_NAME, version=__version__)
     app.add_middleware(
         CORSMiddleware,
         # Solo la app de escritorio (Tauri) y el servidor de desarrollo. Con "*", cualquier

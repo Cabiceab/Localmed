@@ -95,6 +95,7 @@ main { max-width: 1480px; }
 .weight-panel label { color: var(--ink); font-weight: 700; }
 .weight-panel input { font-size: 1.15rem; font-weight: 700; }
 .muted { color: var(--muted); }
+.beta-notice { margin: 0; padding: 8px 22px; background: #8c1c2b; color: white; font-weight: 700; text-align: center; }
 .engine-banner { margin: 12px 22px 0; padding: 8px 12px; border-radius: 8px; font-weight: 700; }
 .engine-banner.demo { background: #fff3cd; color: #6a4b00; }
 .engine-banner.live { background: #e5f6ec; color: #1d4d38; }

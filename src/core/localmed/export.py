@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 from typing import Any
 
+from localmed import BETA_NOTICE
 from localmed.constants import AI_DRAFT_BANNER, RADIOLOGY_DRAFT_BANNER
 from localmed.paths import data_dir
 
@@ -120,11 +121,12 @@ def export_result(entity_id: str, payload: dict[str, Any], fmt: str, radiology: 
     banner = RADIOLOGY_DRAFT_BANNER if radiology else AI_DRAFT_BANNER
     if payload.get("status") in {"validated", "validated_by_physician"}:
         banner = "Documento validado por el médico — conservar trazabilidad del borrador IA original"
+    banner = f"{BETA_NOTICE}\n{banner}"
     text = render_text(payload, banner)
     dest = export_dir() / entity_id
     if fmt == "json":
         path = dest.with_suffix(".json")
-        path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        path.write_text(json.dumps({"aviso_beta": BETA_NOTICE, **payload}, ensure_ascii=False, indent=2), encoding="utf-8")
         return path
     if fmt == "txt":
         path = dest.with_suffix(".txt")

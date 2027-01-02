@@ -2,6 +2,8 @@
 
 Repositorio oficial: [github.com/Cabiceab/Localmed](https://github.com/Cabiceab/Localmed)
 
+> **Versión beta de prueba. No usar con pacientes:** contenido pendiente de revisión médica.
+
 Prototipo de escritorio **100 % offline** de apoyo a la decisión clínica para **Medicina Interna**, **Cirugía General**, **Radiología**, **Pediatría** y **Ginecología y Obstetricia**. Toda salida es un borrador de IA que el médico debe revisar.
 
 > Localmed es una herramienta de apoyo a la decisión clínica. No sustituye el criterio médico.
