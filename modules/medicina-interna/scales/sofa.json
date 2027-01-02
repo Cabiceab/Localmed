@@ -1,0 +1,74 @@
+{
+  "id": "sofa",
+  "name": "SOFA",
+  "kind": "formula",
+  "formula": "sofa",
+  "citation": "Vincent JL et al. Intensive Care Med 1996. Seis órganos, 0 a 4 cada uno. Sepsis-3 usa un aumento de SOFA ≥ 2.",
+  "inputs": [
+    {
+      "id": "pao2_fio2",
+      "label": "PaO2/FiO2",
+      "type": "number"
+    },
+    {
+      "id": "platelets",
+      "label": "Plaquetas",
+      "type": "number",
+      "unit": "10^9/L"
+    },
+    {
+      "id": "bilirubin_mg_dl",
+      "label": "Bilirrubina",
+      "type": "number",
+      "unit": "mg/dL"
+    },
+    {
+      "id": "map_mmhg",
+      "label": "PAM",
+      "type": "number",
+      "unit": "mmHg"
+    },
+    {
+      "id": "glasgow",
+      "label": "Glasgow",
+      "type": "number"
+    },
+    {
+      "id": "creatinine_mg_dl",
+      "label": "Creatinina",
+      "type": "number",
+      "unit": "mg/dL"
+    },
+    {
+      "id": "dopamine_or_dobutamine",
+      "label": "Dopamina o dobutamina",
+      "type": "bool"
+    },
+    {
+      "id": "low_vasopressor",
+      "label": "Vasopresor en dosis baja",
+      "type": "bool"
+    },
+    {
+      "id": "high_vasopressor",
+      "label": "Vasopresor en dosis alta",
+      "type": "bool"
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 6,
+      "severity": "moderate",
+      "interpretation": "SOFA bajo a moderado.",
+      "action": "Seguir la tendencia, no un valor aislado."
+    },
+    {
+      "min": 7,
+      "max": 24,
+      "severity": "high",
+      "interpretation": "SOFA alto.",
+      "action": "Disfunción multiorgánica; cuidado crítico."
+    }
+  ]
+}

@@ -58,8 +58,9 @@ def test_recommended_and_default_models_are_commercial():
         assert rec["id"] != "qwen2.5-3b-instruct-q4_k_m"
 
     laptop = recommended_llm({"ram_gb": 7.8, "recommended_tier": "lightweight", "gpu_available": True})
-    assert laptop["id"] == "llama-3.2-3b-instruct-q4_k_m"
-    assert laptop["display_name"] == "Localmed Consultorio"
+    # Consultorio (Llama 3.2 3B) inventó una indicación de insulina en las pruebas; ver docs/EVALUACION_CLINICA.md.
+    assert laptop["id"] == "qwen2.5-1.5b-instruct-q4_k_m"
+    assert laptop["display_name"] == "Localmed Ligero"
 
     tiny = recommended_llm({"ram_gb": 4.0, "recommended_tier": "lightweight", "gpu_available": False})
     assert tiny["id"] == "qwen2.5-1.5b-instruct-q4_k_m"

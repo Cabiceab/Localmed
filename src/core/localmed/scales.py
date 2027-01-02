@@ -7,6 +7,7 @@ from typing import Any
 
 from localmed.imaging_scales import acr_birads, acr_lung_rads, acr_tirads, bosniak_2019, ranson
 from localmed.obgyn_formulas import OBGYN_FORMULAS
+from localmed.radiology_formulas import RADIOLOGY_FORMULAS
 from localmed.paths import modules_dir
 
 DISCLAIMER = (
@@ -308,11 +309,18 @@ FORMULAS = {
 }
 FORMULAS.update(OBGYN_FORMULAS)
 try:
+    from localmed.mi_formulas import MI_FORMULAS
+
+    FORMULAS.update(MI_FORMULAS)
+except ImportError:
+    pass
+try:
     from localmed.cirugia_formulas import CIRUGIA_FORMULAS
 
     FORMULAS.update(CIRUGIA_FORMULAS)
 except ImportError:
     pass
+FORMULAS.update(RADIOLOGY_FORMULAS)
 
 
 def compute_scale(scale_id: str, inputs: dict[str, Any] | None = None) -> dict[str, Any]:

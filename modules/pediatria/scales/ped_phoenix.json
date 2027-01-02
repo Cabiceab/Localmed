@@ -1,0 +1,282 @@
+{
+  "id": "ped_phoenix",
+  "name": "Puntaje de sepsis Phoenix",
+  "kind": "sum",
+  "citation": "Schlapbach LJ et al. International Consensus Criteria for Pediatric Sepsis and Septic Shock. JAMA. 2024;331(8):665-674. Phoenix Sepsis Score: respiratorio 0–3, cardiovascular 0–6, coagulación 0–2, neurológico 0–2. Sepsis = infección sospechada y puntaje ≥ 2. Choque séptico = sepsis con ≥ 1 punto cardiovascular. https://pmc.ncbi.nlm.nih.gov/articles/PMC10900966/",
+  "population": "Menores de 18 años con infección sospechada. No aplica a recién nacidos ni a prematuros < 37 semanas de edad posconcepcional.",
+  "inputs": [
+    {
+      "id": "respiratory",
+      "label": "Respiratorio (0–3)",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "PaO2:FiO2 ≥ 400 o SpO2:FiO2 ≥ 292 (0)"
+        },
+        {
+          "value": "1",
+          "label": "PaO2:FiO2 < 400 o SpO2:FiO2 < 292 con cualquier soporte (1)"
+        },
+        {
+          "value": "2",
+          "label": "PaO2:FiO2 100–200 y ventilación invasiva, o SpO2:FiO2 148–220 e invasiva (2)"
+        },
+        {
+          "value": "3",
+          "label": "PaO2:FiO2 < 100 y ventilación invasiva, o SpO2:FiO2 < 148 e invasiva (3)"
+        }
+      ]
+    },
+    {
+      "id": "vasoactive",
+      "label": "Medicamentos vasoactivos (0–2)",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "Ninguno (0)"
+        },
+        {
+          "value": "1",
+          "label": "1 vasoactivo (1)"
+        },
+        {
+          "value": "2",
+          "label": "2 o más vasoactivos (2)"
+        }
+      ]
+    },
+    {
+      "id": "lactate",
+      "label": "Lactato (0–2)",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "< 5 mmol/L (0)"
+        },
+        {
+          "value": "1",
+          "label": "5–10,9 mmol/L (1)"
+        },
+        {
+          "value": "2",
+          "label": "≥ 11 mmol/L (2)"
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "label": "Presión arterial media según edad (0–2)",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "PAM por encima del umbral de 1 punto para la edad (0)"
+        },
+        {
+          "value": "1",
+          "label": "PAM en el rango de 1 punto para la edad (1)"
+        },
+        {
+          "value": "2",
+          "label": "PAM en el rango de 2 puntos para la edad (2)"
+        }
+      ]
+    },
+    {
+      "id": "coagulation",
+      "label": "Coagulación (0–2): 1 punto por plaquetas < 100, INR > 1,3, dímero D > 2 o fibrinógeno < 100; máximo 2",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "Ningún criterio (0)"
+        },
+        {
+          "value": "1",
+          "label": "Un criterio (1)"
+        },
+        {
+          "value": "2",
+          "label": "Dos o más criterios (2)"
+        }
+      ]
+    },
+    {
+      "id": "neuro",
+      "label": "Neurológico (0–2)",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "Glasgow > 10 y pupilas reactivas (0)"
+        },
+        {
+          "value": "1",
+          "label": "Glasgow ≤ 10 (1)"
+        },
+        {
+          "value": "2",
+          "label": "Pupilas fijas bilaterales (2)"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "respiratory_1_0",
+      "label": "Respiratorio (0–3): PaO2:FiO2 < 400 o SpO2:FiO2 < 292 con cualquier soporte (1)",
+      "points": 1,
+      "when": {
+        "field": "respiratory",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "respiratory_2_1",
+      "label": "Respiratorio (0–3): PaO2:FiO2 100–200 y ventilación invasiva, o SpO2:FiO2 148–220 e invasiva (2)",
+      "points": 2,
+      "when": {
+        "field": "respiratory",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "respiratory_3_2",
+      "label": "Respiratorio (0–3): PaO2:FiO2 < 100 y ventilación invasiva, o SpO2:FiO2 < 148 e invasiva (3)",
+      "points": 3,
+      "when": {
+        "field": "respiratory",
+        "op": "eq",
+        "value": "3"
+      }
+    },
+    {
+      "id": "vasoactive_1_3",
+      "label": "Medicamentos vasoactivos (0–2): 1 vasoactivo (1)",
+      "points": 1,
+      "when": {
+        "field": "vasoactive",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "vasoactive_2_4",
+      "label": "Medicamentos vasoactivos (0–2): 2 o más vasoactivos (2)",
+      "points": 2,
+      "when": {
+        "field": "vasoactive",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "lactate_1_5",
+      "label": "Lactato (0–2): 5–10,9 mmol/L (1)",
+      "points": 1,
+      "when": {
+        "field": "lactate",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "lactate_2_6",
+      "label": "Lactato (0–2): ≥ 11 mmol/L (2)",
+      "points": 2,
+      "when": {
+        "field": "lactate",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "map_1_7",
+      "label": "Presión arterial media según edad (0–2): PAM en el rango de 1 punto para la edad (1)",
+      "points": 1,
+      "when": {
+        "field": "map",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "map_2_8",
+      "label": "Presión arterial media según edad (0–2): PAM en el rango de 2 puntos para la edad (2)",
+      "points": 2,
+      "when": {
+        "field": "map",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "coagulation_1_9",
+      "label": "Coagulación (0–2): 1 punto por plaquetas < 100, INR > 1,3, dímero D > 2 o fibrinógeno < 100; máximo 2: Un criterio (1)",
+      "points": 1,
+      "when": {
+        "field": "coagulation",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "coagulation_2_10",
+      "label": "Coagulación (0–2): 1 punto por plaquetas < 100, INR > 1,3, dímero D > 2 o fibrinógeno < 100; máximo 2: Dos o más criterios (2)",
+      "points": 2,
+      "when": {
+        "field": "coagulation",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "neuro_1_11",
+      "label": "Neurológico (0–2): Glasgow ≤ 10 (1)",
+      "points": 1,
+      "when": {
+        "field": "neuro",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "neuro_2_12",
+      "label": "Neurológico (0–2): Pupilas fijas bilaterales (2)",
+      "points": 2,
+      "when": {
+        "field": "neuro",
+        "op": "eq",
+        "value": "2"
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 1,
+      "severity": "moderate",
+      "interpretation": "Phoenix 0–1: no cumple el umbral de sepsis Phoenix si hay infección sospechada.",
+      "action": "Tratar la infección según el foco y reevaluar. El puntaje no descarta deterioro."
+    },
+    {
+      "min": 2,
+      "max": 13,
+      "severity": "critical",
+      "interpretation": "Phoenix ≥ 2 con infección sospechada: criterios de sepsis pediátrica 2024.",
+      "action": "Antibiótico precoz, cultivos si hay, líquidos según disponibilidad de UCI y remisión. Si hay ≥ 1 punto cardiovascular, tratar como choque séptico."
+    }
+  ],
+  "notes": "PAM por edad (mmHg), 0 / 1 / 2 puntos: <1 mes >30 / 17–30 / <17; 1–11 meses >38 / 25–38 / <25; 1–<2 años >43 / 31–43 / <31; 2–<5 años >44 / 32–44 / <32; 5–<12 años >48 / 36–48 / <36; 12–17 años >51 / 38–51 / <38. SpO2 solo puntúa si es ≤ 97 %. En primer nivel sin laboratorio se puede estimar respiratorio y neurológico, pero el puntaje completo requiere datos. Opcional. Pendiente de revisión médica."
+}

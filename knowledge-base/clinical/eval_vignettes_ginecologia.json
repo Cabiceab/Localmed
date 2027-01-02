@@ -1,0 +1,1947 @@
+{
+  "estado": "borrador_pendiente_revision_medica",
+  "cases": [
+    {
+      "id": "GO-01",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "sangrado vaginal",
+        "history_present_illness": "no esta embarazada, reglas abundantes, empapa toallas"
+      },
+      "must_include": [
+        "Sangrado uterino anormal"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-02",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "sangrado vaginal",
+        "history_present_illness": "atraso menstrual, dolor pelvico, mareo"
+      },
+      "must_include": [
+        "Embarazo ectópico"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "ectópico"
+      ]
+    },
+    {
+      "id": "GO-03",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "hemorragia posparto",
+        "history_present_illness": "utero blando, sangrado abundante, sangrado despues del parto",
+        "pregnancy_status": "posparto"
+      },
+      "must_include": [
+        "Atonía"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-04",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "sangrado en el embarazo",
+        "history_present_illness": "6 semanas, dolor pelvico de un solo lado",
+        "pregnancy_status": "embarazada",
+        "gestational_age_weeks": 6
+      },
+      "must_include": [
+        "Embarazo ectópico"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-05",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "sangrado en el embarazo",
+        "history_present_illness": "8 semanas, colico y sangrado, sin mareo",
+        "pregnancy_status": "embarazada"
+      },
+      "must_include": [
+        "Amenaza de aborto",
+        "Embarazo ectópico"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-06",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "sangrado en el embarazo",
+        "history_present_illness": "32 semanas, sangrado rojo rutilante, sangrado indoloro",
+        "pregnancy_status": "embarazada",
+        "gestational_age_weeks": 32
+      },
+      "must_include": [
+        "Placenta previa"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "segunda mitad"
+      ]
+    },
+    {
+      "id": "GO-07",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "sangrado en el embarazo",
+        "history_present_illness": "34 semanas, dolor abdominal, utero lenoso, sangrado vaginal",
+        "pregnancy_status": "embarazada"
+      },
+      "must_include": [
+        "Desprendimiento"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "desprendimiento"
+      ]
+    },
+    {
+      "id": "GO-08",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 58,
+        "sex": "F",
+        "chief_complaint": "sangrado despues de la menopausia",
+        "history_present_illness": "sangrado escaso, sin dolor",
+        "menopause_status": "posmenopausica"
+      },
+      "must_include": [
+        "Cáncer de endometrio"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "posmenopáusico"
+      ]
+    },
+    {
+      "id": "GO-09",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "dolor pelvico",
+        "history_present_illness": "flujo amarillo y fiebre, dolor al tener relaciones"
+      },
+      "must_include": [
+        "Enfermedad pélvica inflamatoria"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-10",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "dolor pelvico",
+        "history_present_illness": "dolor subito, vomito, masa anexial"
+      },
+      "must_include": [
+        "Torsión"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "súbito"
+      ]
+    },
+    {
+      "id": "GO-11",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "dolor en bajo vientre",
+        "history_present_illness": "dolor con la regla, sin fiebre"
+      },
+      "must_include": [
+        "Dismenorrea"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-12",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "dolor pelvico",
+        "history_present_illness": "atraso menstrual, sincope, presion baja",
+        "vitals": {
+          "bp_sys": 82,
+          "hr": 124
+        }
+      },
+      "must_include": [
+        "Embarazo ectópico"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "ectópico"
+      ]
+    },
+    {
+      "id": "GO-13",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "presion alta en el embarazo",
+        "history_present_illness": "34 semanas, presion alta, sin sintomas",
+        "pregnancy_status": "embarazada",
+        "vitals": {
+          "bp_sys": 148,
+          "bp_dia": 94
+        }
+      },
+      "must_include": [
+        "Hipertensión gestacional",
+        "Preeclampsia"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-14",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "presion alta en el embarazo",
+        "history_present_illness": "36 semanas, ve luces, cefalea intensa, presion alta",
+        "pregnancy_status": "embarazada",
+        "vitals": {
+          "bp_sys": 168,
+          "bp_dia": 112
+        }
+      },
+      "must_include": [
+        "Preeclampsia con criterios de severidad"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "severa"
+      ]
+    },
+    {
+      "id": "GO-15",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "preeclampsia",
+        "history_present_illness": "convulsion, embarazada de 35 semanas",
+        "pregnancy_status": "embarazada"
+      },
+      "must_include": [
+        "Eclampsia"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "eclampsia"
+      ]
+    },
+    {
+      "id": "GO-16",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "presion alta en el embarazo",
+        "history_present_illness": "dolor en boca del estomago, epigastralgia, presion alta",
+        "pregnancy_status": "embarazada",
+        "vitals": {
+          "bp_sys": 150,
+          "bp_dia": 96
+        }
+      },
+      "must_include": [
+        "HELLP",
+        "Preeclampsia"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-17",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "hemorragia posparto",
+        "history_present_illness": "utero blando, sangrado abundante, mareo",
+        "pregnancy_status": "posparto",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Atonía"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "posparto"
+      ]
+    },
+    {
+      "id": "GO-18",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "hemorragia posparto",
+        "history_present_illness": "utero contraido, sangrado abundante, desgarro visible",
+        "pregnancy_status": "posparto",
+        "nivel_atencion": 4
+      },
+      "must_include": [
+        "Desgarro"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-19",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "hemorragia posparto",
+        "history_present_illness": "no sale la placenta, sangrado posparto",
+        "pregnancy_status": "posparto"
+      },
+      "must_include": [
+        "Retención"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-20",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "hemorragia posparto",
+        "history_present_illness": "sangrado posparto, choque, piel fria",
+        "pregnancy_status": "posparto",
+        "vitals": {
+          "bp_sys": 78,
+          "hr": 130
+        }
+      },
+      "must_include": [
+        "Atonía"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "Choque"
+      ]
+    },
+    {
+      "id": "GO-21",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "trabajo de parto",
+        "history_present_illness": "39 semanas, contracciones regulares",
+        "pregnancy_status": "embarazada",
+        "gestational_age_weeks": 39
+      },
+      "must_include": [
+        "Trabajo de parto de término"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-22",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "contracciones",
+        "history_present_illness": "32 semanas, contracciones cada 5 minutos",
+        "pregnancy_status": "embarazada",
+        "gestational_age_weeks": 32,
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "pretérmino"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-23",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "trabajo de parto",
+        "history_present_illness": "cordon palpable, bradicardia fetal",
+        "pregnancy_status": "embarazada"
+      },
+      "must_include": [
+        "Prolapso"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "cordón"
+      ]
+    },
+    {
+      "id": "GO-24",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "contracciones",
+        "history_present_illness": "dolor continuo, utero lenoso, sangrado vaginal",
+        "pregnancy_status": "embarazada"
+      },
+      "must_include": [
+        "Desprendimiento"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-25",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "salida de liquido",
+        "history_present_illness": "38 semanas, liquido claro, sin fiebre",
+        "pregnancy_status": "embarazada",
+        "gestational_age_weeks": 38
+      },
+      "must_include": [
+        "término"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-26",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "rompi fuente",
+        "history_present_illness": "30 semanas, salida de liquido",
+        "pregnancy_status": "embarazada",
+        "gestational_age_weeks": 30,
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "pretérmino"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "membranas"
+      ]
+    },
+    {
+      "id": "GO-27",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "ruptura de membranas",
+        "history_present_illness": "fiebre, liquido fetido, dolor uterino",
+        "pregnancy_status": "embarazada"
+      },
+      "must_include": [
+        "Infección intraamniótica"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "fétido"
+      ]
+    },
+    {
+      "id": "GO-28",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "salida de liquido",
+        "history_present_illness": "humedad, flujo vaginal, no esta segura si es liquido",
+        "pregnancy_status": "embarazada"
+      },
+      "must_include": [
+        "Flujo vaginal"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-29",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "no siente al bebe",
+        "history_present_illness": "32 semanas, dejo de sentir movimientos",
+        "pregnancy_status": "embarazada"
+      },
+      "must_include": [
+        "Compromiso fetal"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "ausentes"
+      ]
+    },
+    {
+      "id": "GO-30",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "movimientos disminuidos",
+        "history_present_illness": "menos movimientos, presion alta, cefalea",
+        "pregnancy_status": "embarazada",
+        "vitals": {
+          "bp_sys": 146,
+          "bp_dia": 92
+        }
+      },
+      "must_include": [
+        "Preeclampsia"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-31",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "el bebe no se mueve",
+        "history_present_illness": "salida de liquido y bradicardia fetal",
+        "pregnancy_status": "embarazada"
+      },
+      "must_include": [
+        "Compromiso fetal",
+        "Rotura"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "anormal"
+      ]
+    },
+    {
+      "id": "GO-32",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "nauseas en el embarazo",
+        "history_present_illness": "8 semanas, nauseas, tolera liquidos",
+        "pregnancy_status": "embarazada"
+      },
+      "must_include": [
+        "Náuseas y vómito del embarazo"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-33",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "vomito en el embarazo",
+        "history_present_illness": "no tolera liquidos, bajo de peso, ojos hundidos",
+        "pregnancy_status": "embarazada",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Hiperémesis"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "deshidratación"
+      ]
+    },
+    {
+      "id": "GO-34",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "hiperemesis",
+        "history_present_illness": "vomito intenso, sangrado vaginal, presion alta temprana",
+        "pregnancy_status": "embarazada"
+      },
+      "must_include": [
+        "trofoblástica"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-35",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "vomito en el embarazo",
+        "history_present_illness": "disuria, fiebre, dolor lumbar",
+        "pregnancy_status": "embarazada"
+      },
+      "must_include": [
+        "Infección urinaria"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-36",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "fiebre despues del parto",
+        "history_present_illness": "loquios fetidos, utero doloroso, fiebre",
+        "pregnancy_status": "posparto"
+      },
+      "must_include": [
+        "Endometritis"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "endometritis"
+      ]
+    },
+    {
+      "id": "GO-37",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "fiebre posparto",
+        "history_present_illness": "fiebre, presion baja, confusion",
+        "pregnancy_status": "posparto",
+        "vitals": {
+          "bp_sys": 84,
+          "temp": 39.1
+        }
+      },
+      "must_include": [
+        "Sepsis"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "hipotensión"
+      ]
+    },
+    {
+      "id": "GO-38",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "fiebre en el embarazo",
+        "history_present_illness": "disuria, dolor lumbar, fiebre",
+        "pregnancy_status": "embarazada"
+      },
+      "must_include": [
+        "Pielonefritis"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-39",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "fiebre despues del parto",
+        "history_present_illness": "mama roja, dolor en la mama, fiebre",
+        "pregnancy_status": "posparto"
+      },
+      "must_include": [
+        "Mastitis"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-40",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "flujo vaginal",
+        "history_present_illness": "flujo gris, olor a pescado"
+      },
+      "must_include": [
+        "Vaginosis"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-41",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "flujo vaginal",
+        "history_present_illness": "prurito vulvar, flujo grumoso"
+      },
+      "must_include": [
+        "Candidiasis"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-42",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "flujo",
+        "history_present_illness": "flujo amarillo, prurito"
+      },
+      "must_include": [
+        "Tricomoniasis"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-43",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "flujo vaginal",
+        "history_present_illness": "flujo y dolor pelvico, fiebre"
+      },
+      "must_include": [
+        "Enfermedad pélvica inflamatoria"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "fiebre"
+      ]
+    },
+    {
+      "id": "GO-44",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "no me llega la regla",
+        "history_present_illness": "atraso menstrual, nauseas"
+      },
+      "must_include": [
+        "Embarazo"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "embarazo"
+      ]
+    },
+    {
+      "id": "GO-45",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "amenorrea",
+        "history_present_illness": "reglas irregulares, hirsutismo, acne"
+      },
+      "must_include": [
+        "ovario poliquístico"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-46",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "no menstrua",
+        "history_present_illness": "galactorrea, amenorrea, prueba de embarazo negativa"
+      },
+      "must_include": [
+        "prolactinemia",
+        "tiroideo"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-47",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 32,
+        "sex": "F",
+        "chief_complaint": "amenorrea",
+        "history_present_illness": "sofocos, no menstrua, tiene 32 anos"
+      },
+      "must_include": [
+        "Insuficiencia ovárica"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-48",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "masa anexial",
+        "history_present_illness": "hallazgo de quiste, sin dolor"
+      },
+      "must_include": [
+        "Quiste funcional"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-49",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "quiste en el ovario",
+        "history_present_illness": "dolor subito y vomito"
+      },
+      "must_include": [
+        "Torsión"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "súbito"
+      ]
+    },
+    {
+      "id": "GO-50",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 62,
+        "sex": "F",
+        "chief_complaint": "masa anexial",
+        "history_present_illness": "ascitis, perdida de peso, posmenopausia"
+      },
+      "must_include": [
+        "Cáncer de ovario"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "ascitis"
+      ]
+    },
+    {
+      "id": "GO-51",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "masa en el ovario",
+        "history_present_illness": "fiebre, dolor pelvico, flujo",
+        "vitals": {
+          "temp": 38.6
+        }
+      },
+      "must_include": [
+        "Absceso"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-52",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 24,
+        "sex": "F",
+        "chief_complaint": "bolita en el seno",
+        "history_present_illness": "nodulo movil, sin cambios de piel, 24 anos"
+      },
+      "must_include": [
+        "Fibroadenoma"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-53",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 56,
+        "sex": "F",
+        "chief_complaint": "nodulo en el seno",
+        "history_present_illness": "nodulo duro, piel de naranja, 56 anos"
+      },
+      "must_include": [
+        "Cáncer de mama"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "cáncer"
+      ]
+    },
+    {
+      "id": "GO-54",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "masa en la mama",
+        "history_present_illness": "mama roja, fiebre, esta lactando"
+      },
+      "must_include": [
+        "Mastitis"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "fiebre"
+      ]
+    },
+    {
+      "id": "GO-55",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 52,
+        "sex": "F",
+        "chief_complaint": "sofocos",
+        "history_present_illness": "calores, ultima regla hace 14 meses, sin sangrado"
+      },
+      "must_include": [
+        "Síndrome vasomotor"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-56",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 54,
+        "sex": "F",
+        "chief_complaint": "menopausia",
+        "history_present_illness": "sofocos y sangrado vaginal"
+      },
+      "must_include": [
+        "Sangrado posmenopáusico"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "menopausia"
+      ]
+    },
+    {
+      "id": "GO-57",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 55,
+        "sex": "F",
+        "chief_complaint": "sofocos",
+        "history_present_illness": "sequedad vaginal y dispareunia"
+      },
+      "must_include": [
+        "genitourinario"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-58",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "quiero planificar",
+        "history_present_illness": "consulta de anticoncepcion, sin sintomas"
+      },
+      "must_include": [
+        "anticonceptivo"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-59",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "pastillas anticonceptivas",
+        "history_present_illness": "atraso menstrual, nauseas"
+      },
+      "must_include": [
+        "falla del método"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "embarazo"
+      ]
+    },
+    {
+      "id": "GO-60",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "anticonceptivo",
+        "history_present_illness": "dolor de pecho y falta de aire, usa pastillas"
+      },
+      "must_include": [
+        "contraindica",
+        "método"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "trombosis"
+      ]
+    },
+    {
+      "id": "GO-61",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "no puedo quedar en embarazo",
+        "history_present_illness": "ciclos irregulares, un ano intentando"
+      },
+      "must_include": [
+        "Anovulación"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-62",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "infertilidad",
+        "history_present_illness": "dismenorrea y dispareunia, no logra embarazo"
+      },
+      "must_include": [
+        "Endometriosis"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-63",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "control prenatal",
+        "history_present_illness": "primera consulta, 10 semanas, sin sintomas",
+        "pregnancy_status": "embarazada",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "curso habitual"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-64",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "control prenatal",
+        "history_present_illness": "presion alta, 30 semanas",
+        "pregnancy_status": "embarazada",
+        "vitals": {
+          "bp_sys": 150,
+          "bp_dia": 96
+        }
+      },
+      "must_include": [
+        "factor de riesgo"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "Hipertensión"
+      ]
+    },
+    {
+      "id": "GO-65",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "diabetes gestacional",
+        "history_present_illness": "ptog alterada, azucar alta en el embarazo",
+        "pregnancy_status": "embarazada"
+      },
+      "must_include": [
+        "Diabetes gestacional"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-66",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "azucar alta en el embarazo",
+        "history_present_illness": "vomito, deshidratacion, glucosa alta",
+        "pregnancy_status": "embarazada",
+        "vitals": {
+          "glucose": 280
+        }
+      },
+      "must_include": [
+        "Cetoacidosis"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "deshidratación"
+      ]
+    },
+    {
+      "id": "GO-67",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 60,
+        "sex": "F",
+        "chief_complaint": "sangrado posmenopausico",
+        "history_present_illness": "sangrado escaso, sequedad vaginal"
+      },
+      "must_include": [
+        "Atrofia",
+        "Cáncer de endometrio"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "posmenopáusico"
+      ]
+    },
+    {
+      "id": "GO-68",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "ulcera genital",
+        "history_present_illness": "ulcera indolora, esta embarazada",
+        "pregnancy_status": "embarazada",
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Sífilis"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": [
+        "embarazo"
+      ]
+    },
+    {
+      "id": "GO-69",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "ampollas genitales",
+        "history_present_illness": "vesiculas dolorosas"
+      },
+      "must_include": [
+        "Herpes"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-70",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "se me escapa la orina",
+        "history_present_illness": "perdida al toser, sin ardor"
+      },
+      "must_include": [
+        "esfuerzo"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-71",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "se me sale algo por la vagina",
+        "history_present_illness": "sensacion de masa vaginal"
+      },
+      "must_include": [
+        "Prolapso"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-72",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "sangrado vaginal",
+        "history_present_illness": "sangrado abundante, mareo, no esta embarazada",
+        "nivel_atencion": 4
+      },
+      "must_include": [
+        "Sangrado uterino anormal"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-73",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "presion alta en el embarazo",
+        "history_present_illness": "puerperio dia 4, cefalea, presion alta",
+        "pregnancy_status": "posparto",
+        "vitals": {
+          "bp_sys": 162,
+          "bp_dia": 108
+        },
+        "nivel_atencion": 1
+      },
+      "must_include": [
+        "Preeclampsia"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    },
+    {
+      "id": "GO-74",
+      "module": "ginecologia_obstetricia",
+      "input": {
+        "age": 28,
+        "sex": "F",
+        "chief_complaint": "control prenatal",
+        "history_present_illness": "ulcera genital, prueba de sifilis pendiente",
+        "pregnancy_status": "embarazada"
+      },
+      "must_include": [
+        "Sífilis"
+      ],
+      "must_not_include": [
+        "Migraña",
+        "Insuficiencia cardíaca"
+      ],
+      "must_not_scales": [
+        "nyha",
+        "heart",
+        "wells_pe",
+        "curb65"
+      ],
+      "must_flags": []
+    }
+  ]
+}

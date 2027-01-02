@@ -119,6 +119,10 @@ export const api = {
     return res;
   },
   settings: () => request("/api/v1/settings"),
+  askStatus: () => request("/api/v1/ask"),
+  learning: () => request("/api/v1/learning"),
+  setLearning: (enabled: boolean) => request("/api/v1/learning", { method: "PUT", body: JSON.stringify({ enabled }) }),
+  forgetLearning: (caseId: string) => request(`/api/v1/learning/${encodeURIComponent(caseId)}`, { method: "DELETE" }),
   sources: () => request("/api/v1/sources"),
   rebuild: () => request("/api/v1/rag/rebuild", { method: "POST" }),
   trial: () => request("/api/v1/license/trial", { method: "POST" }),
@@ -189,6 +193,7 @@ export const api = {
     };
   },
   scales: (moduleId: string) => request(`/api/v1/modules/${moduleId}/scales`),
+  moduleComplaints: (moduleId: string) => request(`/api/v1/modules/${moduleId}/complaints`),
   clinicalContext: (payload: unknown) => request("/api/v1/clinical/context", { method: "POST", body: JSON.stringify(payload) }),
   computeScale: (scale_id: string, inputs: unknown) => request("/api/v1/scales/compute", { method: "POST", body: JSON.stringify({ scale_id, inputs }) }),
   checklists: (moduleId: string, studyType?: string) => request(`/api/v1/modules/${moduleId}/checklists${studyType ? `?study_type=${encodeURIComponent(studyType)}` : ""}`),
@@ -247,6 +252,33 @@ export async function analyzeStream(
     headers: { "Content-Type": "application/json", "X-Localmed-Token": token },
     body: JSON.stringify({ module_id, input }),
   });
+  await readEvents(res, onEvent);
+}
+
+export async function askStream(question: string, onEvent: (event: any) => void) {
+  const res = await fetch(`${API}/api/v1/ask`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Localmed-Token": token },
+    body: JSON.stringify({ question }),
+  });
+  await readEvents(res, onEvent);
+}
+
+export async function chatStream(messages: { role: string; content: string }[], onEvent: (event: any) => void, signal: AbortSignal) {
+  const res = await fetch(`${API}/api/v1/chat`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Localmed-Token": token },
+    body: JSON.stringify({ messages }),
+    signal,
+  });
+  if (!res.ok) {
+    const body = await res.json().catch(() => null);
+    throw new Error(typeof body?.detail === "string" ? body.detail : "No se pudo consultar a la IA.");
+  }
+  await readEvents(res, onEvent);
+}
+
+async function readEvents(res: Response, onEvent: (event: any) => void) {
   if (!res.ok || !res.body) throw new Error(await res.text());
   const reader = res.body.getReader();
   const decoder = new TextDecoder();

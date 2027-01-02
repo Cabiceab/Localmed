@@ -93,7 +93,7 @@ def recommended_llm(hardware: dict[str, Any] | None = None) -> dict[str, Any] | 
     ram = float(hw.get("ram_gb") or 0)
     ranked: list[tuple[int, float, int, dict[str, Any]]] = []
     for item in llm_entries():
-        if not is_commercially_usable(item):
+        if not is_commercially_usable(item) or item.get("recommend") is False:
             continue
         required = float(item.get("ram_required_gb") or 0)
         if ram and required and ram + 0.4 < required:

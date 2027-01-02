@@ -39,7 +39,7 @@ El catálogo listaba Qwen2.5 3B como Apache-2.0 y lo dejaba como opción fuerte 
 | Equipo | Nivel | Modelo recomendado |
 | :--- | :--- | :--- |
 | 4–5,5 GB RAM | Ligero | Localmed Ligero (Qwen2.5 1.5B, Apache-2.0) |
-| ~8 GB RAM, p. ej. 8 núcleos, 7,8 GB, GTX 1650 Ti 4 GB | Ligero | Localmed Consultorio (Llama 3.2 3B, Community License) |
+| ~8 GB RAM, p. ej. 8 núcleos, 7,8 GB, GTX 1650 Ti 4 GB | Ligero | Localmed Ligero (Qwen2.5 1.5B, Apache-2.0) |
 | 16 GB RAM | Recomendado | Localmed Estándar (Qwen2.5 7B Q4_K_M, Apache-2.0) |
 | 32 GB RAM o GPU con ≥24 GB RAM | Alta precisión | Localmed Pro (Qwen2.5 14B Q4_K_M, Apache-2.0) |
 

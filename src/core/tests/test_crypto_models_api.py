@@ -74,3 +74,23 @@ def test_reject_non_gguf_import(client, tmp_path):
     with fake.open("rb") as handle:
         response = client.post("/api/v1/models/import", files={"file": ("nota.txt", handle, "text/plain")})
     assert response.status_code == 400
+
+
+def test_passphrase_keeps_previous_cases_readable(client):
+    from localmed.crypto import reset_runtime_key, set_passphrase, unlock_with_passphrase
+
+    payload = {"module_id": "medicina-interna", "input": {"age": 54, "sex": "F", "chief_complaint": "Cefalea previa a la frase"}}
+    case_id = client.post("/api/v1/cases", json=payload).json()["id"]
+
+    def complaint():
+        response = client.get(f"/api/v1/cases/{case_id}")
+        assert response.status_code == 200, response.text
+        return response.json()["input"]["chief_complaint"]
+
+    # Poner la frase y después cambiarla: el caso anterior debe seguir abriendo, también tras reiniciar.
+    for phrase in ("frase segura uno", "frase segura dos"):
+        set_passphrase(phrase)
+        assert complaint() == "Cefalea previa a la frase"
+        reset_runtime_key()
+        unlock_with_passphrase(phrase)
+        assert complaint() == "Cefalea previa a la frase"

@@ -70,7 +70,9 @@ def set_passphrase(passphrase: str) -> dict[str, Any]:
     phrase = (passphrase or "").strip()
     if len(phrase) < 8:
         raise CryptoError("La frase de cifrado debe tener al menos 8 caracteres")
-    dek = Fernet.generate_key()
+    # La frase protege la clave que ya cifra el historial. Crear otra dejaría ilegibles
+    # todos los casos guardados antes.
+    dek, _backend = _load_or_create_key()
     salt = os.urandom(16)
     wrapping = _fernet_from_passphrase(phrase, salt)
     blob = {

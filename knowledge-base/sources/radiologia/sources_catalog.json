@@ -1,7 +1,7 @@
 {
   "catalog_version": "1.0.0",
-  "last_updated": "2026-12-19",
-  "total_sources": 40,
+  "last_updated": "2026-12-29",
+  "total_sources": 59,
   "sources": [
     {
       "source_id": "SRC-IDKD-CHEST-2025",
@@ -684,6 +684,304 @@
         "léxico radiológico"
       ],
       "usage_notes": "Referencia conceptual para diseñar el catálogo original en español de descriptores estructurados de MedLocal."
+    },
+    {
+      "source_id": "SRC-ACR-AC-2025",
+      "title": "ACR Appropriateness Criteria",
+      "organization_or_authors": "American College of Radiology",
+      "year": "2025",
+      "url": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Appropriateness-Criteria",
+      "license": "Referencia bibliográfica; síntesis original",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-29",
+      "version_date": "Actualizaciones 2024-2025; portal consultado 2026-12-29",
+      "topics_covered": [
+        "pertinencia",
+        "trauma",
+        "abdomen",
+        "tórax"
+      ],
+      "usage_notes": "Síntesis original en español. No se reproducen tablas literales."
+    },
+    {
+      "source_id": "SRC-ACR-CONTRAST-2025",
+      "title": "ACR Manual on Contrast Media",
+      "organization_or_authors": "ACR Committee on Drugs and Contrast Media",
+      "year": "2025",
+      "url": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Contrast-Manual",
+      "license": "Copyright ACR; síntesis original",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-29",
+      "version_date": "Versión 2025; capítulos de niños, lactancia y medio gastrointestinal actualizados en 2024; fibrosis sistémica nefrogénica actualizada en 2025",
+      "topics_covered": [
+        "reacciones",
+        "eGFR",
+        "metformina",
+        "gadolinio",
+        "extravasación"
+      ],
+      "usage_notes": "Dosis de adrenalina y umbrales renales tomados del manual 2025."
+    },
+    {
+      "source_id": "SRC-ACR-BIRADS-2025",
+      "title": "ACR BI-RADS v2025 Manual",
+      "organization_or_authors": "American College of Radiology",
+      "year": "2025",
+      "url": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/BI-RADS",
+      "license": "Copyright ACR; síntesis original",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-29",
+      "version_date": "Publicado 2025-12-01",
+      "topics_covered": [
+        "BI-RADS",
+        "mama"
+      ],
+      "usage_notes": "Se registran cambios de categoría 0 y 6 respecto del atlas 2013."
+    },
+    {
+      "source_id": "SRC-ACR-LUNGRADS-2022",
+      "title": "Lung-RADS v2022",
+      "organization_or_authors": "American College of Radiology",
+      "year": "2022",
+      "url": "https://www.acr.org/Clinical-Resources/Reporting-and-Data-Systems/Lung-Rads",
+      "license": "Copyright ACR; síntesis original",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-29",
+      "version_date": "Noviembre 2022",
+      "topics_covered": [
+        "cribado",
+        "nódulo pulmonar"
+      ],
+      "usage_notes": "Umbrales de diámetro medio."
+    },
+    {
+      "source_id": "SRC-ACR-ORADS-2022",
+      "title": "O-RADS US v2022 Assessment Categories",
+      "organization_or_authors": "American College of Radiology",
+      "year": "2022",
+      "url": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/O-RADS/Ultrasound",
+      "license": "Copyright ACR; síntesis original",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-29",
+      "version_date": "Noviembre 2022",
+      "topics_covered": [
+        "masa anexial"
+      ],
+      "usage_notes": "Categorías de riesgo."
+    },
+    {
+      "source_id": "SRC-ACR-LIRADS-2018",
+      "title": "CT/MRI LI-RADS v2018 Core",
+      "organization_or_authors": "American College of Radiology",
+      "year": "2018",
+      "url": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/LI-RADS",
+      "license": "Copyright ACR; síntesis original",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-29",
+      "version_date": "v2018; el ACR mantiene esta tabla diagnóstica y publicó algoritmos de tratamiento 2024",
+      "topics_covered": [
+        "hepatocarcinoma"
+      ],
+      "usage_notes": "Tabla diagnóstica."
+    },
+    {
+      "source_id": "SRC-ACR-TIRADS-2017",
+      "title": "ACR TI-RADS White Paper",
+      "organization_or_authors": "American College of Radiology",
+      "year": "2017",
+      "url": "https://www.jacr.org/article/S1546-1440(17)30186-2/fulltext",
+      "license": "Referencia bibliográfica; síntesis original",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-29",
+      "version_date": "2017",
+      "topics_covered": [
+        "nódulo tiroideo"
+      ],
+      "usage_notes": "Puntos y umbrales de PAAF."
+    },
+    {
+      "source_id": "SRC-BOSNIAK-2019",
+      "title": "Bosniak Classification of Cystic Renal Masses, Version 2019",
+      "organization_or_authors": "Silverman et al., Radiology",
+      "year": "2019",
+      "url": "https://pubs.rsna.org/doi/10.1148/radiol.2019182646",
+      "license": "Referencia bibliográfica; síntesis original",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-29",
+      "version_date": "2019",
+      "topics_covered": [
+        "masa renal quística"
+      ],
+      "usage_notes": "Definiciones de pared, septos y nódulo."
+    },
+    {
+      "source_id": "SRC-NICE-NG232",
+      "title": "Head injury: assessment and early management (NG232)",
+      "organization_or_authors": "NICE",
+      "year": "2023",
+      "url": "https://www.nice.org.uk/guidance/ng232",
+      "license": "Referencia bibliográfica; síntesis original",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-29",
+      "version_date": "Mayo 2023",
+      "topics_covered": [
+        "TC de cráneo",
+        "trauma"
+      ],
+      "usage_notes": "Criterios de TC en 1 hora y 8 horas."
+    },
+    {
+      "source_id": "SRC-CCHR-2001",
+      "title": "Canadian CT Head Rule for patients with minor head injury",
+      "organization_or_authors": "Stiell et al., Lancet",
+      "year": "2001",
+      "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(00)04561-X/abstract",
+      "license": "Referencia bibliográfica; síntesis original",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-29",
+      "version_date": "2001",
+      "topics_covered": [
+        "regla canadiense de TC"
+      ],
+      "usage_notes": "Criterios de alto y medio riesgo."
+    },
+    {
+      "source_id": "SRC-PECARN-2009",
+      "title": "PECARN rules for clinically-important traumatic brain injury",
+      "organization_or_authors": "Kuppermann et al., Lancet",
+      "year": "2009",
+      "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(09)61558-0/abstract",
+      "license": "Referencia bibliográfica; síntesis original",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-29",
+      "version_date": "2009",
+      "topics_covered": [
+        "trauma pediátrico"
+      ],
+      "usage_notes": "Reglas por edad."
+    },
+    {
+      "source_id": "SRC-AHA-STROKE-2019",
+      "title": "2019 Update to the 2018 Guidelines for the Early Management of Acute Ischemic Stroke",
+      "organization_or_authors": "AHA/ASA",
+      "year": "2019",
+      "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000211",
+      "license": "Referencia bibliográfica; síntesis original",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-29",
+      "version_date": "2019",
+      "topics_covered": [
+        "ACV",
+        "TC sin contraste"
+      ],
+      "usage_notes": "Tiempos de imagen."
+    },
+    {
+      "source_id": "SRC-AIUM-EFAST-2022",
+      "title": "AIUM Practice Parameter for the Performance of EFAST",
+      "organization_or_authors": "AIUM",
+      "year": "2022",
+      "url": "https://doi.org/10.1002/jum.16027",
+      "license": "Referencia bibliográfica; síntesis original",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-29",
+      "version_date": "2022",
+      "topics_covered": [
+        "eFAST"
+      ],
+      "usage_notes": "Indicaciones y límites."
+    },
+    {
+      "source_id": "SRC-NEXUS-2000",
+      "title": "NEXUS low-risk criteria",
+      "organization_or_authors": "Hoffman et al., NEJM",
+      "year": "2000",
+      "url": "https://www.nejm.org/doi/full/10.1056/NEJM200007133430203",
+      "license": "Referencia bibliográfica; síntesis original",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-29",
+      "version_date": "2000",
+      "topics_covered": [
+        "columna cervical"
+      ],
+      "usage_notes": "Cinco criterios."
+    },
+    {
+      "source_id": "SRC-CCR-2001",
+      "title": "Canadian C-Spine Rule",
+      "organization_or_authors": "Stiell et al., JAMA",
+      "year": "2001",
+      "url": "https://jamanetwork.com/journals/jama/fullarticle/194296",
+      "license": "Referencia bibliográfica; síntesis original",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-29",
+      "version_date": "2001",
+      "topics_covered": [
+        "columna cervical"
+      ],
+      "usage_notes": "Tres pasos."
+    },
+    {
+      "source_id": "SRC-OTTAWA-1994",
+      "title": "Implementation of the Ottawa Ankle Rules",
+      "organization_or_authors": "Stiell et al., JAMA",
+      "year": "1994",
+      "url": "https://jamanetwork.com/journals/jama/fullarticle/368365",
+      "license": "Referencia bibliográfica; síntesis original",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-29",
+      "version_date": "1994",
+      "topics_covered": [
+        "tobillo",
+        "pie"
+      ],
+      "usage_notes": "Criterios de radiografía."
+    },
+    {
+      "source_id": "SRC-MINSALUD-MAMA-2017",
+      "title": "GPC cáncer de mama, Guía No. 19, actualización parcial 2017",
+      "organization_or_authors": "MinSalud / IETS Colombia",
+      "year": "2017",
+      "url": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/INEC/IETS/GPC_Prof_Sal_Mama.pdf",
+      "license": "Documento público gubernamental; síntesis original",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-29",
+      "version_date": "2017",
+      "topics_covered": [
+        "tamización mamaria"
+      ],
+      "usage_notes": "Mamografía 50-69 años cada dos años."
+    },
+    {
+      "source_id": "SRC-ACR-ADRENAL-2017",
+      "title": "Management of Incidental Adrenal Masses",
+      "organization_or_authors": "ACR Incidental Findings Committee",
+      "year": "2017",
+      "url": "https://www.jacr.org/article/S1546-1440(17)30551-3/fulltext",
+      "license": "Referencia bibliográfica; síntesis original",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-29",
+      "version_date": "2017",
+      "topics_covered": [
+        "incidentaloma suprarrenal"
+      ],
+      "usage_notes": "Umbral de 10 UH."
+    },
+    {
+      "source_id": "SRC-TOKYO-2018",
+      "title": "Tokyo Guidelines 2018",
+      "organization_or_authors": "TG18",
+      "year": "2018",
+      "url": "https://www.jshbps.jp/",
+      "license": "Referencia bibliográfica; síntesis original",
+      "redistribution_in_software": "solo_referencia",
+      "access_date": "2026-12-29",
+      "version_date": "2018",
+      "topics_covered": [
+        "colecistitis",
+        "colangitis"
+      ],
+      "usage_notes": "Correlación clínica de la ecografía biliar."
     }
   ]
 }

@@ -24,22 +24,22 @@
       ],
       "fields": [
         {
-          "id": "inicio_cefalea",
+          "id": "inicio_thunderclap",
           "label": "¿El dolor llegó al máximo en segundos o minutos?",
           "why": "Una cefalea en trueno obliga a descartar hemorragia subaracnoidea."
         },
         {
-          "id": "fiebre_rigidez",
-          "label": "¿Hay fiebre, rigidez de nuca o manchas en la piel?",
+          "id": "rigidez_nuca",
+          "label": "¿Hay rigidez de nuca?",
           "why": "Orienta a meningitis o meningococcemia."
         },
         {
-          "id": "deficit",
+          "id": "deficit_focal",
           "label": "¿Hay debilidad, dificultad para hablar o alteración visual nueva?",
           "why": "Sugiere evento vascular o masa."
         },
         {
-          "id": "embarazo_cefalea",
+          "id": "embarazo",
           "label": "¿Hay embarazo o puerperio reciente?",
           "why": "Cambia el diferencial: preeclampsia, trombosis venosa cerebral."
         }
@@ -1322,6 +1322,21 @@
               "finding": "hemoptisis",
               "weight": 1.4,
               "reason": "Hemoptisis"
+            },
+            {
+              "finding": "inicio_subito",
+              "weight": 1.4,
+              "reason": "Inicio súbito"
+            },
+            {
+              "finding": "cirugia_reciente",
+              "weight": 2.2,
+              "reason": "Cirugía reciente"
+            },
+            {
+              "finding": "pierna_hinchada_unilateral",
+              "weight": 2.2,
+              "reason": "Hinchazón de una pierna"
             }
           ],
           "against": [],
@@ -1343,6 +1358,16 @@
               "finding": "murmullo_abolido",
               "weight": 2.4,
               "reason": "Silencio auscultatorio"
+            },
+            {
+              "finding": "inicio_subito",
+              "weight": 1.6,
+              "reason": "Inicio súbito"
+            },
+            {
+              "finding": "dolor_toracico",
+              "weight": 1.0,
+              "reason": "Dolor torácico"
             }
           ],
           "against": [],

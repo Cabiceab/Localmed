@@ -1,0 +1,238 @@
+{
+  "id": "obgyn_apgar",
+  "name": "Puntaje de Apgar",
+  "kind": "sum",
+  "citation": "Apgar V. A proposal for a new method of evaluation of the newborn infant. Curr Res Anesth Analg. 1953. PMID 13083014. El puntaje se registra al minuto y a los 5 minutos; no se espera al minuto para iniciar reanimación.",
+  "source_refs": [
+    "G51"
+  ],
+  "population": "Recién nacido, al minuto y a los 5 minutos de vida",
+  "inputs": [
+    {
+      "id": "appearance",
+      "label": "Color (0 pálido/cianótico, 1 cuerpo rosado y extremidades cianóticas, 2 rosado)",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "0"
+        },
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ]
+    },
+    {
+      "id": "pulse",
+      "label": "Frecuencia cardíaca (0 ausente, 1 < 100, 2 ≥ 100)",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "0"
+        },
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ]
+    },
+    {
+      "id": "grimace",
+      "label": "Irritabilidad refleja (0 nula, 1 mueca, 2 llanto o tos)",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "0"
+        },
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ]
+    },
+    {
+      "id": "activity",
+      "label": "Tono (0 flácido, 1 flexión leve, 2 movimiento activo)",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "0"
+        },
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ]
+    },
+    {
+      "id": "respiration",
+      "label": "Respiración (0 ausente, 1 lenta o irregular, 2 llanto fuerte)",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "0",
+          "label": "0"
+        },
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "ap_a1",
+      "label": "Color 1",
+      "points": 1,
+      "when": {
+        "field": "appearance",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "ap_a2",
+      "label": "Color 2",
+      "points": 2,
+      "when": {
+        "field": "appearance",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "ap_p1",
+      "label": "Pulso 1",
+      "points": 1,
+      "when": {
+        "field": "pulse",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "ap_p2",
+      "label": "Pulso 2",
+      "points": 2,
+      "when": {
+        "field": "pulse",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "ap_g1",
+      "label": "Reflejos 1",
+      "points": 1,
+      "when": {
+        "field": "grimace",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "ap_g2",
+      "label": "Reflejos 2",
+      "points": 2,
+      "when": {
+        "field": "grimace",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "ap_t1",
+      "label": "Tono 1",
+      "points": 1,
+      "when": {
+        "field": "activity",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "ap_t2",
+      "label": "Tono 2",
+      "points": 2,
+      "when": {
+        "field": "activity",
+        "op": "eq",
+        "value": "2"
+      }
+    },
+    {
+      "id": "ap_r1",
+      "label": "Respiración 1",
+      "points": 1,
+      "when": {
+        "field": "respiration",
+        "op": "eq",
+        "value": "1"
+      }
+    },
+    {
+      "id": "ap_r2",
+      "label": "Respiración 2",
+      "points": 2,
+      "when": {
+        "field": "respiration",
+        "op": "eq",
+        "value": "2"
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 3,
+      "severity": "critical",
+      "interpretation": "Apgar 0-3: depresión grave. La reanimación no se espera al minuto.",
+      "action": "Iniciar reanimación neonatal de inmediato y pedir ayuda."
+    },
+    {
+      "min": 4,
+      "max": 6,
+      "severity": "high",
+      "interpretation": "Apgar 4-6: depresión moderada.",
+      "action": "Continuar estabilización, oxígeno o ventilación según necesidad, y reevaluar."
+    },
+    {
+      "min": 7,
+      "max": 10,
+      "severity": "low",
+      "interpretation": "Apgar 7-10: buena adaptación.",
+      "action": "Cuidado neonatal de rutina y contacto piel a piel si la madre y el recién nacido están estables."
+    }
+  ],
+  "notes": "Un Apgar bajo no diagnostica asfixia por sí solo. Registrar el puntaje al minuto y a los 5 minutos."
+}

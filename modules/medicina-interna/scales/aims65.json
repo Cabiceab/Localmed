@@ -1,0 +1,103 @@
+{
+  "id": "aims65",
+  "name": "AIMS65",
+  "kind": "sum",
+  "citation": "Saltzman JR et al. Gastrointest Endosc 2011. Albúmina <3.0, INR >1.5, alteración mental, PAS ≤90, edad ≥65.",
+  "inputs": [
+    {
+      "id": "albumin_g_dl",
+      "label": "Albúmina",
+      "type": "number",
+      "unit": "g/dL"
+    },
+    {
+      "id": "inr",
+      "label": "INR",
+      "type": "number"
+    },
+    {
+      "id": "altered_mental_status",
+      "label": "Alteración mental",
+      "type": "bool"
+    },
+    {
+      "id": "systolic_bp",
+      "label": "PAS",
+      "type": "number",
+      "unit": "mmHg"
+    },
+    {
+      "id": "age",
+      "label": "Edad",
+      "type": "number",
+      "unit": "años"
+    }
+  ],
+  "rules": [
+    {
+      "id": "alb",
+      "label": "Albúmina < 3.0",
+      "points": 1,
+      "when": {
+        "field": "albumin_g_dl",
+        "op": "lt",
+        "value": 3.0
+      }
+    },
+    {
+      "id": "inr",
+      "label": "INR > 1.5",
+      "points": 1,
+      "when": {
+        "field": "inr",
+        "op": "gt",
+        "value": 1.5
+      }
+    },
+    {
+      "id": "ams",
+      "label": "Alteración mental",
+      "points": 1,
+      "when": {
+        "field": "altered_mental_status",
+        "op": "truthy"
+      }
+    },
+    {
+      "id": "sbp",
+      "label": "PAS ≤ 90",
+      "points": 1,
+      "when": {
+        "field": "systolic_bp",
+        "op": "lte",
+        "value": 90
+      }
+    },
+    {
+      "id": "age",
+      "label": "Edad ≥ 65",
+      "points": 1,
+      "when": {
+        "field": "age",
+        "op": "gte",
+        "value": 65
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 1,
+      "severity": "low",
+      "interpretation": "AIMS65 0-1.",
+      "action": "Menor mortalidad hospitalaria en las cohortes de derivación."
+    },
+    {
+      "min": 2,
+      "max": 5,
+      "severity": "high",
+      "interpretation": "AIMS65 ≥ 2.",
+      "action": "Mayor riesgo; hospitalizar y remitir a endoscopia."
+    }
+  ]
+}

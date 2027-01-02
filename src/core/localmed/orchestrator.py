@@ -7,6 +7,7 @@ from typing import Any, Iterator
 
 from jsonschema import Draft202012Validator
 
+from localmed import urgency
 from localmed.constants import AI_DRAFT_BANNER, RADIOLOGY_DRAFT_BANNER, VISION_REQUIRED_NOTICE
 from localmed.db import audit, utcnow
 from localmed.llm import LLMError, MockLLM, extract_json
@@ -263,7 +264,7 @@ class Orchestrator:
         rules = evaluate_rules(module.rules, case)
         yield {"event": "rules", "data": rules}
         yield {"event": "status", "message": "Consultando base de conocimiento local"}
-        hits = search(module.id, case_query(module.id, case))
+        hits = search(module.id, case_query(module.id, case), embedder=urgency.EMBEDDER)
         yield {"event": "rag", "data": citations_from_hits(hits)}
         yield {"event": "status", "message": "Generando borrador"}
         output = self._generate(module, case, hits, rules, radiology=False)
@@ -311,7 +312,7 @@ class Orchestrator:
     def analyze_radiology(self, module: ClinicalModule, case: dict[str, Any]) -> Iterator[dict[str, Any]]:
         yield {"event": "status", "message": "Evaluando reglas y calidad"}
         rules = evaluate_rules(module.rules, case)
-        hits = search(module.id, case_query(module.id, case))
+        hits = search(module.id, case_query(module.id, case), embedder=urgency.EMBEDDER)
         yield {"event": "rag", "data": citations_from_hits(hits)}
         vision_output = None
         if case.get("vision_available") and getattr(self, "vision_runtime", None) and getattr(self.vision_runtime, "base_url", None):

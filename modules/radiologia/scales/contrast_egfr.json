@@ -1,0 +1,39 @@
+{
+  "id": "contrast_egfr",
+  "name": "Riesgo renal ante contraste yodado",
+  "kind": "formula",
+  "formula": "contrast_egfr_risk",
+  "citation": "ACR Manual on Contrast Media, versión 2025, capítulos de lesión renal asociada a contraste y metformina. Umbral de mayor evidencia para riesgo: eGFR < 30 mL/min/1,73 m² o lesión renal aguda. No hay un umbral absoluto que prohíba el contraste en todos los casos.",
+  "inputs": [
+    {
+      "id": "egfr",
+      "label": "eGFR (mL/min/1,73 m²)",
+      "type": "number"
+    },
+    {
+      "id": "aki",
+      "label": "Lesión renal aguda",
+      "type": "bool"
+    }
+  ],
+  "bands": [
+    {
+      "id": "alto_riesgo",
+      "severity": "high",
+      "interpretation": "Riesgo alto de lesión renal asociada a contraste.",
+      "action": "Considerar estudio sin contraste o alternativa; si el contraste es indispensable, hidratación con solución salina y control posterior."
+    },
+    {
+      "id": "riesgo_limítrofe",
+      "severity": "moderate",
+      "interpretation": "eGFR 30–44: riesgo incierto.",
+      "action": "Individualizar; la profilaxis no es rutinaria en eGFR ≥ 30 estable."
+    },
+    {
+      "id": "riesgo_bajo",
+      "severity": "low",
+      "interpretation": "Riesgo bajo con eGFR ≥ 45 estable.",
+      "action": "No se requiere profilaxis rutinaria por la función renal."
+    }
+  ]
+}

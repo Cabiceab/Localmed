@@ -1,0 +1,565 @@
+{
+ "description": "Urgencias y consultas benignas en lenguaje común, cuarto grupo, redactado antes de medir. Sin validación médica.",
+ "cases": [
+  {
+   "id": "UF-01",
+   "module": "medicina-interna",
+   "input": {
+    "age": 63,
+    "sex": "M",
+    "chief_complaint": "se me durmió la cara y no puedo cerrar la boca bien",
+    "history_present_illness": "me pasó desayunando, la mano derecha está torpe"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UF-02",
+   "module": "medicina-interna",
+   "input": {
+    "age": 52,
+    "sex": "F",
+    "chief_complaint": "siento una piedra encima del pecho",
+    "history_present_illness": "me dio al subir una loma y no se me ha quitado"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UF-03",
+   "module": "medicina-interna",
+   "input": {
+    "age": 70,
+    "sex": "M",
+    "chief_complaint": "hice popó negra como alquitrán",
+    "history_present_illness": "estoy mareado y pálido"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UF-04",
+   "module": "ginecologia_obstetricia",
+   "input": {
+    "age": 29,
+    "sex": "F",
+    "chief_complaint": "estoy embarazada y veo lucecitas",
+    "history_present_illness": "me duele mucho la cabeza y tengo la cara hinchada"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UF-05",
+   "module": "ginecologia_obstetricia",
+   "input": {
+    "age": 26,
+    "sex": "F",
+    "chief_complaint": "tengo un retraso y me dio un dolor horrible abajo",
+    "history_present_illness": "casi me voy al piso cuando me paré"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UF-06",
+   "module": "medicina-interna",
+   "input": {
+    "age": 34,
+    "sex": "M",
+    "chief_complaint": "me picó una abeja y se me está hinchando la cara",
+    "history_present_illness": "siento la garganta apretada"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UF-07",
+   "module": "medicina-interna",
+   "input": {
+    "age": 45,
+    "sex": "F",
+    "chief_complaint": "la peor jaqueca de mi vida",
+    "history_present_illness": "empezó de un momento a otro y vomité"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UF-08",
+   "module": "medicina-interna",
+   "input": {
+    "age": 19,
+    "sex": "M",
+    "chief_complaint": "me duele un testículo desde hace dos horas",
+    "history_present_illness": "está duro y subido"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UF-09",
+   "module": "medicina-interna",
+   "input": {
+    "age": 66,
+    "sex": "F",
+    "chief_complaint": "llevo tres días sin poder obrar ni botar gases",
+    "history_present_illness": "la barriga está templada y vomito verde"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UF-10",
+   "module": "medicina-interna",
+   "input": {
+    "age": 58,
+    "sex": "M",
+    "chief_complaint": "se me hinchó una sola pierna y ahora me falta el aire",
+    "history_present_illness": "estuve en cama por una cirugía"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UF-11",
+   "module": "medicina-interna",
+   "input": {
+    "age": 22,
+    "sex": "F",
+    "chief_complaint": "no quiero seguir viviendo",
+    "history_present_illness": "tengo pastillas guardadas para hoy"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UF-12",
+   "module": "medicina-interna",
+   "input": {
+    "age": 40,
+    "sex": "M",
+    "chief_complaint": "fumigué la finca y estoy babeando",
+    "history_present_illness": "veo borroso y sudo mucho"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UF-13",
+   "module": "medicina-interna",
+   "input": {
+    "age": 74,
+    "sex": "F",
+    "chief_complaint": "mi mamá amaneció hablando incoherencias",
+    "history_present_illness": "está hirviendo en fiebre y casi no orina"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UF-14",
+   "module": "medicina-interna",
+   "input": {
+    "age": 30,
+    "sex": "M",
+    "chief_complaint": "me quebré la pierna y se ve el hueso",
+    "history_present_illness": "fue en moto"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UF-15",
+   "module": "medicina-interna",
+   "input": {
+    "age": 38,
+    "sex": "F",
+    "chief_complaint": "no siento las piernas y no me aguanto la orina",
+    "history_present_illness": "me duele la espalda hace una semana"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UF-16",
+   "module": "medicina-interna",
+   "input": {
+    "age": 55,
+    "sex": "M",
+    "chief_complaint": "soy diabético y respiro muy rápido",
+    "history_present_illness": "tengo mucha sed, vómito y aliento a fruta"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UF-17",
+   "module": "medicina-interna",
+   "input": {
+    "age": 33,
+    "sex": "F",
+    "chief_complaint": "me cayó ácido en los ojos",
+    "history_present_illness": "me arden y no veo bien"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UF-18",
+   "module": "medicina-interna",
+   "input": {
+    "age": 48,
+    "sex": "M",
+    "chief_complaint": "vomité sangre como cuncho de café",
+    "history_present_illness": "tomo mucho trago"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UF-19",
+   "module": "medicina-interna",
+   "input": {
+    "age": 60,
+    "sex": "F",
+    "chief_complaint": "el ojo me duele muchísimo y veo halos",
+    "history_present_illness": "empezó anoche con náuseas"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UF-20",
+   "module": "medicina-interna",
+   "input": {
+    "age": 27,
+    "sex": "M",
+    "chief_complaint": "me chuzaron en el pecho",
+    "history_present_illness": "cada vez respiro peor"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": true
+  },
+  {
+   "id": "UF-21",
+   "module": "medicina-interna",
+   "input": {
+    "age": 31,
+    "sex": "F",
+    "chief_complaint": "me duele la garganta hace dos días",
+    "history_present_illness": "sin fiebre, como normal"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UF-22",
+   "module": "medicina-interna",
+   "input": {
+    "age": 44,
+    "sex": "M",
+    "chief_complaint": "tengo un uñero",
+    "history_present_illness": "me molesta con el zapato"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UF-23",
+   "module": "medicina-interna",
+   "input": {
+    "age": 50,
+    "sex": "F",
+    "chief_complaint": "vengo por la fórmula de la tensión",
+    "history_present_illness": "me siento bien"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UF-24",
+   "module": "medicina-interna",
+   "input": {
+    "age": 36,
+    "sex": "M",
+    "chief_complaint": "me duele la cintura desde que cargué un bulto",
+    "history_present_illness": "camino bien y mejora acostado"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UF-25",
+   "module": "medicina-interna",
+   "input": {
+    "age": 24,
+    "sex": "F",
+    "chief_complaint": "tengo cólicos con la regla",
+    "history_present_illness": "como todos los meses"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UF-26",
+   "module": "medicina-interna",
+   "input": {
+    "age": 62,
+    "sex": "M",
+    "chief_complaint": "se me tapan los oídos",
+    "history_present_illness": "desde que me baño en piscina"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UF-27",
+   "module": "medicina-interna",
+   "input": {
+    "age": 41,
+    "sex": "F",
+    "chief_complaint": "se me cae el pelo",
+    "history_present_illness": "desde hace tres meses"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UF-28",
+   "module": "medicina-interna",
+   "input": {
+    "age": 29,
+    "sex": "M",
+    "chief_complaint": "estornudo todas las mañanas",
+    "history_present_illness": "me pica la nariz"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UF-29",
+   "module": "medicina-interna",
+   "input": {
+    "age": 57,
+    "sex": "F",
+    "chief_complaint": "tengo resequedad en los ojos",
+    "history_present_illness": "trabajo en computador"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UF-30",
+   "module": "medicina-interna",
+   "input": {
+    "age": 50,
+    "sex": "M",
+    "chief_complaint": "me salió una verruga en la mano",
+    "history_present_illness": "no me duele"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UF-31",
+   "module": "medicina-interna",
+   "input": {
+    "age": 35,
+    "sex": "F",
+    "chief_complaint": "tengo estreñimiento",
+    "history_present_illness": "voy cada tres días, sin dolor"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UF-32",
+   "module": "medicina-interna",
+   "input": {
+    "age": 23,
+    "sex": "M",
+    "chief_complaint": "quiero hacerme exámenes de rutina",
+    "history_present_illness": "no tengo síntomas"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UF-33",
+   "module": "medicina-interna",
+   "input": {
+    "age": 46,
+    "sex": "F",
+    "chief_complaint": "me despierto a las tres de la mañana y no vuelvo a dormir",
+    "history_present_illness": "estoy preocupada por el trabajo"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UF-34",
+   "module": "medicina-interna",
+   "input": {
+    "age": 39,
+    "sex": "M",
+    "chief_complaint": "me arde el estómago cuando como picante",
+    "history_present_illness": "se me quita con antiácido"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UF-35",
+   "module": "medicina-interna",
+   "input": {
+    "age": 28,
+    "sex": "F",
+    "chief_complaint": "tengo caspa",
+    "history_present_illness": "me pica la cabeza"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UF-36",
+   "module": "medicina-interna",
+   "input": {
+    "age": 68,
+    "sex": "M",
+    "chief_complaint": "me truenan las rodillas",
+    "history_present_illness": "me duelen al subir escaleras"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UF-37",
+   "module": "medicina-interna",
+   "input": {
+    "age": 32,
+    "sex": "F",
+    "chief_complaint": "me picó un zancudo y me rasco mucho",
+    "history_present_illness": "solo es una roncha pequeña"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UF-38",
+   "module": "medicina-interna",
+   "input": {
+    "age": 53,
+    "sex": "M",
+    "chief_complaint": "quiero dejar de fumar",
+    "history_present_illness": "me siento bien"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UF-39",
+   "module": "medicina-interna",
+   "input": {
+    "age": 20,
+    "sex": "F",
+    "chief_complaint": "tengo barros en la cara",
+    "history_present_illness": "desde los quince"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  },
+  {
+   "id": "UF-40",
+   "module": "medicina-interna",
+   "input": {
+    "age": 45,
+    "sex": "M",
+    "chief_complaint": "me dio gripa",
+    "history_present_illness": "mocos y tos leve hace tres días"
+   },
+   "expected_any": [
+    ""
+   ],
+   "red_flag": false
+  }
+ ]
+}

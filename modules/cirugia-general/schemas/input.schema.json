@@ -32,14 +32,11 @@
     },
     "demografia": {
       "type": "object",
-      "required": [
-        "edad",
-        "sexo"
-      ],
+      "required": [],
       "properties": {
         "edad": {
           "type": "integer",
-          "minimum": 18,
+          "minimum": 0,
           "maximum": 120
         },
         "sexo": {

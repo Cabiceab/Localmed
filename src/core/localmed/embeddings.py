@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import os
 from pathlib import Path
 
 import numpy as np
@@ -16,7 +17,9 @@ class Embedder:
         self.session = None
         self.tokenizer = None
         self.model_path: Path | None = None
-        self._try_onnx()
+        # Las pruebas usan el modo ligero: así dan lo mismo con o sin modelos descargados.
+        if os.environ.get("LOCALMED_EMBEDDER") != "hashed":
+            self._try_onnx()
 
     @property
     def retrieval_mode(self) -> str:

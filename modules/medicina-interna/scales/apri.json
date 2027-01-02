@@ -1,0 +1,48 @@
+{
+  "id": "apri",
+  "name": "APRI",
+  "kind": "formula",
+  "formula": "apri",
+  "citation": "APRI = ((AST / límite superior) / plaquetas 10^9/L) × 100. OMS hepatitis B usa APRI > 2 como sugestivo de cirrosis en adultos; el límite por defecto aquí es 40 si no se ingresa otro.",
+  "inputs": [
+    {
+      "id": "ast",
+      "label": "AST",
+      "type": "number"
+    },
+    {
+      "id": "platelets",
+      "label": "Plaquetas",
+      "type": "number",
+      "unit": "10^9/L"
+    },
+    {
+      "id": "ast_uln",
+      "label": "Límite superior de AST",
+      "type": "number"
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 0.5,
+      "severity": "low",
+      "interpretation": "APRI ≤ 0.5.",
+      "action": "Menor probabilidad de fibrosis significativa."
+    },
+    {
+      "min": 0.51,
+      "max": 1.5,
+      "severity": "moderate",
+      "interpretation": "APRI intermedio.",
+      "action": "No concluye."
+    },
+    {
+      "min": 1.51,
+      "max": 20,
+      "severity": "high",
+      "interpretation": "APRI > 1.5.",
+      "action": "Mayor probabilidad de fibrosis; confirmar."
+    }
+  ]
+}

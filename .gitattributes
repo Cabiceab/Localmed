@@ -1,0 +1,2 @@
+# El hash de los vectores depende de estos bytes: sin conversión de fin de línea.
+knowledge-base/sources/biblioteca/*.jsonl -text

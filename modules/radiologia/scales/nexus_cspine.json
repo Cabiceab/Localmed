@@ -1,0 +1,48 @@
+{
+  "id": "nexus_cspine",
+  "name": "Criterios NEXUS de columna cervical",
+  "kind": "formula",
+  "formula": "nexus_cspine",
+  "citation": "Hoffman JR et al. Validity of a set of clinical criteria to rule out injury to the cervical spine in patients with blunt trauma. N Engl J Med. 2000;343:94-99.",
+  "inputs": [
+    {
+      "id": "midline_tenderness",
+      "label": "Dolor en línea media cervical posterior",
+      "type": "bool"
+    },
+    {
+      "id": "focal_deficit",
+      "label": "Déficit neurológico focal",
+      "type": "bool"
+    },
+    {
+      "id": "altered_alertness",
+      "label": "Alteración del estado de alerta",
+      "type": "bool"
+    },
+    {
+      "id": "intoxication",
+      "label": "Intoxicación",
+      "type": "bool"
+    },
+    {
+      "id": "distracting_injury",
+      "label": "Lesión dolorosa distractora",
+      "type": "bool"
+    }
+  ],
+  "bands": [
+    {
+      "id": "bajo_riesgo_sin_imagen",
+      "severity": "low",
+      "interpretation": "Bajo riesgo NEXUS.",
+      "action": "La radiografía cervical puede omitirse si se cumplen los 5 criterios."
+    },
+    {
+      "id": "imagen_indicada",
+      "severity": "moderate",
+      "interpretation": "No es bajo riesgo NEXUS.",
+      "action": "Imagen de columna cervical."
+    }
+  ]
+}

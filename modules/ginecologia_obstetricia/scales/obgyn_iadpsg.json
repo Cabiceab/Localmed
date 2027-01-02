@@ -1,0 +1,80 @@
+{
+  "id": "obgyn_iadpsg",
+  "name": "PTOG 75 g: diagnóstico de diabetes gestacional (IADPSG / GPC Colombia)",
+  "kind": "sum",
+  "citation": "IADPSG consensus. Diabetes Care. 2010;33:676-682. Adoptado por la GPC MinSalud Colombia 2013: un solo valor alterado diagnostica diabetes gestacional. Ayuno ≥ 92, 1 h ≥ 180, 2 h ≥ 153 mg/dL.",
+  "source_refs": [
+    "G07",
+    "G10"
+  ],
+  "population": "Gestante con prueba de tolerancia oral a la glucosa de 75 g",
+  "inputs": [
+    {
+      "id": "fasting",
+      "label": "Glucemia en ayunas (mg/dL)",
+      "type": "number",
+      "required": true
+    },
+    {
+      "id": "hour1",
+      "label": "Glucemia a la hora (mg/dL)",
+      "type": "number",
+      "required": true
+    },
+    {
+      "id": "hour2",
+      "label": "Glucemia a las 2 horas (mg/dL)",
+      "type": "number",
+      "required": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "gdm_f",
+      "label": "Ayunas ≥ 92 mg/dL",
+      "points": 1,
+      "when": {
+        "field": "fasting",
+        "op": "gte",
+        "value": 92
+      }
+    },
+    {
+      "id": "gdm_1",
+      "label": "1 hora ≥ 180 mg/dL",
+      "points": 1,
+      "when": {
+        "field": "hour1",
+        "op": "gte",
+        "value": 180
+      }
+    },
+    {
+      "id": "gdm_2",
+      "label": "2 horas ≥ 153 mg/dL",
+      "points": 1,
+      "when": {
+        "field": "hour2",
+        "op": "gte",
+        "value": 153
+      }
+    }
+  ],
+  "bands": [
+    {
+      "min": 0,
+      "max": 0,
+      "severity": "low",
+      "interpretation": "Ningún valor alcanza el umbral IADPSG.",
+      "action": "Continuar control prenatal. Repetir según riesgo y protocolo local si la prueba fue temprana."
+    },
+    {
+      "min": 1,
+      "max": 3,
+      "severity": "moderate",
+      "interpretation": "Diabetes gestacional: al menos un valor de la PTOG de 75 g está alterado.",
+      "action": "Terapia nutricional, automonitoreo y actividad física. Insulina si no se alcanzan metas. ACOG PB 190 también acepta el enfoque de dos pasos; en Colombia la GPC usa un paso."
+    }
+  ],
+  "notes": "Metas de tratamiento habituales (ACOG PB 190): ayuno < 95 mg/dL, 1 h posprandial < 140 o 2 h < 120 mg/dL. Reclasificar con PTOG 75 g entre 4 y 12 semanas posparto."
+}

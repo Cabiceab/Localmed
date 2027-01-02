@@ -1,0 +1,95 @@
+{
+  "id": "obgyn_iota",
+  "name": "Reglas simples IOTA para masa anexial",
+  "kind": "formula",
+  "formula": "obgyn_iota_simple",
+  "citation": "Timmerman D et al. Simple ultrasound-based rules for the diagnosis of ovarian cancer. Ultrasound Obstet Gynecol. 2008;31:681-690. IOTA group.",
+  "source_refs": [
+    "G16",
+    "G17"
+  ],
+  "population": "Mujer con masa anexial estudiada con ecografía",
+  "inputs": [
+    {
+      "id": "b1",
+      "label": "B1: lesión unilocular",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "b2",
+      "label": "B2: componente sólido < 7 mm",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "b3",
+      "label": "B3: sombra acústica",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "b4",
+      "label": "B4: tumor multilocular de paredes lisas < 100 mm",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "b5",
+      "label": "B5: sin flujo Doppler",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "m1",
+      "label": "M1: tumor sólido irregular",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "m2",
+      "label": "M2: ascitis",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "m3",
+      "label": "M3: al menos 4 estructuras papilares",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "m4",
+      "label": "M4: tumor multilocular sólido irregular ≥ 100 mm",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "id": "m5",
+      "label": "M5: flujo Doppler muy intenso",
+      "type": "boolean",
+      "required": true
+    }
+  ],
+  "bands": [
+    {
+      "id": "benigna",
+      "severity": "low",
+      "interpretation": "Solo reglas B: masa probablemente benigna.",
+      "action": "Seguimiento o manejo conservador según tamaño, síntomas y estado menopáusico."
+    },
+    {
+      "id": "maligna",
+      "severity": "high",
+      "interpretation": "Solo reglas M: masa probablemente maligna.",
+      "action": "Remitir a ginecología oncológica. No asumir benignidad."
+    },
+    {
+      "id": "no_concluyente",
+      "severity": "moderate",
+      "interpretation": "Reglas mixtas o ninguna regla: resultado no concluyente.",
+      "action": "Ecografía experta, marcadores según contexto y remisión si persiste la duda."
+    }
+  ],
+  "notes": "Las reglas simples no reemplazan el juicio de un ecografista experto. RMI 1 sigue disponible para masa posmenopáusica."
+}

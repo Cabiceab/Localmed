@@ -2,21 +2,29 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import os
+import re
 import secrets
 import threading
 import uuid
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 import numpy as np
 
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from localmed import __version__
+from localmed import ask as ask_engine
+from localmed import chat as chat_engine
+from localmed import learning, urgency
+from localmed.clinical_nlp import affirmed, canon
 from localmed.constants import API_PREFIX, APP_NAME
 from localmed.db import audit, connect, row_to_dict, utcnow
 from localmed.embeddings import Embedder
@@ -99,6 +107,23 @@ class ValidateBody(BaseModel):
     critical_communication_log: dict[str, Any] | None = None
 
 
+class AskBody(BaseModel):
+    question: str = Field(min_length=3, max_length=600)
+
+
+class ChatMessage(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(min_length=1, max_length=8000)
+
+
+class ChatBody(BaseModel):
+    messages: list[ChatMessage] = Field(min_length=1, max_length=60)
+
+
+class LearningBody(BaseModel):
+    enabled: bool
+
+
 class CriticalCommunicationBody(BaseModel):
     notified_physician: str = ""
     channel: str = "telefono"
@@ -113,8 +138,9 @@ class SettingsState:
         self.token = os.environ.get("LOCALMED_API_TOKEN") or secrets.token_urlsafe(24)
         self.mock = os.environ.get("LOCALMED_MOCK_LLM", "").lower() in {"1", "true", "yes"}
         self.conn = connect()
+        learning.reload(self.conn)
         self.modules = discover_modules()
-        self.embedder = Embedder()
+        self.embedder = urgency.use(Embedder())
         self.llama = LocalGGUFLLM()
         self.vision = LlamaServer()
         self.llama_started = False
@@ -126,6 +152,8 @@ class SettingsState:
             except Exception:
                 pass
         self.orchestrator = Orchestrator(self.modules, self.llama, mock=True, vision_runtime=None)
+        self.library_status = "preparando"
+        threading.Thread(target=self._build_library, name="localmed-library", daemon=True).start()
         if not self.mock:
             # No bloquear /health ni /session: en un portátil con GGUF, llama-server
             # puede tardar más que el tiempo de espera de la interfaz (sobre todo
@@ -133,6 +161,15 @@ class SettingsState:
             self.llama_starting = True
             self.mock = True
             threading.Thread(target=self._boot_llm, name="localmed-llm-boot", daemon=True).start()
+
+    def _build_library(self) -> None:
+        """La biblioteca es grande: se indexa aparte para no demorar el arranque."""
+        self.library_status = "preparando"
+        try:
+            self.library_status = "lista" if ensure_index(ask_engine.LIBRARY, embedder=self.embedder)["chunk_count"] else "ausente"
+        except Exception:  # noqa: BLE001 - sin biblioteca, las preguntas usan las fuentes de cada especialidad.
+            logging.getLogger("localmed").exception("No se pudo indexar la biblioteca general")
+            self.library_status = "error"
 
     def _boot_llm(self) -> None:
         try:
@@ -173,12 +210,13 @@ class SettingsState:
         }
 
     def reload_embedder(self) -> None:
-        self.embedder = Embedder()
+        self.embedder = urgency.use(Embedder())
         for module_id in self.modules:
             try:
                 ensure_index(module_id, embedder=self.embedder)
             except Exception:
                 pass
+        self._build_library()
 
     def ensure_vision(self) -> bool:
         if self.vision_started and self.vision.base_url:
@@ -199,6 +237,17 @@ class SettingsState:
         return self.vision_started
 
 
+ALLOWED_ORIGINS = [
+    "tauri://localhost",
+    "http://tauri.localhost",
+    "https://tauri.localhost",
+    "http://localhost:1420",
+    "http://127.0.0.1:1420",
+    "http://localhost:8765",
+    "http://127.0.0.1:8765",
+]
+ALLOWED_HOSTS = ["127.0.0.1", "localhost", "[::1]", "testserver"]
+
 STATE: SettingsState | None = None
 
 
@@ -210,11 +259,13 @@ def get_state() -> SettingsState:
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title=APP_NAME, version="0.1.0")
+    app = FastAPI(title=APP_NAME, version=__version__)
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=["*"],
-        allow_credentials=True,
+        # Solo la app de escritorio (Tauri) y el servidor de desarrollo. Con "*", cualquier
+        # página abierta en el navegador podría pedir el token y leer historias clínicas.
+        allow_origins=ALLOWED_ORIGINS,
+        allow_credentials=False,
         allow_methods=["*"],
         allow_headers=["*"],
         # La app empaquetada (Tauri/WebView2) llama al núcleo en otro origen.
@@ -235,6 +286,9 @@ def create_app() -> FastAPI:
             "X-Pixel-Spacing-Col",
         ],
     )
+
+    # Evita el "DNS rebinding": un dominio ajeno que resuelve a 127.0.0.1.
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=ALLOWED_HOSTS)
 
     @app.middleware("http")
     async def auth_middleware(request: Request, call_next):
@@ -262,6 +316,8 @@ def create_app() -> FastAPI:
         state = get_state()
         state.llama.stop()
         state.vision.stop()
+        state.conn.close()
+        learning.clear_memory()
 
     @app.get(f"{API_PREFIX}/health")
     def health() -> dict[str, Any]:
@@ -409,11 +465,17 @@ def create_app() -> FastAPI:
         def events():
             output = None
             failed = False
-            for event in get_state().orchestrator.analyze_text(module, case_input):
-                if event.get("event") == "result":
-                    output = event["data"]
-                if event.get("event") == "error":
-                    failed = True
+            try:
+                for event in get_state().orchestrator.analyze_text(module, case_input):
+                    if event.get("event") == "result":
+                        output = event["data"]
+                    if event.get("event") == "error":
+                        failed = True
+                    yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
+            except Exception as exc:  # noqa: BLE001 - la interfaz debe enterarse; si no, queda esperando.
+                logging.getLogger("localmed").exception("Falló el análisis del caso %s", case_id)
+                failed, output = True, None
+                event = {"event": "error", "message": f"El análisis falló: {type(exc).__name__}. El caso quedó guardado."}
                 yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
             if output:
                 persist_case(get_state().conn, case_id, body.module_id, case_input, output, "draft")
@@ -442,7 +504,79 @@ def create_app() -> FastAPI:
         )
         get_state().conn.commit()
         audit(get_state().conn, "case.validate", "case", case_id, {"physician": body.physician_name})
-        return {"id": case_id, "status": "validated", "edited": edited}
+        learned = learning.learn_safely(get_state().conn, case_id, row["module_id"], decrypt_json(row["input_json"]) or {})
+        if learned:
+            audit(get_state().conn, "learning.add", "case", case_id)
+        return {"id": case_id, "status": "validated", "edited": edited, "learned": learned}
+
+    @app.get(f"{API_PREFIX}/ask")
+    def ask_status() -> dict[str, Any]:
+        state = get_state()
+        return {"library": state.library_status, "llm_ready": not state.mock, "llm_starting": state.llama_starting,
+                "model": Path(state.llama.model_path).name if not state.mock and state.llama.model_path else None}
+
+    def searchable_modules(state: SettingsState) -> list[str]:
+        modules = [module_id for module_id in state.modules if module_enabled(state.conn, module_id)]
+        if not modules:
+            raise HTTPException(402, "Licencia ausente o vencida")
+        if state.library_status == "lista":
+            modules.append(ask_engine.LIBRARY)
+        return modules
+
+    def event_stream(source: Any, failure: str) -> StreamingResponse:
+        def events():
+            try:
+                for event in source:
+                    yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
+            except Exception as exc:  # noqa: BLE001
+                logging.getLogger("localmed").error("%s: %s", failure, type(exc).__name__)
+                event = {"event": "error", "message": f"No se pudo responder: {type(exc).__name__}."}
+                yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
+
+        return StreamingResponse(events(), media_type="text/event-stream")
+
+    @app.post(f"{API_PREFIX}/ask")
+    def ask(body: AskBody) -> StreamingResponse:
+        state = get_state()
+        modules = searchable_modules(state)
+        # Se registra que hubo una consulta, no su texto: puede traer datos del paciente.
+        audit(state.conn, "ask", "ask", None, {"model": not state.mock})
+        return event_stream(
+            ask_engine.answer(body.question.strip(), modules, state.embedder, None if state.mock else state.llama),
+            "Falló una pregunta libre",
+        )
+
+    @app.post(f"{API_PREFIX}/chat")
+    def chat(body: ChatBody) -> StreamingResponse:
+        state = get_state()
+        modules = searchable_modules(state)
+        messages = [{"role": m.role, "content": m.content} for m in body.messages]
+        last = messages[-1]
+        if last["role"] != "user" or not last["content"].strip():
+            raise HTTPException(422, "El último mensaje debe ser una pregunta")
+        if len(last["content"]) > 2000:
+            raise HTTPException(422, "La pregunta es demasiado larga: máximo 2000 caracteres")
+        if state.mock:
+            raise HTTPException(503, "El modelo local está arrancando" if state.llama_starting else "No hay un modelo local activo")
+        audit(state.conn, "chat", "ask", None, {"turns": len(messages)})
+        return event_stream(chat_engine.reply(messages, modules, state.embedder, state.llama), "Falló el chat con la IA")
+
+    @app.get(f"{API_PREFIX}/learning")
+    def learning_status() -> dict[str, Any]:
+        return learning.status(get_state().conn)
+
+    @app.put(f"{API_PREFIX}/learning")
+    def learning_toggle(body: LearningBody) -> dict[str, Any]:
+        learning.set_enabled(get_state().conn, body.enabled)
+        audit(get_state().conn, "learning.toggle", "settings", None, {"enabled": body.enabled})
+        return learning.status(get_state().conn)
+
+    @app.delete(f"{API_PREFIX}/learning/{{case_id}}")
+    def learning_forget(case_id: str) -> dict[str, Any]:
+        if not learning.forget(get_state().conn, case_id):
+            raise HTTPException(404, "Ese aprendizaje ya no existe")
+        audit(get_state().conn, "learning.forget", "case", case_id)
+        return learning.status(get_state().conn)
 
     @app.post(f"{API_PREFIX}/cases/{{case_id}}/export")
     def export_case(case_id: str, body: ExportBody) -> FileResponse:
@@ -507,7 +641,11 @@ def create_app() -> FastAPI:
                 })
         items.extend(_catalog_sources("medicina-interna", sources_dir() / "medicina-interna" / "catalogo-fuentes-y-licencias.md"))
         items.extend(_catalog_sources("pediatria", sources_dir() / "pediatria" / "catalogo-fuentes-y-licencias.md"))
+        library_path = sources_dir() / ask_engine.LIBRARY / "sources.json"
+        library = json.loads(library_path.read_text(encoding="utf-8")).get("sources") or [] if library_path.is_file() else []
         return {
+            "library": library,
+            "library_note": "Biblioteca general: cortesía de MedlinePlus de la National Library of Medicine; fichas de medicamentos de openFDA (CC0), no validadas para uso clínico por la FDA; guías con licencia CC BY, extractadas y divididas en fragmentos.",
             "attribution_note": "Las fuentes de Cirugía General incluidas en el RAG son CC BY 4.0 (y una CC BY 2.0 según el especialista) y requieren atribución. Radiología, Medicina Interna, Pediatría y Ginecología y Obstetricia usan síntesis originales; los catálogos indican qué fuentes son solo referencia.",
             "sources": items,
         }
@@ -550,6 +688,8 @@ def create_app() -> FastAPI:
     ) -> dict[str, Any]:
         _require_module("radiologia")
         study_id = study_id or new_study_id()
+        if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", study_id):
+            raise HTTPException(400, "Identificador de estudio inválido")
         images = []
         for upload in files:
             content = await upload.read()
@@ -645,6 +785,8 @@ def create_app() -> FastAPI:
 
     @app.get(f"{API_PREFIX}/radiology/preview/{{study_id}}/{{filename}}")
     def radiology_preview(study_id: str, filename: str) -> FileResponse:
+        if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", study_id):
+            raise HTTPException(404, "Vista previa no encontrada")
         path = data_dir() / "studies" / study_id / "preview" / Path(filename).name
         if not path.is_file():
             raise HTTPException(404, "Vista previa no encontrada")
@@ -822,7 +964,7 @@ def create_app() -> FastAPI:
             "radiology.analyze",
             "study",
             study_id,
-            {"vision": payload["vision_available"], "vision_source": payload.get("vision_source"), "ai_draft": output},
+            {"vision": payload["vision_available"], "vision_source": payload.get("vision_source"), "ai_draft_sha256": _content_hash(output)},
         )
         return output or {"study_id": study_id, "status": "error", "events": events}
 
@@ -889,7 +1031,13 @@ def create_app() -> FastAPI:
             "radiology.validate",
             "study",
             study_id,
-            {"physician": body.physician_name, "flags": flags, "original_ai_draft": output, "signed": validated, "critical_communication_log": validated.get("critical_communication_log")},
+            {
+                "physician": body.physician_name,
+                "flag_ids": [flag.get("id") or flag.get("rule_id") for flag in flags if isinstance(flag, dict)],
+                "ai_draft_sha256": _content_hash(output),
+                "signed_sha256": _content_hash(validated),
+                "critical_communication_complete": _critical_communication_complete(comm),
+            },
         )
         return validated
 
@@ -1040,6 +1188,13 @@ def create_app() -> FastAPI:
     def module_scales(module_id: str) -> dict[str, Any]:
         _module(module_id)
         return {"scales": [public_scale(item) for item in load_scale_defs(module_id)]}
+
+    @app.get(f"{API_PREFIX}/modules/{{module_id}}/complaints")
+    def module_complaints(module_id: str) -> dict[str, Any]:
+        from localmed.clinical_reasoner import list_complaints
+
+        _module(module_id)
+        return {"complaints": list_complaints(module_id)}
 
     @app.post(f"{API_PREFIX}/clinical/context")
     def clinical_context(body: AlertBody) -> dict[str, Any]:
@@ -1193,9 +1348,13 @@ def create_app() -> FastAPI:
         tmp = data_dir() / "imports"
         tmp.mkdir(parents=True, exist_ok=True)
         dest = tmp / Path(file.filename or "modelo.gguf").name
-        dest.write_bytes(await file.read())
+        # Por bloques: un GGUF pesa varios GB y no cabe en la RAM de un portátil.
+        with dest.open("wb") as handle:
+            while chunk := await file.read(8 * 1024 * 1024):
+                handle.write(chunk)
         try:
             result = import_gguf(dest, original_name=file.filename)
+            dest.unlink(missing_ok=True)
         except (ValueError, FileNotFoundError) as exc:
             dest.unlink(missing_ok=True)
             raise HTTPException(400, str(exc)) from exc
@@ -1263,7 +1422,9 @@ def create_app() -> FastAPI:
     async def security_unlock(request: Request) -> dict[str, Any]:
         body = await request.json()
         try:
-            return unlock_with_passphrase(str(body.get("passphrase") or ""))
+            status = unlock_with_passphrase(str(body.get("passphrase") or ""))
+            learning.reload(get_state().conn)
+            return status
         except CryptoError as exc:
             raise HTTPException(400, str(exc)) from exc
 
@@ -1333,6 +1494,12 @@ def _sanitize_vitals(payload: dict[str, Any]) -> dict[str, Any]:
                 data[key] = float(value)
             except (TypeError, ValueError):
                 data[key] = None
+    if data.get("age") is None:
+        # Con solo meses o días de vida, los años cumplidos se deducen.
+        if data.get("age_months") is not None:
+            data["age"] = float(int(data["age_months"] // 12))
+        elif data.get("age_days") is not None:
+            data["age"] = float(int(data["age_days"] // 365))
     if data.get("capillary_refill_sec") is None and cleaned.get("capillary_refill_sec") is not None:
         data["capillary_refill_sec"] = cleaned.get("capillary_refill_sec")
     if cleaned.get("capillary_refill_sec") is None and data.get("capillary_refill_sec") is not None:
@@ -1400,16 +1567,20 @@ def _normalize_cg_input(payload: dict[str, Any], case_id: str) -> dict[str, Any]
         data["signos_vitales"] = {k: v for k, v in vitals.items() if v not in (None, "")}
         return data
     vitals = payload.get("vitals") or {}
-    sex = payload.get("sex") if payload.get("sex") in {"M", "F"} else "M"
-    age = int(payload.get("age") or 40)
-    if age < 18:
-        age = 18
+    # Edad y sexo no se inventan: si faltan, se omiten y el análisis lo advierte.
+    demografia: dict[str, Any] = {}
+    if payload.get("sex") in {"M", "F"}:
+        demografia["sexo"] = payload["sex"]
+    try:
+        demografia["edad"] = int(float(payload["age"]))
+    except (KeyError, TypeError, ValueError):
+        pass
     history = payload.get("surgical_history") or ""
     data = {
         "case_id": payload.get("case_id") or case_id,
         "fase": payload.get("fase") or "preoperatoria",
         "urgencia_estimada": payload.get("urgencia_estimada") or "urgente",
-        "demografia": {"edad": age, "sexo": sex},
+        "demografia": demografia,
         "motivo_consulta": payload.get("chief_complaint") or payload.get("motivo_consulta") or "Consulta quirúrgica",
         "enfermedad_actual": payload.get("history_present_illness") or "",
         "antecedentes_quirurgicos": [history] if history else [],
@@ -1423,35 +1594,44 @@ def _normalize_cg_input(payload: dict[str, Any], case_id: str) -> dict[str, Any]
                 "temperatura_c": vitals.get("temp"),
                 "spo2_pct": vitals.get("spo2"),
                 "glasgow": vitals.get("gcs"),
+                "glucometria_mg_dl": vitals.get("glucose"),
             }.items()
             if value not in (None, "")
         },
         "examen_fisico": {"hallazgos_texto": payload.get("physical_exam") or ""},
         "paraclinicos": {},
     }
+    for key in ("nivel_atencion", "recursos", "hallazgos_contexto", "past_history", "labs", "imaging", "pregnancy_status", "motivo_id"):
+        if payload.get(key) not in (None, "", {}):
+            data[key] = payload[key]
     if payload.get("allergies"):
         data["alergias"] = [payload["allergies"]] if isinstance(payload["allergies"], str) else payload["allergies"]
     if payload.get("medications"):
         data["medicamentos"] = {"lista": [payload["medications"]] if isinstance(payload["medications"], str) else payload["medications"]}
     # Infer a few exam flags from free text so deterministic rules can fire from the UI form.
-    exam_text = (payload.get("physical_exam") or "").lower()
+    exam_text = canon(payload.get("physical_exam") or "")
     exam = data["examen_fisico"]
-    if "tabla" in exam_text and "sin abdomen en tabla" not in exam_text:
+    if affirmed(exam_text, "abdomen en tabla"):
         exam["abdomen_en_tabla"] = True
-    if "defensa" in exam_text and "sin defensa" not in exam_text:
+    if any(affirmed(exam_text, phrase) for phrase in ("defensa", "defensa involuntaria", "defensa muscular")):
         exam["defensa_involuntaria"] = True
-    if ("rebote general" in exam_text or "rebote generalizado" in exam_text) and "rebote localizado" not in exam_text:
+    if affirmed(exam_text, "rebote generalizado"):
         exam["rebote_generalizado"] = True
-    if "desproporcion" in exam_text:
+    if any(affirmed(exam_text, phrase) for phrase in ("dolor desproporcionado", "desproporcionado")):
         exam["dolor_desproporcionado"] = True
-    blob = " ".join(
+    blob = canon(" . ".join(
         str(x) for x in [data.get("motivo_consulta"), data.get("enfermedad_actual"), exam.get("hallazgos_texto")] if x
-    ).lower()
-    if "ictericia" in blob:
+    ))
+    if any(affirmed(blob, phrase) for phrase in ("ictericia", "icterico", "piel amarilla", "ojos amarillos")):
         exam["ictericia"] = True
-    if "confusion" in blob or "confusión" in blob or "desorient" in blob or "somnol" in blob:
+    if any(affirmed(blob, phrase) for phrase in ("confusion", "confuso", "confusa", "desorientado", "desorientada", "somnoliento", "somnolienta", "somnolencia")):
         exam["alteracion_conciencia"] = True
     return data
+
+
+def _content_hash(value: Any) -> str:
+    """Huella para la auditoría. El contenido clínico se guarda cifrado en su propia tabla."""
+    return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True, default=str).encode("utf-8")).hexdigest()
 
 
 def _next_report_version(study_id: str) -> int:

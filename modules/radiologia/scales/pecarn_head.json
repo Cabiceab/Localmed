@@ -1,0 +1,95 @@
+{
+  "id": "pecarn_head",
+  "name": "PECARN traumatismo craneal pediátrico",
+  "kind": "formula",
+  "formula": "pecarn_head",
+  "citation": "Kuppermann N et al. Identification of children at very low risk of clinically-important brain injuries after head trauma. Lancet. 2009;374:1160-1170. Aplica a menores de 18 años con Glasgow 14–15 y trauma en las últimas 24 horas.",
+  "inputs": [
+    {
+      "id": "age_years",
+      "label": "Edad (años)",
+      "type": "number"
+    },
+    {
+      "id": "gcs",
+      "label": "Glasgow",
+      "type": "number"
+    },
+    {
+      "id": "altered_mental_status",
+      "label": "Alteración del estado mental",
+      "type": "bool"
+    },
+    {
+      "id": "palpable_skull_fracture",
+      "label": "Fractura de cráneo palpable (< 2 años)",
+      "type": "bool"
+    },
+    {
+      "id": "basilar_skull_fracture_sign",
+      "label": "Signo de fractura de base (≥ 2 años)",
+      "type": "bool"
+    },
+    {
+      "id": "nonfrontal_scalp_hematoma",
+      "label": "Hematoma occipital, parietal o temporal (< 2 años)",
+      "type": "bool"
+    },
+    {
+      "id": "loc_5s_or_more",
+      "label": "Pérdida de conciencia ≥ 5 segundos (< 2 años)",
+      "type": "bool"
+    },
+    {
+      "id": "any_loc",
+      "label": "Cualquier pérdida de conciencia (≥ 2 años)",
+      "type": "bool"
+    },
+    {
+      "id": "not_acting_normally",
+      "label": "No actúa normalmente según el cuidador (< 2 años)",
+      "type": "bool"
+    },
+    {
+      "id": "vomiting",
+      "label": "Vómito (≥ 2 años)",
+      "type": "bool"
+    },
+    {
+      "id": "severe_headache",
+      "label": "Cefalea intensa (≥ 2 años)",
+      "type": "bool"
+    },
+    {
+      "id": "severe_mechanism",
+      "label": "Mecanismo grave",
+      "type": "bool"
+    }
+  ],
+  "bands": [
+    {
+      "id": "riesgo_alto_tc",
+      "severity": "high",
+      "interpretation": "Alto riesgo PECARN de lesión cerebral clínicamente importante.",
+      "action": "TC recomendada."
+    },
+    {
+      "id": "riesgo_intermedio",
+      "severity": "moderate",
+      "interpretation": "Riesgo intermedio.",
+      "action": "Observación frente a TC según evolución, experiencia y preferencia familiar."
+    },
+    {
+      "id": "riesgo_muy_bajo",
+      "severity": "low",
+      "interpretation": "Riesgo muy bajo.",
+      "action": "TC no recomendada de rutina."
+    },
+    {
+      "id": "no_aplicable",
+      "severity": "info",
+      "interpretation": "Fuera de la población de la regla.",
+      "action": "No aplicar PECARN."
+    }
+  ]
+}

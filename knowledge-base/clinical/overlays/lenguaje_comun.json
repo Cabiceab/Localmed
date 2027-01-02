@@ -1,0 +1,103 @@
+{
+ "version": "1.0.0",
+ "estado": "borrador_pendiente_revision_medica",
+ "aviso": "Síntesis original generada con IA. Requiere revisión médica antes de uso clínico.",
+ "complaints": [],
+ "deepen": {
+  "dolor_toracico": {
+   "synonyms": [
+    "peso/presion/opresion/apreta*+pecho",
+    "elefante/aplast*/apriet*+pecho"
+   ]
+  },
+  "disnea": {
+   "synonyms": [
+    "ahog*",
+    "hinch*+garganta",
+    "no+pasa/entra+aire"
+   ]
+  },
+  "dolor_lumbar": {
+   "red_flags": [
+    {
+     "id": "RF-LUM-ESFINTER",
+     "label": "Dolor lumbar con pérdida de control de esfínteres",
+     "findings": [
+      "incontinencia"
+     ],
+     "severity": "critica",
+     "reason": "Posible síndrome de cola de caballo.",
+     "action": "Examine sensibilidad perineal y fuerza; resonancia y neurocirugía urgentes."
+    }
+   ]
+  },
+  "dolor_pelvico": {
+   "synonyms": [
+    "dolor/duele+abajo+lado/mancho/sangr*",
+    "dolor/duele+ovario"
+   ]
+  },
+  "crup_pediatrico": {
+   "red_flags": [
+    {
+     "id": "RF-CR-ESTRIDOR",
+     "label": "Ruido al respirar: confirme si es en reposo",
+     "findings": [
+      "estridor"
+     ],
+     "severity": "alta",
+     "reason": "El estridor en reposo indica obstrucción importante.",
+     "action": "Evalúe estridor en reposo, tiraje y SpO2 sin alterar al niño."
+    }
+   ]
+  },
+  "convulsion_pediatrica": {
+   "synonyms": [
+    "convulsion*"
+   ]
+  },
+  "sangrado_vaginal": {
+   "synonyms": [
+    "sangr*+mucho/muchisimo/abundante/toalla/mancho",
+    "mancho",
+    "manchando"
+   ]
+  },
+  "palpitaciones": {
+   "synonyms": [
+    "corazon+mil/acelerad*/rapido/desboc*/brinca*"
+   ]
+  },
+  "deficit_focal": {
+   "synonyms": [
+    "no/sin+mover/mueve+medio/mitad+cuerpo",
+    "no+entiende/entendiamos/entendia+decia/habla/dice"
+   ]
+  },
+  "hemorragia_digestiva": {
+   "synonyms": [
+    "cuerpo+negro/negra"
+   ]
+  },
+  "cg_perforacion": {
+   "synonyms": [
+    "barriga/estomago/abdomen+tabla"
+   ]
+  },
+  "control_prenatal": {
+   "synonyms": [
+    "control+embarazo/prenatal"
+   ]
+  },
+  "fiebre_puerperio": {
+   "synonyms": [
+    "pari+fiebre"
+   ]
+  },
+  "movimientos_fetales": {
+   "synonyms": [
+    "infante+quiet*"
+   ]
+  }
+ }
+}

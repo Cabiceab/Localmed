@@ -2,9 +2,12 @@ from __future__ import annotations
 
 import hashlib
 import json
-import shutil
+import os
 import re
+import shutil
 import sqlite3
+import time
+import uuid
 from pathlib import Path
 from typing import Any
 
@@ -260,7 +263,7 @@ def _skip_source_path(path: Path) -> bool:
     return False
 
 
-def source_fingerprint(module_id: str) -> str:
+def source_fingerprint(module_id: str, embedder: Embedder | None = None) -> str:
     digest = hashlib.sha256()
     roots = [module_source_dir(module_id), modules_dir() / module_id, bundled_indexes_dir() / module_id]
     for root in roots:
@@ -271,12 +274,29 @@ def source_fingerprint(module_id: str) -> str:
                 continue
             if _skip_source_path(path):
                 continue
-            digest.update(str(path).encode())
+            # Ruta relativa: con la absoluta, el índice incluido en el instalador siempre
+            # parecía desactualizado y se reconstruía en el primer arranque.
+            digest.update(path.relative_to(root).as_posix().encode())
             digest.update(path.read_bytes())
-    embedder = Embedder()
+    embedder = embedder or Embedder()  # Crear uno nuevo carga el modelo completo.
     digest.update(embedder.backend.encode())
     digest.update(embedder.retrieval_mode.encode())
     return digest.hexdigest()
+
+
+def _bundled_vectors(source: Path, count: int, embedder: Embedder) -> np.ndarray | None:
+    """Vectores ya calculados de una fuente grande; ahorra minutos en el primer arranque."""
+    path = source / "vectors_e5.npz"
+    if embedder.backend != "multilingual-e5-small-onnx" or not path.is_file():
+        return None
+    try:
+        with np.load(path, allow_pickle=False) as data:
+            if str(data["sha256"]) != hashlib.sha256((source / "chunks.jsonl").read_bytes()).hexdigest() or len(data["vectors"]) != count:
+                return None
+            vectors = data["vectors"].astype(np.float32)
+    except (OSError, KeyError, ValueError):
+        return None
+    return vectors / np.maximum(np.linalg.norm(vectors, axis=1, keepdims=True), 1e-9)
 
 
 def build_index(module_id: str, embedder: Embedder | None = None) -> dict[str, Any]:
@@ -312,9 +332,9 @@ def build_index(module_id: str, embedder: Embedder | None = None) -> dict[str, A
         unique.append(chunk)
     chunks = unique
     embedder = embedder or Embedder()
-    db_path = index_path(module_id)
-    if db_path.exists():
-        db_path.unlink()
+    final_path = index_path(module_id)
+    # Se construye aparte y se reemplaza al final: si algo falla, el índice anterior sigue sirviendo.
+    db_path = final_path.with_name(f"{final_path.stem}.{uuid.uuid4().hex[:8]}.tmp")
     conn = _connect_index(db_path)
     conn.executescript(
         """
@@ -342,7 +362,9 @@ def build_index(module_id: str, embedder: Embedder | None = None) -> dict[str, A
         );
         """
     )
-    vectors = embedder.encode([c["text"] for c in chunks], kind="passage") if chunks else np.zeros((0, EMBED_DIM), dtype=np.float32)
+    vectors = _bundled_vectors(source, len(chunks), embedder)
+    if vectors is None:
+        vectors = embedder.encode([c["text"] for c in chunks], kind="passage") if chunks else np.zeros((0, EMBED_DIM), dtype=np.float32)
     vec_ok = False
     try:
         conn.execute(f"CREATE VIRTUAL TABLE chunks_vec USING vec0(chunk_id TEXT PRIMARY KEY, embedding float[{EMBED_DIM}])")
@@ -379,14 +401,28 @@ def build_index(module_id: str, embedder: Embedder | None = None) -> dict[str, A
         "retrieval_mode": embedder.retrieval_mode,
         "sqlite_vec": "1" if vec_ok else "0",
         "sha256": digest,
-        "source_fingerprint": source_fingerprint(module_id),
+        "source_fingerprint": source_fingerprint(module_id, embedder),
     }
     for key, value in meta.items():
         conn.execute("INSERT INTO index_metadata (key, value) VALUES (?, ?)", (key, value))
     conn.commit()
     conn.close()
+    _replace_index(db_path, final_path)
     _write_jsonl(module_id, chunks)
-    return {**meta, "chunk_count": len(chunks), "path": str(db_path)}
+    return {**meta, "chunk_count": len(chunks), "path": str(final_path)}
+
+
+def _replace_index(new: Path, final: Path) -> None:
+    """Windows no permite reemplazar un archivo que otra consulta tiene abierto: reintenta."""
+    for attempt in range(20):
+        try:
+            os.replace(new, final)
+            return
+        except PermissionError:
+            if attempt == 19:
+                new.unlink(missing_ok=True)
+                raise
+            time.sleep(0.1)
 
 
 def _write_jsonl(module_id: str, chunks: list[dict[str, Any]]) -> None:
@@ -401,7 +437,8 @@ def _write_jsonl(module_id: str, chunks: list[dict[str, Any]]) -> None:
 
 def ensure_index(module_id: str, embedder: Embedder | None = None) -> dict[str, Any]:
     path = index_path(module_id)
-    fingerprint = source_fingerprint(module_id)
+    embedder = embedder or Embedder()
+    fingerprint = source_fingerprint(module_id, embedder)
     if path.is_file():
         conn = sqlite3.connect(str(path))
         try:
@@ -411,7 +448,7 @@ def ensure_index(module_id: str, embedder: Embedder | None = None) -> dict[str, 
         except sqlite3.Error:
             row, count, backend_row = None, 0, None
         conn.close()
-        current_backend = (embedder or Embedder()).backend
+        current_backend = embedder.backend
         if row and row[0] == fingerprint and backend_row and backend_row[0] == current_backend:
             return {"module_id": module_id, "chunk_count": count, "path": str(path), "rebuilt": False}
     result = build_index(module_id, embedder=embedder)
@@ -428,11 +465,12 @@ def _fts_query(text: str) -> str:
     return " OR ".join(kept)
 
 
-def search(module_id: str, query: str, limit: int = 6, embedder: Embedder | None = None) -> list[dict[str, Any]]:
+def search(module_id: str, query: str, limit: int = 6, embedder: Embedder | None = None,
+           per_doc: int = 2) -> list[dict[str, Any]]:
+    embedder = embedder or Embedder()
     ensure_index(module_id, embedder=embedder)
     path = index_path(module_id)
     conn = _connect_index(path)
-    embedder = embedder or Embedder()
     fts_hits: list[str] = []
     try:
         rows = conn.execute(
@@ -470,7 +508,7 @@ def search(module_id: str, query: str, limit: int = 6, embedder: Embedder | None
             continue
         doc_id = row["doc_id"]
         # Evita inundar el contexto con muchos fragmentos del mismo documento no relacionado.
-        if seen_docs.get(doc_id, 0) >= 2:
+        if seen_docs.get(doc_id, 0) >= per_doc:
             continue
         if results and score < (results[0]["score"] * 0.42) and not _lexical_overlap(query, row["title"] + " " + row["text"]):
             continue
@@ -486,6 +524,7 @@ def search(module_id: str, query: str, limit: int = 6, embedder: Embedder | None
                 "text": row["text"],
                 "excerpt": row["text"][:400],
                 "score": score,
+                "semantic": float(np.dot(query_vec, np.frombuffer(row["embedding"], dtype=np.float32))),
                 "retrieval_mode": embedder.retrieval_mode,
                 "metadata": meta,
             }

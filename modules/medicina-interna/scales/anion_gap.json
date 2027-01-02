@@ -1,0 +1,49 @@
+{
+  "id": "anion_gap",
+  "name": "Brecha aniónica",
+  "kind": "formula",
+  "formula": "anion_gap",
+  "citation": "Brecha = Na - (Cl + HCO3). Corrección por albúmina: +2.5 por cada 1 g/dL por debajo de 4.0.",
+  "inputs": [
+    {
+      "id": "sodium",
+      "label": "Sodio",
+      "type": "number",
+      "unit": "mEq/L"
+    },
+    {
+      "id": "chloride",
+      "label": "Cloro",
+      "type": "number",
+      "unit": "mEq/L"
+    },
+    {
+      "id": "bicarbonate",
+      "label": "Bicarbonato",
+      "type": "number",
+      "unit": "mEq/L"
+    },
+    {
+      "id": "albumin_g_dl",
+      "label": "Albúmina",
+      "type": "number",
+      "unit": "g/dL"
+    }
+  ],
+  "bands": [
+    {
+      "min": -5,
+      "max": 12,
+      "severity": "low",
+      "interpretation": "Brecha no elevada con el corte habitual de 12, que varía según el laboratorio.",
+      "action": "Interpretar con el rango local."
+    },
+    {
+      "min": 12.1,
+      "max": 80,
+      "severity": "high",
+      "interpretation": "Brecha elevada.",
+      "action": "Buscar cetoacidosis, lactato, tóxicos o uremia."
+    }
+  ]
+}
